@@ -1,0 +1,258 @@
+[
+  {
+    "key": "poltrona",
+    "name": "Poltrona de couro",
+    "category": "Móveis",
+    "view": [
+      30,
+      18
+    ],
+    "size": [
+      0.716,
+      0.865038,
+      0.687
+    ],
+    "meshes": 4,
+    "sha256": "759c6586170032fb1166709259df9c81d2370d7d458948bcccaed52a7b6eb82e"
+  },
+  {
+    "key": "mesa-lateral",
+    "name": "Mesa lateral de marchetaria",
+    "category": "Móveis",
+    "view": [
+      14,
+      31
+    ],
+    "size": [
+      0.552,
+      0.54,
+      0.552
+    ],
+    "meshes": 2,
+    "sha256": "8bae345ff72ca006fa08244bebe26034783ee52d26a7bad1e502285cf6ac2d47"
+  },
+  {
+    "key": "luminaria-piso",
+    "name": "Luminária de piso",
+    "category": "Móveis",
+    "view": [
+      28,
+      9
+    ],
+    "size": [
+      0.528,
+      1.571,
+      0.528
+    ],
+    "meshes": 2,
+    "sha256": "9622e8d2e163e7c493d10a6d9e2da906889ca34021fd54477148dfa3555ffd15"
+  },
+  {
+    "key": "planta",
+    "name": "Planta em vaso de cerâmica",
+    "category": "Objetos",
+    "view": [
+      -18,
+      18
+    ],
+    "size": [
+      0.322557,
+      0.382661,
+      0.318822
+    ],
+    "meshes": 15,
+    "sha256": "99a6ccc5cd13b641a8bd432dec584b292f3b10b556c6efff8370831f843faa15"
+  },
+  {
+    "key": "despertador",
+    "name": "Despertador de dois sinos",
+    "category": "Objetos",
+    "view": [
+      20,
+      13
+    ],
+    "size": [
+      0.124424,
+      0.170044,
+      0.0611
+    ],
+    "meshes": 1,
+    "sha256": "2266e83e9ca2834764588194db18c6b4d2cddba87688dd140bc5b2f8419f7105"
+  },
+  {
+    "key": "mala",
+    "name": "Mala de viagem",
+    "category": "Objetos",
+    "view": [
+      28,
+      18
+    ],
+    "size": [
+      0.524969,
+      0.396926,
+      0.201001
+    ],
+    "meshes": 1,
+    "sha256": "a81c6018fe9661854a817c41d1955624fc2608bfdedcd3fe2330ec1c664ecfc0"
+  },
+  {
+    "key": "caderno",
+    "name": "Caderno de espiral",
+    "category": "Objetos",
+    "view": [
+      -12,
+      64
+    ],
+    "size": [
+      0.291,
+      0.017999,
+      0.202
+    ],
+    "meshes": 1,
+    "sha256": "ae8ea68a9f8e120b7bedbf97da085cbfc70a2a4ba1e4ec2c6f6714b6292dfab5"
+  },
+  {
+    "key": "caneta",
+    "name": "Caneta-tinteiro Íris",
+    "category": "Objetos",
+    "view": [
+      20,
+      39
+    ],
+    "size": [
+      0.158008,
+      0.017633,
+      0.015585
+    ],
+    "meshes": 1,
+    "sha256": "0335c40db153c894cfa1d467a550d4634467da109d68d8d3abee86b047d28973"
+  },
+  {
+    "key": "celular",
+    "name": "Celular",
+    "category": "Eletrônicos",
+    "view": [
+      18,
+      61
+    ],
+    "size": [
+      0.0745,
+      0.00959,
+      0.15119
+    ],
+    "meshes": 2,
+    "sha256": "77ecbaee87d30770ad9233a843c51a507d22a4751f807fbb44221e5a80f7d2e8"
+  },
+  {
+    "key": "notebook",
+    "name": "Notebook",
+    "category": "Eletrônicos",
+    "view": [
+      24,
+      27
+    ],
+    "size": [
+      0.32038,
+      0.216028,
+      0.254202
+    ],
+    "meshes": 3,
+    "sha256": "90df17a1a201b49aaf2938e16fe767508d45bf79747f4340fa3472aca8ddf8f2"
+  },
+  {
+    "key": "pendrive",
+    "name": "Pendrive USB",
+    "category": "Eletrônicos",
+    "view": [
+      37,
+      37
+    ],
+    "size": [
+      0.05662,
+      0.00863,
+      0.01906
+    ],
+    "meshes": 2,
+    "sha256": "61417c40e343d0f8c4ad0b72bff55b5cb53c9ab25e3985694c29e27ecfdd2086"
+  },
+  {
+    "key": "disquete",
+    "name": "Disquete de 3½ polegadas",
+    "category": "Eletrônicos",
+    "view": [
+      19,
+      58
+    ],
+    "size": [
+      0.09,
+      0.00345,
+      0.0942
+    ],
+    "meshes": 3,
+    "sha256": "ecf4dc920f17e75e32539ab202f5765f4b1c2af591348a33be33a97347778603"
+  },
+  {
+    "key": "lanterna",
+    "name": "Lanterna portátil",
+    "category": "Objetos",
+    "view": [
+      31,
+      19
+    ],
+    "size": [
+      0.09185,
+      0.13495,
+      0.17489
+    ],
+    "meshes": 2,
+    "sha256": "7ca7f023300ba6ba2f2d73c5b8884157123bd7d38c667a7af382aa4bfb0ffeba"
+  },
+  {
+    "key": "gravador",
+    "name": "Gravador portátil",
+    "category": "Eletrônicos",
+    "view": [
+      21,
+      47
+    ],
+    "size": [
+      0.151125,
+      0.0486,
+      0.21552
+    ],
+    "meshes": 2,
+    "sha256": "8c86c6b280ba10b80099a18f0a07a4b23cc024d8e4c5265bd739e205f8d4836e"
+  },
+  {
+    "key": "fita",
+    "name": "Fita cassete",
+    "category": "Objetos",
+    "view": [
+      16,
+      58
+    ],
+    "size": [
+      0.10022,
+      0.01268,
+      0.06369
+    ],
+    "meshes": 1,
+    "sha256": "e35098cbafac9a052d694b3a9044f6aea57023645e74e8af36bcc485397b9cab"
+  },
+  {
+    "key": "camera",
+    "name": "Câmera analógica",
+    "category": "Eletrônicos",
+    "view": [
+      25,
+      19
+    ],
+    "size": [
+      0.156,
+      0.1063,
+      0.10807
+    ],
+    "meshes": 2,
+    "sha256": "74e4eedd9f8359899819a94326e5181fd7e2954f79659077eca522cbf587c652"
+  }
+]

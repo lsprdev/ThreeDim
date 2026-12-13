@@ -5,6 +5,7 @@ import type { Document, Scene } from './local.ts'
 import type { Item } from '../library/catalog.ts'
 import { stage, transform, createRenderer, type View } from './scene.ts'
 import { importer } from './import.ts'
+import { frameObject } from '../engine/animation/parts.ts'
 import { dispose } from '../engine/shapes.ts'
 
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
@@ -438,6 +439,7 @@ async function init() {
     input('searchModel').value = ''
     $('kind').replaceChildren(
       new Option('Todas as categorias', ''),
+      ...(assets.some(item => item.part?.set === 'avulsos') ? [new Option('Avulsos', 'avulsos')] : []),
       ...Array.from(
         new Set(assets.filter(a => !a.environment).map(a => a.category)),
         c => new Option(c, c),
@@ -450,6 +452,7 @@ async function init() {
         .map(item => {
           const el = tile(item)
           el.dataset.kind = item.category
+          el.dataset.collection = item.part?.set ?? ''
           el.onclick = () => insert(item)
           return el
         }),
@@ -470,8 +473,11 @@ async function init() {
       q = normalize(input('searchModel').value)
     for (const el of $('models').querySelectorAll('button')) {
       el.hidden =
-        (kind ? el.dataset.kind !== kind : el.dataset.kind === 'Anteriores') ||
-        !normalize(el.textContent).includes(q)
+        (kind === 'avulsos'
+          ? el.dataset.collection !== kind
+          : kind
+            ? el.dataset.kind !== kind
+            : el.dataset.kind === 'Anteriores') || !normalize(el.textContent).includes(q)
     }
     $('noResults').hidden = !!$('models').querySelector('button:not([hidden])')
   }
@@ -554,6 +560,11 @@ async function init() {
         },
         record,
       )
+      return
+    }
+    if (current?.part?.set === 'avulsos' && current.view) {
+      const { eye, target, fov } = frameObject(root, current.view, view.camera.aspect)
+      setCamera({ eye: eye.toArray(), target: target.toArray(), fov }, record)
       return
     }
     if (current?.part?.interior) {

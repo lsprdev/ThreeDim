@@ -6,7 +6,9 @@ import { z } from 'zod'
 import { inspectModel } from './glb.ts'
 import { projects, type Project } from './projects.ts'
 import type { Item } from '../library/catalog.ts'
-import { describePart, assemble } from '../library/turno.ts'
+import { readingRoom } from '../library/leitura.ts'
+import { describeModel } from '../library/acervo.ts'
+import { assemble } from '../library/turno.ts'
 
 export const base = resolve(import.meta.dirname, '..')
 const number = z.number().min(-10000).max(10000)
@@ -125,7 +127,7 @@ export function localStore(folder = join(base, 'local')) {
       db
         .prepare('SELECT info FROM assets ORDER BY rowid DESC')
         .all()
-        .map(row => describePart(JSON.parse(String(row.info)))),
+        .map(row => describeModel(JSON.parse(String(row.info)))),
     )
   }
   function asset(id: string, type: 'glb' | 'jpg') {
@@ -162,7 +164,7 @@ export function localStore(folder = join(base, 'local')) {
       .prepare('INSERT OR IGNORE INTO assets VALUES (?,?,?,?)')
       .run(id, JSON.stringify(item), model, thumb)
     return {
-      item: result.changes ? describePart(item) : catalog().find(i => i.id === id)!,
+      item: result.changes ? describeModel(item) : catalog().find(i => i.id === id)!,
       reused: !result.changes,
     }
   }
@@ -196,7 +198,11 @@ export function localStore(folder = join(base, 'local')) {
   async function read(id: string, group?: string): Promise<Document> {
     if (id === 'nova') {
       const scene = initial(id, 'Nova cena')
-      if (group) Object.assign(scene, assemble(catalog(), group))
+      if (group) {
+        const layout = group === 'leitura' ? readingRoom(catalog()) : assemble(catalog(), group)
+        if (!layout) throw Error('Faltam avulsos para montar o canto de leitura.')
+        Object.assign(scene, layout)
+      }
       return { id, revision: 0, updated: 0, scene }
     }
     sceneId.parse(id)

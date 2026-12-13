@@ -11,7 +11,7 @@ import { createEnvironment, type EnvironmentId } from '../library/environments/i
 import type { Environment } from '../library/environments/kit.ts'
 import { shotAt } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
-import { loadPart } from '../engine/animation/parts.ts'
+import { frameObject, loadPart } from '../engine/animation/parts.ts'
 
 export function viewport(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
@@ -77,6 +77,7 @@ export function viewport(canvas: HTMLCanvasElement) {
   let environment: Environment | undefined
   let piece: Awaited<ReturnType<typeof loadPart>> | undefined
   let closeup: NonNullable<Item['part']>['closeup']
+  let objectView: Item['view']
   let interior = false
   const shadows = (s: number) => {
     Object.assign(key.shadow.camera, { top: s, bottom: -s, left: -s, right: s, near: 0.05, far: 12 })
@@ -160,6 +161,9 @@ export function viewport(canvas: HTMLCanvasElement) {
       const scale = imported.scale.x
       const target = v(0, 0.91, -0.26).multiplyScalar(scale).add(imported.position)
       place(target.clone().add(v(2.63, 0.48, 0.46).multiplyScalar(scale)), target, narrow ? 50 : 39)
+    } else if (objectView && imported) {
+      const { eye, target, fov } = frameObject(imported, objectView, camera.aspect)
+      place(eye, target, fov)
     } else if (interior) {
       place(v(1.55, 1.47, 1.35), v(-0.85, 1.4, -1.7), narrow ? 64 : 51)
     } else if (state.id === 'actor') {
@@ -209,11 +213,14 @@ export function viewport(canvas: HTMLCanvasElement) {
     closeup = item.part?.closeup
     state.closeup = false
     interior = !!item.part?.interior
+    objectView = item.part?.set === 'avulsos' ? item.view : undefined
     state.partAction = item.part?.actions?.[0]?.id ?? ''
     state.detail = false
     state.viewIndex = 0
     camera.far = item.id === 'ocean' ? 500 : 55
-    camera.near = item.id === 'ocean' ? 0.08 : 0.003
+    // A galeria normaliza a diagonal para uma unidade. Um plano próximo maior
+    // preserva a profundidade entre as telas e as inscrições em relevo.
+    camera.near = item.id === 'ocean' ? 0.08 : objectView ? 0.05 : 0.003
     if (item.environment) {
       environment = createEnvironment(item.id as EnvironmentId)
       environment.lighting(state.light)
@@ -319,6 +326,7 @@ export function viewport(canvas: HTMLCanvasElement) {
       shadows(object ? 0.157 : 0.84)
       key.target.position.set(0, object ? 0.03 : center, 0)
       if (piece?.face) key.position.set(2.5, 2.7, -3.2)
+      else if (objectView) key.position.set(-2.5, 3.5, 0.65)
       else key.position.set(-2.3, 3.26, 1.74)
       plane.position.y = piece ? -0.015 : -0.017
       mouse.root.rotation.set(

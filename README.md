@@ -17,6 +17,7 @@ No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira mon
 
 - Em **Editar cena**, ajuste câmera, objetos, horário, clima e iluminação. **Nova cena** cria um rascunho livre. O rascunho fica separado da montagem aprovada.
 - Em **Biblioteca → Importar GLB**, cadastre um modelo com a origem e a licença. O acervo pessoal fica no Mac.
+- Em **[Biblioteca → Avulsos](http://127.0.0.1:4317/#conjunto/avulsos)**, escolha um dos [16 modelos independentes](docs/13-objetos.md) ou abra o [Canto de leitura](http://127.0.0.1:4317/cena/nova?conjunto=leitura).
 - Em **Biblioteca → Turno da noite**, escolha uma das [14 peças do Blender](docs/12-acervo.md) ou [monte o escritório completo](http://127.0.0.1:4317/cena/nova?conjunto=turno). Em uma instalação nova, rode `make acervo`.
 - Para conferir [as expressões de Miguel](docs/12-acervo.md#miguel), abra o [retrato animado](http://127.0.0.1:4317/#conjunto/turno). O controle **Expressão** também fica no editor.
 - Para ver os [detalhes do escritório](docs/12-acervo.md#detalhes), [aproxime o teclado](http://127.0.0.1:4317/#conjunto/turno/teclado/detalhe) ou [abra o plano de digitação](http://127.0.0.1:4317/cena/nova?conjunto=turno-digitacao) e pressione espaço.

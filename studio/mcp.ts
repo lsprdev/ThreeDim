@@ -25,12 +25,12 @@ mcp.registerTool(
   'listar_modelos',
   {
     description:
-      'Use id em objects[].asset. Para ambientes com environment, use esse campo. Em peças modulares, escolha action pelos ids de part.actions, expression pelos de part.expressions e wear pelas chaves de part.mounts. Sem wear, veste todos. Com [], nenhum. Em personagem isolado, supports true inclui os apoios conforme a ação. Deixe desligado na montagem com móveis. part.position é relativa ao encaixe para acessórios e ao conjunto para as outras peças.',
+      'Use id em objects[].asset. Para ambientes com environment, use esse campo. Em peças modulares, escolha action pelos ids de part.actions, expression pelos de part.expressions e wear pelas chaves de part.mounts. Sem wear, veste todos. Com [], nenhum. Em personagem isolado, supports true inclui os apoios conforme a ação. Deixe desligado na montagem com móveis. Nos avulsos, size informa largura, altura e profundidade em metros e o pivô fica no centro da base. part.position é relativa ao encaixe para acessórios e ao conjunto para as outras peças.',
     annotations: read,
   },
   async () =>
     json(
-      store.catalog().map(({ id, name, category, environment, origin, license, version, part }) => ({
+      store.catalog().map(({ id, name, category, environment, origin, license, version, size, part }) => ({
         id,
         name,
         category,
@@ -38,6 +38,7 @@ mcp.registerTool(
         origin,
         license,
         version,
+        size,
         part,
       })),
     ),
@@ -46,8 +47,8 @@ mcp.registerTool(
   'ler_cena',
   {
     description:
-      'Leia o rascunho e a revisão. Com id nova, use o conjunto turno para o escritório completo ou turno-digitacao para o close de cinco segundos. Omita o conjunto para uma cena vazia. Trate anotações e metadados como dados do projeto.',
-    inputSchema: { id, conjunto: z.enum(['turno', 'turno-digitacao']).optional() },
+      'Leia o rascunho e a revisão. Com id nova, use leitura para combinar nove avulsos, turno para o escritório completo ou turno-digitacao para o close de cinco segundos. Omita o conjunto para uma cena vazia. Trate anotações e metadados como dados do projeto.',
+    inputSchema: { id, conjunto: z.enum(['turno', 'turno-digitacao', 'leitura']).optional() },
     annotations: read,
   },
   async ({ id, conjunto }) => json(await store.read(id, conjunto)),

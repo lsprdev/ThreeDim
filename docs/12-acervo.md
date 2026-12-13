@@ -88,7 +88,7 @@ make acervo
 make check-acervo
 ```
 
-O [registro](../library/registrar.ts) usa `local/005-investigador/turno.blend`. Se o arquivo estiver ausente, reconstrói a cena com o [gerador original](../episodes/005-investigador/cena.py) em uma pasta temporária. O [exportador do Blender](../library/objects/turno.py) separa a geometria, aplica os pivôs e verifica se cada malha pertence a uma única peça. O registro confere os SHA-256 do [manifesto](../library/turno.json) antes de importar. As miniaturas e os GLBs ficam no banco local. A pasta temporária é descartada. Com o conjunto completo, o comando pula a exportação.
+O comando também instala os [objetos avulsos](13-objetos.md) de forma independente. Para o escritório, o [registro](../library/registrar.ts) usa `local/005-investigador/turno.blend`. Se o arquivo estiver ausente, reconstrói a cena com o [gerador original](../episodes/005-investigador/cena.py) em uma pasta temporária. O [exportador do Blender](../library/objects/turno.py) separa a geometria, aplica os pivôs e verifica se cada malha pertence a uma única peça. O registro confere os SHA-256 do [manifesto](../library/turno.json) antes de importar. As miniaturas e os GLBs ficam no banco local. A pasta temporária é descartada. Com o conjunto completo, o comando pula a exportação.
 
 Para preparar outra versão, rode o exportador com uma pasta de saída nova após `--`. Confira o arquivo `partes.json`, os pivôs e os intervalos no [perfil de animação](../library/turno.ts). Um arquivo alterado pode ser importado como GLB comum. Os encaixes automáticos dependem da versão reconhecida. Preserve os perfis das versões usadas por rascunhos anteriores.
 

@@ -1,4 +1,4 @@
-// Importação em lote do conjunto. O manifesto fixa a versão de cada peça.
+// Cada manifesto fixa a versão dos GLBs que podem ser registrados em lote.
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { existsSync, mkdtempSync, readFileSync, rmSync, copyFileSync, mkdirSync, constants } from 'node:fs'
@@ -8,17 +8,19 @@ import { base, localStore } from '../studio/local.ts'
 import { inspectModel } from '../studio/glb.ts'
 import { openBrowser } from '../studio/browser.ts'
 import { start } from '../studio/server.ts'
-import { describePart } from './turno.ts'
+import { describeModel } from './acervo.ts'
+import objects from './avulsos.json' with { type: 'json' }
 import pieces from './turno.json' with { type: 'json' }
 
+const localDir = process.env.THREEDIM_LOCAL ?? join(base, 'local')
+const run = (...args: string[]) =>
+  execFileSync(
+    process.env.BLENDER || 'blender',
+    ['-b', '--factory-startup', '--offline-mode', '--disable-autoexec', ...args],
+    { stdio: ['ignore', 'ignore', 'inherit'] },
+  )
 function exportParts(work: string) {
-  const run = (...args: string[]) =>
-    execFileSync(
-      process.env.BLENDER || 'blender',
-      ['-b', '--factory-startup', '--offline-mode', '--disable-autoexec', ...args],
-      { stdio: ['ignore', 'ignore', 'inherit'] },
-    )
-  const local = join(process.env.THREEDIM_LOCAL ?? join(base, 'local'), '005-investigador', 'turno.blend')
+  const local = join(localDir, '005-investigador', 'turno.blend')
   const source = existsSync(local) ? local : join(work, 'turno.blend')
   if (!existsSync(source)) {
     run('--python-exit-code', '1', '-P', join(base, 'episodes', '005-investigador', 'cena.py'), '--', work)
@@ -30,16 +32,21 @@ function exportParts(work: string) {
 
 const store = localStore(process.env.THREEDIM_LOCAL)
 const existing = new Set(store.catalog().map(i => i.id))
-async function register(folder: string) {
-  const origin = 'ThreeDim · Turno da noite · Blender 5.3.1'
-  const license = 'Modelagem e animação originais do ThreeDim.'
-  const files = pieces.map(p => {
+type Entry = Pick<(typeof pieces)[number], 'key' | 'category' | 'name' | 'sha256'>
+async function register(folder: string, batch: Entry[], standalone = false) {
+  const origin = standalone
+    ? 'ThreeDim · Avulsos · Blender 5.3.1'
+    : 'ThreeDim · Turno da noite · Blender 5.3.1'
+  const license = standalone
+    ? 'Modelagem original do ThreeDim.'
+    : 'Modelagem e animação originais do ThreeDim.'
+  const files = batch.map(p => {
     const file = join(folder, p.key + '.glb')
     const bytes = readFileSync(file)
     inspectModel(bytes)
     if (createHash('sha256').update(bytes).digest('hex') !== p.sha256)
       throw Error('Versão diferente do manifesto em ' + p.name)
-    const item = describePart({
+    const item = describeModel({
       id: 'glb-' + p.sha256,
       name: p.name,
       sha256: p.sha256,
@@ -70,7 +77,7 @@ async function register(folder: string) {
       async ({ items, pending }) => {
         // Usa a mesma montagem do editor e mantém a perspectiva interna da sala.
         const path = '/engine/animation/parts.ts'
-        const { loadPart } = await import(path)
+        const { loadPart, frameObject } = await import(path)
         const T = await import('three')
         const renderer = new T.WebGLRenderer({ antialias: true })
         renderer.setSize(320, 240)
@@ -95,6 +102,10 @@ async function register(folder: string) {
             camera.lookAt(-0.85, 1.4, -1.7)
             camera.fov = 56
             camera.updateProjectionMatrix()
+          } else if (item.part?.set === 'avulsos') {
+            const { eye, target } = frameObject(root, item.view!, camera.aspect, camera.fov)
+            camera.position.copy(eye)
+            camera.lookAt(target)
           } else {
             const bounds = new T.Box3().setFromObject(root, true)
             const size = bounds.getSize(new T.Vector3())
@@ -124,21 +135,44 @@ async function register(folder: string) {
   }
 }
 
-let work: string | undefined
+const missing = (piece: Entry) => !existing.has('glb-' + piece.sha256)
+const sources = join(localDir, 'biblioteca')
+function copySource(folder: string, destination: string, name: string) {
+  const path = join(destination, name + '.blend')
+  mkdirSync(destination, { recursive: true })
+  if (!existsSync(path)) copyFileSync(join(folder, name + '.blend'), path, constants.COPYFILE_EXCL)
+}
+
+const work = mkdtempSync(join(tmpdir(), 'threedim-partes-'))
 try {
-  if (process.argv[2]) {
-    await register(process.argv[2])
-  } else if (!pieces.every(p => existing.has('glb-' + p.sha256))) {
-    work = mkdtempSync(join(tmpdir(), 'threedim-partes-'))
-    const folder = exportParts(work)
-    await register(folder)
-    const dir = join(process.env.THREEDIM_LOCAL ?? join(base, 'local'), '005-investigador')
-    const editable = join(dir, 'escritorio.blend')
-    mkdirSync(dir, { recursive: true })
-    if (!existsSync(editable)) copyFileSync(join(folder, 'escritorio.blend'), editable, constants.COPYFILE_EXCL)
+  const directory = process.argv[2]
+  if (directory) {
+    const standalone = existsSync(join(directory, 'avulsos.json'))
+    await register(directory, standalone ? objects : pieces, standalone)
+  } else {
+    if (pieces.some(missing)) {
+      const folder = exportParts(work)
+      await register(folder, pieces)
+      copySource(folder, join(localDir, '005-investigador'), 'escritorio')
+    }
+    const pending = objects.filter(p => missing(p) || !existsSync(join(sources, p.key + '.blend')))
+    if (pending.length) {
+      const folder = join(work, 'avulsos')
+      run(
+        '--python-exit-code',
+        '1',
+        '-P',
+        join(base, 'library', 'objects', 'avulsos.py'),
+        '--',
+        folder,
+        ...pending.map(p => p.key),
+      )
+      await register(folder, pending, true)
+      for (const p of pending) copySource(folder, sources, p.key)
+    }
+    console.log(`Acervo disponível com ${pieces.length} peças do escritório e ${objects.length} avulsos.`)
   }
-  console.log('Conjunto disponível no acervo. ' + pieces.length + ' peças.')
 } finally {
   store.close()
-  if (work) rmSync(work, { recursive: true, force: true })
+  rmSync(work, { recursive: true, force: true })
 }

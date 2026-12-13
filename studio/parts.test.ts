@@ -1,5 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { describeModel } from '../library/acervo.ts'
+import { readingRoom } from '../library/leitura.ts'
+import singles from '../library/avulsos.json' with { type: 'json' }
 import pieces from '../library/turno.json' with { type: 'json' }
 import previous from '../library/turno-anteriores.json' with { type: 'json' }
 import { assemble, describePart } from '../library/turno.ts'
@@ -31,6 +34,36 @@ function scene() {
     ...assemble(items, 'turno'),
   })
 }
+
+test('O canto de leitura usa apenas os avulsos necessários, em escala real e com quatro objetos na mesa', () => {
+  const assets = singles.map(p =>
+    describeModel({
+      id: 'glb-' + p.sha256,
+      sha256: p.sha256,
+      name: p.name,
+      origin: 'ThreeDim',
+      category: 'Importados',
+      version: 1,
+      metersPerUnit: 1,
+      license: 'Original',
+      thumbnail: '',
+      model: p.key + '.glb',
+    }),
+  )
+  const subset = assets.filter(i => i.part!.key !== 'notebook')
+  const layout = readingRoom(subset)!
+  assert.deepEqual(layout, readingRoom([...assets, ...items].reverse()))
+  assert.equal(readingRoom(subset.filter(i => i.part!.key !== 'mesa-lateral')), undefined)
+  const doc = sceneSchema.parse({ ...scene(), ...layout })
+  validateObjects(doc, subset)
+  assert.equal(new Set(doc.objects.map(o => o.asset)).size, 9)
+  for (const { position, asset, scale } of doc.objects) {
+    const key = assets.find(i => i.id === asset)!.part!.key
+    const top = ['camera', 'despertador', 'caderno', 'caneta'].includes(key)
+    assert.equal(position[1], top ? 0.54 : 0)
+    assert.equal(scale, 1)
+  }
+})
 
 test('O escritório usa as peças uma vez, com dois acessórios fixados ao investigador', () => {
   const doc = scene()

@@ -1,3 +1,4 @@
+import { readingRoom } from '../library/leitura.ts'
 import { importer } from './import.ts'
 import { viewport } from './viewport.ts'
 import { actions, duration, type Action } from '../engine/animation/motion.ts'
@@ -37,8 +38,17 @@ const message = (msg = '') => {
 async function init() {
   const initialHash = location.hash
   const items: Item[] = await (await fetch('/api/acervo')).json()
-  const setLabel = 'Turno da noite'
-  const setItems = items.filter(i => i.part?.set === 'turno' && i.category !== 'Anteriores')
+  const reading = readingRoom(items)
+  const groups = [
+    { id: 'avulsos', label: 'Avulsos', first: 'camera' },
+    { id: 'turno', label: 'Turno da noite', first: 'investigador' },
+  ]
+    .map(group => ({
+      ...group,
+      items: items.filter(i => i.part?.set === group.id && i.category !== 'Anteriores'),
+    }))
+    .filter(g => g.items.length)
+  const office = groups.find(group => group.id === 'turno')
   $('import').onclick = importer(item => {
     location.assign('/#modelo/' + item.id)
     location.reload()
@@ -177,7 +187,8 @@ async function init() {
     $('newScene').hidden = $('info').hidden = s.pilot
     const asset = items.find(o => o.id === s.id)!
     const part = asset.part
-    $('assemble').hidden = s.pilot || part?.set !== 'turno' || setItems.length !== part.setSize
+    $('assemble').hidden = s.pilot || part?.set !== 'turno' || office?.items.length !== part.setSize
+    $('readingScene').hidden = s.pilot || !reading?.objects.some(o => o.asset === asset.id)
     $('partLabel').hidden = s.pilot || !part?.actions || part.actions.length < 2
     $('facePanel').hidden = s.pilot || !part?.expressions
     $('closeup').hidden = s.pilot || !part?.closeup
@@ -245,11 +256,13 @@ async function init() {
         ['Escala', '1 unidade = 1 m'],
         ['Uso', asset.license],
       ]
-      if (asset.size)
-        rows.splice(4, 0, [
-          'Dimensões',
-          asset.size.map(x => x.toLocaleString('pt-BR', { maximumFractionDigits: 3 })).join(' × ') + ' m',
-        ])
+      if (asset.size) {
+        const small = part?.set === 'avulsos' && Math.max(...asset.size) < 1
+        const dimensions = asset.size.map(x =>
+          (small ? 1000 * x : x).toLocaleString('pt-BR', { maximumFractionDigits: small ? 2 : 3 }),
+        )
+        rows.splice(4, 0, ['Dimensões (L × A × P)', dimensions.join(' × ') + (small ? ' mm' : ' m')])
+      }
       $('meta').replaceChildren(
         ...rows.flatMap(([k, v]) => {
           const a = document.createElement('dt'),
@@ -259,7 +272,8 @@ async function init() {
           return [a, b]
         }),
       )
-      ;($('info') as HTMLDetailsElement).open = !actor && !asset.environment && !part
+      ;($('info') as HTMLDetailsElement).open =
+        !actor && !asset.environment && (!part || part.set === 'avulsos')
     }
   }
   async function choose(item: Item, closeup = false) {
@@ -298,11 +312,12 @@ async function init() {
     text.textContent = asset.name
     el.append(img, text)
     el.onclick = () => {
+      const group = groups.find(g => g.label === category)
       history.replaceState(
         null,
         '',
-        category === setLabel
-          ? '#conjunto/turno/' + asset.part!.key
+        group
+          ? '#conjunto/' + group.id + '/' + asset.part!.key
           : (asset.environment ? '#ambientes/' : '#modelo/') + asset.id,
       )
       choose(asset)
@@ -320,13 +335,14 @@ async function init() {
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
   function filter() {
+    const group = groups.find(g => g.label === category)
     const q = normalize(input('search').value.trim())
     for (const { el, asset } of tiles)
       el.hidden =
         !(
           (category === 'Todos' && asset.category !== 'Anteriores') ||
           category === asset.category ||
-          (category === setLabel && setItems.includes(asset))
+          group?.items.includes(asset)
         ) ||
         !normalize(
           [asset.name, asset.id, asset.environment, asset.part?.set, asset.part?.key].join(' '),
@@ -336,17 +352,15 @@ async function init() {
     empty.hidden = !!total
     Array.from($('filters').children).forEach(el => pressed(el, el.textContent === category))
   }
-  for (const label of [
-    'Todos',
-    ...(setItems.length ? [setLabel] : []),
-    ...new Set(items.map(a => a.category)),
-  ]) {
+  for (const label of ['Todos', ...groups.map(g => g.label), ...new Set(items.map(a => a.category))]) {
     const el = document.createElement('button')
     el.textContent = label
     el.onclick = () => {
-      if (label === setLabel) {
-        history.replaceState(null, '', '#conjunto/turno')
-        void navigate('#conjunto/turno')
+      const group = groups.find(g => g.label === label)
+      if (group) {
+        const hash = '#conjunto/' + group.id
+        history.replaceState(null, '', hash)
+        void navigate(hash)
         return
       }
       category = label
@@ -370,7 +384,7 @@ async function init() {
   }
   $('closeup').onclick = () => {
     s.closeup = !s.closeup
-    const key = setItems.find(i => i.id === s.id)?.part?.key
+    const key = office?.items.find(i => i.id === s.id)?.part?.key
     if (key) history.replaceState(null, '', '#conjunto/turno/' + key + (s.closeup ? '/detalhe' : ''))
     view.reset()
     controls()
@@ -507,25 +521,24 @@ async function init() {
       play(true)
     } else {
       const environments = hash === '#ambientes' || hash.startsWith('#ambientes/')
-      const group =
-        (hash === '#conjunto/turno' || hash.startsWith('#conjunto/turno/')) && setItems.length > 0
-      const [, , key = 'investigador', detail] = hash.split('/')
+      const [section, id, key, detail] = hash.split('/')
+      const group = section === '#conjunto' ? groups.find(g => g.id === id) : undefined
       const item = environments
         ? (items.find(item => item.environment && hash === '#ambientes/' + item.id) ??
           items.find(item => item.environment))
         : group
-          ? (setItems.find(item => item.part?.key === key) ?? setItems[0])
+          ? (group.items.find(item => item.part?.key === (key ?? group.first)) ?? group.items[0])
           : items.find(item => hash === '#modelo/' + item.id)
       category = environments
         ? 'Ambientes'
         : group
-          ? setLabel
+          ? group.label
           : item?.category === 'Anteriores'
             ? 'Anteriores'
             : 'Todos'
       input('search').value = ''
       filter()
-      await choose(item ?? items[0], group && detail === 'detalhe')
+      await choose(item ?? items[0], !!group && detail === 'detalhe')
       if (hash === '#sequencia') {
         select('motion').value = 'sequence'
         select('motion').dispatchEvent(new Event('change'))

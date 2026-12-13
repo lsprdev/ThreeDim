@@ -46,6 +46,7 @@ const routes = new Set([
   'engine/lighting/atmosphere.ts',
   'library/catalog.json',
   'library/catalog.ts',
+  'library/leitura.ts',
   'library/objects/mouse.ts',
   'library/environments/lab.ts',
   'library/environments/index.ts',

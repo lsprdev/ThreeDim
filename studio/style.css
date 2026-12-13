@@ -893,6 +893,7 @@ header .cta {
   margin-bottom: 12px;
 }
 #assemble,
+#readingScene,
 #downloadPart {
   display: inline-block;
   font-size: 13px;

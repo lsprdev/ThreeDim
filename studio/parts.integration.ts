@@ -1,14 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, rm, readFile, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { openBrowser, seek } from './browser.ts'
 import { base, localStore } from './local.ts'
 import { start } from './server.ts'
 
-test('Do Blender ao Studio com montagem, figurino e duas atuações independentes', async t => {
+test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuações independentes', async t => {
   const work = await mkdtemp(join(tmpdir(), 'threedim-acervo-'))
   t.after(() => rm(work, { recursive: true, force: true }))
   const run = (blender?: string) =>
@@ -21,6 +21,14 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   run(join(work, 'inexistente'))
   const store = localStore(work)
   t.after(() => store.close())
+  const singles = store.catalog().filter(i => i.part?.set === 'avulsos')
+  assert.equal(singles.length, 16)
+  assert.equal(new Set(singles.map(i => i.part!.key)).size, singles.length)
+  for (const item of singles) {
+    const file = join(work, 'biblioteca', item.part!.key + '.blend')
+    assert.ok((await stat(file)).size > 0)
+    assert.ok(store.asset(item.id, 'jpg')!.length > 0)
+  }
   const items = store.catalog().filter(i => i.part?.set === 'turno')
   assert.equal(items.length, 14)
   const actor = items.find(i => i.part?.key === 'investigador')!
@@ -34,6 +42,75 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   const ready = () => page.waitForSelector('body[data-ready=true]')
+  await page.goto(site.url + '#conjunto/avulsos')
+  await ready()
+  assert.equal(await page.innerText('#count'), String(singles.length))
+  assert.equal(await page.innerText('#name'), 'Câmera analógica')
+  assert(await page.isHidden('#assemble'))
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#downloadPart')])
+  assert.equal(download.suggestedFilename(), 'camera.glb')
+  const cameraId = singles.find(i => i.part?.key === 'camera')!.id
+  assert.deepEqual(await readFile(await download.path()), Buffer.from(store.asset(cameraId, 'glb')!))
+  await download.delete()
+  const results = await page.evaluate(async singles => {
+    const T = await import('three')
+    const path = '/engine/animation/parts.ts'
+    const { loadPart, frameObject } = (await import(path)) as typeof import('../engine/animation/parts.ts')
+    const results = []
+    for (const item of singles) {
+      // O GLB deve funcionar sem nenhum dos outros modelos no acervo.
+      const { root } = await loadPart(item, [item])
+      const box = new T.Box3().setFromObject(root, true)
+      const center = box.getCenter(new T.Vector3())
+      const error = box.getSize(new T.Vector3()).distanceTo(new T.Vector3().fromArray(item.size!))
+      const edge = []
+      for (const aspect of [9 / 16, 16 / 9, 4 / 3]) {
+        const { eye, target, fov } = frameObject(root, item.view!, aspect)
+        const camera = new T.PerspectiveCamera(fov, aspect, 0.01, 650)
+        camera.position.copy(eye)
+        camera.lookAt(target)
+        camera.updateMatrixWorld()
+        const p = new T.Vector3()
+        let extent = 0
+        root.traverse(node => {
+          if (!(node instanceof T.Mesh)) return
+          const pos = node.geometry.attributes.position
+          for (let i = 0; i < pos.count; i++) {
+            p.fromBufferAttribute(pos, i).applyMatrix4(node.matrixWorld).project(camera)
+            if (Math.abs(p.z) > 1) throw Error('Plano de corte em ' + item.name)
+            extent = Math.max(extent, Math.abs(p.x), Math.abs(p.y))
+          }
+        })
+        edge.push(extent)
+      }
+      results.push({ name: item.name, error, edge, pivot: Math.hypot(center.x, box.min.y, center.z) })
+    }
+    return results
+  }, singles)
+  for (const r of results) {
+    assert.ok(r.error < 1e-6 && r.pivot < 1e-6, r.name)
+    assert.ok(
+      r.edge.every(n => n > 0.81 && n < 0.83),
+      r.name,
+    )
+  }
+  await page.click('#readingScene')
+  await ready()
+  assert.equal(await page.locator('#layers button').count(), 9)
+  for (const frame of [0, 90, 179]) await seek(page, frame)
+  await page.click('#add')
+  await page.selectOption('#kind', 'avulsos')
+  assert.equal(await page.locator('#models button:visible').count(), 16)
+  await page.fill('#searchModel', 'iris')
+  assert.equal(await page.locator('#models button:visible').count(), 1)
+  await page.click('#dismiss')
+  await page.goto(site.url + '#conjunto/avulsos/celular')
+  await ready()
+  assert(await page.isHidden('#readingScene'))
+  await page.click('#newScene')
+  await ready()
+  assert.equal(await page.locator('#layers button').count(), 1)
+  assert.equal(await page.inputValue('#scale'), '1')
   await page.goto(site.url + '#conjunto/turno')
   await ready()
   assert.equal(await page.innerText('#count'), '14')

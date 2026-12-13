@@ -40,6 +40,37 @@ export function frameTime(action: Motion, seconds: number, end = false) {
   return (end && frame > 0 && phase === 0 ? action.last : action.first + phase) / action.fps
 }
 
+// Distância mínima que inclui os vértices da peça estática no quadro, com margem.
+// Calcular no espaço da câmera evita cortar uma peça comprida ou afastar demais a câmera.
+export function frameObject(root: T.Object3D, [az, el]: [number, number], aspect: number, fov = 36) {
+  const target = new T.Box3().setFromObject(root, true).getCenter(new T.Vector3())
+  const direction = new T.Vector3().setFromSphericalCoords(
+    1,
+    T.MathUtils.degToRad(90 - el),
+    T.MathUtils.degToRad(az),
+  )
+  const view = new T.Matrix4()
+    .lookAt(direction, new T.Vector3(), new T.Vector3(0, 1, 0))
+    .setPosition(target)
+    .invert()
+  const half = Math.tan(T.MathUtils.degToRad(fov / 2)) * 0.82
+  const p = new T.Vector3()
+  let distance = 0
+  root.traverseVisible(node => {
+    if (!(node instanceof T.Mesh)) return
+    const pos = node.geometry.attributes.position
+    const mv = new T.Matrix4().multiplyMatrices(view, node.matrixWorld)
+    for (let i = 0; i < pos.count; i++) {
+      p.fromBufferAttribute(pos, i).applyMatrix4(mv)
+      distance = Math.max(
+        distance,
+        p.z + Math.max(0.012, Math.abs(p.x) / (aspect * half), Math.abs(p.y) / half),
+      )
+    }
+  })
+  return { eye: direction.multiplyScalar(distance).add(target), target, fov }
+}
+
 // Cada instância mantém seus próprios movimentos e acessórios, mesmo com o mesmo GLB.
 export async function loadPart(item: Item, items: Item[], gallery = false, allowSupports = gallery) {
   const part = item.part!
