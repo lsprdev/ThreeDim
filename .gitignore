@@ -1,0 +1,27 @@
+# Credenciais e dados de geração de voz
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+.npmrc
+elevenlabs.json
+**/tomada/
+
+# Mídias de produção e entregas locais
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.aac
+/exports/
+
+# Dependências, arquivos temporários e metadados do sistema
+.DS_Store
+._*
+__pycache__/
+/.cache/
+node_modules/
+*.log
