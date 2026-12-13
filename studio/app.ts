@@ -180,6 +180,9 @@ async function init() {
     $('assemble').hidden = s.pilot || part?.set !== 'turno' || setItems.length !== part.setSize
     $('partLabel').hidden = s.pilot || !part?.actions || part.actions.length < 2
     $('facePanel').hidden = s.pilot || !part?.expressions
+    $('closeup').hidden = s.pilot || !part?.closeup
+    $('typingScene').hidden = $('assemble').hidden || part?.key !== 'teclado'
+    $('closeup').textContent = s.closeup ? 'Ver peça inteira' : (part?.closeup?.label ?? '')
     $('faceView').textContent = s.faceDetail ? 'Ver corpo inteiro' : 'Aproximar rosto'
     select('partExpression').replaceChildren(
       ...(part?.expressions ?? []).map(e => new Option(e.label, e.id, false, e.id === s.expression)),
@@ -233,6 +236,7 @@ async function init() {
       add.href = '/cena/nova?modelo=' + asset.id + (s.partAction ? '&acao=' + s.partAction : '')
       if (part?.expressions) add.href += '&expressao=' + s.expression
       if (s.faceDetail) add.href += '&retrato=1'
+      if (s.closeup) add.href += '&detalhe=1'
       add.textContent = asset.environment ? 'Criar cena neste ambiente' : 'Criar cena com este modelo'
       const rows = [
         ['Identificador', asset.id],
@@ -258,11 +262,12 @@ async function init() {
       ;($('info') as HTMLDetailsElement).open = !actor && !asset.environment && !part
     }
   }
-  async function choose(item: Item) {
+  async function choose(item: Item, closeup = false) {
     play(false)
     window.scrollTo(0, 0)
     message('Carregando ' + item.name + '…')
     const pending = view.select(item, items)
+    s.closeup = closeup && !!item.part?.closeup
     frame = item.id === 'actor' ? 63 : 0
     if (item.id === 'actor') {
       s.action = 'mouse'
@@ -293,7 +298,13 @@ async function init() {
     text.textContent = asset.name
     el.append(img, text)
     el.onclick = () => {
-      history.replaceState(null, '', (asset.environment ? '#ambientes/' : '#modelo/') + asset.id)
+      history.replaceState(
+        null,
+        '',
+        category === setLabel
+          ? '#conjunto/turno/' + asset.part!.key
+          : (asset.environment ? '#ambientes/' : '#modelo/') + asset.id,
+      )
       choose(asset)
     }
     $('grid').append(el)
@@ -313,7 +324,7 @@ async function init() {
     for (const { el, asset } of tiles)
       el.hidden =
         !(
-          category === 'Todos' ||
+          (category === 'Todos' && asset.category !== 'Anteriores') ||
           category === asset.category ||
           (category === setLabel && setItems.includes(asset))
         ) ||
@@ -353,6 +364,14 @@ async function init() {
   }
   $('faceView').onclick = () => {
     s.faceDetail = !s.faceDetail
+    view.reset()
+    controls()
+    draw()
+  }
+  $('closeup').onclick = () => {
+    s.closeup = !s.closeup
+    const key = setItems.find(i => i.id === s.id)?.part?.key
+    if (key) history.replaceState(null, '', '#conjunto/turno/' + key + (s.closeup ? '/detalhe' : ''))
     view.reset()
     controls()
     draw()
@@ -488,17 +507,25 @@ async function init() {
       play(true)
     } else {
       const environments = hash === '#ambientes' || hash.startsWith('#ambientes/')
-      const group = hash === '#conjunto/turno' && setItems.length > 0
-      category = environments ? 'Ambientes' : group ? setLabel : 'Todos'
-      input('search').value = ''
-      filter()
+      const group =
+        (hash === '#conjunto/turno' || hash.startsWith('#conjunto/turno/')) && setItems.length > 0
+      const [, , key = 'investigador', detail] = hash.split('/')
       const item = environments
         ? (items.find(item => item.environment && hash === '#ambientes/' + item.id) ??
           items.find(item => item.environment))
         : group
-          ? (setItems.find(item => item.part?.key === 'investigador') ?? setItems[0])
+          ? (setItems.find(item => item.part?.key === key) ?? setItems[0])
           : items.find(item => hash === '#modelo/' + item.id)
-      await choose(item ?? items[0])
+      category = environments
+        ? 'Ambientes'
+        : group
+          ? setLabel
+          : item?.category === 'Anteriores'
+            ? 'Anteriores'
+            : 'Todos'
+      input('search').value = ''
+      filter()
+      await choose(item ?? items[0], group && detail === 'detalhe')
       if (hash === '#sequencia') {
         select('motion').value = 'sequence'
         select('motion').dispatchEvent(new Event('change'))

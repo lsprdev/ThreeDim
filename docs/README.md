@@ -16,6 +16,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como usar os modelos do Blender e reproduzir o Reel do código de barras? | [10 · Código de barras](10-codigo-de-barras.md) |
 | O que muda ao renderizar a mesma atuação em Three.js, EEVEE e Cycles? | [11 · Turno da noite](11-investigador.md) |
 | Como reutilizar o investigador, as ações, os acessórios e o escritório? | [12 · Peças de Turno da noite](12-acervo.md) |
+| Como conferir as teclas animadas, os objetos e os dez planos no Blender? | [12 · Detalhes do escritório](12-acervo.md#detalhes) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 
 ## Ordem de execução

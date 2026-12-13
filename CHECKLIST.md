@@ -108,6 +108,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 3.D · [Conectar o agente](docs/04-estudio.md#mcp) ao mesmo acervo, pré-visualizar, salvar por revisão e proteger edições locais concorrentes.
 - [x] 3.E · [Reutilizar as peças do escritório](docs/12-acervo.md) no editor e no MCP. Separar os GLBs no Blender, montar a cena e escolher ações e acessórios por investigador.
 - [x] 3.F · [Dar rosto e expressões a Miguel](docs/12-acervo.md#miguel), revisar a virada para a cadeira, o toque no botão e a digitação. Mostrar os apoios do personagem avulso.
+- [x] 3.G · [Detalhar o escritório no Blender](docs/12-acervo.md#detalhes), conferir as mãos e as 71 inscrições do teclado, abrir os closes na Biblioteca e reutilizar a digitação no editor e no MCP.
 
 ### Integração com a produção dos episódios
 
@@ -169,3 +170,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | P4c | [Turno da noite](docs/11-investigador.md). Revisados dez planos, 360 poses de câmera e 1.080 imagens no MP4. GLB reconstruído byte a byte e contatos corrigidos em 60 quadros. [Teste do editor](studio/editor.test.ts) cobre o retorno à pose final. Passaram tipos, 37 testes do motor, 14 do Studio e quatro de integração. Falta medir a qualidade em 1080 × 1920. |
 | 13/12/2026 | 3.E | [14 peças](library/turno.json), 12 objetos e dois acessórios. As 607 malhas coincidiram com a referência nos 360 quadros. [Teste do Blender ao Studio](studio/parts.integration.ts) com reconstrução, reuso, busca, desfazer e dois investigadores salvos e reabertos. Prévia da montagem 9:16 por MCP. O paletó e a calça continuam integrados ao corpo. |
 | 13/12/2026 | 3.F | [Rosto e contatos no Blender](library/characters/investigador.py), [quatro reações](docs/miguel.jpg), neutro e piscadas. [Teste de integração](studio/parts.integration.ts) com 810 amostras de apoio no piso, seleção e persistência de expressões por personagem. Conferidos 21 enquadramentos verticais no Chromium. A atuação segue específica para este corpo e para as medidas do escritório. |
+| 13/12/2026 | 3.G | [Detalhes em cinco quadros](docs/escritorio.jpg) dos dez planos verticais do Blender. [Exportação](library/objects/turno.py) com verificação de colisões da mão e [teste dos GLBs](studio/parts.integration.ts) com 84 amostras de contato a 24 e 30 fps. Conferidos o plano de cinco segundos pelo MCP e as 14 peças atuais no Studio. A montagem do Studio tem câmeras próprias. |

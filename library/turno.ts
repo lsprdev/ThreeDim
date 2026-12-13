@@ -1,4 +1,5 @@
 import type { Item, Motion, Part } from './catalog.ts'
+import history from './turno-anteriores.json' with { type: 'json' }
 import pieces from './turno.json' with { type: 'json' }
 
 // Somente os arquivos exatos exportados no Blender recebem encaixes e ações.
@@ -36,11 +37,21 @@ const angles: Record<string, [number, number]> = {
   investigador: [142, 9],
   quadros: [-73, 10],
   cadeira: [141, 17],
-  teclado: [19, 37],
+  teclado: [-13, 57],
+  documentos: [-5, 72],
+  terminal: [19, 11],
   caneca: [-22, 29],
   chapeu: [36, 25],
 }
-const original = '2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e'
+// Câmeras em metros a partir do pivô local da peça, com Y para cima.
+const closeups: Record<string, Part['closeup']> = {
+  teclado: { label: 'Ler teclas', eye: [-0.036, 0.285, 0.182], target: [0.05, 0.069, 0], fov: 41 },
+  terminal: { label: 'Ver controles', eye: [0.175, 0.17, 0.824], target: [0.122, 0.124, 0.403], fov: 43 },
+  documentos: { label: 'Ler boletim', eye: [-0.063, 0.419, 0.108], target: [0, 0.076, -0.065], fov: 41 },
+  quadros: { label: 'Examinar pistas', eye: [-0.98, 0.58, 0.452], target: [0, 0.585, -0.66], fov: 39 },
+  caneca: { label: 'Ver esmalte', eye: [-0.082, 0.19, 0.174], target: [0, 0.093, 0], fov: 39 },
+  luminaria: { label: 'Examinar molas', eye: [0.164, 0.47, 0.344], target: [-0.145, 0.437, 0], fov: 38 },
+}
 const expressions = [
   { id: 'auto', label: 'Automática' },
   { id: 'neutro', label: 'Neutro' },
@@ -50,41 +61,34 @@ const expressions = [
   { id: 'sorriso', label: 'Sorriso' },
 ]
 export function describePart(item: Item): Item {
-  if (item.sha256 === original) {
-    return {
-      ...item,
-      category: 'Anteriores',
-      view: angles.investigador,
-      part: {
-        set: 'turno',
-        setSize: pieces.length,
-        key: 'investigador-v1',
-        position: [0, 0, 0],
-        meshes: 62,
-        ...profiles.investigador,
-      },
-    }
-  }
-  const piece = pieces.find(p => p.sha256 === item.sha256)
+  const prior = history.find(p => p.sha256 === item.sha256)
+  const piece = pieces.find(p => p.sha256 === item.sha256 || p.key === prior?.key)
   if (!piece) return item
-  const { key, category, position, meshes } = piece
-  const actor = key === 'investigador'
+  const { key, category } = piece
+  const { position, meshes } = prior ?? piece
+  const version =
+    prior?.version ?? 1 + Math.max(0, ...history.filter(p => p.key === key).map(p => p.version))
+  const actor = key === 'investigador' && version >= 2
   return {
     ...item,
-    category,
-    version: actor ? 2 : item.version,
+    category: prior ? 'Anteriores' : category,
+    version,
     view: angles[key] ?? [25, 16],
     part: {
       set: 'turno',
       setSize: pieces.length,
-      key,
+      key: prior ? key + '-v' + version : key,
       position,
       meshes,
+      closeup: prior ? undefined : closeups[key],
       ...profiles[key],
       ...(actor
         ? {
             expressions,
             supports: ['cadeira', 'mesa', 'terminal', 'teclado'],
+            ...(prior
+              ? { supportVersions: { mesa: 'mesa-v1', terminal: 'terminal-v1', teclado: 'teclado-v1' } }
+              : {}),
             mounts: [
               { key: 'chapeu', node: 'Encaixe_do_chapéu' },
               { key: 'lenco', node: 'Paletó' },
@@ -96,12 +100,20 @@ export function describePart(item: Item): Item {
 }
 
 export function assemble(items: Item[], set: string) {
-  const byKey = new Map(items.filter(item => item.part?.set === set).map(item => [item.part!.key, item]))
-  if (set !== 'turno' || !pieces.every(p => byKey.has(p.key)))
+  const closeup = set === 'turno-digitacao'
+  const byKey = new Map(
+    items.filter(item => item.part?.set === 'turno').map(item => [item.part!.key, item]),
+  )
+  if ((!closeup && set !== 'turno') || !pieces.every(p => byKey.has(p.key)))
     throw Error('Conjunto incompleto. Importe as peças do escritório.')
   // A ordem no editor independe da ordem de importação dos GLBs.
   const ordered = pieces.map(p => byKey.get(p.key)!)
   const attached = new Set(ordered.flatMap(p => p.part!.mounts?.map(m => m.key) ?? []))
+  const action = (p: Part) => {
+    if (closeup && p.key === 'terminal') return 'ligado'
+    if (closeup && (p.key === 'investigador' || p.key === 'teclado')) return 'digitar'
+    return p.actions?.find(m => m.id === 'sequencia')?.id
+  }
   const objects = ordered
     .filter(item => !attached.has(item.part!.key))
     .map(item => ({
@@ -109,9 +121,18 @@ export function assemble(items: Item[], set: string) {
       position: [...item.part!.position],
       rotation: [0, 0, 0],
       scale: 1,
-      action: item.part!.actions?.find(m => m.id === 'sequencia')?.id,
+      action: action(item.part!),
     }))
 
+  if (closeup)
+    return {
+      objects,
+      seconds: 5,
+      title: 'Turno da noite · Digitação',
+      time: 'night' as const,
+      camera: { eye: [-0.425, 1.017, -0.246], target: [-0.118, 0.87, -0.448], fov: 48 },
+      endCamera: { eye: [-0.36, 0.994, -0.312], target: [-0.092, 0.868, -0.45], fov: 47 },
+    }
   return {
     objects,
     seconds: 15,

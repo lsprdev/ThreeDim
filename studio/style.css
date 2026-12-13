@@ -909,9 +909,12 @@ header .cta {
 }
 #right #partMotion,
 #right #partExpression,
+#right #closeup,
 #right #faceView {
   width: 100%;
 }
+#right #closeup,
+#right #typingScene,
 #right #faceView {
   margin-bottom: 16px;
 }

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import pieces from '../library/turno.json' with { type: 'json' }
+import previous from '../library/turno-anteriores.json' with { type: 'json' }
 import { assemble, describePart } from '../library/turno.ts'
 import { frameTime, expressionWeights } from '../engine/animation/parts.ts'
 import { sceneSchema, validateObjects } from './local.ts'
@@ -44,13 +45,53 @@ test('O escritório usa as peças uma vez, com dois acessórios fixados ao inves
   assert.equal(new Set(items.map(i => i.id)).size, 14)
   assert.equal(
     pieces.reduce((n, p) => n + p.meshes, 0),
-    790,
+    653,
   )
   assert.equal(doc.objects.filter(o => o.action === 'sequencia').length, 3)
   assert.throws(() => assemble(items.slice(1), 'turno'), /incompleto/)
   assert.throws(() => assemble(items, 'outro'), /incompleto/)
   const { part, ...sameName } = actor
   assert.equal(describePart({ ...sameName, sha256: '0'.repeat(64) }).part, undefined)
+})
+
+test('O plano de digitação usa as versões atuais e preserva as peças dos rascunhos', () => {
+  const old = previous.map(p => {
+    const { part, ...item } = items.find(i => i.part?.key === p.key)!
+    const before = describePart({ ...item, id: 'glb-' + p.sha256, sha256: p.sha256 })
+    assert.equal(before.category, 'Anteriores')
+    assert.deepEqual(before.part?.position, p.position)
+    assert.equal(before.part?.key, p.key + '-v' + p.version)
+    assert.equal(before.part?.meshes, p.meshes)
+    assert.equal(before.version, p.version)
+    return before
+  })
+  const all = items.concat(old)
+  const supports = old.find(i => i.part?.key === 'investigador-v2')!.part!.supportVersions!
+  assert.equal(supports.teclado, 'teclado-v1')
+  assert.ok(Object.values(supports).every(key => old.some(i => i.part?.key === key)))
+  const plan = sceneSchema.parse({ ...scene(), ...assemble(all, 'turno-digitacao') })
+  assert.equal(plan.seconds, 5)
+  validateObjects(plan, items)
+  const lookup = (key: string) =>
+    plan.objects.find(o => o.asset === items.find(i => i.part?.key === key)!.id)!
+  assert.equal(lookup('teclado').action, 'digitar')
+  assert.equal(lookup('terminal').action, 'ligado')
+  assert.equal(lookup('investigador').action, 'digitar')
+  assert.throws(
+    () =>
+      assemble(
+        all.filter(i => i.part?.key !== 'teclado'),
+        'turno-digitacao',
+      ),
+    /incompleto/,
+  )
+  for (const obj of plan.objects) {
+    const key = items.find(i => i.id === obj.asset)!.part!.key
+    obj.asset =
+      old.find(i => i.part?.key === key + (key === 'investigador' ? '-v2' : '-v1'))?.id ?? obj.asset
+  }
+  plan.objects[0].expression = 'surpresa'
+  validateObjects(plan, all)
 })
 
 test('Expressões, piscada e apoio são específicos da versão com rosto', () => {
@@ -60,7 +101,7 @@ test('Expressões, piscada e apoio são específicos da versão com rosto', () =
   const old = describePart({ ...actor, id: 'glb-' + sha256, sha256, version: 1 })
   assert.equal(old.part?.key, 'investigador-v1')
   assert.equal(assemble([...items, old], 'turno').objects[0].asset, actor.id)
-  assert.equal(actor.version, 2)
+  assert.equal(actor.version, 3)
   target.expression = 'surpresa'
   validateObjects(doc, items)
   target.asset = old.id

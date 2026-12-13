@@ -98,6 +98,75 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   assert.ok(contact.worst < 0.0002)
   assert.ok(contact.enabled && contact.hidden && contact.repeat)
   assert.deepEqual(contact.expressions, ['duvida', 'foco', 'piscar', 'sorriso', 'surpresa'])
+  const keyboard = await page.evaluate(async items => {
+    const T = await import('three')
+    const path = '/engine/animation/parts.ts'
+    const { loadPart } = (await import(path)) as typeof import('../engine/animation/parts.ts')
+    const keyboard = items.find(i => i.part?.key === 'teclado')!
+    const { root, apply } = await loadPart(keyboard, items)
+    root.position.fromArray(keyboard.part!.position)
+    const actor = await loadPart(items.find(i => i.part?.key === 'investigador')!, items)
+    const fingers: import('three').Mesh[] = []
+    actor.root.traverse(o => {
+      if (o instanceof T.Mesh && o.name.startsWith('Falange')) fingers.push(o)
+    })
+    const keys: import('three').Object3D[] = []
+    root.traverse(o => {
+      if (o.name.startsWith('Tecla_')) keys.push(o)
+    })
+    const labels = keys.map(k => k.children.find(m => m.name.startsWith('Tipo_' + k.name.slice(6) + '_'))!)
+    const pos = new T.Vector3()
+    const vertex = new T.Vector3()
+    const ranges = keys.map(() => ({ min: Infinity, max: -Infinity }))
+    let error = 0,
+      gap = 0
+    const samples = []
+    for (const fps of [24, 30]) {
+      let pressed = 0
+      for (let f = 0; f < 5 * fps; f++) {
+        apply({ action: 'digitar' }, f / fps)
+        actor.apply({ action: 'digitar' }, f / fps)
+        actor.root.updateMatrixWorld(true)
+        root.updateMatrixWorld(true)
+        for (const [i, key] of keys.entries()) {
+          const y = pos.setFromMatrixPosition(key.matrixWorld).y
+          error = Math.max(error, pos.distanceTo(vertex.setFromMatrixPosition(labels[i].matrixWorld)))
+          ranges[i].min = Math.min(ranges[i].min, y)
+          ranges[i].max = Math.max(ranges[i].max, y)
+          // Centro da tecla a 818 mm. Meça o contato quando o curso superar 3,8 mm.
+          if (y > 0.8142) continue
+          pressed++
+          let bottom = Infinity
+          for (const finger of fingers) {
+            const vertices = finger.geometry.attributes.position
+            for (let j = 0; j < vertices.count; j++) {
+              vertex.fromBufferAttribute(vertices, j).applyMatrix4(finger.matrixWorld)
+              if (Math.abs(vertex.x - pos.x) < 0.012 && Math.abs(vertex.z - pos.z) < 0.012)
+                bottom = Math.min(bottom, vertex.y)
+            }
+          }
+          gap = Math.max(gap, Math.abs(bottom - y - 0.0115))
+        }
+      }
+      samples.push(pressed)
+    }
+    return {
+      labels: labels.map(l => l.name),
+      error,
+      samples,
+      gap,
+      pressed: labels
+        .filter((_, i) => ranges[i].max - ranges[i].min > 0.004)
+        .map(l => l.name.slice(10))
+        .sort(),
+    }
+  }, items)
+  assert.equal(new Set(keyboard.labels).size, 71)
+  assert.ok(keyboard.labels.includes('Tipo_2_10_Ç'))
+  assert.ok(keyboard.error < 1e-6)
+  assert.deepEqual(keyboard.samples, [48, 36])
+  assert.ok(keyboard.gap < 0.00005)
+  assert.deepEqual(keyboard.pressed, ['D', 'F', 'G', 'L', '~^', 'Ç'].sort())
   await page.selectOption('#partMotion', 'sequencia')
   await seek(page, 120)
   await page.click('#assemble')
@@ -154,5 +223,16 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
       spec.wear,
     )
   }
+  assert.deepEqual(errors, [])
+  await page.goto(site.url + '#conjunto/turno/teclado/detalhe')
+  await ready()
+  assert.equal(await page.innerText('#closeup'), 'Ver peça inteira')
+  assert.match((await page.getAttribute('#newScene', 'href'))!, /detalhe=1/)
+  await page.click('#closeup')
+  assert.equal(await page.innerText('#closeup'), 'Ler teclas')
+  await page.click('#typingScene')
+  await ready()
+  assert.equal(await page.inputValue('#duration'), '5')
+  for (const frame of [0, 75, 149]) await seek(page, frame)
   assert.deepEqual(errors, [])
 })

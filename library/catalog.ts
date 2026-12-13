@@ -20,6 +20,8 @@ export type Part = {
   interior?: boolean
   expressions?: { id: string; label: string }[]
   supports?: string[]
+  supportVersions?: Record<string, string>
+  closeup?: { label: string; eye: number[]; target: number[]; fov: number }
 }
 
 export type Item = {

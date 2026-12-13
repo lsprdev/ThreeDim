@@ -1,9 +1,7 @@
 """Investigador do ThreeDim. Aplique no Blender em segundo plano sobre uma cópia em memória de turno.blend."""
 
-import sys
 from itertools import pairwise
 from math import asin, atan2, cos, exp, pi, sin, sqrt, tau
-from pathlib import Path
 from random import Random
 
 import bpy
@@ -12,7 +10,6 @@ from mathutils import Vector as V
 
 if not bpy.app.background:
     raise RuntimeError("Use o Blender em segundo plano.")
-out = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 s = bpy.context.scene
 s.frame_set(119)
 obs = s.objects
@@ -641,10 +638,107 @@ for side in [-1, 1]:
             (3, 6, 6),
             obs["Antebraço" if side < 0 else "Antebraço.001"],
         )
+
+
+# O dorso afina em direção aos dedos. Os quatro tendões sobem em direção às articulações.
+def mao(side):
+    hand = obs["Mão" if side < 0 else "Mão.001"]
+    for old in list(hand.children):
+        if old.type == "MESH":
+            bpy.data.objects.remove(old, do_unlink=True)
+
+    def palma(u, v, e):
+        a, t = tau * u, pi * v
+        y = 41 - 60 * cos(t)
+        k = sin(t) ** 0.62
+        x = (42 + 9 * smooth(y, 8, 56)) * k * cos(a)
+        z = (24 - 8 * smooth(y, 21, 93)) * k * sin(a) - 1
+        if z > 0:
+            for i in range(4):
+                d = (x - (i - 1.5) * (16 + 8 * smooth(y, 16, 76))) / 7.2
+                z += (1.4 + 2.9 * exp(-(((y - 76) / 10) ** 2))) * exp(-d * d) * sin(a) * k
+        return x, y, z
+
+    def cor(u, v, p):
+        y = p[1]
+        return tint(base, rose, 0.23 + 0.48 * exp(-(((y - 76) / 10) ** 2)))
+
+    surface("Dorso", tone, 48, 24, palma, wrap=True, color=cor, parent=hand)
+
+    def polegar(u, v, e):
+        a = tau * u
+        r = (22 - 10 * smooth(v, 0.12, 0.9)) * sin(pi * v) ** 0.44
+        return (-side * (25 + 40 * v) + r * cos(a), 8 + 85 * v, -4 - 20 * v + r * sin(a))
+
+    surface("Polegar", skin, 24, 16, polegar, wrap=True, parent=hand)
+
+    def unha_polegar(u, v, e):
+        # A unha acompanha o afunilamento da ponta, inclusive nas vistas laterais.
+        a = pi / 2 + side * (0.94 + 1.26 * (u - 0.5))
+        t = 0.82 + (v - 0.5) * (0.155 - 0.068 * (2 * u - 1) ** 4)
+        x, y, z = polegar(a / tau, t, e)
+        return x + 0.44 * cos(a), y, z + 0.44 * sin(a)
+
+    surface("Unha do polegar", nail, 12, 10, unha_polegar, flip=side < 0, parent=hand)
+
     for j in range(4):
-        finger = obs["Dedo" if j == 0 and side < 0 else f"Dedo.{j + (4 if side > 0 else 0):03}"]
-        length = max(c.location.y for c in finger.children) * 1000
-        ell("Unha", nail, (0, length - 4, -4.5), (5.7, 7.2, 1.6), finger)
+        n = j + (4 if side > 0 else 0)
+        finger = obs["Dedo" if n == 0 else f"Dedo.{n:03}"]
+        modelar_dedo(finger)
+
+
+def modelar_dedo(finger):
+    length = max(c.location.y for c in finger.children) * 1000
+    for old in list(finger.children):
+        bpy.data.objects.remove(old, do_unlink=True)
+
+    # O centro da polpa continua no pivô medido pelo teste de digitação.
+    def perfil(y):
+        if y >= length:
+            return sqrt(max(0, 81 - (y - length) ** 2)), -13
+        t = y / length
+        raio = 11.25 - 2.25 * smooth(t, 0.4, 1) + 1.05 * exp(-(((t - 0.44) / 0.08) ** 2))
+        return raio * (0.01 + 0.99 * smooth(y, -18, -3)), 2 * sin(pi * max(t, 0)) - 13 * smooth(t, 0.41, 1)
+
+    secoes = (
+        [-18, -15, -11, -8, 0]
+        + [length * i / 24 for i in range(1, 25)]
+        + [length + 9 * sin(i * pi / 24) for i in range(1, 13)]
+    )
+
+    def falange(u, v, e):
+        a = tau * u
+        y = secoes[round(v * (len(secoes) - 1))]
+        r, z = perfil(y)
+        return r * cos(a), y - length, 13 + z + r * sin(a)
+
+    def tom(u, v, p):
+        k = (p[1] + length) / length
+        return tint(base, rose, 0.24 + 0.4 * exp(-(((k - 0.44) / 0.12) ** 2)) + 0.34 * smooth(k, 0.75, 1))
+
+    dedo = surface("Falange", tone, 20, len(secoes) - 1, falange, wrap=True, color=tom, parent=finger)
+    dedo.location = (0, length / 1000, -0.013)
+
+    def lamina(u, v, e):
+        ang = (u - 0.5) * 1.33
+        y = length - 4 + (v - 0.5) * (13 - 5 * (2 * u - 1) ** 4)
+        r, z = perfil(y)
+        return r * sin(ang), y, z + (r + 0.62) * cos(ang)
+
+    surface("Unha", nail, 12, 10, lamina, flip=True, parent=finger)
+    for t in (0.414, 0.465, 0.736):
+
+        def vinco(u, e, t=t):
+            a = (u - 0.5) * 1.33
+            y = length * t + 0.55 * cos(pi * u * 2)
+            r, z = perfil(y)
+            return r * sin(a), y, z + (r + 0.07) * cos(a)
+
+        stroke("Dobra da falange", crease, vinco, lambda u: 0.26 * sin(pi * u) ** 0.4, 10, parent=finger)
+
+
+for lado in (-1, 1):
+    mao(lado)
 
 
 def node(name, side):
@@ -716,20 +810,25 @@ def adjust(f, side):
     wrist = hand.location.copy()
     arm = node("Manga", side)
     forearm = node("Antebraço", side)
-    if side > 0 and 171 <= f <= 225:
-        # O botão se desloca doze milímetros junto com o indicador.
-        u = smooth(f, 171, 197) - smooth(f, 209, 225)
-        target = V((0.267, 0.927 + obs["botão"].location.y - 0.0165 - 0.009 - 0.082 - 0.078, 0.897)) - hip
-        wrist = wrist.lerp(target, u)
-        pose(hand, f, rotation=hand.rotation_quaternion.slerp(Q(), u))
+    if side > 0 and 163 <= f <= 224:
+        # O punho rola para deixar os outros dedos recolhidos, acima do teclado.
+        # O indicador acompanha os doze milímetros de curso do botão.
+        u = smooth(f, 163, 197) - smooth(f, 209, 224)
+        roll = Q((0, 1, 0), -0.67)
+        target = V((0.231, 0.927 + obs["botão"].location.y - 0.0165 - 0.009, 0.878))
+        target -= roll @ V((-0.036, 0.082 + 0.078, -0.019))
+        start = V((0.231, 0.17, 0.743)) if f < 200 else V((0.202, 0.23, 0.936))
+        wrist = start.lerp(target, u) - hip
+        wrist.y -= 0.046 * sin(pi * u)
+        wrist.z += (0.112 if f < 200 else 0.022) * sin(pi * u)
+        pose(hand, f, rotation=Q((1, 0, 0), -0.736 if f < 200 else -0.15).slerp(roll, u))
         for j in range(4):
             finger = finger_at(side, j)
-            pose(
-                finger, f, rotation=finger.rotation_quaternion.slerp(Q((1, 0, 0), 0 if j == 0 else 0.47), u)
-            )
-    begin = 219 if side > 0 else 192
+            pose(finger, f, rotation=Q((1, 0, 0), -mix(0.317, (0, 0.65, 0.78, 0.86)[j], u)))
+    begin = 224 if side > 0 else 186
     if f >= begin:
         u = smooth(f, begin, 239 if side > 0 else 220)
+        wrist = V((0.202, 0.23, 0.936) if side > 0 else (-0.231, 0.17, 0.743)) - hip
         start = 244 if side > 0 else 239
         tick = (f - start) % 10
         pressure = sin(pi * min(1, tick / 5)) ** 2 if f >= 239 else 0
@@ -737,7 +836,10 @@ def adjust(f, side):
         x = side * (0.111 - 0.006 * cos(tau * ((f - start) / 10 - 0.25) / 3))
         wrist = wrist.lerp(V((x, 0.312, 0.911 - 0.005 * pressure)) - hip, u)
         tilt = 0.184
-        pose(hand, f, rotation=hand.rotation_quaternion.slerp(Q((1, 0, 0), -tilt), u))
+        if side < 0:
+            wrist.z += 0.126 * sin(pi * u)
+            wrist.y -= 0.048 * sin(pi * u)
+        pose(hand, f, rotation=Q((1, 0, 0), -mix(0.15 if side > 0 else 0.736, tilt, u)))
         for j in range(4):
             finger = finger_at(side, j)
             length = max(c.location.y for c in finger.children)
@@ -749,7 +851,7 @@ def adjust(f, side):
             angle = (
                 asin(max(-1, min(1, (z - goal) / sqrt(length**2 + 0.013**2)))) - atan2(0.013, length) - tilt
             )
-            pose(finger, f, rotation=finger.rotation_quaternion.slerp(Q((1, 0, 0), -angle), u))
+            pose(finger, f, rotation=Q((1, 0, 0), -mix(0.317, angle, u)))
     shoulder = arm.location.copy()
     elbow = solve(shoulder, wrist, 0.317, 0.299, V((side * 0.41, -0.347, -1)))
     limb(shoulder, elbow, wrist, arm, forearm, 0.317, 0.299, f)
@@ -860,22 +962,11 @@ for f, point, lens in [
     portrait.keyframe_insert(data_path="rotation_euler", frame=f)
     cam.keyframe_insert(data_path="lens", frame=f)
 light = obs["Brilho do monitor"].data
-for f, value in [(204, 3), (207, 1.5), (212, 2.4)]:
+for f, value in [(204, 1.8), (207, 0.8), (212, 1.4)]:
     light.energy = value
     light.keyframe_insert(data_path="energy", frame=f)
 cam.clip_start = 0.015
 s.camera = portrait
 for marker in s.timeline_markers:
     marker.camera = None
-s.frame_set(44)
-for area in bpy.context.screen.areas:
-    if area.type == "VIEW_3D":
-        area.spaces.active.camera = portrait
-        area.spaces.active.region_3d.view_perspective = "CAMERA"
-        area.spaces.active.shading.type = "MATERIAL"
-bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.object.select_all(action="DESELECT")
-head.select_set(True)
-bpy.context.view_layer.objects.active = head
-bpy.ops.wm.save_as_mainfile(filepath=str(out / "miguel.blend"), compress=True, copy=True)
 s.frame_set(1)

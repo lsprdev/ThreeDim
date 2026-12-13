@@ -69,12 +69,14 @@ export function viewport(canvas: HTMLCanvasElement) {
     partAction: '',
     expression: 'auto',
     faceDetail: false,
+    closeup: false,
   }
   let imported: T.Object3D | undefined,
     request = 0
   let frame = 0
   let environment: Environment | undefined
   let piece: Awaited<ReturnType<typeof loadPart>> | undefined
+  let closeup: NonNullable<Item['part']>['closeup']
   let interior = false
   const shadows = (s: number) => {
     Object.assign(key.shadow.camera, { top: s, bottom: -s, left: -s, right: s, near: 0.05, far: 12 })
@@ -144,6 +146,9 @@ export function viewport(canvas: HTMLCanvasElement) {
         orbit.maxAzimuthAngle = Infinity
         orbit.minPolarAngle = 0.05
       }
+    } else if (closeup && state.closeup && imported) {
+      const local = (xyz: number[]) => imported!.localToWorld(v().fromArray(xyz))
+      place(local(closeup.eye), local(closeup.target), closeup.fov + (narrow ? 8 : 0))
     } else if (piece?.face && state.faceDetail && imported) {
       const target = piece.face.getWorldPosition(v())
       const working = ['ligar', 'digitar', 'sequencia'].includes(state.partAction)
@@ -201,6 +206,8 @@ export function viewport(canvas: HTMLCanvasElement) {
     piece = undefined
     state.expression = 'auto'
     state.faceDetail = !!item.part?.expressions
+    closeup = item.part?.closeup
+    state.closeup = false
     interior = !!item.part?.interior
     state.partAction = item.part?.actions?.[0]?.id ?? ''
     state.detail = false

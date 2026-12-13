@@ -77,7 +77,9 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
     []
   if (allowSupports)
     for (const key of part.supports ?? []) {
-      const p = items.find(a => a.part?.set === part.set && a.part.key === key)
+      const find = (k: string) => items.find(a => a.part?.set === part.set && a.part.key === k)
+      const version = part.supportVersions?.[key]
+      const p = (version && find(version)) || find(key)
       if (!p || p.part?.supports) continue
       const prop = await loadPart(p, items)
       prop.root.position.fromArray(p.part!.position)

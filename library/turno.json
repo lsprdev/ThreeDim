@@ -32,8 +32,8 @@
       0,
       0
     ],
-    "meshes": 245,
-    "sha256": "a055c27786f2fbab6a9a60cbf22ad80dece59bc096686a5012dd8a91aa23894b"
+    "meshes": 255,
+    "sha256": "0300f4217f5c8560095674866b024d851b908ca01d5cb607d2d1957259fa930d"
   },
   {
     "key": "cadeira",
@@ -53,11 +53,11 @@
     "category": "Eletrônicos",
     "position": [
       0,
-      0.776,
+      0.757,
       -0.927
     ],
-    "meshes": 56,
-    "sha256": "0d968e1b137675dc0c1969f709fc287d8cdfa65d33599ec279cf7dbe0d2afa21"
+    "meshes": 19,
+    "sha256": "46d8d5b20baa508acb4f4ef568550070974f0ecf0f2c3adf5fa697af218118c0"
   },
   {
     "key": "teclado",
@@ -65,11 +65,11 @@
     "category": "Eletrônicos",
     "position": [
       0,
-      0.773,
+      0.757,
       -0.454
     ],
-    "meshes": 143,
-    "sha256": "99df7aeea364b0369ae47d6ba0f6ea4e65a1525284a514c9eb74fef2fbba1b36"
+    "meshes": 145,
+    "sha256": "f3e49980733029cbdbf81b2ef83ba795c76cc7e48db7d473cab8e72c1c097c08"
   },
   {
     "key": "documentos",
@@ -77,11 +77,11 @@
     "category": "Objetos",
     "position": [
       0.823,
-      0.758,
+      0.757,
       -0.691
     ],
-    "meshes": 17,
-    "sha256": "54c710aac9f7b2311038eff6ada424856ed622a9c3b507b760a3b307201a8156"
+    "meshes": 5,
+    "sha256": "2e14f14ce3d5c1d705bf40bd1b697d2ba9ef7245bc8e6d2823ac91c15812c942"
   },
   {
     "key": "caneca",
@@ -89,11 +89,11 @@
     "category": "Objetos",
     "position": [
       -0.647,
-      0.758,
+      0.757,
       -0.538
     ],
-    "meshes": 17,
-    "sha256": "4999c509af2b503e2fd74670df0dd9970959fe3f7db55683ae7e83d49d71d20b"
+    "meshes": 2,
+    "sha256": "6da8a1a76535941501401bdab2161494b63c58f38362d9639f611eced0a71347"
   },
   {
     "key": "luminaria",
@@ -104,8 +104,8 @@
       0.757,
       -1.036
     ],
-    "meshes": 11,
-    "sha256": "536eb0d583b329c1c97f689ca1286313a8ab5d8964870a1e82c33b611feedf36"
+    "meshes": 13,
+    "sha256": "4551a5cc2b79d1403624b7df4edf4d92704f1f18cb5c53b521f3ee0b5615362f"
   },
   {
     "key": "mesa",
@@ -116,8 +116,8 @@
       0,
       -0.811
     ],
-    "meshes": 18,
-    "sha256": "e9884b357e49c250b8fefd33be70b3bc1779c1bd59268606df0efe763a08a115"
+    "meshes": 19,
+    "sha256": "e8fde1f038d2afe5324e394e63f1f2b359c1c80f2f099b146616f25c77d33f62"
   },
   {
     "key": "arquivo",
@@ -128,8 +128,8 @@
       0,
       -1.503
     ],
-    "meshes": 38,
-    "sha256": "bf8cc6d4c09f4ba15b080890cfdd9bfd8320202ee9e6bfb4203237aef8227e10"
+    "meshes": 16,
+    "sha256": "cddc6718cf7cdbd63ce0bc001d1e1f94007c46409459c43ba8823cc2cc20ae55"
   },
   {
     "key": "estante",
@@ -140,8 +140,8 @@
       0,
       -1.62
     ],
-    "meshes": 78,
-    "sha256": "4093a87d90bbc89a1c784471f111c8ec76e0bc5615320f01887e5917cd90cacf"
+    "meshes": 46,
+    "sha256": "e0b04851d6c1249d99eabd7c8ef7f8d422765d75d9efd8d21a037be65e362b0f"
   },
   {
     "key": "quadros",
@@ -152,8 +152,8 @@
       1.2385,
       0.859
     ],
-    "meshes": 40,
-    "sha256": "fc77e55a45813fd406f1e148806d259c176c9cffdada1bb05d7ac1c5f7142713"
+    "meshes": 6,
+    "sha256": "c93299b8508a60f11124b034b696bbef09ca76593e45fc4f3fa88d1a5e65921b"
   },
   {
     "key": "sala",

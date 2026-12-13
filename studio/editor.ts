@@ -416,7 +416,14 @@ async function init() {
       select(data.objects.length - 1)
       if (data.objects.length === 1 && item.part && data.environment === 'studio') {
         if (fromLibrary && item.part.expressions && params.get('retrato') === '1') focusFace(false)
-        else focusSelection(false)
+        else if (fromLibrary && item.part.closeup && params.get('detalhe') === '1') {
+          const { eye, target, fov } = item.part.closeup
+          const point = (v: number[]) => root.localToWorld(new T.Vector3().fromArray(v)).toArray()
+          setCamera(
+            { eye: point(eye), target: point(target), fov: fov + (data.format === '9:16' ? 8 : 0) },
+            false,
+          )
+        } else focusSelection(false)
       }
     } catch {
       status('Falha ao carregar o modelo.', true)
@@ -447,6 +454,7 @@ async function init() {
           return el
         }),
     )
+    filterModels()
     catalog.showModal()
   }
   $('add').onclick = $('browse').onclick = browse
@@ -461,7 +469,9 @@ async function init() {
     const kind = input('kind').value,
       q = normalize(input('searchModel').value)
     for (const el of $('models').querySelectorAll('button')) {
-      el.hidden = (!!kind && el.dataset.kind !== kind) || !normalize(el.textContent).includes(q)
+      el.hidden =
+        (kind ? el.dataset.kind !== kind : el.dataset.kind === 'Anteriores') ||
+        !normalize(el.textContent).includes(q)
     }
     $('noResults').hidden = !!$('models').querySelector('button:not([hidden])')
   }

@@ -133,9 +133,9 @@ try {
     const folder = exportParts(work)
     await register(folder)
     const dir = join(process.env.THREEDIM_LOCAL ?? join(base, 'local'), '005-investigador')
-    const editable = join(dir, 'miguel.blend')
+    const editable = join(dir, 'escritorio.blend')
     mkdirSync(dir, { recursive: true })
-    if (!existsSync(editable)) copyFileSync(join(folder, 'miguel.blend'), editable, constants.COPYFILE_EXCL)
+    if (!existsSync(editable)) copyFileSync(join(folder, 'escritorio.blend'), editable, constants.COPYFILE_EXCL)
   }
   console.log('Conjunto disponível no acervo. ' + pieces.length + ' peças.')
 } finally {

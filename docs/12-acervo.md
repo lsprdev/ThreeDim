@@ -2,6 +2,25 @@
 
 [Abrir a montagem 3D](http://127.0.0.1:4317/cena/nova?conjunto=turno) · [Explorar as 14 peças](http://127.0.0.1:4317/#conjunto/turno) · [Episódio original](11-investigador.md) · [Índice](README.md)
 
+<a id="detalhes"></a>
+## Detalhes do escritório
+
+![Teclas, boletim, café, mão de Miguel digitando e reação no fim do plano](escritorio.jpg)
+
+No Studio, abra [o teclado em detalhe](http://127.0.0.1:4317/#conjunto/turno/teclado/detalhe). **Ver peça inteira** e **Ler teclas** alternam os enquadramentos. Arraste para girar, role para aproximar e use a régua para avançar a digitação. **Criar cena com este modelo** leva a peça e o enquadramento escolhido para o editor. **[Ver Miguel digitando](http://127.0.0.1:4317/cena/nova?conjunto=turno-digitacao)** abre cinco segundos em 9:16 com o monitor ligado. Pressione espaço para reproduzir. O plano fica em memória até você salvar.
+
+No Blender, abra `local/005-investigador/escritorio.blend` e reproduza a linha do tempo de 1 a 360, a 24 fps. Os dez cortes usam marcadores de câmera. Para conferir a imagem com a iluminação da cena, escolha a visualização renderizada. A prancha acima reúne os quadros 19, 108, 142, 272 e 332 do Cycles. A ordem dos cortes pertence ao arquivo do Blender. A montagem de 15 segundos do Studio continua usando a câmera editável do plano geral.
+
+| Modelo | Detalhes para conferir |
+|---|---|
+| [Teclado](../library/objects/teclado.py) | Cinco fileiras, 71 tampas, letras, cedilha, acentos, símbolos, setas, referências táteis em F e J, placa frontal e conector. Cada inscrição usa a fonte interna do Blender convertida em malha e acompanha sua tecla. |
+| [Terminal](../library/objects/terminal.py) | [Controles de brilho e contraste](http://127.0.0.1:4317/#conjunto/turno/terminal/detalhe), serigrafia no botão, grelhas, sapatas e interface com impressão digital, linhas de varredura e progresso. Use a ação **Ligado** para ler a tela. |
+| [Pastas, lápis e café](../library/objects/pistas.py) | [Boletim da estação](http://127.0.0.1:4317/#conjunto/turno/documentos/detalhe), mapa, carimbo, lápis com ponta e virola, [louça esmaltada](http://127.0.0.1:4317/#conjunto/turno/caneca/detalhe), espuma e porta-copo. |
+| [Mesa e luminária](../library/objects/mesa.py) | Textura de nogueira gerada no Blender e incorporada ao GLB, costura do couro, fechaduras, parafusos e [molas entre os pinos](http://127.0.0.1:4317/#conjunto/turno/luminaria/detalhe). |
+| [Arquivo, estante e murais](../library/objects/arquivo.py) | 12 gavetas, 36 pastas com lombadas, [pistas e fios presos a tachinhas](http://127.0.0.1:4317/#conjunto/turno/quadros/detalhe). Procure o número 0742 no bilhete e na mala. |
+
+O caso da Estação Central às 23h17 e os equipamentos Órbita são fictícios. O teclado é um desenho compacto original com caracteres em português. Na tomada de Miguel, seis teclas se movem. As outras ficam em repouso.
+
 <a id="miguel"></a>
 ## Miguel, o investigador
 
@@ -15,9 +34,9 @@ Na cena, selecione **Miguel · Investigador** e use **Enquadrar rosto** para pos
 
 Ao inserir o personagem avulso em um estúdio vazio, **Apoios da ação** inclui a cadeira ao sentar e a estação de trabalho ao ligar o computador ou digitar. Esses apoios acompanham a transformação do personagem. Desative a opção se já tiver móveis. Para editar cada peça separadamente, use a montagem completa.
 
-A fonte local é `local/005-investigador/miguel.blend`. O [script de modelagem](../library/characters/investigador.py) cria no Blender o rosto e os alvos de deformação das pálpebras, sobrancelhas e boca, refaz o corte do paletó e corrige os apoios. O GLB inclui as deformações e a atuação corporal. O Studio calcula os pesos faciais por instante e por personagem. A câmera de retrato e as curvas faciais do arquivo editável ficam no Blender.
+O [script de modelagem](../library/characters/investigador.py) cria no Blender o rosto e os alvos de deformação das pálpebras, sobrancelhas e boca, refaz o corte do paletó e corrige os apoios. A terceira versão também modela dorso, dedos, vincos e unhas e refaz a trajetória dos punhos. O GLB inclui as deformações e a atuação corporal. O Studio calcula os pesos faciais por instante e por personagem. A câmera de retrato e as curvas faciais do arquivo editável ficam no Blender.
 
-O conjunto atual usa o personagem na versão 2 e as outras 13 peças originais. Quem já tinha a versão 1 pode encontrá-la em **Anteriores**. Os rascunhos guardam o identificador da versão escolhida e a capa do episódio 005 continua abrindo o estudo original.
+O conjunto atual usa Miguel na versão 3, nove objetos na versão 2 e as versões originais do chapéu, lenço, cadeira e sala. Os rascunhos guardam o identificador de cada peça. As [versões anteriores](../library/turno-anteriores.json) instaladas aparecem no filtro **Anteriores**. A capa do episódio 005 continua abrindo o estudo original.
 
 ## Criar uma cena
 
@@ -53,7 +72,7 @@ O investigador também pode ficar em pé, caminhar no lugar e sentar. A prévia 
 
 ## Usar com um agente
 
-No [MCP do Studio](04-estudio.md#mcp), consulte `listar_modelos` e filtre por `part.set` igual a `turno`. Em `ler_cena`, envie `{"id":"nova","conjunto":"turno"}`. Para criar uma variação, altere os objetos retornados e use `prever_cena` antes de salvar. Um exemplo de pedido é “Mantenha o investigador digitando sem chapéu, deixe o computador ligado, sincronize o teclado e me mostre o quadro 400”.
+No [MCP do Studio](04-estudio.md#mcp), consulte `listar_modelos` e filtre por `part.set` igual a `turno`, excluindo a categoria `Anteriores`. Em `ler_cena`, envie `{"id":"nova","conjunto":"turno"}` para o plano geral ou `{"id":"nova","conjunto":"turno-digitacao"}` para o close. Em `prever_cena`, use o quadro 75 para ver o meio da digitação. Para uma variação, altere os objetos retornados e confira a prévia antes de salvar.
 
 - Use os identificadores de `part.actions` em `action`. A primeira ação é o padrão de uma peça avulsa.
 - Consulte `part.expressions` para preencher `expression` com `auto`, `neutro`, `duvida`, `foco`, `surpresa` ou `sorriso`. Para incluir apoios no personagem avulso, use `supports` igual a `true`. Na montagem completa, os móveis já são objetos da cena.
@@ -73,12 +92,15 @@ O [registro](../library/registrar.ts) usa `local/005-investigador/turno.blend`. 
 
 Para preparar outra versão, rode o exportador com uma pasta de saída nova após `--`. Confira o arquivo `partes.json`, os pivôs e os intervalos no [perfil de animação](../library/turno.ts). Um arquivo alterado pode ser importado como GLB comum. Os encaixes automáticos dependem da versão reconhecida. Preserve os perfis das versões usadas por rascunhos anteriores.
 
-Ao instalar Miguel, o registro guarda uma cópia editável ao lado da fonte original e preserva um `miguel.blend` preexistente. A exportação parte do `turno.blend` e do script. Edições manuais de Miguel precisam de uma nova exportação para entrar no Studio.
+Ao instalar o conjunto, o registro guarda `escritorio.blend` ao lado da fonte original, sem substituir um arquivo existente. Preserva também o retrato anterior em `miguel.blend` se houver. A exportação parte de `turno.blend` e dos scripts. Edições manuais precisam de uma nova exportação para entrar no Studio.
 
 ## Conferência de 13/12/2026
 
 - Na primeira versão, as matrizes globais das 607 malhas coincidiram com a referência nos 360 quadros. A tolerância foi de 0,00001 por elemento. Os dez planos e a mixagem pertencem ao [vídeo de comparação](11-investigador.md).
-- Com Miguel, a montagem reúne 790 malhas. No quadro 105 da versão anterior, a sola mais próxima estava 37 mm acima do piso. Na nova virada, um pé sustenta o corpo enquanto o outro se desloca. O teste do GLB mede os vértices das solas em 360 amostras a 24 fps e 450 a 30 fps. A distância da sola de apoio ao piso ficou abaixo de 0,2 mm em todas elas.
+- Com Miguel na versão 2, a montagem reunia 790 malhas. No quadro 105 da versão anterior, a sola mais próxima estava 37 mm acima do piso. Na nova virada, um pé sustenta o corpo enquanto o outro se desloca. O teste do GLB mede os vértices das solas em 360 amostras a 24 fps e 450 a 30 fps. A distância da sola de apoio ao piso ficou abaixo de 0,2 mm em todas elas.
+- Com os objetos detalhados, são 653 malhas no Blender e 12.962.224 bytes nos 14 GLBs atuais. Os detalhes estáticos foram agrupados por peça. O tamanho em disco inclui também as versões antigas que cada máquina já tiver instalado.
+- O exportador verifica interseções da mão com as tampas e o gabinete do quadro 163 ao 360. O toque intencional do indicador no botão tem medição própria. Nos GLBs, as 71 inscrições acompanharam as teclas. Nos instantes de curso superior a 3,8 mm houve 48 amostras a 24 fps e 36 a 30 fps. O desvio máximo entre a polpa do dedo e o topo plano da tecla foi de 0,013 mm, arredondado para cima.
+- Revisados em 9:16 o início, o meio e o fim de cada um dos dez planos no Cycles e do plano de digitação no Chromium. Conferido também o quadro 75 via MCP.
 - No Blender, conferidos o contato do indicador com o botão, 48 amostras de toque no teclado e o apoio no assento. A diferença vertical máxima entre dedo e tecla nesses toques foi inferior a 0,05 mm. O assento admite até 2 mm de compressão. As medidas valem para os móveis nas posições originais. Não há solução geral de colisões para móveis ou corpos arbitrários.
 - Revisados no Chromium o início, o meio e o fim das seis ações e da montagem em 9:16. A prévia do MCP também foi conferida sem os acessórios.
 
