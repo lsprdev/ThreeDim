@@ -10,6 +10,14 @@ import type { Item } from '../library/catalog.ts'
 
 export type View = NonNullable<Scene['camera']>
 type ObjectSpec = Scene['objects'][number]
+export function clipPlayer(model: T.Object3D, clip: T.AnimationClip) {
+  const mixer = new T.AnimationMixer(model)
+  mixer.clipAction(clip).play()
+  return (t: number, end: boolean) => {
+    // No fim da cena, amostrar logo antes da volta do ciclo. A câmera mantém o tempo exato.
+    mixer.setTime(end && t > 0 && t % clip.duration === 0 ? t - 1e-6 : t)
+  }
+}
 export function transform(root: T.Group, item: ObjectSpec) {
   root.position.fromArray(item.position)
   root.rotation.set(...(item.rotation.map(T.MathUtils.degToRad) as [number, number, number]))
@@ -17,7 +25,7 @@ export function transform(root: T.Group, item: ObjectSpec) {
 }
 async function load(item: Item) {
   const root = new T.Group()
-  let tick = (t: number) => {}
+  let tick = (t: number, end: boolean) => {}
   if (item.id === 'wood') {
     const m = woodenMouse()
     root.add(m.root)
@@ -25,7 +33,7 @@ async function load(item: Item) {
     const a = createActor()
     root.add(a.root)
     tick = t => a.apply(sample('idle', t, 0.46))
-    tick(0)
+    tick(0, false)
   } else {
     const glb = await new GLTFLoader().loadAsync('/' + item.model)
     const normalized = new T.Group()
@@ -34,13 +42,7 @@ async function load(item: Item) {
     bounds.getCenter(normalized.position).negate()
     normalized.position.y = -bounds.min.y
     root.add(normalized)
-    if (glb.animations.length) {
-      const mixer = new T.AnimationMixer(glb.scene)
-      mixer.clipAction(glb.animations[0]).play()
-      tick = t => {
-        mixer.setTime(t)
-      }
-    }
+    if (glb.animations.length) tick = clipPlayer(glb.scene, glb.animations[0])
   }
   root.traverse(node => {
     if (node instanceof T.Mesh) node.castShadow = node.receiveShadow = true
@@ -135,7 +137,7 @@ export async function stage(data: Scene, assets: Item[]) {
   }
   function animate(t: number) {
     set?.animate(t)
-    for (const object of objects) object.tick(t)
+    for (const object of objects) object.tick(t, t === data.seconds)
   }
   style()
   try {

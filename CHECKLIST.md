@@ -91,6 +91,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [ ] P3 · Correio pneumático. Validar cenários de época e visualização interna.
 - [x] P4a · Criar todos os modelos do [código de barras](docs/10-codigo-de-barras.md) no Blender, montar o Reel e validar a leitura do símbolo.
 - [ ] P4b · Reutilizar o mercado em outra história e medir trabalho evitado.
+- [x] P4c · Comparar a mesma atuação de 15 s em [Three.js, EEVEE e Cycles](docs/11-investigador.md), com geometria e câmeras do Blender.
 - [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
 - [ ] P6 · Comparar tempo ativo, renderização, custos, falhas e qualidade nos cinco testes. Registrar quais hipóteses se confirmaram e revisar prioridades.
 
@@ -163,3 +164,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | P1a | [Modelo](library/objects/mouse_blender.py) montado via MCP em cena separada no Blender 5.3.1. [Revisão](docs/08-biblioteca.md#mouse-blender) do arquivo reaberto, contatos com o piso, eixos perpendiculares, duas imagens e GLB de 3,1 MiB no Studio. O piloto de 45 s permanece intacto. |
 | 13/12/2026 | P4a | [Quatro modelos](library/objects/checkout_blender.py) reproduzidos byte a byte e [Reel de 41 s](docs/10-codigo-de-barras.md) com 18 planos e 30 legendas. ZXing reconheceu o GTIN nos quadros 250 e 848. Rascunho no Studio verificado pelo MCP. Passaram tipos, 36 testes do motor e 13 do Studio. |
 | 13/12/2026 | B11 | [Mapa atualizado](docs/02-arquitetura.md#pastas). Retirados 18 marcadores, sete diretórios de reserva e quatro diretórios vazios de clipes. [Teste de armazenamento](engine/renderer/tests/storage.test.ts) cobre criação sob demanda, descarte e reuso. Passaram tipos, 37 testes do motor, 13 do Studio e quatro de integração. Conferidos os hashes de 36 arquivos de produção antes e depois da limpeza. |
+| 13/12/2026 | P4c | [Turno da noite](docs/11-investigador.md). Revisados dez planos, 360 poses de câmera e 1.080 imagens no MP4. GLB reconstruído byte a byte e contatos corrigidos em 60 quadros. [Teste do editor](studio/editor.test.ts) cobre o retorno à pose final. Passaram tipos, 37 testes do motor, 14 do Studio e quatro de integração. Falta medir a qualidade em 1080 × 1920. |

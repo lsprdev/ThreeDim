@@ -13,6 +13,8 @@ Antes da entrega, compare os modelos usados em cada plano com as fontes do Blend
 
 No [episódio 004](10-codigo-de-barras.md), o [script do Blender](../library/objects/checkout_blender.py) constrói os quatro conjuntos do [manifesto](../episodes/004-codigo-de-barras/modelos.json), inclusive a gôndola e as caixas ao fundo. O [Three.js](../episodes/004-codigo-de-barras/film.ts) carrega os GLBs, anima as peças, controla câmeras e luzes e compõe o visor, o feixe de luz e as legendas.
 
+No [teste do investigador](11-investigador.md), o Blender também define a atuação e os movimentos de câmera. O Three.js reproduz as curvas do GLB, aproxima a iluminação e renderiza um dos três painéis. O ThreeDim monta a comparação, sincroniza o som e valida a entrega.
+
 <a id="pastas"></a>
 ## Responsabilidades das pastas
 
@@ -29,7 +31,8 @@ ThreeDim/
 │   ├── 001-rockstar/
 │   ├── 002-mouse/
 │   ├── 003-mary-celeste/
-│   └── 004-codigo-de-barras/
+│   ├── 004-codigo-de-barras/
+│   └── 005-investigador/
 ├── library/
 │   └── environments/  objects/       thumbs/
 └── studio/

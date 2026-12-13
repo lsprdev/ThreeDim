@@ -17,6 +17,10 @@ const date = new Intl.DateTimeFormat('pt-BR', {
   minute: '2-digit',
 })
 const labels = { preview: 'Prévia', reel: 'Reel', filme: 'Filme completo' }
+function label(clip: Clip) {
+  if (clip.kind === 'reel' && clip.width && clip.height && clip.width > clip.height) return 'Vídeo'
+  return labels[clip.kind]
+}
 let data: Project[] = []
 let lastResponse = ''
 let fetching = false
@@ -28,7 +32,7 @@ function duration(clip: Clip) {
 }
 function description(clip: Clip) {
   const { width: w, height: h } = clip
-  const parts = [labels[clip.kind], duration(clip)]
+  const parts = [label(clip), duration(clip)]
   if (w && h) {
     if (w * 16 === h * 9) parts.push('9:16')
     if (w * 9 === h * 16) parts.push('16:9')
@@ -76,7 +80,7 @@ function playerButton(project: Project, clip: Clip) {
   button.dataset.clip = clip.kind
   button.title = description(clip)
   button.setAttribute('aria-label', 'Assistir · ' + description(clip) + ' · ' + project.title)
-  button.querySelector('span')!.textContent = labels[clip.kind]
+  button.querySelector('span')!.textContent = label(clip)
   button.querySelector('small')!.textContent = duration(clip)
   button.onclick = () => play(project, clip)
   return button
@@ -112,9 +116,9 @@ function card(project: Project) {
   const [first, ...extra] = project.clips
   const info = first
     ? [
-        labels[first.kind],
+        label(first),
         duration(first),
-        ...(extra.length ? [extra.map(c => labels[c.kind] + ' ' + duration(c)).join(' · ')] : []),
+        ...(extra.length ? [extra.map(c => label(c) + ' ' + duration(c)).join(' · ')] : []),
       ]
     : []
   if (first?.width && first.height && !extra.length) info.push(first.width > first.height ? '16:9' : '9:16')

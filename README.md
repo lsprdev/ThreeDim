@@ -27,6 +27,7 @@ No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira mon
 | Comparar legendas no mesmo quadro | [Roteiro e legendas](http://127.0.0.1:4317/roteiro/003-mary-celeste) · [Planejamento, voz e comparação](docs/03-producao.md) |
 | Revisar o Mary Celeste | [Veleiro em 3D](http://127.0.0.1:4317/#ambientes/ocean) · [Reel local de 55 s](http://127.0.0.1:4317/media/003-mary-celeste/reel) · [Roteiro, áudio e renderização](docs/09-mary-celeste.md) |
 | Revisar o código de barras | [Reel de 41 s](http://127.0.0.1:4317/media/004-codigo-de-barras/reel) · [Cena 3D](http://127.0.0.1:4317/cena/004-codigo-de-barras) · [Blender e renderização](docs/10-codigo-de-barras.md) |
+| Comparar Three.js, EEVEE e Cycles | [Turno da noite, 15 s](http://127.0.0.1:4317/media/005-investigador/reel) · [Cena 3D](http://127.0.0.1:4317/cena/005-investigador) · [Medições e reprodução](docs/11-investigador.md) |
 | Explorar ambientes | [Quarto, escritório, rua, sala de pistas e oceano](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
 | Inspecionar modelos e cenas | [Galeria 3D](episodes/001-rockstar/assets/index.html) · [52 planos](episodes/001-rockstar/planos-filme.jpg) |
 | Consultar o plano do estúdio | [Documentação](docs/README.md) · [Checklist por fase](CHECKLIST.md) |

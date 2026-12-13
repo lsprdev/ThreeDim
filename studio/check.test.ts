@@ -29,6 +29,7 @@ test('A galeria só serve os recursos públicos previstos', async t => {
     'episodes/004-codigo-de-barras/tomada/voz.mp3',
     'episodes/004-codigo-de-barras/modelos.json',
     'local/004-codigo-de-barras/caixa.blend',
+    'local/005-investigador/turno.blend',
   ]) {
     assert.equal((await fetch(url + file)).status, 404)
   }
@@ -134,6 +135,8 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   assert.equal(await rockstar.locator('.review').getAttribute('href'), '/#modelo/person')
   const barcode = page.locator('[data-project="004-codigo-de-barras"]')
   assert.equal(await barcode.locator('.review').getAttribute('href'), '/cena/004-codigo-de-barras')
+  const night = page.locator('[data-project="005-investigador"]')
+  assert.equal(await night.locator('.review').getAttribute('href'), '/cena/005-investigador')
   assert.equal(await pilot.locator('.facts').textContent(), 'Sem vídeo local')
   assert.equal(await page.locator('nav a').count(), 2)
   assert.equal(await page.locator('article button').count(), 0)
@@ -149,8 +152,12 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   list.find(p => p.id === '002-mouse')!.clips = [
     { kind: 'preview', seconds: 45, updated: Date.now(), silent: true },
   ]
+  list.find(p => p.id === '005-investigador')!.clips = [
+    { kind: 'reel', width: 1600, height: 900, seconds: 15, updated: Date.now() },
+  ]
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
   await pilot.locator('.facts').filter({ hasText: '00:45' }).waitFor()
+  assert.match((await night.locator('.facts').textContent()) ?? '', /Vídeo.*00:15.*16:9/)
   assert.match((await pilot.locator('.facts').textContent()) ?? '', /Sem áudio/)
   await rockstar.locator('.cover').click()
   await page.waitForSelector('body[data-ready=true]')

@@ -9,6 +9,24 @@ import { openBrowser, seek } from './browser.ts'
 import { start } from './server.ts'
 import { base, localStore, type Document } from './local.ts'
 import { inspectModel } from './glb.ts'
+import { AnimationClip, NumberKeyframeTrack, Object3D } from 'three'
+import { clipPlayer } from './scene.ts'
+
+test('O GLB conserva a pose final, permite voltar e continua repetindo no meio da cena', () => {
+  const model = new Object3D()
+  const track = new NumberKeyframeTrack('.position[x]', [0, 15], [0, 3])
+  const tick = clipPlayer(model, new AnimationClip('Teste', 15, [track]))
+  for (const [t, end, expected] of [
+    [15, true, 3],
+    [5, false, 1],
+    [0, false, 0],
+    [15, false, 0],
+    [30, true, 3],
+  ] as const) {
+    tick(t, end)
+    assert.ok(Math.abs(model.position.x - expected) < 0.00001)
+  }
+})
 
 test('O Studio bloqueia requisições de outra origem, modelos externos e revisões obsoletas', async t => {
   const { server, url } = await start(0, ':memory:')

@@ -22,7 +22,22 @@ export type Vertical = {
 }
 const width = 1080,
   height = 1920
-function validate(file: string, fps: number, frames: number, seconds: number) {
+export function validateVideo(
+  file: string,
+  {
+    width,
+    height,
+    fps,
+    frames,
+    seconds,
+  }: {
+    width: number
+    height: number
+    fps: number
+    frames: number
+    seconds: number
+  },
+) {
   const probe = JSON.parse(
     execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-show_streams', '-of', 'json', file], {
       encoding: 'utf8',
@@ -153,7 +168,7 @@ export async function renderVertical(root: string, spec: Vertical) {
       cuts: shots.map(s => ({ name: s.name, frame: Math.ceil(s.start * fps) })),
     }
     const output = session.finish(signature, manifest, file => {
-      validate(file, fps, frames, seconds)
+      validateVideo(file, { width, height, fps, frames, seconds })
       ms.review = Math.round(performance.now() - rendered)
     })
     console.log(relative(root, output), ms, backend)
