@@ -1,0 +1,9 @@
+Ontem, esse suco custava oito e noventa. Hoje, cinco e noventa. Mas o código de barras continua igual. Como o caixa sabe que o preço mudou?
+
+Olha o que acontece quando o laser passa pela embalagem. Os espaços brancos refletem mais luz. As barras pretas, bem menos.
+
+Dentro do leitor, um sensor transforma essa variação de luz em um sinal elétrico. Pela largura das barras e dos espaços, o leitor decifra o número que identifica o produto.
+
+É com esse número que o caixa consulta o cadastro da loja e encontra o preço.
+
+Por isso, pra colocar esse suco em promoção, basta mudar o valor no sistema. A caixinha continua exatamente a mesma.

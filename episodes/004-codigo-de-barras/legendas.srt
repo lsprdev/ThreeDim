@@ -1,0 +1,121 @@
+1
+00:00:00,240 --> 00:00:01,550
+Ontem, esse suco
+
+2
+00:00:01,550 --> 00:00:03,300
+custava R$ 8,90.
+
+3
+00:00:03,360 --> 00:00:05,180
+Hoje, R$ 5,90.
+
+4
+00:00:05,230 --> 00:00:06,500
+Mas o código de barras
+
+5
+00:00:06,500 --> 00:00:07,600
+continua igual.
+
+6
+00:00:07,650 --> 00:00:08,640
+Como o caixa sabe
+
+7
+00:00:08,640 --> 00:00:09,870
+que o preço mudou?
+
+8
+00:00:10,130 --> 00:00:11,210
+Olha o que acontece
+
+9
+00:00:11,210 --> 00:00:13,100
+quando o laser passa
+pela embalagem.
+
+10
+00:00:13,170 --> 00:00:14,440
+Os espaços brancos
+
+11
+00:00:14,440 --> 00:00:15,860
+refletem mais luz.
+
+12
+00:00:15,920 --> 00:00:17,150
+As barras pretas,
+
+13
+00:00:17,150 --> 00:00:18,050
+bem menos.
+
+14
+00:00:18,100 --> 00:00:19,180
+Dentro do leitor,
+
+15
+00:00:19,180 --> 00:00:20,440
+um sensor transforma
+
+16
+00:00:20,440 --> 00:00:21,690
+essa variação de luz
+
+17
+00:00:21,690 --> 00:00:23,080
+em um sinal elétrico.
+
+18
+00:00:23,130 --> 00:00:24,560
+Pela largura das barras
+
+19
+00:00:24,560 --> 00:00:25,520
+e dos espaços,
+
+20
+00:00:25,520 --> 00:00:26,890
+o leitor decifra o número
+
+21
+00:00:26,890 --> 00:00:28,400
+que identifica o produto.
+
+22
+00:00:28,500 --> 00:00:29,590
+É com esse número
+
+23
+00:00:29,590 --> 00:00:30,670
+que o caixa consulta
+
+24
+00:00:30,670 --> 00:00:31,710
+o cadastro da loja
+
+25
+00:00:31,710 --> 00:00:32,910
+e encontra o preço.
+
+26
+00:00:33,000 --> 00:00:34,600
+Por isso, pra colocar
+
+27
+00:00:34,600 --> 00:00:35,600
+esse suco em promoção,
+
+28
+00:00:35,600 --> 00:00:37,460
+basta mudar o valor
+no sistema.
+
+29
+00:00:37,500 --> 00:00:38,800
+A caixinha continua
+
+30
+00:00:38,800 --> 00:00:40,470
+exatamente a mesma.

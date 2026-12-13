@@ -13,6 +13,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |
 | Como abrir os cinco ambientes, testar o manequim e revisar o piloto do mouse? | [08 · Galeria e animação](08-biblioteca.md) |
 | Como reproduzir o Reel narrado do Mary Celeste? | [09 · Câmera, atmosfera, áudio e revisão](09-mary-celeste.md) |
+| Como usar os modelos do Blender e reproduzir o Reel do código de barras? | [10 · Código de barras](10-codigo-de-barras.md) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 
 ## Ordem de execução

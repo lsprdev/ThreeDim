@@ -9,7 +9,14 @@ declare global {
 }
 
 // O navegador de captura carrega apenas o motor. Os arquivos da tomada ficam fora do servidor.
-export async function prepareFilm(page: Page, url: string, width: number, height: number) {
+export async function prepareFilm(
+  page: Page,
+  url: string,
+  width: number,
+  height: number,
+  episode = '003-mary-celeste',
+  models?: Record<string, string>,
+) {
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   page.on('console', m => {
@@ -31,14 +38,14 @@ export async function prepareFilm(page: Page, url: string, width: number, height
   )
   await page.goto(url + 'captura')
   const backend = await page.evaluate(
-    async ({ width, height }) => {
-      const path = '/episodes/003-mary-celeste/film.ts'
-      window.threeDimFrame = (await import(path)).film(width, height).frame
+    async ({ width, height, episode, models }) => {
+      const path = '/episodes/' + episode + '/film.ts'
+      window.threeDimFrame = (await (await import(path)).film(width, height, models)).frame
       const gl = document.createElement('canvas').getContext('webgl2')!
       const info = gl.getExtension('WEBGL_debug_renderer_info')
       return info ? (gl.getParameter(info.UNMASKED_RENDERER_WEBGL) as string) : 'WebGL2'
     },
-    { width, height },
+    { width, height, episode, models },
   )
   async function frame(n: number, text = true, look?: Partial<Treatment>) {
     const jpg = await page.evaluate(({ n, text, look }) => window.threeDimFrame(n, text, look), {

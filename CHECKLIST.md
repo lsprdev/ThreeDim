@@ -86,7 +86,8 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [ ] P1b · Após aprovação visual, animar a separação, remontagem e clique em um estudo de dez segundos.
 - [x] P2 · Mary Celeste. Validar névoa, navegação e rigor da reconstrução.
 - [ ] P3 · Correio pneumático. Validar cenários de época e visualização interna.
-- [ ] P4 · Código de barras. Reutilizar ambiente e medir trabalho evitado.
+- [x] P4a · Criar todos os modelos do [código de barras](docs/10-codigo-de-barras.md) no Blender, montar o Reel e validar a leitura do símbolo.
+- [ ] P4b · Reutilizar o mercado em outra história e medir trabalho evitado.
 - [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
 - [ ] P6 · Comparar tempo ativo, renderização, custos, falhas e qualidade nos cinco testes. Registrar quais hipóteses se confirmaram e revisar prioridades.
 
@@ -157,3 +158,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 2.05 e 2.11 em andamento | A ferramenta reconhece a voz existente e simula o custo. Faltam solicitar novas tomadas com registro de tentativas e proteção contra duplicação, além de generalizar a mixagem e os efeitos sincronizados para outros episódios. |
 | 13/12/2026 | 3.A–3.D | [Janela](desktop/main.swift) aberta no Mac e conferida com `make check-app`. [Navegação](studio/check.test.ts) e [edição integrada](studio/editor.test.ts) no Chromium com GLB de teste, JPEG e conflito entre app e agente em base temporária. Verificados início, meio e fim dos três rascunhos em 9:16. O [MCP](studio/mcp.ts) cadastrado retornou o quadro 239 da Rockstar via cliente stdio. A montagem e a exportação do episódio a partir desses rascunhos continuam em 3.08. |
 | 13/12/2026 | P1a | [Modelo](library/objects/mouse_blender.py) montado via MCP em cena separada no Blender 5.3.1. [Revisão](docs/08-biblioteca.md#mouse-blender) do arquivo reaberto, contatos com o piso, eixos perpendiculares, duas imagens e GLB de 3,1 MiB no Studio. O piloto de 45 s permanece intacto. |
+| 13/12/2026 | P4a | [Quatro modelos](library/objects/checkout_blender.py) reproduzidos byte a byte e [Reel de 41 s](docs/10-codigo-de-barras.md) com 18 planos e 30 legendas. ZXing reconheceu o GTIN nos quadros 250 e 848. Rascunho no Studio verificado pelo MCP. Passaram tipos, 36 testes do motor e 13 do Studio. |

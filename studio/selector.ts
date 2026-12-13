@@ -92,10 +92,11 @@ function card(project: Project) {
   const menu = el.querySelector<HTMLElement>('.options')!
   const more = el.querySelector<HTMLDetailsElement>('.more')!
   el.dataset.project = project.id
-  link.href = personal ? editor : project.model ? '/#modelo/' + project.model : '/'
-  link.setAttribute('aria-label', (personal ? 'Editar cena' : 'Abrir em 3D') + ' · ' + project.title)
+  const openScene = personal || !project.model
+  link.href = openScene ? editor : '/#modelo/' + project.model
+  link.setAttribute('aria-label', (openScene ? 'Editar cena' : 'Abrir em 3D') + ' · ' + project.title)
   el.querySelector<HTMLAnchorElement>('.edit')!.href = editor
-  if (personal) el.querySelector('.inspect')!.textContent = 'Editar cena ↗'
+  if (openScene) el.querySelector('.inspect')!.textContent = 'Editar cena ↗'
   if (project.cover) image.src = '/media/' + project.id + '/poster?v=' + project.cover
   else if (draft?.thumbnail) image.src = '/' + draft.thumbnail
   else image.hidden = true

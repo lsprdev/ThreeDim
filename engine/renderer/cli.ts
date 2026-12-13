@@ -12,6 +12,7 @@ const usage =
   'pnpm threedim compare mary-celeste\n' +
   'pnpm threedim plan <exemplo|mary-celeste|id> [--json]\n' +
   'pnpm threedim render mary-celeste [--style ouro|gelo]\n' +
+  'pnpm threedim render codigo-de-barras\n' +
   'pnpm threedim preview mouse\n' +
   'pnpm threedim render rockstar [--style amarelo|vermelho] [--fov corredor=62]\n' +
   'pnpm threedim preview rockstar [--metal] [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
@@ -88,6 +89,14 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
   if (args.length === 2 && args[0] === 'preview' && ['mouse', '002-mouse'].includes(args[1])) {
     const { previewMouse } = await import('../../studio/preview.ts')
     return previewMouse(root)
+  }
+  if (
+    args.length === 2 &&
+    args[0] === 'render' &&
+    ['codigo-de-barras', '004-codigo-de-barras'].includes(args[1])
+  ) {
+    const { renderBarcode } = await import('../../episodes/004-codigo-de-barras/render.ts')
+    return renderBarcode(root)
   }
   if (args[0] === 'render' && ['mary-celeste', '003-mary-celeste'].includes(args[1])) {
     if (args.length === 4 && args[2] === '--style' && (args[3] === 'ouro' || args[3] === 'gelo')) {

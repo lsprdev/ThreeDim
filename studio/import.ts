@@ -5,7 +5,7 @@ import type { Item } from '../library/catalog.ts'
 import { inspectModel, maxModelBytes } from './glb.ts'
 
 // Confere a geometria e produz a miniatura antes de gravar o arquivo na biblioteca.
-async function thumbnail(file: File) {
+export async function thumbnail(file: File) {
   if (file.size > maxModelBytes) throw Error('O limite é de 96 MB por GLB.')
   const data = await file.arrayBuffer()
   inspectModel(new Uint8Array(data))

@@ -1,0 +1,7 @@
+Como funciona o código de barras? | elevenlabs.io
+
+O mesmo suco passou de R$ 8,90 para R$ 5,90. Se a embalagem continua igual, como o caixa descobre o novo preço? Vamos seguir a luz de um leitor a laser até o cadastro da loja.
+
+Animação didática do ThreeDim com produto e preços fictícios. Exemplo de um EAN-13 de varejo para um produto de quantidade fixa. Há outros tipos de etiqueta e de leitor.
+
+Voz sintética de Pedro Alves gerada com ElevenLabs. Piloto para avaliação não comercial.

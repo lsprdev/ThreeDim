@@ -18,6 +18,7 @@
     "library/**/*.ts",
     "studio/**/*.ts",
     "episodes/002-mouse/**/*.ts",
-    "episodes/003-mary-celeste/**/*.ts"
+    "episodes/003-mary-celeste/**/*.ts",
+    "episodes/004-codigo-de-barras/**/*.ts"
   ]
 }

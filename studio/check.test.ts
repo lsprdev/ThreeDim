@@ -26,6 +26,9 @@ test('A galeria só serve os recursos públicos previstos', async t => {
     '.cache/threedim/002-mouse/preview.mp4',
     'exports/001-rockstar/reel.mp4',
     'episodes/001-rockstar/rockstar.mp4',
+    'episodes/004-codigo-de-barras/tomada/voz.mp3',
+    'episodes/004-codigo-de-barras/modelos.json',
+    'local/004-codigo-de-barras/caixa.blend',
   ]) {
     assert.equal((await fetch(url + file)).status, 404)
   }
@@ -129,6 +132,8 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   await pilot.waitFor()
   assert.equal(await pilot.locator('.review').getAttribute('href'), '/#modelo/wood')
   assert.equal(await rockstar.locator('.review').getAttribute('href'), '/#modelo/person')
+  const barcode = page.locator('[data-project="004-codigo-de-barras"]')
+  assert.equal(await barcode.locator('.review').getAttribute('href'), '/cena/004-codigo-de-barras')
   assert.equal(await pilot.locator('.facts').textContent(), 'Sem vídeo local')
   assert.equal(await page.locator('nav a').count(), 2)
   assert.equal(await page.locator('article button').count(), 0)

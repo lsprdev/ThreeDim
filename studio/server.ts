@@ -36,6 +36,8 @@ const routes = new Set([
   'engine/shapes.ts',
   'engine/cameras/cinematic.ts',
   'engine/effects/lens.ts',
+  'episodes/004-codigo-de-barras/film.ts',
+  'episodes/004-codigo-de-barras/edit.ts',
   'episodes/003-mary-celeste/film.ts',
   'episodes/003-mary-celeste/descricao.txt',
   'episodes/003-mary-celeste/edit.ts',
