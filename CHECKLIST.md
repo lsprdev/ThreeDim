@@ -1,0 +1,131 @@
+# ThreeDim · checklist de implementação
+
+[Guia do projeto](README.md) · [Documentação](docs/README.md) · [Instruções para agentes](AGENTS.md)
+
+Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique o item e a saída esperada. Ao concluir, marque `[x]` e registre data, evidência e teste na seção de histórico. Uma tarefa parcialmente testada continua em aberto com a pendência anotada. Se houver regressão, reabra o item e preserve a decisão anterior.
+
+## Base existente · referência
+
+- [x] B01 · Preservar filme local de cinco minutos (`episodes/001-rockstar/rockstar.mp4`), sete capítulos, [legendas](episodes/001-rockstar/filme.srt), fontes e arquivos de produção.
+- [x] B02 · Preservar [galeria de 12 modelos](episodes/001-rockstar/assets/index.html), Three.js local, licenças e guias de animação.
+- [x] B03 · Guardar os cinco planos 9:16, os scripts e as versões locais [vermelha e amarela](episodes/001-rockstar/reels/testes.jpg).
+- [x] B04 · Documentar [tempos do teste](docs/01-experimento.md), resolução e condições da medição.
+- [x] B05 · Separar pastas de código, biblioteca, páginas, episódios, painel e entregas. Documentar os contratos propostos.
+- [x] B06 · Corrigir os caminhos locais e verificar o player com e sem derivados opcionais em simulação.
+- [ ] B07 · Testar controles, troca de faixa e reprodução vertical em navegador e celular reais.
+- [x] B08 · Adotar o nome ThreeDim na pasta, nos guias e na [identificação dos quatro componentes](README.md).
+- [x] B09 · Versionar código, acervo e guias no Git e testar uma cópia limpa sem credenciais, gravações ou vídeos locais.
+
+<a id="fase-1"></a>
+## Fase 1 · Engine básica
+
+[Arquitetura e testes visuais](docs/02-arquitetura.md) · [Experimento de referência](docs/01-experimento.md)
+
+**Primeira entrega.** [Renderização por plano](docs/07-renderizacao.md) com os cinco planos parametrizados. A revisão do corredor reaproveitou os outros quatro.
+
+### Execução e renderização
+
+- [x] 1.01 · Extrair a interface de renderização do episódio e registrar versões, dependências e sementes.
+- [x] 1.02 · Configurar proporção, resolução, fps e duração. Testar 9:16 a 30 fps sem quebrar a referência 16:9.
+- [x] 1.03 · Gerar prévias de início, meio e fim, uma prancha e uma sequência de baixa resolução.
+- [x] 1.04 · Renderizar por plano, armazenar o resultado limpo durante a edição e retomar uma execução interrompida.
+- [x] 1.05 · Isolar execuções, manter uma prévia temporária e limpar os intermediários após validar a entrega única por episódio.
+- [ ] 1.06 · Medir tempo e memória do SwiftShader e comparar com um protótipo de Metal ou WebGPU em condições equivalentes.
+
+### Personagens e acervo
+
+- [x] 1.07 · Catalogar modelos com identificador, miniatura, versão, escala, origem e licença.
+- [x] 1.08 · Criar manequins com variações corporais, roupas, acessórios e máscaras intercambiáveis.
+- [x] 1.09 · Implementar esqueleto, poses e transições entre repouso, respiração, caminhada, corrida e digitação.
+- [x] 1.10 · Testar cinemática inversa nos pés, maçaneta, assento, teclado e telefone.
+- [x] 1.11 · Testar caminhada, olhar, abertura de porta, sentar e pegar objeto na mesma sequência.
+- [ ] 1.12 · Extrair ambientes residencial, corporativo, urbano e investigativo. Planejar natureza e história conforme os pilotos.
+- [ ] 1.13 · Variar luz, clima, hora e decoração preservando geometria e pontos de contato.
+
+### Câmera e qualidade visual
+
+- [ ] 1.14 · Implementar travelling, aproximação, órbita, close, dolly zoom, acompanhamento, foco e tremor ajustável.
+- [ ] 1.15 · Reenquadrar sujeitos e objetos em 9:16 com áreas reservadas por rede e correção manual.
+- [ ] 1.16 · Comparar materiais PBR, oclusão de ambiente e sombras de contato.
+- [ ] 1.17 · Avaliar desfoque de movimento, profundidade de campo e bloom em planos móveis.
+- [ ] 1.18 · Avaliar luz volumétrica, gradação de cor e anti-aliasing temporal. Conferir rastros após cortes.
+- [x] 1.19 · Validar os cinco planos e registrar tempo de uma revisão isolada de câmera.
+
+<a id="fase-2"></a>
+## Fase 2 · Automação
+
+[Produção por roteiro](docs/03-producao.md) · [Custos](docs/05-custos.md)
+
+### Roteiros, narração e sincronização
+
+- [ ] 2.01 · Implementar leitura do [episódio de exemplo](docs/exemplos/episodio.json) e do [canal](docs/exemplos/canal.json). Validar identificadores, referências, duração e fps.
+- [ ] 2.02 · Associar fontes, data e estado de verificação às afirmações. Sinalizar reconstruções e hipóteses.
+- [ ] 2.03 · Converter a sequência de cenas em planos com tempos acumulados, recursos versionados e prévia visual.
+- [ ] 2.04 · Configurar vozes por página, orçamento, licença e simulação de custo antes da síntese.
+- [ ] 2.05 · Integrar a geração pelo ElevenLabs e a reutilização de tomadas com registro de créditos e prevenção de duplicatas.
+- [ ] 2.06 · Importar marcas temporais por palavra ou alinhar áudio e transcrição. Revisar pronúncia e pausas.
+- [ ] 2.07 · Sincronizar ações e cortes com a fala. Testar mudança da duração de uma frase.
+
+### Texto, som e entrega
+
+- [ ] 2.08 · Gerar legendas em blocos, realce de palavras, nomes, datas e números e animações de entrada e saída.
+- [ ] 2.09 · Aplicar estilos por canal e detectar sobreposição com rostos, objetos e interfaces.
+- [ ] 2.10 · Exportar SRT e vídeo com texto incorporado a partir dos mesmos tempos.
+- [ ] 2.11 · Sincronizar música, ambiente, passos, chuva, portas e impactos. Implementar redução da música sob a fala e normalização.
+- [ ] 2.12 · Separar composição, renderização e áudio. Trocar uma legenda sem recalcular o 3D ou consumir créditos.
+- [ ] 2.13 · Exportar MP4, SRT, capa, descrição e registro da versão. Verificar cortes, tela vertical, som, duração e quadros.
+- [ ] 2.14 · Produzir duas variações editáveis da mesma história e comparar os custos por etapa.
+
+### Rodada de validação antes do painel
+
+[Escopo dos pilotos](docs/06-canais.md) · [O que medir](docs/05-custos.md)
+
+- [x] P1 · Mouse de madeira. Validar contato da mão e câmera de detalhe.
+- [ ] P2 · Mary Celeste. Validar névoa, navegação e rigor da reconstrução.
+- [ ] P3 · Correio pneumático. Validar cenários de época e visualização interna.
+- [ ] P4 · Código de barras. Reutilizar ambiente e medir trabalho evitado.
+- [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
+- [ ] P6 · Comparar tempo ativo, renderização, custos, falhas e qualidade nos cinco testes. Registrar quais hipóteses se confirmaram e revisar prioridades.
+
+<a id="fase-3"></a>
+## Fase 3 · Estúdio visual
+
+[Painel, editor e galeria](docs/04-estudio.md)
+
+- [ ] 3.01 · Painel local com pautas, roteiros pendentes, produção, revisões, entregas e histórico por plataforma.
+- [ ] 3.02 · Exibir duração, custo estimado e real, créditos, progresso, falhas e retomada.
+- [ ] 3.03 · Timeline com áudio, marcadores, legendas, ações, câmeras e navegação quadro a quadro.
+- [ ] 3.04 · Prévia vertical com áreas reservadas, comparação de versões e restauração.
+- [ ] 3.05 · Inspetor de personagens, roupas, objetos, movimentos, luz, lente e foco.
+- [ ] 3.06 · Editor de legendas com texto, estilo, posição, tempos e exportação.
+- [ ] 3.07 · Galeria 3D com filtros, favoritos, licenças, histórico de uso e inserção no plano.
+- [ ] 3.08 · Renderizar uma cena isolada, revisar e recompor o episódio sem editar código.
+
+<a id="fase-4"></a>
+## Fase 4 · Escala
+
+[Plano editorial](docs/06-canais.md) · [Medição](docs/05-custos.md)
+
+- [ ] 4.01 · Ativar os perfis de Mistérios, Tecnologia e História com identidades independentes.
+- [ ] 4.02 · Fila em lote com limite de recursos, orçamento, cancelamento, retomada e isolamento de episódios.
+- [ ] 4.03 · Preparar versões para Instagram Reels, TikTok e YouTube Shorts. Comparar cortes de 35–60 s e 65–90 s.
+- [ ] 4.04 · Revisar originalidade, licença comercial da voz e dos demais recursos e regras das redes antes de distribuir.
+- [ ] 4.05 · Calendário por conta com estado, autorização de publicação, versão, horário e link final.
+- [ ] 4.06 · Medir retenção, conclusão, compartilhamentos e salvamentos por plataforma e janela de observação.
+- [ ] 4.07 · Comparar variações com uma mudança por vez e registrar a decisão editorial.
+- [ ] 4.08 · Revisar acervo, custos, tempo e reutilização no 10º e no 100º episódio.
+
+## Histórico
+
+| Data | Itens | Evidência e decisão |
+|---|---|---|
+| 13/12/2026 | B01–B04 | [Referência vertical](docs/01-experimento.md) e [planos do filme](episodes/001-rockstar/planos-filme.jpg). Conferidos 7.200 quadros do documentário e 300 em cada teste. |
+| 13/12/2026 | B05–B06 | [Estrutura](docs/02-arquitetura.md), [roteiro de exemplo](docs/exemplos/episodio.json) e [teste local do player](episodes/001-rockstar/producao/filme/validar.cjs). A validação do navegador real segue em B07. |
+| 13/12/2026 | B08 | Identidade [ThreeDim](README.md) adotada. Links locais, arquivos JSON, duração do roteiro de exemplo e simulação do player conferidos após a renomeação. |
+| 13/12/2026 | 1.01–1.05 e 1.19 | [Medições no SSD e comparação das câmeras](docs/07-renderizacao.md). Tipos e oito testes passaram. Só 45 de 300 quadros mudaram. Retomada e reparo de cache verificados. |
+| 13/12/2026 | 2.12 em andamento | [Composição específica da Rockstar](episodes/001-rockstar/reels/finalizar.sh) com voz reaproveitada e dois estilos validados. Falta generalizar as legendas para outros episódios. |
+| 13/12/2026 | 1.04–1.05 e 1.19 | [Entrega única e limpeza automática](docs/07-renderizacao.md). [Testes de armazenamento](engine/renderer/tests/storage.test.ts) verificaram falha, substituição, reuso e preservação de arquivos alheios. Reel amarelo a 62° idêntico ao escolhido. |
+| 13/12/2026 | 1.07–1.08 | [Catálogo](library/catalog.json) com 12 GLBs referenciados e dois modelos procedurais. [Teste no Chromium](studio/check.test.ts) de busca, órbita, figurino, acessórios e luz. A liberação comercial dos GLBs segue pendente. |
+| 13/12/2026 | 1.09–1.11 | [Testes de movimento e contatos](engine/animation/motion.test.ts) a 30 fps com três corpos e dois assentos. [Sequência de 14 s](docs/08-biblioteca.md) da porta ao telefone. Transições programadas e alvos específicos da bancada. |
+| 13/12/2026 | P1 visual | [Fontes](episodes/002-mouse/fontes.md) e [nove planos](episodes/002-mouse/shots.ts). Revisados 27 enquadramentos e o contato do indicador no clique. Prévia vertical de 45 s com cartelas, sem áudio. Narração, edição de legendas e teste em aparelho real permanecem abertos. |
+| 13/12/2026 | B09 | [ThreeDim no GitHub](https://github.com/lsprdev/ThreeDim). Conferidas as [exclusões do Git](.gitignore) e as [instruções de instalação](README.md). Em uma cópia só com arquivos versionados, passaram a verificação de tipos e 19 testes, incluindo navegador e renderização. |

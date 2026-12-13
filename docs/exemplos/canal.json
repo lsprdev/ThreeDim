@@ -1,0 +1,12 @@
+{
+  "id": "tecnologia",
+  "language": "pt-BR",
+  "format": "9:16",
+  "fps": 30,
+  "style": "dark-documentary",
+  "voice": "pedro-alves",
+  "palette": {"background": "#090C11", "primary": "#71CEFF", "accent": "#FF3838"},
+  "subtitles": {"font": "Avenir Next Condensed", "maxLines": 2, "highlight": "active-word"},
+  "music": "electronic-suspense",
+  "platforms": ["instagram-reels", "tiktok", "youtube-shorts"]
+}

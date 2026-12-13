@@ -1,0 +1,38 @@
+# ThreeDim · orientação para agentes
+
+Este guia vale para toda a árvore. O projeto produz histórias originais em português brasileiro para Reels, TikTok e Shorts. Preserve o filme horizontal como referência enquanto extrai recursos reutilizáveis para vídeos verticais.
+
+## Antes de editar
+
+1. Leia [o mapa da documentação](docs/README.md) e [o checklist](CHECKLIST.md). Localize a fase, o resultado esperado e os testes correspondentes.
+2. Confira o estado dos arquivos e preserve as mudanças do usuário. Diferencie uma experiência local, um recurso utilizável por qualquer episódio e uma hipótese ainda sem teste.
+3. Identifique as entradas afetadas. Uma alteração de texto na tela deve reutilizar a imagem e a voz sempre que o sentido e a duração permitirem. Uma nova luz afeta a imagem daquele plano. Uma fala diferente requer conferir a sincronização a partir desse ponto.
+4. Mantenha as instruções e a documentação em português brasileiro. Use caminhos relativos à raiz e nomes de pastas estáveis, sem depender do nome do volume externo ou do diretório anterior.
+
+## Nomes do projeto
+
+Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor de animação é o **ThreeDim Engine**, o acervo é a **ThreeDim Library** e a produção de vídeos curtos é o **ThreeDim Reels**. Preserve a grafia Three.js para a biblioteca usada pelo motor. Os nomes dos episódios e os caminhos técnicos continuam independentes da marca.
+
+## Onde trabalhar
+
+- `episodes/001-rockstar/` contém o player, os 12 modelos GLB, o filme de cinco minutos e os arquivos de produção. Em `reels/` há duas composições de dez segundos. Trabalhe em saídas separadas para manter a referência aprovada.
+- O código da Rockstar usa Three.js r94 local em `producao/vendor/`. Os guias em `producao/studio/skills/` são de outra revisão. Verifique a API usada antes de aplicar exemplos. Preserve as licenças, a máscara, os modelos e a continuidade entre planos.
+- `engine/` recebe lógica genérica. `library/` recebe acervo com origem, versão e direitos. `channels/` define a identidade editorial. `episodes/` guarda roteiros, evidências, tomadas e decisões de cada história. `studio/` contém a galeria local. `exports/` recebe derivados entregáveis.
+- Para a [biblioteca e o piloto](docs/08-biblioteca.md), use `pnpm studio` e `pnpm test:studio`. O piloto em `episodes/002-mouse/` usa Three.js r187. A galeria referencia os GLBs originais pelo [catálogo](library/catalog.json).
+- O material de [exemplo](docs/exemplos/episodio.json) descreve o contrato proposto. Os dois fluxos usam arquivos específicos de cada episódio. Não anuncie uma interface futura como executável.
+
+## Produção e segurança
+
+- Separe apuração, dramatização e hipóteses. Registre fontes por afirmação relevante, datas de consulta e divergências. Evite apresentar uma cena reconstruída como registro real.
+- Mantenha `.env` privado na raiz. Não copie chaves, links assinados, identificadores de sessão ou credenciais para scripts, player, logs, documentação ou entregas.
+- Antes de gerar voz, procure uma tomada compatível e confira custo, licença e escopo autorizado. Use a simulação local se estiver apenas testando. Registre custos reais e reprocessamentos separadamente. Não repita automaticamente uma geração paga que possa ter concluído.
+- Não publique ou envie material para contas externas sem autorização específica. Para publicação comercial, confira direitos da voz, música e demais mídias.
+- Mantenha uma única entrega em `exports/<episódio>/reel.mp4`. Gere outra versão permanente apenas a pedido do usuário. Registre as escolhas de edição em arquivos pequenos que permitam reproduzir o vídeo.
+- Trabalhe em uma pasta temporária por execução. Durante a edição, mantenha uma única prévia e os planos úteis em `.cache/threedim/<episódio>/`. Depois de validar imagem e áudio, substitua a entrega e remova os intermediários do episódio. Em caso de falha preserve o último vídeo válido e os planos recuperáveis. Confira [o ciclo de produção](docs/07-renderizacao.md).
+
+## Validação e registro
+
+- Para mudanças em documentação, teste os links locais, a leitura dos JSON e a soma das durações. Para mudanças de câmera ou rig, confira o início, meio e fim de cada plano afetado em 9:16.
+- Para a referência, siga os [comandos locais](docs/01-experimento.md). Confira dimensões, quadros, áudio, cortes, legibilidade, áreas ocupadas pelos aplicativos, continuidade e sincronização. Diferencie validação simulada do player e teste em navegador ou aparelho real.
+- Preserve voz e imagem em camadas separadas. Nos testes de desempenho, registre equipamento, versão, resolução, fps, tempo por etapa e presença de cache.
+- Atualize [CHECKLIST.md](CHECKLIST.md) junto com a implementação. Marque somente itens testados, ligue-os à evidência e registre pendências. Atualize o documento correspondente se houver mudança de formato ou decisão arquitetural. Informe o que foi validado e o que ficou em aberto.

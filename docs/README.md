@@ -1,0 +1,32 @@
+# Guia do ThreeDim
+
+A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquisa, a narrativa e o ponto de vista próprios de cada vídeo.
+
+| Pergunta | Documento |
+|---|---|
+| O que já existe e como conferir os resultados? | [01 · ThreeDim Reels e o experimento vertical](01-experimento.md) |
+| Como organizar o projeto e construir as seis partes da engine? | [02 · ThreeDim Engine e ThreeDim Library](02-arquitetura.md) |
+| Como ir de uma ideia a um vídeo sincronizado? | [03 · Produção por roteiro](03-producao.md) |
+| Como operar o estúdio e revisar centenas de cenas? | [04 · ThreeDim Studio, editor e galeria](04-estudio.md) |
+| Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
+| Quais páginas, formatos e pilotos testar primeiro? | [06 · Canais e estratégia editorial](06-canais.md) |
+| Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |
+| Como testar o manequim, os modelos e o piloto do mouse? | [08 · Galeria e animação](08-biblioteca.md) |
+| O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
+
+## Ordem de execução
+
+| Fase | Entrega | Critério para avaliar o avanço |
+|---|---|---|
+| 1 · Engine básica | Planos verticais, personagens, câmera, luz e render | Trocar a câmera de um plano e recompor o trecho, preservando as demais imagens. |
+| 2 · Automação | Roteiro estruturado, narração, legendas e efeitos | Produzir dois tratamentos do mesmo roteiro, reutilizar a voz e medir o ganho em cinco pilotos. |
+| 3 · Estúdio visual | Painel, galeria e timeline local | Revisar um plano e exportar uma versão sem editar o código. |
+| 4 · Escala | Fila em lote, páginas, calendário e métricas | Retomar trabalhos interrompidos, separar canais e associar resultados à versão correta. |
+
+Após as duas primeiras fases, compare os cinco pilotos. Se a maior demora estiver na atuação, invista nos movimentos antes de ampliar o painel. Se estiver na correção de legendas, priorize a edição de tempos. Compare o custo de criar um modelo novo com a frequência de reutilização antes de aumentar a biblioteca.
+
+## Como ler os registros
+
+**Medido** identifica o que foi observado no Mac durante o experimento. **Proposto** indica uma interface ou recurso que ainda precisa de implementação. **Meta** indica uma hipótese de tempo, volume ou custo a validar. As datas de preços e políticas são referências de planejamento e devem ser revistas antes da publicação.
+
+[Voltar à raiz](../README.md) · [Orientações para agentes](../AGENTS.md)

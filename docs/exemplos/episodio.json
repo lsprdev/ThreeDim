@@ -1,0 +1,68 @@
+{
+  "id": "001-rockstar-reel-exemplo",
+  "channel": "tecnologia",
+  "title": "O hacker da Rockstar",
+  "format": "9:16",
+  "fps": 30,
+  "duration": 45,
+  "style": "dark-documentary",
+  "voice": "pedro-alves",
+  "language": "pt-BR",
+  "sources": {
+    "caso": "https://www.cps.gov.uk/london-south/news/lapsus-hacker-who-leaked-gta-vi-gameplay-videos-convicted",
+    "postagem": "https://www.theguardian.com/games/2022/sep/19/grand-theft-auto-6-leak-who-hacked-rockstar-and-what-was-stolen",
+    "aparelhos": "https://www.the-independent.com/tech/gta-6-hack-tv-leaks-b2468325.html",
+    "confirmacao": "https://www.rte.ie/news/world/2022/0919/1324287-grand-theft-auto/"
+  },
+  "scenes": [
+    {
+      "id": "s01", "duration": 3, "environment": "hotel-night", "weather": "rain",
+      "camera": "slow-push", "character": "masked-teen", "action": "typing",
+      "narration": "Ele tinha apenas dezessete anos.", "caption": "Ele tinha apenas 17 anos.",
+      "sourceIds": ["caso"]
+    },
+    {
+      "id": "s02", "duration": 6, "environment": "hotel-hall",
+      "camera": "tracking", "character": "masked-teen", "action": "walking",
+      "narration": "Em setembro de dois mil e vinte e dois, a polícia o protegia em um hotel na Inglaterra.",
+      "sourceIds": ["caso"]
+    },
+    {
+      "id": "s03", "duration": 5, "environment": "evidence-room",
+      "camera": "close", "action": "reveal-laptop",
+      "narration": "O computador dele já tinha sido apreendido.",
+      "sourceIds": ["aparelhos"]
+    },
+    {
+      "id": "s04", "duration": 6, "environment": "hotel-room",
+      "camera": "rack-focus", "character": "masked-teen", "action": "look-at-tv",
+      "narration": "Mas no quarto ainda havia uma televisão. E ele tinha um celular.",
+      "sourceIds": ["aparelhos"]
+    },
+    {
+      "id": "s05", "duration": 6, "environment": "hotel-room",
+      "camera": "over-shoulder", "action": "reveal-screen",
+      "narration": "Foi desse quarto que ele acessou os sistemas da Rockstar Games.",
+      "sourceIds": ["caso"]
+    },
+    {
+      "id": "s06", "duration": 7, "environment": "fan-room",
+      "camera": "slow-push", "action": "reveal-post",
+      "narration": "Na madrugada de domingo, uma publicação surgiu num fórum de fãs. Havia noventa vídeos.",
+      "sourceIds": ["postagem"]
+    },
+    {
+      "id": "s07", "duration": 6, "environment": "monitor-wall",
+      "camera": "orbit", "action": "abstract-grid",
+      "narration": "Eles mostravam um jogo ainda em desenvolvimento. Seriam aquelas imagens reais?",
+      "sourceIds": ["postagem"]
+    },
+    {
+      "id": "s08", "duration": 6, "environment": "hotel-room",
+      "camera": "slow-push", "action": "tv-off",
+      "narration": "Na segunda-feira, a Rockstar confirmou a invasão. Era Gê Tê Á seis.",
+      "caption": "Na segunda-feira, a Rockstar confirmou a invasão. Era GTA VI.",
+      "sourceIds": ["confirmacao"]
+    }
+  ]
+}
