@@ -21,7 +21,7 @@ Exporte os modelos em GLB e registre as versões usadas no episódio. Use o Thre
 
 ## Onde trabalhar
 
-- Para ficção seriada, consulte [Páginas, enredos e capítulos](docs/16-paginas.md). Preserve o roteiro inédito, a capa e as fichas em `local/paginas/`. Separe os personagens, a continuidade e os vínculos dos modelos por enredo. Crie um projeto de vídeo quando o capítulo entrar em produção.
+- Para ficção seriada, consulte [Páginas, enredos e capítulos](docs/16-paginas.md). Preserve o roteiro inédito, a capa e as fichas em `local/paginas/`. Consulte o universo da página antes de criar modelos. Mantenha os papéis, figurinos e estados dos objetos por enredo. Crie um projeto de vídeo quando o capítulo entrar em produção.
 - Crie uma pasta quando houver um arquivo real para guardar nela. Registre módulos futuros no checklist e evite `.gitkeep`. Confira o [mapa de pastas](docs/02-arquitetura.md#pastas) antes de adicionar um novo diretório.
 - `episodes/001-rockstar/` contém o player, os 12 modelos GLB, o filme de cinco minutos e os arquivos de produção. Em `reels/` há duas composições de dez segundos. Trabalhe em saídas separadas para manter a referência aprovada.
 - O código da Rockstar usa Three.js r94 local em `producao/vendor/`. Os guias em `producao/studio/skills/` são de outra revisão. Verifique a API usada antes de aplicar exemplos. Preserve as licenças, a máscara, os modelos e a continuidade entre planos.

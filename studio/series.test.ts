@@ -44,6 +44,19 @@ test('Páginas isola os enredos, associa o elenco e volta da ficha ao capítulo'
   assert.equal((await fetch(api + '/a/01/capa')).status, 404)
   assert.equal((await fetch(url + 'local/paginas/a/01/roteiro.json')).status, 404)
   assert.equal((await fetch(api + '/a/01')).headers.get('cache-control'), 'private, no-store')
+  const resident = {
+    id: 'vizinha',
+    kind: 'morador',
+    name: 'Doroteia',
+    note: 'Usa um lenço estampado.',
+    model: 'glb-' + 'a'.repeat(64),
+    appearances: [
+      { story: '01', role: 'Figurante na janela', chapters: [1] },
+      { story: '02', role: 'Protagonista', castAs: 'Dora' },
+    ],
+  }
+  const world = { title: 'Vila', ideas: ['Talvez ela volte.'], entries: [resident] }
+  await json('a/universo', world)
   const browser = await openBrowser()
   t.after(() => browser.close())
   const p = await browser.newPage({ viewport: { width: 1190, height: 800 } })
@@ -65,18 +78,52 @@ test('Páginas isola os enredos, associa o elenco e volta da ficha ao capítulo'
   await p.locator('.references a').first().click()
   await p.waitForSelector('.paper h2:text("A porta")')
   assert.equal(await p.inputValue('#query'), '')
+  await p.setViewportSize({ width: 320, height: 750 })
+  await p.click('#worldTab')
+  await p.waitForSelector('.universe')
+  await p.click('.ideas summary')
+  await p.getByText('Talvez ela volte.').waitFor()
+  assert.equal(await p.locator('.references a').count(), 3)
+  assert.equal(await p.locator('.references [aria-current]').count(), 1)
+  await p.locator('.references a').last().click()
+  await p.waitForSelector('#storyName:text("a 02")')
+  await p.waitForSelector('.paper h2:text("O retorno")')
+  await p.click('#castTab')
+  assert.equal(await p.locator('a[href^="/#modelo/"]').getAttribute('href'), '/#modelo/' + resident.model)
+  await p.click('.shared')
+  await p.waitForSelector('.universe details[open] strong:text("Doroteia")')
+  assert.ok(p.url().endsWith('/universo/vizinha'))
+  await p.locator('.references a').first().click()
+  await p.waitForSelector('#storyName:text("a 01")')
+  await p.click('#castTab')
+  await p.waitForSelector('.inventory:not(.universe)')
+  assert.equal(await p.locator('.shared').count(), 0)
+  await p.setViewportSize({ width: 1190, height: 800 })
   await p.selectOption('#stories', '02')
   await p.waitForSelector('#storyName:text("a 02")')
   await p.click('#assetsTab')
   await p.getByText('Nenhuma ficha cadastrada.').waitFor()
   await p.selectOption('#pages', 'b')
   await p.waitForSelector('#storyName:text("b 01")')
+  assert.equal(await p.locator('#worldTab').isVisible(), false)
   await p.setViewportSize({ width: 320, height: 750 })
   await p.click('#showList')
   await p.click('#chapters a:last-child')
   await p.waitForSelector('.paper h2:text("O retorno")')
   assert.equal(await p.locator('#chapters').isVisible(), false)
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  for (const appearances of [
+    [{ story: 'b/01', role: 'Vizinha', chapters: [1] }],
+    [{ story: '01', role: 'Vizinha', chapters: [3] }],
+    [{ story: '01', role: 'Vizinha', castAs: 'Nome incorreto' }],
+  ]) {
+    await json('a/universo', { ...world, entries: [{ ...resident, appearances }] })
+    const [a, b] = await (await fetch(api)).json()
+    assert.equal(a.worldInvalid, true)
+    assert.equal(a.world, undefined)
+    assert.equal(b.stories.length, 2)
+    assert.equal((await fetch(api + '/a/01')).status, 200)
+  }
   await json('a/01/roteiro', { title: 'Inconsistente', chapters: [chapter, chapter] })
   assert.equal((await fetch(api + '/a/01')).status, 422)
 })

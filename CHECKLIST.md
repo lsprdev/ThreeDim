@@ -116,6 +116,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 3.J · [Ampliar o elenco](docs/14-elenco.md), remodelar as orelhas, testar seis personagens com 13 ações e 11 expressões manuais e levar o figurino da Biblioteca para o editor.
 
 - [x] 3.K · Organizar [Páginas, enredos e capítulos](docs/16-paginas.md) e navegar entre roteiro, elenco e fichas de continuidade locais.
+- [x] 3.L · Consultar o [universo de uma página](docs/16-paginas.md), ligar moradores e lugares a vários enredos e abrir os capítulos em que aparecem.
 
 ### Integração com a produção dos episódios
 
@@ -184,3 +185,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | P4d | [Ar no 17 °C](docs/15-ar-condicionado.md) com 25 planos, 47 legendas e 6,3 s de demonstração da ATC. Validados o player do Studio, os nove modelos do Blender e o [corte sem campanha](engine/renderer/tests/ar.test.ts). Passaram tipos, 38 testes do motor e 20 do Studio. [Fontes e uso da voz](episodes/006-ar-condicionado/fontes.md). |
 | 13/12/2026 | P4e | Codex reconheceu `$threedim-reels` no projeto e no perfil local. Validado o formato da skill e testado um roteiro fictício de 35 s com Lara, com e sem anúncio. O [verificador](.agents/skills/threedim-reels/scripts/revisar.mjs) leu os MP4 dos episódios 004 e 006, gerou pranchas dos 43 planos e rejeitou nove entradas inválidas. A conferência da fala e da marca na imagem continua manual. Sem nova geração de voz. |
 | 13/12/2026 | 3.K | [Importação local](studio/novela.py) de uma novela com 60 capítulos e 4.995 s previstos. Comparados 594 blocos de fala e 247 rubricas com o PDF. Leitura dos 60 capítulos no Chromium e navegação na WKWebView. [Teste com duas páginas e dois enredos por página](studio/series.test.ts). Passaram tipos, 38 testes do motor e 21 do Studio. As fichas de produção aguardam modelagem e gravação. |
+| 13/12/2026 | 3.L | [Teste do universo](studio/series.test.ts) com figurante e protagonista em dois enredos de exemplo, ligação com o modelo, isolamento entre páginas e referências inválidas. Conferidas 15 fichas privadas e a leitura dos 60 capítulos no Chromium. Passaram tipos, 38 testes do motor e 21 do Studio. Cadastro e edição das fichas seguem nos arquivos locais. |

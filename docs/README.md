@@ -20,7 +20,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Onde encontrar os 16 avulsos do Blender e montar uma cena com eles? | [13 · Objetos e Canto de leitura](13-objetos.md) e [comparativo de acabamentos](13-objetos.md#acabamentos) |
 | Como escolher um dos seis personagens e testar o rosto, o figurino e as 13 ações? | [14 · Elenco e atuação](14-elenco.md) |
 | Como trocar a marca na caixa, substituir a fala ou remover a inserção? | [15 · Ar-condicionado e patrocínio em cena](15-ar-condicionado.md) |
-| Como separar novelas, elenco, cenários e partes de uma história por página? | [16 · Páginas, enredos e capítulos](16-paginas.md) |
+| Como organizar novelas por página e compartilhar moradores e lugares entre enredos? | [16 · Páginas, enredos e capítulos](16-paginas.md) |
 | Como pedir outro Reel no Codex e conferir o corte com ou sem anúncio? | [Skill ThreeDim Reels](../.agents/skills/threedim-reels/SKILL.md) · [Produção e verificação](../.agents/skills/threedim-reels/references/producao.md) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 

@@ -19,6 +19,8 @@ Para executar no projeto, localize a raiz do ThreeDim, leia `AGENTS.md`, `docs/R
 
 Consulte `docs/16-paginas.md` e identifique página, enredo e capítulo em `local/paginas/`. Preserve o roteiro original. Ao receber um PDF para organização, separe texto, falas, rubricas e post. Confira a soma das durações e as fichas do enredo. A importação não inicia produção de vídeo ou geração de voz.
 
+Consulte `universo.json` da página quando existir. Reutilize a identidade e o modelo dos moradores e lugares pelo ID da ficha. Confira a data da cena e os capítulos de referência antes de retomar uma participação. Registre ideias de novos enredos em `ideas` e aguarde a escolha do autor para incorporá-las à história.
+
 Leia também a saída do capítulo anterior e a abertura do próximo. Respeite as durações do autor e quem diz cada fala. Diferencie presença em cena, telefone, mensagem e gravação. Mantenha por personagem a voz, o modelo e as variações de roupa. Registre o estado de cada objeto antes e depois da ação. Reutilize o cenário entre capítulos, inclusive o eixo de câmera. Marque sugestões de adaptação separadamente.
 
 Preserve o gancho na primeira fala e a revelação ou pergunta no fim. Evite narrador explicativo onde o roteiro pede diálogo. Reserve a superfície de [patrocínio](references/patrocinio.md) fora das pistas. Sem campanha, preserve o ritmo original e mantenha a superfície neutra.

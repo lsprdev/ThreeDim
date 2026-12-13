@@ -227,6 +227,9 @@ h1 {
   height: 100%;
   gap: 26px;
 }
+#views span {
+  white-space: pre;
+}
 .bar a {
   text-decoration: none;
   color: var(--muted);
@@ -451,6 +454,41 @@ h1 {
   font: 12px var(--mono);
   padding: 6px 8px;
 }
+.shared {
+  display: inline-block;
+  margin-left: 18px;
+}
+.universe h3 {
+  margin: 28px 0 10px;
+  color: var(--wine);
+  font-weight: 600;
+}
+.universe .ideas {
+  background: #f7ebdf;
+  border: 0;
+  border-radius: 8px;
+  padding-inline: 15px;
+  color: var(--wine);
+}
+.ideas strong {
+  font-size: 18px;
+}
+.ideas p {
+  padding-bottom: 14px;
+}
+.story-title {
+  font-weight: 600;
+  color: var(--wine);
+  margin: 18px 0 5px;
+}
+.story-role {
+  line-height: 1.4;
+}
+@media (max-width: 640px), (min-width: 821px) and (max-width: 1050px) {
+  #views span {
+    display: none;
+  }
+}
 @media (max-width: 980px) {
   :root {
     --wrap: 95vw;
@@ -600,5 +638,15 @@ h1 {
   #views {
     gap: 11px;
     font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .bar,
+  #views {
+    gap: 7px;
+    letter-spacing: -0.4px;
+  }
+  .bar {
+    padding-inline: 6px;
   }
 }

@@ -21,8 +21,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') 
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 const role = (s: string) => s.split(/ (?:por|em) /)[0]
 const anchor = (id: string) => byId(id) as HTMLAnchorElement
-type View = 'roteiro' | 'elenco' | 'acervo'
+type View = 'roteiro' | 'elenco' | 'acervo' | 'universo'
 let catalog: PageInfo[],
+  profile: PageInfo,
   series: Series,
   path = '',
   current = 1,
@@ -111,6 +112,61 @@ function script(c: Chapter) {
     )
   content.append(paper)
 }
+function references(story: string, numbers: number[]) {
+  const refs = el('div', '', 'references')
+  for (const n of numbers) {
+    const ref = link(pad(n), '#' + profile.id + '/' + story + '/' + pad(n))
+    ref.setAttribute('aria-label', 'Capítulo ' + pad(n))
+    if (story === stories.value) {
+      ref.title = series.chapters[n - 1].title
+      if (n === current) ref.setAttribute('aria-current', 'true')
+    }
+    refs.append(ref)
+  }
+  return refs
+}
+function universe(id?: string) {
+  const world = profile.world
+  const area = el('section', '', 'inventory universe')
+  content.append(area)
+  if (!world) {
+    area.append(el('p', 'Confira o arquivo universo.json desta página e os vínculos com os capítulos.'))
+    return
+  }
+  const labels = { lugar: 'Lugar', midia: 'Mídia', nucleo: 'Núcleo', morador: 'Morador' }
+  area.append(el('h2', world.title), el('p', 'Referências compartilhadas entre os enredos desta página.'))
+  if (world.ideas.length) {
+    const ideas = el('details', '', 'ideas')
+    const head = el('summary')
+    head.append(el('strong', 'Ideias para outras histórias'), el('span', 'Rascunho'))
+    ideas.append(head, ...world.ideas.map(idea => el('p', idea)))
+    area.append(ideas)
+  }
+  let chosen: HTMLElement | undefined
+  for (const people of [false, true]) {
+    const group = world.entries.filter(e => (e.kind === 'morador') === people)
+    if (!group.length) continue
+    area.append(el('h3', (people ? 'Moradores' : 'Lugares, mídias e núcleos') + ' · ' + group.length))
+    for (const item of group) {
+      const entry = el('details')
+      entry.open = id === item.id || (!id && item === world.entries[0])
+      if (id === item.id) chosen = entry
+      const head = el('summary')
+      head.append(el('strong', item.name), el('span', labels[item.kind]))
+      entry.append(head, el('p', item.note))
+      if (item.model) entry.append(link('Ver modelo 3D ↗', '/#modelo/' + item.model, 'project'))
+      for (const a of item.appearances) {
+        entry.append(
+          el('div', a.title, 'story-title'),
+          el('div', a.role, 'story-role'),
+          references(a.story, a.chapters),
+        )
+      }
+      area.append(entry)
+    }
+  }
+  if (chosen) chosen.scrollIntoView({ block: 'start' })
+}
 function inventory(view: View, name?: string) {
   const cast = view === 'elenco'
   const names = new Set(series.chapters.flatMap(c => c.cast.map(role)))
@@ -148,16 +204,17 @@ function inventory(view: View, name?: string) {
     heading.append(el('strong', item.name), el('span', type))
     entry.append(heading)
     if (item.note) entry.append(el('p', item.note))
-    if (item.model) entry.append(link('Ver modelo 3D ↗', '/#modelo/' + item.model, 'project'))
+    const shared = cast
+      ? profile.world?.entries.find(e =>
+          e.appearances.some(a => a.story === stories.value && a.castAs === item.name),
+        )
+      : undefined
+    const model = item.model ?? shared?.model
+    if (model) entry.append(link('Ver modelo 3D ↗', '/#modelo/' + model, 'project'))
     else entry.append(el('small', 'A modelar'))
-    const refs = el('div', '', 'references')
-    for (const n of nums) {
-      const ref = link(pad(n), url(n))
-      ref.title = series.chapters[n - 1].title
-      if (n === current) ref.setAttribute('aria-current', 'true')
-      refs.append(ref)
-    }
-    entry.append(refs)
+    if (shared)
+      entry.append(link('Ver no universo →', url(current, 'universo') + '/' + shared.id, 'project shared'))
+    entry.append(references(stories.value, nums))
     area.append(entry)
   }
   if (!collection.length) area.append(el('p', 'Nenhuma ficha cadastrada.'))
@@ -179,6 +236,7 @@ function render(view: View, name?: string) {
     ['scriptTab', 'roteiro'],
     ['castTab', 'elenco'],
     ['assetsTab', 'acervo'],
+    ['worldTab', 'universo'],
   ] as const) {
     const tab = anchor(id)
     tab.href = url(current, key)
@@ -190,6 +248,7 @@ function render(view: View, name?: string) {
   content.scrollTop = 0
   window.scrollTo(0, 0)
   if (view === 'roteiro') script(c)
+  else if (view === 'universo') universe(name)
   else inventory(view, name)
   toggleList(false)
   selectList()
@@ -222,10 +281,16 @@ async function navigate() {
       if (seq !== request) return
       path = key
       series = data
-      byId('castTab').textContent =
-        'Elenco · ' + new Set(series.chapters.flatMap(c => c.cast.map(role))).size
-      byId('assetsTab').textContent =
-        'Acervo · ' + series.assets.filter(a => a.kind !== 'personagem').length
+      profile = page
+      byId('worldTab').hidden = !profile.world && !profile.worldInvalid
+      byId('castTab').replaceChildren(
+        'Elenco',
+        el('span', ' · ' + new Set(series.chapters.flatMap(c => c.cast.map(role))).size),
+      )
+      byId('assetsTab').replaceChildren(
+        'Acervo',
+        el('span', ' · ' + series.assets.filter(a => a.kind !== 'personagem').length),
+      )
       options(pages, catalog, page.id)
       options(stories, page.stories, choice.id)
       byId('pageName').textContent = page.title
@@ -250,7 +315,8 @@ async function navigate() {
       list()
     }
     current = series.chapters[Number(n) - 1]?.number ?? 1
-    const view = v === 'elenco' || v === 'acervo' ? v : 'roteiro'
+    const view =
+      v === 'elenco' || v === 'acervo' || (v === 'universo' && !byId('worldTab').hidden) ? v : 'roteiro'
     if (!location.hash) history.replaceState(null, '', url(current))
     if (search.value && !Array.from(chapters.querySelectorAll('a')).some(a => a.hash === url(current))) {
       search.value = ''
