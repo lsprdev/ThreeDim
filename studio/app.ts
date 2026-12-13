@@ -1,5 +1,6 @@
 import { readingRoom } from '../library/leitura.ts'
 import { importer } from './import.ts'
+import { costumeControls } from './wardrobe.ts'
 import { viewport } from './viewport.ts'
 import { actions, duration, type Action } from '../engine/animation/motion.ts'
 import { shots, shotAt } from '../episodes/002-mouse/shots.ts'
@@ -40,12 +41,18 @@ async function init() {
   const items: Item[] = await (await fetch('/api/acervo')).json()
   const reading = readingRoom(items)
   const groups = [
+    { id: 'elenco', label: 'Elenco', first: 'investigador' },
     { id: 'avulsos', label: 'Avulsos', first: 'camera' },
     { id: 'turno', label: 'Turno da noite', first: 'investigador' },
   ]
     .map(group => ({
       ...group,
-      items: items.filter(i => i.part?.set === group.id && i.category !== 'Anteriores'),
+      items: items.filter(
+        i =>
+          (i.part?.set === group.id ||
+            (group.id === 'elenco' && i.part?.key === 'investigador' && i.part.expressions)) &&
+          i.category !== 'Anteriores',
+      ),
     }))
     .filter(g => g.items.length)
   const office = groups.find(group => group.id === 'turno')
@@ -71,7 +78,7 @@ async function init() {
   const last = () => {
     const motion = partMotion()
     if (motion?.id === 'em-pe' && items.find(i => i.id === s.id)?.part?.expressions && !s.pilot)
-      return fps * 8
+      return fps * (motion.loop ? 20 : 8)
     if (motion && !s.pilot)
       return Math.max(1, Math.round((fps * (motion.last - motion.first)) / motion.fps))
     return (
@@ -246,6 +253,7 @@ async function init() {
       const add = $('newScene') as HTMLAnchorElement
       add.href = '/cena/nova?modelo=' + asset.id + (s.partAction ? '&acao=' + s.partAction : '')
       if (part?.expressions) add.href += '&expressao=' + s.expression
+      if (s.wear) add.href += '&figurino=' + encodeURIComponent(s.wear.join(','))
       if (s.faceDetail) add.href += '&retrato=1'
       if (s.closeup) add.href += '&detalhe=1'
       add.textContent = asset.environment ? 'Criar cena neste ambiente' : 'Criar cena com este modelo'
@@ -282,6 +290,12 @@ async function init() {
     message('Carregando ' + item.name + '…')
     const pending = view.select(item, items)
     s.closeup = closeup && !!item.part?.closeup
+    $('costumePanel').hidden = !item.part?.mounts?.length
+    costumeControls($('galleryCostume'), item, items, s.wear, wear => {
+      s.wear = wear
+      controls()
+      draw()
+    })
     frame = item.id === 'actor' ? 63 : 0
     if (item.id === 'actor') {
       s.action = 'mouse'
@@ -392,7 +406,7 @@ async function init() {
   }
   select('partMotion').onchange = () => {
     s.partAction = select('partMotion').value
-    s.faceDetail = false
+    s.faceDetail = s.partAction === 'em-pe'
     view.reset()
     controls()
     jump(0)

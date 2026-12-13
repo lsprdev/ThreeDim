@@ -19,6 +19,7 @@ No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira mon
 - Em **Biblioteca → Importar GLB**, cadastre um modelo com a origem e a licença. O acervo pessoal fica no Mac.
 - Em **[Biblioteca → Avulsos](http://127.0.0.1:4317/#conjunto/avulsos)**, escolha um dos [16 modelos independentes](docs/13-objetos.md) ou abra o [Canto de leitura](http://127.0.0.1:4317/cena/nova?conjunto=leitura).
 - Em **Biblioteca → Turno da noite**, escolha uma das [14 peças do Blender](docs/12-acervo.md) ou [monte o escritório completo](http://127.0.0.1:4317/cena/nova?conjunto=turno). Em uma instalação nova, rode `make acervo`.
+- Em **[Biblioteca → Elenco](http://127.0.0.1:4317/#conjunto/elenco)**, teste [seis personagens do Blender](docs/14-elenco.md). Escolha ação, expressão e acessórios antes de criar a cena.
 - Para conferir [as expressões de Miguel](docs/12-acervo.md#miguel), abra o [retrato animado](http://127.0.0.1:4317/#conjunto/turno). O controle **Expressão** também fica no editor.
 - Para ver os [detalhes do escritório](docs/12-acervo.md#detalhes), [aproxime o teclado](http://127.0.0.1:4317/#conjunto/turno/teclado/detalhe) ou [abra o plano de digitação](http://127.0.0.1:4317/cena/nova?conjunto=turno-digitacao) e pressione espaço.
 - Para pedir uma alteração, anote o ajuste, salve a cena e use **Copiar pedido com ID**. Cole o texto na conversa com o [agente conectado por MCP](docs/04-estudio.md#mcp).

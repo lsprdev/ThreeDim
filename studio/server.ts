@@ -30,6 +30,7 @@ const routes = new Set([
   'studio/index.html',
   'studio/style.css',
   'studio/app.ts',
+  'studio/wardrobe.ts',
   'studio/viewport.ts',
   'engine/animation/motion.ts',
   'engine/animation/parts.ts',

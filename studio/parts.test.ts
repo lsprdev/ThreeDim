@@ -95,12 +95,12 @@ test('O escritório usa as peças uma vez, com dois acessórios fixados ao inves
   assert.equal(doc.objects[0].asset, actor.id)
   assert.deepEqual(assemble([...items].reverse(), 'turno'), assemble(items, 'turno'))
   const roots = doc.objects.map(o => items.find(i => i.id === o.asset)!.part!.key)
-  const accessories = actor.part!.mounts!.map(m => m.key)
+  const accessories = actor.part!.mounts!.filter(m => !m.embedded).map(m => m.key)
   assert.deepEqual([...roots, ...accessories].sort(), pieces.map(p => p.key).sort())
   assert.equal(new Set(items.map(i => i.id)).size, 14)
   assert.equal(
     pieces.reduce((n, p) => n + p.meshes, 0),
-    653,
+    574,
   )
   assert.equal(doc.objects.filter(o => o.action === 'sequencia').length, 3)
   assert.throws(() => assemble(items.slice(1), 'turno'), /incompleto/)
@@ -120,6 +120,11 @@ test('O plano de digitação usa as versões atuais e preserva as peças dos ras
     assert.equal(before.version, p.version)
     return before
   })
+  const legacy = old.find(i => i.part?.key === 'investigador-v3')!.part!
+  assert.equal(legacy.supportVersions?.lenco, 'lenco-v1')
+  assert.ok(!legacy.actions!.some(a => a.id === 'escrever'))
+  assert.equal(actor.part!.actions!.length, 13)
+  assert.equal(actor.part!.expressions!.length, 12)
   const all = items.concat(old)
   const supports = old.find(i => i.part?.key === 'investigador-v2')!.part!.supportVersions!
   assert.equal(supports.teclado, 'teclado-v1')
@@ -156,7 +161,7 @@ test('Expressões, piscada e apoio são específicos da versão com rosto', () =
   const old = describePart({ ...actor, id: 'glb-' + sha256, sha256, version: 1 })
   assert.equal(old.part?.key, 'investigador-v1')
   assert.equal(assemble([...items, old], 'turno').objects[0].asset, actor.id)
-  assert.equal(actor.version, 3)
+  assert.equal(actor.version, 4)
   target.expression = 'surpresa'
   validateObjects(doc, items)
   target.asset = old.id
@@ -165,6 +170,11 @@ test('Expressões, piscada e apoio são específicos da versão com rosto', () =
   validateObjects(doc, [...items, old])
   target.supports = true
   assert.throws(() => validateObjects(doc, [...items, old]), /Apoios/)
+  assert.equal(expressionWeights('auto', 'assustar', 0.5).medo, 1)
+  assert.equal(expressionWeights('auto', 'comemorar', 1).alegria, 1)
+  assert.equal(expressionWeights('auto', 'chorar', 1).choro, 1)
+  assert.equal(expressionWeights('alegria', 'chorar', 1).choro, 0)
+  assert.equal(expressionWeights('auto', 'em-pe', 19, true).choro, 1)
   assert.equal(expressionWeights('duvida', 'em-pe', 1).duvida, 1)
   assert.equal(expressionWeights('neutro', 'sequencia', 217 / 24).surpresa, 0)
   assert.equal(expressionWeights('auto', 'sequencia', 217 / 24).surpresa, 1)
@@ -208,11 +218,11 @@ test('Editor e MCP rejeitam movimentos e figurinos incompatíveis com o modelo',
 
 test('As ações usam os quadros originais a 24 fps, com pausa final ou repetição', () => {
   const action = (key: string) => actor.part!.actions!.find(a => a.id === key)!
-  assert.equal(frameTime(action('em-pe'), 7), 119 / 24)
+  assert.equal(frameTime(action('em-pe'), 7), 864 / 24)
   assert.equal(frameTime(action('sentar'), 0), 119 / 24)
   assert.equal(frameTime(action('sentar'), 12), 154 / 24)
   assert.equal(frameTime(action('ligar'), 0), 154 / 24)
-  assert.equal(frameTime(action('caminhar'), 1.5), 13 / 24)
+  assert.equal(frameTime(action('caminhar'), 1.5), 373 / 24)
   assert.equal(frameTime(action('digitar'), 5), 10)
   assert.equal(frameTime(action('digitar'), 5, true), 15)
   assert.equal(frameTime(action('sequencia'), 20), 15)

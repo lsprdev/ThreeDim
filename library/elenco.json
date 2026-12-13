@@ -1,0 +1,37 @@
+[
+  {
+    "key": "lara",
+    "name": "Lara",
+    "category": "Personagens",
+    "meshes": 125,
+    "sha256": "77d6af1aecec5e7f2baeda7d0272f1d693485c8884ca8ce4600dcd0530748f20"
+  },
+  {
+    "key": "ayumi",
+    "name": "Ayumi",
+    "category": "Personagens",
+    "meshes": 114,
+    "sha256": "a9c4066a8ae70b54127fdd69acd011192f5111d6b58620420afe88d985b65b97"
+  },
+  {
+    "key": "davi",
+    "name": "Davi",
+    "category": "Personagens",
+    "meshes": 109,
+    "sha256": "5c259e1c694e1be33dd12ff12510047045ff50ea369c9d86d0838b1b60e1fd5f"
+  },
+  {
+    "key": "ines",
+    "name": "Inês",
+    "category": "Personagens",
+    "meshes": 184,
+    "sha256": "3c736317ff050d4be82c59e9aeb626ee7da933bf8fb0d5703bd2909dbe43e265"
+  },
+  {
+    "key": "raul",
+    "name": "Raul",
+    "category": "Personagens",
+    "meshes": 120,
+    "sha256": "387347ab26590376967ddd37efc414296363f86c1336d944faa29b636b54c6b5"
+  }
+]

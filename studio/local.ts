@@ -5,7 +5,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { inspectModel } from './glb.ts'
 import { projects, type Project } from './projects.ts'
-import type { Item } from '../library/catalog.ts'
+import { wardrobe, type Item } from '../library/catalog.ts'
 import { readingRoom } from '../library/leitura.ts'
 import { describeModel } from '../library/acervo.ts'
 import { assemble } from '../library/turno.ts'
@@ -64,12 +64,8 @@ export function validateObjects(scene: Scene, items: Item[]) {
         obj.wear.some(key => !part.mounts!.some(m => m.key === key)))
     )
       throw Error('Figurino incompatível com este modelo.')
-    for (const mount of part?.mounts ?? []) {
-      if (
-        (!obj.wear || obj.wear.includes(mount.key)) &&
-        !items.some(a => a.part?.set === part?.set && a.part?.key === mount.key)
-      )
-        throw Error('Acessório ausente no acervo.')
+    for (const { key, label } of wardrobe(item, items)) {
+      if (!label && (!obj.wear || obj.wear.includes(key))) throw Error('Acessório ausente no acervo.')
     }
   }
 }

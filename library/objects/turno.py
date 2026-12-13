@@ -16,7 +16,8 @@ out = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 out.mkdir(parents=True, exist_ok=False)
 base = Path(__file__).resolve().parent
 sys.path.insert(0, str(base))
-runpy.run_path(str(base.parent / "characters" / "investigador.py"))
+elenco = runpy.run_path(str(base.parent / "characters" / "elenco.py"))
+elenco["preparar"]("miguel")
 for module in ("teclado", "terminal", "pistas", "arquivo", "mesa"):
     runpy.run_path(str(base / (module + ".py")))["detalhar"]()
 sys.path.pop(0)
@@ -99,6 +100,7 @@ for first, last, label in [
         for frame, scale in ((first, 0.94), (last, 1.06)):
             camera.data.lens = lens * scale
             camera.data.keyframe_insert(data_path="lens", frame=frame)
+elenco["marcar"](scene)
 scene.camera = scene.objects["Detalhe · Órbita 71"]
 scene.frame_set(1)
 for area in bpy.context.screen.areas:
@@ -234,7 +236,9 @@ part("sala", "Escritório chuvoso", "Cenários", (0, 0, 0), [room], True)
 if seen != all_meshes:
     raise RuntimeError("Há malhas sem grupo.")
 manifest = []
+last = scene.frame_end
 for pivot, animated, data in parts:
+    scene.frame_end = last if data["key"] == "investigador" else 360
     scene.frame_set(1)
     bpy.ops.object.select_all(action="DESELECT")
     for obj in [pivot, *pivot.children_recursive]:

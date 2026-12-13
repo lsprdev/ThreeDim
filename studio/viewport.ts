@@ -11,7 +11,7 @@ import { createEnvironment, type EnvironmentId } from '../library/environments/i
 import type { Environment } from '../library/environments/kit.ts'
 import { shotAt } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
-import { frameObject, loadPart } from '../engine/animation/parts.ts'
+import { bodyFraming, frameObject, loadPart } from '../engine/animation/parts.ts'
 
 export function viewport(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
@@ -68,6 +68,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     look: { ...original },
     partAction: '',
     expression: 'auto',
+    wear: undefined as string[] | undefined,
     faceDetail: false,
     closeup: false,
   }
@@ -157,10 +158,20 @@ export function viewport(canvas: HTMLCanvasElement) {
         imported.scale.x * (narrow ? 1.48 : 1),
       )
       place(target.clone().add(offset), target, 36)
+    } else if (piece?.face && imported && state.partAction === 'escrever') {
+      const local = (x: number, y: number, z: number) => imported!.localToWorld(v(x, y, z))
+      place(local(-0.32, 1.43, -0.27), local(0, 0.797, -0.514), narrow ? 56 : 40)
     } else if (piece?.face && imported && ['ligar', 'digitar', 'sequencia'].includes(state.partAction)) {
       const scale = imported.scale.x
       const target = v(0, 0.91, -0.26).multiplyScalar(scale).add(imported.position)
       place(target.clone().add(v(2.63, 0.48, 0.46).multiplyScalar(scale)), target, narrow ? 50 : 39)
+    } else if (piece?.face && imported) {
+      const { height, radius } = bodyFraming(state.partAction)
+      const target = imported.localToWorld(v(0, height, 0))
+      const axis = new T.Vector3().setFromSpherical(
+        new T.Spherical(radius * imported.scale.x, Math.PI / 2 - elevation, yaw),
+      )
+      place(axis.add(target), target, narrow ? 46 : 43)
     } else if (objectView && imported) {
       const { eye, target, fov } = frameObject(imported, objectView, camera.aspect)
       place(eye, target, fov)
@@ -209,6 +220,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     state.id = item.id
     piece = undefined
     state.expression = 'auto'
+    state.wear = undefined
     state.faceDetail = !!item.part?.expressions
     closeup = item.part?.closeup
     state.closeup = false
@@ -290,7 +302,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     mouse.root.visible = object && !diagram.root.visible
     plate.visible = !interior && !stage.visible && !(state.pilot && shot.scene === 'wheels')
     if (piece && !state.pilot) {
-      piece.apply({ action: state.partAction, expression: state.expression }, t)
+      piece.apply({ action: state.partAction, expression: state.expression, wear: state.wear }, t)
       if (piece.face && state.faceDetail) {
         const target = piece.face.getWorldPosition(v())
         camera.position.add(target.clone().sub(orbit.target))

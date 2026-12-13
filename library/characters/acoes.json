@@ -1,0 +1,15 @@
+[
+  {"id":"em-pe","label":"Em pé","first":792,"last":888,"fps":24,"loop":true},
+  {"id":"caminhar","label":"Caminhar no lugar","first":361,"last":385,"fps":24,"loop":true},
+  {"id":"correr","label":"Correr no lugar","first":386,"last":402,"fps":24,"loop":true},
+  {"id":"sentar","label":"Sentar","first":119,"last":154,"fps":24,"loop":false},
+  {"id":"digitar","label":"Digitar","first":240,"last":360,"fps":24,"loop":true},
+  {"id":"escrever","label":"Escrever","first":695,"last":791,"fps":24,"loop":true},
+  {"id":"pular","label":"Pular","first":403,"last":451,"fps":24,"loop":false},
+  {"id":"assustar","label":"Levar um susto","first":452,"last":524,"fps":24,"loop":false},
+  {"id":"comemorar","label":"Comemorar","first":525,"last":597,"fps":24,"loop":false},
+  {"id":"chorar","label":"Chorar","first":598,"last":694,"fps":24,"loop":true},
+  {"id":"acenar","label":"Acenar","first":889,"last":961,"fps":24,"loop":false},
+  {"id":"ligar","label":"Ligar computador","first":154,"last":239,"fps":24,"loop":false},
+  {"id":"sequencia","label":"Sequência do escritório","first":0,"last":360,"fps":24,"loop":false}
+]

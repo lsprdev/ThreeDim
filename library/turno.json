@@ -20,8 +20,8 @@
       0.175,
       0
     ],
-    "meshes": 6,
-    "sha256": "bfc437b238ced486e21b271c5d56134e976d0b18b1f6ef18da6d4252f1f34f6f"
+    "meshes": 1,
+    "sha256": "ebcd718dc2945a351d67a609bcff143538870f9bc2cad6bceab4785313239910"
   },
   {
     "key": "investigador",
@@ -32,8 +32,8 @@
       0,
       0
     ],
-    "meshes": 255,
-    "sha256": "0300f4217f5c8560095674866b024d851b908ca01d5cb607d2d1957259fa930d"
+    "meshes": 181,
+    "sha256": "c504bb4ae14f32cf2deb1b608feb21dadb01949f17e01c78f54ae2081f367306"
   },
   {
     "key": "cadeira",

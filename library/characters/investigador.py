@@ -18,7 +18,19 @@ head = obs["Cabeça"]
 body = obs["Paletó"]
 bpy.data.objects.remove(obs["pele.001"], do_unlink=True)
 rng = Random(71)
-emotions = ["foco", "surpresa", "sorriso", "duvida", "piscar"]
+emotions = [
+    "foco",
+    "surpresa",
+    "sorriso",
+    "duvida",
+    "tristeza",
+    "raiva",
+    "medo",
+    "alegria",
+    "choro",
+    "cansaco",
+    "piscar",
+]
 
 
 def mix(a, b, u):
@@ -58,23 +70,51 @@ def paint(name, h, rough=0.55, vertex=False, metal=0, emit=0):
     return m
 
 
-skin = paint("Mel · pele", "B96F50", 0.59)
-tone = paint("Sépia · pigmento", "FFFFFF", 0.57, True)
-hair = paint("Café · cabelo", "291D22", 0.58)
-grey = paint("Prata · têmporas", "786260")
-hairlight = paint("Mecha · castanho", "4A3535")
-crease = paint("Dobra quente", "874638", 0.65)
-lashes = paint("Cílios", "391E20")
-deep = paint("Sombra quente", "3A151B", 0.84)
-sclera = paint("Esclerótica", "F8E6D6", 0.3)
-iris = paint("Âmbar · íris", "FFFFFF", 0.28, True)
+# Pigmentos, proporções e traços variam independentemente do figurino.
+identidade = globals().get("identidade", "miguel")
+paletas = {
+    # pele, rubor, sombra, sulco, sobrancelha, luz, íris, lábio
+    "miguel": ("BC7956", "B4604B", "864535", "7D4236", "291D22", "4A3535", "BB8541", "9F5142"),
+    "lara": ("794332", "903F38", "542B2B", "4C292A", "281C24", "4E3031", "86432C", "883D42"),
+    "ayumi": ("E4A27B", "D67B63", "A3604F", "AC5843", "171927", "36374A", "69412A", "BF5253"),
+    "davi": ("61392E", "813F32", "442526", "381D20", "241C21", "413136", "915738", "764141"),
+    "ines": ("E8AC8B", "D88267", "B56955", "A55A48", "7A3023", "B95730", "63958D", "C85F5B"),
+    "raul": ("AD7254", "A65F49", "804433", "713F38", "655851", "ADA59C", "708994", "935046"),
+}
+pele, rubor, sombra, sulco, fio, luz, olho, boca = paletas[identidade]
+# Largura da mandíbula, nariz, projeção, bochechas, órbita, canto externo e volume dos lábios.
+mandibula, nariz, ponta, maca, orbita, canto, volume = {
+    "miguel": (1.0, 1.0, 1.0, 3.9, 1, 1.1, 1),
+    "lara": (0.93, 1.15, 0.8, 6, 1.03, 2.3, 1.27),
+    "ayumi": (0.89, 0.88, 0.74, 5.6, 0.95, 3, 0.97),
+    "davi": (1.07, 1.24, 0.91, 4.1, 1.01, 1.4, 1.13),
+    "ines": (0.85, 0.83, 0.89, 4.2, 1.04, 1, 1),
+    "raul": (1.045, 1.06, 1.17, 2.75, 0.95, 0.35, 0.81),
+}[identidade]
+feminino = identidade in ("lara", "ayumi", "ines")
+# Largura do mento em relação ao ângulo da mandíbula, profundidade do rosto,
+# altura do arco e espessura das sobrancelhas. A região dos encaixes permanece fixa.
+mento, perfil_queixo, arco_superciliar, espessura = {
+    "miguel": (0.98, 1, 7, 1),
+    "lara": (0.91, -4, 10.3, 0.81),
+    "ayumi": (1.01, -6, 4.2, 0.66),
+    "davi": (1.08, 2, 3.9, 1.22),
+    "ines": (0.92, -1, 8, 0.61),
+    "raul": (1.025, 3, 5.3, 1.14),
+}[identidade]
+skin = paint("Pele", pele, 0.56)
+tone = paint("Pigmento", "FFFFFF", 0.57, True)
+hair = paint("Sobrancelhas", fio, 0.58)
+hairlight = paint("Mecha", luz)
+crease = paint("Dobra quente", sulco, 0.65)
+lashes = paint("Cílios", "361D20" if feminino else "402527")
+deep = rgb("341A22")
+sclera = paint("Esmalte", "FFF2E1", 0.3)
+iris = paint("Íris", "FFFFFF", 0.28, True)
 glint = paint("Reflexo", "FFF4DD", 0.16, emit=0.65)
 gold = paint("Bronze escovado", "C68549", 0.32, metal=0.67)
 piping = paint("Pesponto", "465473", 0.68)
-base = rgb("C1805C")
-rose = rgb("BB654D")
-warm = rgb("A35943")
-dark = rgb("453137")
+base, rose, warm, dark = map(rgb, (pele, rubor, sombra, fio))
 
 
 # Coordenadas em milímetros a partir da articulação da cabeça. O rosto olha para +Y.
@@ -117,6 +157,7 @@ def surface(name, material, nu, nv, point, *, color=None, wrap=False, flip=False
         ob.shape_key_add(name="Base")
         for channel in keys:
             key = ob.shape_key_add(name=channel, from_mix=False)
+            key.value = 0
             key.data.foreach_set("co", [c * 0.001 for u, v in uv for c in point(u, v, channel)])
     return ob
 
@@ -168,7 +209,7 @@ def profile(z):
     i = next((i for i in range(len(rows) - 1) if z <= rows[i + 1][0]), len(rows) - 2)
     a, b, c, d = rows[max(i - 1, 0)], rows[i], rows[i + 1], rows[min(i + 2, len(rows) - 1)]
     t = (z - b[0]) / (c[0] - b[0])
-    return tuple(
+    w, front, back = tuple(
         b[k]
         + 0.5
         * t
@@ -179,6 +220,10 @@ def profile(z):
         )
         for k in (1, 2, 3)
     )
+
+    queixo = smooth(z, -65, -110)
+    largura = w * (1 + (mandibula - 1) * smooth(z, 0, -88)) * (1 + (mento - 1) * queixo)
+    return largura, front + perfil_queixo * queixo, back
 
 
 def g(x, z, u, v, w, h):
@@ -192,23 +237,25 @@ def relief(x, z):
     arch = g(a, z, 32, 21, 27, 10)
     jaw = g(a, z, 0, -99, 27, 12)
     lip = g(a, z, 0, -62, 30, 15)
-    nose = (
-        10 * g(a, z, 0, -14, 11, 31)
-        + 18 * g(a, z, 0, -30, 13, 11)
-        + 9 * g(a, z, 14, -34, 6.6, 7)
-        + 4 * g(a, z, 0, -40, 5, 6)
+    a_nasal = a / nariz
+    nose = ponta * (
+        10 * g(a_nasal, z, 0, -14, 11, 31)
+        + 18 * g(a_nasal, z, 0, -30, 13, 11)
+        + 9 * g(a_nasal, z, 14, -34, 6.6, 7)
+        + 4 * g(a_nasal, z, 0, -40, 5, 6)
     )
     return (
         nose
         - 2.5 * orbit
-        + 3.2 * cheek
+        + maca * cheek
         + 4 * arch
-        + 3 * jaw
+        + (1 if feminino else 4) * jaw
         + 6 * lip
         - 3 * g(a, z, 0, -82, 22, 6)
         + 1.8 * g(a, z, 4, -49, 3, 8)
         - 2 * g(a, z, 21 - 0.45 * (z + 42), -53, 4, 15)
-        - 4 * g(a, z, 57, -52, 18, 21)
+        - (1.2 if identidade in ("ayumi", "lara") else 5 if identidade == "raul" else 4)
+        * g(a, z, 57, -52, 18, 21)
     )
 
 
@@ -231,174 +278,287 @@ def skull(u, v, e):
 def complexion(u, v, p):
     x, _, z = p
     a = abs(x)
-    c = tint(base, rose, min(0.85, 0.72 * g(a, z, 44, -30, 25, 19) + 0.9 * g(a, z, 0, -31, 19, 14)))
-    c = tint(c, dark, 0.56 * g(a, z, 36, 4, 27, 17) + 0.18 * g(a, z, 0, -40, 18, 6))
-    shave = smooth(z, -58, -89) * 0.81 + smooth(a, 37, 65) * smooth(z, -11, -60) * 0.33
-    c = tint(c, dark, max(shave, 0.5 * g(a, z, 11, -54, 20, 7)))
-    c = tint(c, warm, 0.6 * smooth(z, 48, 93))
-    speck = rng.uniform(-0.045, 0.045) + rng.uniform(-0.16, 0.13) * shave
+    c = tint(base, rose, min(0.84, 0.55 * g(a, z, 47, -26, 24, 19) + 0.75 * g(a, z, 0, -31, 19, 14)))
+    c = tint(c, warm, 0.56 * g(a, z, 36, 4, 27, 17) + 0.29 * g(a, z, 0, -40, 18, 6))
+    shave = smooth(z, -53, -95) * 0.64 + smooth(a, 37, 65) * smooth(z, -11, -60) * 0.35
+    if feminino:
+        shave = 0
+    elif identidade == "raul":
+        shave *= 0.55
+    c = tint(c, dark, shave)
+    c = tint(c, warm, 0.4 * smooth(z, 48, 93))
+    if identidade == "raul":
+        c = tint(c, warm, 0.43 * g(a, z, 30, -13, 22, 6) + 0.51 * g(a, z, 24 - 0.35 * (z + 55), -54, 3, 17))
+    speck = rng.uniform(-0.024, 0.024) + rng.uniform(-0.095, 0.11) * shave
     return tuple(t * (1 + speck) for t in c[:3]) + (1,)
 
 
-surface("Rosto · Miguel", tone, 144, 102, skull, color=complexion, wrap=True)
-for side in [-1, 1]:
-    # Concha, hélice da orelha, lóbulo e trago.
-    ell("Orelha", skin, (side * 83, -4, -16), (14, 13, 32))
-    ell("Concha", crease, (side * 89, 5, -13), (7, 4, 19))
-    stroke(
-        "Hélice",
-        skin,
-        lambda t, e, side=side: (
-            side * (86 + 10 * sin(t * 4.8 - 0.7)),
-            4 + 3 * sin(t * pi),
-            -12 + 25 * cos(t * 4.8 - 0.7),
-        ),
-        lambda t: 3.4 * sin(pi * t) ** 0.34,
-    )
-    stroke(
-        "Anti-hélice",
-        skin,
-        lambda t, e, side=side: (side * (87 + 4 * sin(t * pi)), 8, -22 + 26 * t),
-        lambda t: 2.1 * sin(pi * t) ** 0.4,
-    )
-    ell("Trago", skin, (side * 84, 11, -17), (4, 4, 8))
+def orelha(side):
+    # Duas calotas compartilham o contorno. Hélice, concha, trago e lóbulo
+    # pertencem à mesma superfície fechada, sem recortes ou peças soltas.
+    n, m = 80, 42
+    verts, colors, faces = [], [], []
 
-    # Narinas inclinadas com a sombra recuada sob a ponta.
-    def naris(u, v, e, side=side):
-        x = side * (10 + 4.5 * cos(tau * u) * v)
-        z = -38 + 1.9 * sin(tau * u) * v + 0.36 * (abs(x) - 10)
-        return x, face(x, z) + 0.65, z
-
-    surface("Narina", deep, 24, 4, naris, wrap=True, flip=side > 0)
-
-    # A esclera, a íris e a pupila seguem a mesma superfície curva.
-    def cornea(a, z):
-        return (
-            face(a, z)
-            + 0.25
-            + 6.15 * max(0, sin(pi * (a - 16) / 38)) ** 0.85 * max(0, 1 - ((z - 2) / 14.5) ** 2)
+    def ponto(u, v, r, frente):
+        a = 19.6 * u * (1 + 0.18 * v) + 3.8 * v
+        z = -15 + 31 * v - 1.3 * u
+        b = sqrt(max(0, 1 - r * r))
+        # A anti-hélice se bifurca junto à fossa triangular.
+        arco = 0.29 + 0.1 * cos(v * 5) - 0.36 * max(0, v) ** 2
+        ramo = 0.29 - 1.01 * (v - 0.23)
+        saliencia = (
+            5.9 * exp(-(((r - 0.823) / 0.118) ** 2)) * smooth(v, -0.91, -0.51)
+            + 4.2 * g(u, v, arco, 0.05, 0.135, 0.51)
+            + 3.45 * g(u, v, ramo, 0.46, 0.127, 0.214)
+            + 4.65 * g(u, v, -0.52, -0.09, 0.187, 0.163)
+            + 2.4 * g(u, v, -0.03, -0.43, 0.17, 0.094)
+            + 2.6 * g(u, v, 0, -0.71, 0.48, 0.28)
         )
+        concha = g(u, v, -0.127, -0.036, 0.39, 0.32)
+        canal = g(u, v, -0.31, -0.116, 0.16, 0.144)
+        d = (
+            (7.9 * b + (saliencia - 3.78 * concha - 1.83 * canal) * smooth(r, 1, 0.93))
+            if frente
+            else -12.5 * b
+        )
+        verts.append((side * (88.55 + 0.59 * a + 0.806 * d), -4.3 - 0.806 * a + 0.59 * d, z))
+        c = tint(base, rose, 0.36 + 0.23 * smooth(v, 0, -1))
+        c = tint(c, warm, min(1, 0.13 + 0.8 * concha + 0.65 * g(u, v, 0, 0.47, 0.4, 0.18))) if frente else c
+        colors.append(tint(c, deep, canal * 0.75 if frente else 0.03))
+
+    for frente in (True, False):
+        center = len(verts)
+        ponto(0, 0, 0, frente)
+        for j in range(1, m + 1):
+            r = sin(j / m * pi / 2)
+            start = len(verts) if frente or j < m else 1 + (m - 1) * n
+            for i in range(n):
+                if frente or j < m:
+                    ponto(r * cos(tau * i / n), r * sin(tau * i / n), r, frente)
+                a, b = start + i, start + (i + 1) % n
+                face = (center, a, b) if j == 1 else (a - n, a, b, b - n)
+                if not frente and j == m:
+                    face = (len(verts) - n + i, a, b, len(verts) - n + (i + 1) % n)
+                faces.append(face[::-1] if frente == (side > 0) else face)
+    return mesh("Pavilhão auricular", verts, faces, tone, colors)
+
+
+surface("Rosto · " + identidade.capitalize(), tone, 176, 116, skull, color=complexion, wrap=True)
+if identidade == "raul":
+    # Rugas horizontais curtas, com extremidades suaves que acompanham a testa.
+    for j in range(3):
+
+        def linha(t, e, j=j):
+            x = (2 * t - 1) * (41 - 5 * j)
+            z = 38 + j * 5 + 1.3 * sin(0.14 * x + 0.3 * j) + 0.002 * x * x
+            return x, face(x, z) + 0.1, z
+
+        stroke("Vinco frontal", crease, linha, lambda t: 0.32 * sin(pi * t) ** 0.72, 46)
+if identidade in ("ines", "lara"):
+    for i in range(73 if identidade == "ines" else 14):
+        x = rng.uniform(-58, 58)
+        z = rng.gauss(-24, 6)
+        r = rng.uniform(0.33, 1.2)
+
+        def sarda(u, v, e, x=x, z=z, r=r):
+            a = x + cos(tau * u) * v * r
+            h = z + sin(tau * u) * v * r * 0.83
+            return a, face(a, h) + 0.24, h
+
+        surface(
+            "Sarda",
+            tone,
+            9,
+            1,
+            sarda,
+            color=lambda u, v, p: tint(base, warm, 0.87 - 0.36 * v),
+            wrap=True,
+            flip=True,
+        )
+for side in [-1, 1]:
+    orelha(side)
+
+    def naris(u, v, e, side=side):
+        x = side * nariz * (10 + 4.2 * cos(tau * u) * v)
+        z = -38 + 1.72 * sin(tau * u) * v + 0.29 * (abs(x) / nariz - 10)
+        return x, face(x, z) + 0.37, z
+
+    surface(
+        "Narina", tone, 30, 4, naris, wrap=True, flip=side > 0, color=lambda u, v, p: tint(deep, warm, v**4)
+    )
+
+    def line(t):
+        return 2 + canto * (2 * t - 1)
+
+    def cornea(a, z):
+        w = max(0, sin(pi * (a - 16) / 38))
+        return face(a, z) + 0.24 + 4.25 * w**0.84 * max(0, 1 - ((z - 2) / 16) ** 2)
 
     def white(u, v, e, side=side):
         a = 16 + 38 * u
-        z = 2 + (v - 0.5) * 24 * sin(pi * u) ** 0.65 + 1.3 * (2 * u - 1)
+        z = line(u) + (v - 0.4) * 18.65 * sin(pi * u) ** 0.82
         return side * a, cornea(a, z), z
 
-    surface("Olho", sclera, 36, 16, white, flip=side < 0)
+    def esclera(u, v, p):
+        return tint(rgb("FFF5E9"), rgb("B47065"), min(0.86, 0.67 * abs(2 * u - 1) ** 3 + 0.4 * v**4))
+
+    surface("Olho", tone, 40, 18, white, color=esclera, flip=side < 0)
 
     def disc(u, v, e, side=side):
-        a = 33.6 + 8.2 * v * cos(tau * u)
-        z = 2 + 8.0 * v * sin(tau * u)
-        return side * a, cornea(a, z) + 0.25, z
+        a = 34.4 + 7.65 * v * cos(tau * u)
+        z = 2.28 + 7.45 * v * sin(tau * u)
+        return side * a, cornea(a, z) + 0.245, z
 
     def fleck(u, v, p):
-        if v <= 0.48:
-            return rgb("150F19")
-        if v >= 0.92:
-            return rgb("38242A")
-        return tint(
-            rgb("5B3923"),
-            rgb("CF9750"),
-            (0.33 + 0.18 * sin(28 * tau * u) + rng.uniform(-0.16, 0.16)) * (1 - 0.52 * sin(tau * u)),
-        )
+        if v <= 0.425:
+            return rgb("110F19")
+        light = 0.65 + 0.15 * sin(41 * tau * u) + rng.uniform(-0.16, 0.16) - 0.2 * sin(tau * u)
+        edge = 0.62 * smooth(v, 0.83, 1) + 0.61 * smooth(v, 0.62, 0.425)
+        return tint(tint(rgb("241C24"), rgb(olho), min(1, light)), rgb("201820"), edge)
 
-    surface("Íris", iris, 56, 17, disc, color=fleck, wrap=True, flip=side > 0)
-    for a, z, r in [(34 + side * 3, 5, 1.36), (34 - side * 3.8, -1, 0.56)]:
-        ell("Brilho", glint, (a * side, cornea(a, z) + 0.45, z), (r, 0.44 * r, r))
+    surface("Íris", iris, 72, 21, disc, color=fleck, wrap=True, flip=side > 0)
+    for a, z, r in [(34 + side * 2.45, 4.92, 1.04), (34 - side * 3.2, -0.73, 0.42)]:
+        ell("Brilho", glint, (a * side, cornea(a, z) + 0.48, z), (r, 0.33 * r, r))
 
     def border(t, e, upper, side=side):
         w = max(0, sin(pi * t)) ** 0.84
-        amplitude = {
-            "foco": (3.45, 3.15),
-            "surpresa": (10.6, 6.4),
-            "sorriso": (5.0, 2.1),
-            "duvida": (7.6, 4.2) if side > 0 else (3.4, 2.25),
-            "piscar": (-1.1, 1.1),
-        }.get(e, (6.4, 4.95))
-        return 2 + 1.35 * (2 * t - 1) + w * (amplitude[0] if upper else -amplitude[1])
+        amp = {
+            "foco": (3.8, 3.1),
+            "surpresa": (10.2, 6.8),
+            "sorriso": (4.85, 2.9),
+            "duvida": (7.4, 4.2) if side > 0 else (3.75, 2.7),
+            "piscar": (-1.35, 0.96),
+            "tristeza": (4.8 - 2 * t, 3.65),
+            "raiva": (1.6 + 4.1 * t, 2.6),
+            "medo": (9.5 - 1.6 * t, 4.5),
+            "alegria": (4.0, 1.17),
+            "choro": (0.87, -1.18),
+            "cansaco": (1.4, 3.6),
+        }.get(e, (6.23, 4.65))
+        return line(t) + w * orbita * (amp[0] if upper else -amp[1])
 
+    # Os cantos das duas pálpebras compartilham um arco até a pele.
+    # A margem exterior mergulha no rosto gradualmente, sem o corte vertical.
     for upper in (True, False):
         k = 1 if upper else -1
 
-        def lid(u, v, e, side=side, upper=upper, k=k):
-            a = 16 + 38 * u + (2 * u - 1) * v * 13
-            z = mix(border(u, e, upper), 2 + k * (7 + 13 * sin(pi * u)) + 1.35 * (2 * u - 1), v)
-            surface_y = face(a, z)
-            y = cornea(a, z) + 1.38 + 1.3 * sin(v * pi)
-            y = mix(y, surface_y - 0.55, max(smooth(v, 0.47, 0.93), smooth(abs(a - 35), 15, 23)))
+        def lid(u, v, e, side=side, k=k, upper=upper):
+            q = sin(pi * u) ** 0.66
+            a = 16 + 38 * u + (2 * u - 1) * v * 11
+            z = mix(border(u, e, upper), line(u) + k * q * (20.3 if upper else 18.7), v)
+            b = face(a, z)
+            # O relevo depende da distância à órbita, mesmo durante o fechamento.
+            # A borda segue por cima da íris também nas misturas de duas expressões.
+            lateral = max(0, sin(pi * (a - 16) / 38))
+            eixo = abs(z - line((a - 16) / 38))
+            y = b + 4.5 * lateral**1.07 * max(0, 1 - ((z - 2) / 17.8) ** 2) + 1.63 + 0.35 * q * sin(v * pi)
+            y = mix(
+                y, b - 0.042, max(smooth(eixo, 10, 19), smooth(v, 0.54, 0.96), smooth(abs(a - 35), 18, 26))
+            )
             return side * a, y, z
 
-        def lid_tone(u, v, p):
-            return tint(rgb("AC654B"), complexion(u, v, p), smooth(v, 0, 0.48))
+        def lid_tone(u, v, p, upper=upper):
+            c = tint(rose, warm, 0.43 if upper else 0.18)
+            return tint(c, complexion(u, v, p), 0.23 + 0.77 * smooth(v, 0, 0.56))
 
-        surface("Pálpebra", tone, 34, 10, lid, color=lid_tone, flip=side * k < 0, keys=emotions)
+        surface("Pálpebra", tone, 40, 12, lid, color=lid_tone, flip=side * k < 0, keys=emotions)
 
         def lash(t, e):
             x, y, z = lid(t, 0, e)
-            return x, y + 0.1, z
+            return x, y + 0.04, z
 
         stroke(
             "Linha dos cílios",
             lashes if upper else crease,
             lash,
-            lambda t, upper=upper: (1.09 if upper else 0.4) * sin(t * pi) ** 0.52,
-            32,
+            lambda t, upper=upper: ((1.08 if feminino else 0.81) if upper else 0.26) * sin(t * pi) ** 0.55,
+            38,
             emotions,
         )
+        if upper:
 
-        def fold(t, e):
-            x, y, z = lid(t, 0.34, e)
-            return x, y + 0.08, z
+            def fold(t, e):
+                x, y, z = lid(0.06 + 0.88 * t, 0.27, e)
+                return x, y + 0.01, z
 
-        stroke("Sulco orbital", crease, fold, lambda t: 0.42 * sin(t * pi) ** 1.4, 24, emotions)
+            stroke("Dobra móvel", crease, fold, lambda t: 0.24 * sin(t * pi) ** 1.28, 26, emotions)
 
     def brow(t, e, side=side):
-        a = 12 + 51 * t
+        a = 13 + 49 * t
         offset = {
-            "foco": -9 + 13 * t,
-            "surpresa": 9 - 3 * t,
-            "duvida": (12 - 6 * t if side > 0 else -7 + 9 * t),
+            "foco": -7 + 9 * t,
+            "surpresa": 10 - 4 * t,
+            "duvida": (12 - 6 * t if side > 0 else -6 + 8 * t),
             "sorriso": 2 + 1.5 * side,
+            "tristeza": 10 - 16 * t,
+            "raiva": -10 + 16 * t,
+            "medo": 13 - 13 * t,
+            "alegria": 4 - 4 * t,
+            "choro": 13 - 20 * t,
+            "cansaco": -4,
         }.get(e, 0)
-        z = 20 + 7.5 * sin(pi * t) - 6 * t + offset + side * 0.75
+        z = (
+            20
+            + arco_superciliar * sin(pi * t ** (1.35 if feminino else 0.94))
+            - (2 if identidade == "ayumi" else 5) * t
+            + offset
+            + side * 0.67
+            + int(feminino) * 1.8
+        )
         return side * a, face(a, z) + 2, z
 
     def brow_strip(t, v, e):
         x, _, z = brow(t, e)
-        w = (1 - t**3) ** 0.72 * (3.1 + 1.75 * sin(pi * t)) * min(1, 0.52 + 7 * t)
+        w = (1 - t**3) ** 0.72 * (2.9 + 1.41 * sin(pi * t)) * min(1, 0.47 + 7 * t) * espessura
         z += w * (2 * v - 1)
-        return x, face(x, z) + 0.8 + 1.5 * sin(v * pi), z
+        return x, face(x, z) + 0.6 + 1.15 * sin(v * pi), z
 
     surface("Sobrancelha", hair, 32, 7, brow_strip, flip=side < 0, keys=emotions[:-1])
-    for j in range(6):
+    for j in range(4):
 
         def hairline(t, e, j=j):
-            return brow_strip(t * 0.96, 0.13 + j * 0.147 + 0.09 * sin(7 * t + j), e)
+            return brow_strip(t * 0.97, 0.14 + j * 0.213 + 0.09 * sin(7 * t + j), e)
 
         stroke(
-            "Pelos da sobrancelha",
+            "Fios da sobrancelha",
             hairlight if j % 3 == 0 else hair,
             hairline,
-            lambda t: 0.49 * sin(pi * t) ** 0.45,
-            20,
+            lambda t: 0.39 * sin(pi * t) ** 0.45,
+            16,
             emotions[:-1],
         )
+    if identidade == "raul":
+        for j in range(3):
+
+            def wrinkle(t, e, j=j, side=side):
+                x = side * (54 + 14 * t)
+                z = 3 + (j - 1) * (3.5 + 5 * t) - 1.7 * t
+                return x, face(x, z) + 0.13, z
+
+            stroke("Linha de expressão", crease, wrinkle, lambda t: 0.31 * sin(pi * t) ** 0.62, 14)
 
 
-# Desenho dos lábios com abertura, arco do cupido e cantos independentes.
 def lips(t, e, upper):
-    w = max(0, 1 - t * t) ** 0.66
-    x = t * {"sorriso": 32, "surpresa": 23, "foco": 26}.get(e, 28)
+    w = max(0, 1 - t * t) ** 0.69
+    width, arc, open_mm, shift = {
+        "sorriso": (32, 7, 5.4, 0.5),
+        "surpresa": (22, -0.2, 16, -1.9),
+        "foco": (26, -3, 0.5, 0),
+        "duvida": (28, -1, 1.2, 0),
+        "tristeza": (26, -6, 0.84, 0),
+        "raiva": (28, -5, 4, 0),
+        "medo": (29, -4, 7, -1),
+        "alegria": (35, 9.1, 11, 1.2),
+        "choro": (26, -6.6, 9, -1),
+        "cansaco": (25, -2, 3.1, -1),
+    }.get(e, (28, -1, 1, 0))
     z = (
         -65
-        - 1.7 * t * t
-        + {"foco": -1.9 * t * t, "sorriso": 8.5 * t * t + 1.8 * t, "duvida": 4 * t, "surpresa": -2}.get(
-            e, 0
-        )
+        + arc * t * t
+        + shift
+        + {"duvida": 4 * t, "sorriso": 1.65 * t, "choro": 1.07 * sin(t * 8)}.get(e, 0)
     )
-    aperture = {"surpresa": 15.4, "sorriso": 5.4, "duvida": 1.2, "foco": 0.42}.get(e, 1.0)
-    z += aperture * w * (0.27 if upper else -0.73)
-    return x, z
+    return t * width * volume**0.31, z + open_mm * w * (0.29 if upper else -0.71)
 
 
 for upper in (True, False):
@@ -407,118 +567,101 @@ for upper in (True, False):
         t = 2 * u - 1
         x, z = lips(t, e, upper)
         w = max(0, 1 - t * t) ** 0.65
-        dz = (5.6 + 1.6 * exp(-(((abs(t) - 0.25) / 0.18) ** 2)) - 1.5 * t * t) if upper else -7.6
-        z += dz * w * v
-        return x, face(x, z) + w * (2.3 + 2.4 * sin(v * pi)) - v * v * 3.6, z
+        dz = (5.6 + 1.5 * exp(-(((abs(t) - 0.25) / 0.18) ** 2)) - 1.6 * t * t) if upper else -7.7
+        z += dz * w * v * volume
+        return x, face(x, z) + w * (1.96 + 2.15 * volume * sin(v * pi)) - 0.8 * v * v, z
 
-    surface(
-        "Lábio",
-        tone,
-        44,
-        10,
-        lip,
-        color=lambda u, v, p, upper=upper: tint(rgb("883F36" if upper else "B36153"), base, v**2),
-        flip=not upper,
-        keys=emotions[:-1],
-    )
+    def lip_tone(u, v, p, upper=upper):
+        c = tint(rgb(boca), deep, 0.28 if upper else 0.07)
+        c = tint(c, deep, 0.46 * (1 - v) ** 6)
+        return tint(c, complexion(u, v, p), v**3)
+
+    surface("Lábio", tone, 42, 9, lip, color=lip_tone, flip=not upper, keys=emotions[:-1])
 
 
 def opening(u, v, e):
     x, a = lips(2 * u - 1, e, False)
     _, b = lips(2 * u - 1, e, True)
-    z = mix(a - 1, b + 1, v)
-    return x, face(x, z) + 0.65, z
+    z = mix(a - 0.44, b + 0.44, v)
+    return x, face(x, z) + 0.53, z
 
 
-surface("Boca", deep, 46, 8, opening, keys=emotions[:-1])
+surface(
+    "Boca",
+    tone,
+    48,
+    10,
+    opening,
+    color=lambda u, v, p: tint(rgb("26121D"), rgb("973C49"), 0.72 * g(u, v, 0.5, 0.13, 0.28, 0.19)),
+    keys=emotions[:-1],
+)
 
 
 def teeth(u, v, e):
-    x, y, z = opening(u, v, e)
-    m = 0.01 if e not in ("sorriso", "surpresa") else 0.69 if e == "sorriso" else 0.23
-    x, y, z = opening(0.12 + 0.76 * u, v * m + 1 - m, e)
-    return x, y + (0.35 if e in ("sorriso", "surpresa") else -0.75), z
-
-
-surface("Incisivos", sclera, 38, 3, teeth, keys=emotions[:-1])
-
-
-# Corte curto penteado para trás, mechas prateadas e barba de fim de turno.
-def hairline_z(a):
-    return (
-        61
-        + 7 * sin(5 * a + 0.3)
-        - 28 * abs(sin(a)) ** 2
-        - 65 * smooth(abs(a), 1.05, 2.58)
-        + 4 * sin(3 * a + 0.3)
+    m = {"sorriso": 0.65, "surpresa": 0.24, "alegria": 0.49, "raiva": 0.91, "medo": 0.4, "choro": 0.21}.get(
+        e, 0.005
     )
+    w = sin(u * pi) ** 0.25
+    k = m * w * (1 - 0.073 * abs(cos(u * 6 * pi)) ** 33)
+    x, y, z = opening(0.094 + 0.812 * u, 1 - k * (1 - v), e)
+    return x, y + 0.29, z
 
 
-def cap(a, t):
-    z = mix(hairline_z(a), 134.9, t)
-    x, y, z = skull(0.5 + a / tau, (z + 120) / 255, "")
-    return (
-        x * (1.009 + 0.05 * smooth(t, 0, 0.17)),
-        y * (1.009 + 0.055 * smooth(t, 0, 0.18)),
-        z + 1 + 7.5 * sin(pi * t),
-    )
+surface(
+    "Incisivos",
+    tone,
+    72,
+    4,
+    teeth,
+    color=lambda u, v, p: tint(
+        rgb("FFF4DF"), rgb("B58B7E"), 0.47 * abs(cos(u * 6 * pi)) ** 25 + 0.24 * v**4
+    ),
+    keys=emotions[:-1],
+)
 
+# O fio de lágrima nasce sob a pálpebra e segue o relevo da bochecha.
+lagrima = paint("Lágrima", "B6E4FA", 0.13, metal=0.14)
+lagrima.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.44
+lagrima.surface_render_method = "BLENDED"
+for side in (-1, 1):
 
-surface("Cabelo", hair, 90, 20, lambda u, v, e: cap(tau * (u - 0.5), v), wrap=True)
-for side in [-1, 1]:
-    for i in range(25):
-        a = side * (0.02 + 3.1 * i / 25)
+    def agua(u, v, e, side=side):
+        t = v if e == "choro" else 0
+        a = tau * u
+        r = (0.81 + 1.1 * exp(-(((t - 0.93) / 0.078) ** 2))) * sin(pi * v) ** 0.26 if e == "choro" else 0
+        x = side * (39 + sin(3.9 * t) * 3.9 + cos(a) * r)
+        z = -6.9 - (42 + side * 6) * t
+        return x, face(x, z) + (0.22 + sin(a) * r + 5.2 * exp(-t * 4) if e == "choro" else -4), z
 
-        def strand(t, e, side=side, a=a):
-            x, y, z = cap(a + 0.5 * sin(pi * t) * side * 0.38 + 0.49 * t, t)
-            return x * 1.01, y * 1.005, z - 0.6
+    surface("Lágrima", lagrima, 10, 26, agua, keys=["choro"], wrap=True, flip=side < 0)
 
-        stroke(
-            "Ondas",
-            hairlight if i % 4 == 0 else hair,
-            strand,
-            lambda t, i=i: (3.9 + 1.4 * sin(i * 6)) * sin(t * pi) ** 0.6,
-            20,
-        )
-    for i in range(9):
-        a = side * (1.05 + i * 0.04)
+if identidade == "miguel":
+    for side in [-1, 1]:
 
-        def temple(t, e, side=side, a=a):
-            x, y, z = cap(a + side * t * 0.59, t * 0.44)
-            return x * 1.03, y * 1.028, z
+        def whisker(u, v, e, side=side):
+            t = 0.014 + u * 1.07
+            x = side * (t * (32 if e == "alegria" else 29 if e == "sorriso" else 26) + 3.5 * (1 - v) * u)
+            _, lower = lips(t * 0.93, e, True)
+            aba = lower + 4.3 - 5.5 * t**4
+            topo = -47 - (3.5 if e in ("sorriso", "alegria") else 8.7) * t - 3.8 * t**5
+            z = mix(aba, max(aba + 1.2, topo), v)
+            return x, face(x, z) + 0.4 + 2.6 * sin(v * pi) ** 0.7 * sin(u * pi) ** 0.44, z
 
-        stroke("Têmpora", grey if i % 3 == 0 else hairlight, temple, lambda t: 1.03 * sin(pi * t) ** 0.48)
+        surface("Bigode", hair, 32, 8, whisker, flip=side < 0, keys=emotions[:-1])
+        for j in range(20):
 
-    # Costeletas e bigode recortado.
-    def sideburn(u, v, e, side=side):
-        a = side * (1.12 + u * (0.13 + 0.33 * v) - 0.16 * v)
-        x, y, z = skull(0.5 + a / tau, (106 + 74 * v + 8 * u) / 255, "")
-        return x * 1.023, y * 1.023, z
+            def moustache(t, e, j=j):
+                x, y, z = whisker((j + 0.45) / 22 + 0.085 * t, 1 - t, e)
+                return x, y + 0.4, z
 
-    surface("Costeleta", hair, 10, 9, sideburn, flip=side < 0)
-
-    def whisker(u, v, e, side=side):
-        t = 0.014 + u * 1.07
-        x = side * (t * (29 if e == "sorriso" else 26) + 3.5 * (1 - v) * u)
-        _, lower = lips(t * 0.93, e, True)
-        z = mix(lower + 4.3 - 5.5 * t**4, -47 - (4 if e == "sorriso" else 8.7) * t - 3.8 * t**5, v)
-        return x, face(x, z) + 0.4 + 2.6 * sin(v * pi) ** 0.7 * sin(u * pi) ** 0.44, z
-
-    surface("Bigode", hair, 32, 8, whisker, flip=side < 0, keys=emotions[:-1])
-    for j in range(20):
-
-        def moustache(t, e, j=j):
-            x, y, z = whisker((j + 0.45) / 22 + 0.085 * t, 1 - t, e)
-            return x, y + 0.4, z
-
-        stroke(
-            "Fios",
-            hairlight if j % 3 == 0 else hair,
-            moustache,
-            lambda t: 0.68 * sin(pi * t) ** 0.4,
-            7,
-            emotions[:-1],
-        )
+            stroke(
+                "Fios",
+                hairlight if j % 3 == 0 else hair,
+                moustache,
+                lambda t: 0.68 * sin(pi * t) ** 0.4,
+                7,
+                emotions[:-1],
+            )
 
 for ob in root.children_recursive:
     if ob.type == "MESH" and ob.data.materials[0].name == "pele":
@@ -583,7 +726,10 @@ def band(u, v, e):
 
 
 surface("Gola", ivory, 48, 6, band, wrap=True, parent=shirt)
-nail = paint("Unha", "C58977")
+nail = paint(
+    "Unha",
+    {"lara": "AF6D5A", "davi": "986152", "ayumi": "EA9D84", "ines": "EAAB95"}.get(identidade, "C58977"),
+)
 cloth_panel("Peitilho", ivory, 1, 288, 554, lambda t: (-68 * t, 68 * t), 3, shirt)
 cloth_panel("Gravata", wine, 1, 284, 488, lambda t: (-15 * min(1, 4 * t), 15 * min(1, 4 * t)), 6, shirt)
 cloth_panel("Nó", wine, 1, 484, 547, lambda t: (-12 - 11 * t, 12 + 11 * t), 8, shirt)
@@ -918,17 +1064,37 @@ if abs(bottom(obs["terno"]) - 0.473) > 0.002:
 # pesos por personagem e não precisa de um GLB para cada reação.
 poses = {
     "duvida": [(1, 0), (31, 0.86), (59, 0.9), (84, 0)],
-    "foco": [(68, 0), (98, 0.7), (176, 0.82), (198, 0), (237, 0), (258, 0.76), (303, 0.74), (325, 0)],
+    "foco": [
+        (68, 0),
+        (98, 0.7),
+        (176, 0.82),
+        (198, 0),
+        (237, 0),
+        (258, 0.76),
+        (303, 0.74),
+        (325, 0),
+        (694, 0),
+        (695, 0.69),
+        (791, 0.69),
+        (792, 0),
+    ],
     "surpresa": [(199, 0), (211, 1), (223, 0.9), (239, 0)],
-    "sorriso": [(307, 0), (337, 0.78), (360, 0.74)],
+    "sorriso": [(307, 0), (337, 0.78), (360, 0.74), (361, 0), (889, 0), (904, 0.87), (947, 0.87), (961, 0)],
+    "medo": [(452, 0), (464, 1), (477, 0.78), (512, 0)],
+    "alegria": [(525, 0), (541, 1), (577, 0.95), (597, 0)],
+    "choro": [(597, 0), (598, 1), (694, 1), (695, 0)],
     "piscar": [
-        (n + f, v) for n in (16, 74, 138, 190, 232, 302, 352) for f, v in [(-2, 0), (0, 1), (1, 1), (4, 0)]
+        (n + f, v)
+        for n in (16, 74, 138, 190, 232, 302, 352, 435, 486, 568, 751, 835, 946)
+        for f, v in [(-2, 0), (0, 1), (1, 1), (4, 0)]
     ],
 }
 for ob in head.children_recursive:
     if ob.type != "MESH" or not ob.data.shape_keys:
         continue
     for key in list(ob.data.shape_keys.key_blocks)[1:]:
+        if key.name not in poses:
+            continue
         track = poses[key.name]
         if key.name != "piscar" and "piscar" in ob.data.shape_keys.key_blocks:
             # Conserve o fechamento completo mesmo com a sobrancelha levantada.
@@ -947,7 +1113,7 @@ for ob in head.children_recursive:
             key.keyframe_insert(data_path="value", frame=f)
 # A câmera de retrato só existe no arquivo de estudo.
 cam = bpy.data.cameras.new("Retrato · 52 mm")
-portrait = bpy.data.objects.new("Retrato · Miguel", cam)
+portrait = bpy.data.objects.new("Retrato · " + identidade.capitalize(), cam)
 s.collection.objects.link(portrait)
 portrait.parent = head
 for f, point, lens in [

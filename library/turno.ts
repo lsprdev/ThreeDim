@@ -1,4 +1,6 @@
 import type { Item, Motion, Part } from './catalog.ts'
+import cast from './elenco.json' with { type: 'json' }
+import motions from './characters/acoes.json' with { type: 'json' }
 import history from './turno-anteriores.json' with { type: 'json' }
 import pieces from './turno.json' with { type: 'json' }
 
@@ -60,7 +62,59 @@ const expressions = [
   { id: 'surpresa', label: 'Surpresa' },
   { id: 'sorriso', label: 'Sorriso' },
 ]
+const newExpressions = [
+  ...expressions,
+  { id: 'alegria', label: 'Alegria' },
+  { id: 'tristeza', label: 'Tristeza' },
+  { id: 'choro', label: 'Choro' },
+  { id: 'raiva', label: 'Raiva' },
+  { id: 'medo', label: 'Medo' },
+  { id: 'cansaco', label: 'Cansaço' },
+]
+const adornment: Record<string, string> = {
+  miguel: 'Distintivo de lapela',
+  lara: 'Broche solar',
+  ayumi: 'Broche de origami',
+  davi: 'Insígnia alada',
+  ines: 'Ramo esmaltado',
+  raul: 'Relógio de bolso',
+}
+const supports = ['cadeira', 'mesa', 'terminal', 'teclado']
+const classic = [
+  { key: 'chapeu', node: 'Encaixe_do_chapéu' },
+  { key: 'lenco', node: 'Paletó' },
+]
+function performance(key: string) {
+  const mounts: NonNullable<Part['mounts']> = key === 'miguel' ? [...classic] : []
+  mounts.push({ key: 'adereco', node: 'adereco_' + key, embedded: adornment[key] })
+  if (['lara', 'ayumi', 'ines'].includes(key))
+    mounts.push({ key: 'brincos', node: 'Brincos', embedded: 'Brincos' })
+  if (['ayumi', 'raul'].includes(key)) mounts.push({ key: 'oculos', node: 'Óculos', embedded: 'Óculos' })
+  return {
+    actions: motions.map(m => (m.id === 'sequencia' ? { ...m, follow: 'Investigador' } : m)),
+    expressions: newExpressions,
+    mounts,
+    supports,
+    supportSet: 'turno',
+  }
+}
 export function describePart(item: Item): Item {
+  const person = cast.find(p => p.sha256 === item.sha256)
+  if (person)
+    return {
+      ...item,
+      version: 1,
+      category: person.category,
+      view: [156, 7],
+      part: {
+        set: 'elenco',
+        setSize: cast.length,
+        key: person.key,
+        meshes: person.meshes,
+        position: [0, 0, 0],
+        ...performance(person.key),
+      },
+    }
   const prior = history.find(p => p.sha256 === item.sha256)
   const piece = pieces.find(p => p.sha256 === item.sha256 || p.key === prior?.key)
   if (!piece) return item
@@ -82,18 +136,25 @@ export function describePart(item: Item): Item {
       meshes,
       closeup: prior ? undefined : closeups[key],
       ...profiles[key],
+      ...(key === 'investigador' && prior ? { supportVersions: { lenco: 'lenco-v1' } } : {}),
       ...(actor
-        ? {
-            expressions,
-            supports: ['cadeira', 'mesa', 'terminal', 'teclado'],
-            ...(prior
-              ? { supportVersions: { mesa: 'mesa-v1', terminal: 'terminal-v1', teclado: 'teclado-v1' } }
-              : {}),
-            mounts: [
-              { key: 'chapeu', node: 'Encaixe_do_chapéu' },
-              { key: 'lenco', node: 'Paletó' },
-            ],
-          }
+        ? prior
+          ? {
+              expressions,
+              supports,
+              mounts: classic,
+              ...(version === 2
+                ? {
+                    supportVersions: {
+                      lenco: 'lenco-v1',
+                      mesa: 'mesa-v1',
+                      terminal: 'terminal-v1',
+                      teclado: 'teclado-v1',
+                    },
+                  }
+                : {}),
+            }
+          : performance('miguel')
         : {}),
     },
   }

@@ -10,6 +10,7 @@ import { openBrowser } from '../studio/browser.ts'
 import { start } from '../studio/server.ts'
 import { describeModel } from './acervo.ts'
 import objects from './avulsos.json' with { type: 'json' }
+import cast from './elenco.json' with { type: 'json' }
 import pieces from './turno.json' with { type: 'json' }
 
 const localDir = process.env.THREEDIM_LOCAL ?? join(base, 'local')
@@ -19,12 +20,16 @@ const run = (...args: string[]) =>
     ['-b', '--factory-startup', '--offline-mode', '--disable-autoexec', ...args],
     { stdio: ['ignore', 'ignore', 'inherit'] },
   )
-function exportParts(work: string) {
+function studioSource(work: string) {
   const local = join(localDir, '005-investigador', 'turno.blend')
   const source = existsSync(local) ? local : join(work, 'turno.blend')
   if (!existsSync(source)) {
     run('--python-exit-code', '1', '-P', join(base, 'episodes', '005-investigador', 'cena.py'), '--', work)
   }
+  return source
+}
+function exportParts(work: string) {
+  const source = studioSource(work)
   const folder = join(work, 'partes')
   run(source, '--python-exit-code', '1', '-P', join(base, 'library', 'objects', 'turno.py'), '--', folder)
   return folder
@@ -33,10 +38,12 @@ function exportParts(work: string) {
 const store = localStore(process.env.THREEDIM_LOCAL)
 const existing = new Set(store.catalog().map(i => i.id))
 type Entry = Pick<(typeof pieces)[number], 'key' | 'category' | 'name' | 'sha256'>
-async function register(folder: string, batch: Entry[], standalone = false) {
-  const origin = standalone
-    ? 'ThreeDim · Avulsos · Blender 5.3.1'
-    : 'ThreeDim · Turno da noite · Blender 5.3.1'
+async function register(folder: string, batch: Entry[], standalone = false, actors = false) {
+  const origin = actors
+    ? 'ThreeDim · Elenco · Blender 5.3.1'
+    : standalone
+      ? 'ThreeDim · Avulsos · Blender 5.3.1'
+      : 'ThreeDim · Turno da noite · Blender 5.3.1'
   const license = standalone
     ? 'Modelagem original do ThreeDim.'
     : 'Modelagem e animação originais do ThreeDim.'
@@ -151,12 +158,31 @@ try {
   const directory = process.argv[2]
   if (directory) {
     const standalone = existsSync(join(directory, 'avulsos.json'))
-    await register(directory, standalone ? objects : pieces, standalone)
+    const actors = existsSync(join(directory, 'elenco.json'))
+    await register(directory, actors ? cast : standalone ? objects : pieces, standalone, actors)
   } else {
-    if (pieces.some(missing)) {
+    const study = join(localDir, '005-investigador')
+    const filename = 'escritorio-v4.blend'
+    if (pieces.some(missing) || !existsSync(join(study, filename))) {
       const folder = exportParts(work)
       await register(folder, pieces)
-      copySource(folder, join(localDir, '005-investigador'), 'escritorio')
+      copySource(folder, study, 'escritorio', filename)
+    }
+    const actors = cast.filter(p => missing(p) || !existsSync(join(sources, p.key + '.blend')))
+    if (actors.length) {
+      const folder = join(work, 'elenco')
+      run(
+        studioSource(work),
+        '--python-exit-code',
+        '1',
+        '-P',
+        join(base, 'library', 'characters', 'elenco.py'),
+        '--',
+        folder,
+        ...actors.map(p => p.key),
+      )
+      await register(folder, actors, false, true)
+      for (const p of actors) copySource(folder, sources, p.key)
     }
     const pending = objects.filter(p => missing(p) || !existsSync(join(sources, sourceName(p))))
     if (pending.length) {
@@ -173,7 +199,9 @@ try {
       await register(folder, pending, true)
       for (const p of pending) copySource(folder, sources, p.key, sourceName(p))
     }
-    console.log(`Acervo disponível com ${pieces.length} peças do escritório e ${objects.length} avulsos.`)
+    console.log(
+      `Acervo disponível com ${pieces.length} peças do escritório, ${cast.length} personagens adicionais e ${objects.length} avulsos.`,
+    )
   }
 } finally {
   store.close()

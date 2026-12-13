@@ -1,13 +1,24 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import type { Item, Motion } from '../../library/catalog.ts'
+import { companion, type Item, type Motion } from '../../library/catalog.ts'
 
 export type Choices = { action?: string; wear?: string[]; expression?: string; supports?: boolean }
 
 // Nunca acumular gestos ao voltar pela régua ou alternar expressões.
-export function expressionWeights(choice: string | undefined, action: string, t: number) {
+export function expressionWeights(choice: string | undefined, action: string, t: number, extended = false) {
   const fade = T.MathUtils.smoothstep
-  const weights: Record<string, number> = { foco: 0, surpresa: 0, sorriso: 0, duvida: 0 }
+  const weights: Record<string, number> = {
+    foco: 0,
+    surpresa: 0,
+    sorriso: 0,
+    duvida: 0,
+    tristeza: 0,
+    raiva: 0,
+    medo: 0,
+    alegria: 0,
+    choro: 0,
+    cansaco: 0,
+  }
   const sequence = action === 'sequencia'
   const f = t * 24
   const blinks = sequence ? [16, 74, 138, 190, 232, 302, 352] : [43, 118, 163]
@@ -21,14 +32,42 @@ export function expressionWeights(choice: string | undefined, action: string, t:
     weights.surpresa = fade(f, 199, 211) - fade(f, 223, 239)
     weights.sorriso = 0.78 * fade(f, 307, 337)
   } else if (action === 'em-pe') {
-    const u = t % 8
-    for (const [i, k] of ['duvida', 'foco', 'surpresa', 'sorriso'].entries())
+    const states = extended
+      ? [
+          'duvida',
+          'foco',
+          'surpresa',
+          'sorriso',
+          'alegria',
+          'tristeza',
+          'raiva',
+          'medo',
+          'cansaco',
+          'choro',
+        ]
+      : ['duvida', 'foco', 'surpresa', 'sorriso']
+    const u = t % (states.length * 2)
+    for (const [i, k] of states.entries())
       weights[k] = fade(u, 2 * i, 2 * i + 0.46) - fade(u, 2 * i + 1.55, 2 * i + 2)
   } else if (action === 'ligar') weights.surpresa = fade(t, 1.84, 2.35) - fade(t, 2.88, 3.54)
   else if (action === 'digitar') weights.foco = 0.74
+  else if (action === 'escrever') weights.foco = 0.69
+  else if (action === 'chorar') weights.choro = 1
+  else if (action === 'assustar') weights.medo = fade(f, 0, 12) - fade(f, 25, 60)
+  else if (action === 'comemorar') weights.alegria = fade(f, 0, 16) - fade(f, 52, 72)
+  else if (action === 'acenar') weights.sorriso = 0.87 * (fade(f, 0, 15) - fade(f, 58, 72))
+  else if (action === 'pular') weights.foco = 0.76 * (fade(f, 0, 9) - fade(f, 27, 47))
+  else if (action === 'correr') weights.foco = 0.75
   else weights.duvida = 0.5
   weights.piscar = blink
   return weights
+}
+
+// Altura do alvo e distância em metros para incluir as mãos e o ápice do salto.
+export function bodyFraming(action: string | undefined) {
+  if (action === 'pular') return { height: 1.37, radius: 3.94 }
+  if (action && ['comemorar', 'acenar', 'assustar'].includes(action)) return { height: 1.16, radius: 3.47 }
+  return { height: 0.96, radius: 2.92 }
 }
 
 export function frameTime(action: Motion, seconds: number, end = false) {
@@ -80,8 +119,14 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
   const rig = model.scene
   root.add(rig)
   const clothes = new Map<string, T.Object3D>()
-  for (const { key, node } of part.mounts ?? []) {
-    const accessory = items.find(a => a.part?.set === part.set && a.part?.key === key)
+  for (const { key, node, embedded } of part.mounts ?? []) {
+    if (embedded) {
+      const prop = rig.getObjectByName(node)
+      if (!prop) throw Error('Acessório ausente em ' + item.name + ' · ' + node)
+      clothes.set(key, prop)
+      continue
+    }
+    const accessory = companion(part, key, items)
     if (!accessory) continue
     const socket = rig.getObjectByName(node)
     if (!socket) throw Error('Encaixe ausente no GLB.')
@@ -92,6 +137,7 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
   }
   const clip = model.animations[0]
   const face = part.expressions ? rig.getObjectByName('Cabeça') : undefined
+  const writing = rig.getObjectByName('Escrita')
   const shirt = face && rig.getObjectByName('Camisa')
   const morphs: { name: string; index: number; values: number[]; lid: boolean }[] = []
   face?.traverse(node => {
@@ -108,9 +154,7 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
     []
   if (allowSupports)
     for (const key of part.supports ?? []) {
-      const find = (k: string) => items.find(a => a.part?.set === part.set && a.part.key === k)
-      const version = part.supportVersions?.[key]
-      const p = (version && find(version)) || find(key)
+      const p = companion(part, key, items, part.supportSet)
       if (!p || p.part?.supports) continue
       const prop = await loadPart(p, items)
       prop.root.position.fromArray(p.part!.position)
@@ -126,15 +170,16 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
     const action = part.actions?.find(a => a.id === options.action) ?? part.actions?.[0]
     if (!action) return
     const seconds = frameTime(action, t, end)
+    if (writing) writing.visible = action.id === 'escrever'
     if (shirt) shirt.visible = !clothes.get('lenco')?.visible
     if (morphs.length) {
-      const w = expressionWeights(options.expression, action.id, t)
+      const w = expressionWeights(options.expression, action.id, t, !!writing)
       for (const m of morphs)
         m.values[m.index] = (w[m.name] ?? 0) * (m.lid && m.name !== 'piscar' ? 1 - w.piscar : 1)
     }
     // Uma tomada que chega ao fim conserva a última pose até a próxima ação.
     mixer.setTime(Math.min(seconds, clip.duration - 1e-6))
-    if (face && action.id === 'em-pe') {
+    if (face && !writing && action.id === 'em-pe') {
       const phase = (t * Math.PI) / 4
       rest ??= face.quaternion.clone()
       face.quaternion.copy(rest)
@@ -151,7 +196,10 @@ export async function loadPart(item: Item, items: Item[], gallery = false, allow
     for (const prop of supports) {
       const seated = ['ligar', 'digitar', 'sequencia'].includes(action.id)
       const active =
-        (gallery || options.supports) && (seated || (action.id === 'sentar' && prop.key === 'cadeira'))
+        (gallery || options.supports) &&
+        (seated ||
+          (action.id === 'sentar' && prop.key === 'cadeira') ||
+          (action.id === 'escrever' && ['cadeira', 'mesa'].includes(prop.key)))
       prop.root.visible = !!active
       if (!active) continue
       if (!prop.root.parent) rig.add(prop.root)

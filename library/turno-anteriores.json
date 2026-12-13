@@ -1,6 +1,8 @@
 [
   {"key":"investigador","version":1,"position":[0,0,0],"meshes":62,"sha256":"2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e"},
   {"key":"investigador","version":2,"position":[0,0,0],"meshes":245,"sha256":"a055c27786f2fbab6a9a60cbf22ad80dece59bc096686a5012dd8a91aa23894b"},
+  {"key":"investigador","version":3,"position":[0,0,0],"meshes":255,"sha256":"0300f4217f5c8560095674866b024d851b908ca01d5cb607d2d1957259fa930d"},
+  {"key":"lenco","version":1,"position":[0,0.175,0],"meshes":6,"sha256":"bfc437b238ced486e21b271c5d56134e976d0b18b1f6ef18da6d4252f1f34f6f"},
   {"key":"terminal","version":1,"position":[0,0.776,-0.927],"meshes":56,"sha256":"0d968e1b137675dc0c1969f709fc287d8cdfa65d33599ec279cf7dbe0d2afa21"},
   {"key":"teclado","version":1,"position":[0,0.773,-0.454],"meshes":143,"sha256":"99df7aeea364b0369ae47d6ba0f6ea4e65a1525284a514c9eb74fef2fbba1b36"},
   {"key":"documentos","version":1,"position":[0.823,0.758,-0.691],"meshes":17,"sha256":"54c710aac9f7b2311038eff6ada424856ed622a9c3b507b760a3b307201a8156"},

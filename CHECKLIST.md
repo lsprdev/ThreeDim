@@ -111,6 +111,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 3.G · [Detalhar o escritório no Blender](docs/12-acervo.md#detalhes), conferir as mãos e as 71 inscrições do teclado, abrir os closes na Biblioteca e reutilizar a digitação no editor e no MCP.
 - [x] 3.H · [Modelar 16 objetos avulsos no Blender](docs/13-objetos.md), instalar as fontes e GLBs independentes, conferir escala e enquadramento e combinar nove peças no Studio e no MCP.
 - [x] 3.I · [Refinar cinco avulsos para closes](docs/13-objetos.md#acabamentos), incorporar as texturas aos arquivos, testar os materiais no Three.js e preservar os modelos usados nos rascunhos.
+- [x] 3.J · [Ampliar o elenco](docs/14-elenco.md), remodelar as orelhas, testar seis personagens com 13 ações e 11 expressões manuais e levar o figurino da Biblioteca para o editor.
 
 ### Integração com a produção dos episódios
 
@@ -175,3 +176,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 3.G | [Detalhes em cinco quadros](docs/escritorio.jpg) dos dez planos verticais do Blender. [Exportação](library/objects/turno.py) com verificação de colisões da mão e [teste dos GLBs](studio/parts.integration.ts) com 84 amostras de contato a 24 e 30 fps. Conferidos o plano de cinco segundos pelo MCP e as 14 peças atuais no Studio. A montagem do Studio tem câmeras próprias. |
 | 13/12/2026 | 3.H | [Prancha dos 16 modelos](docs/objetos.jpg), [manifesto](library/avulsos.json) e [montagem de leitura](library/leitura.ts). [Teste de integração](studio/parts.integration.ts) com GLBs isolados em três proporções, escala, busca e download. Conferidos 36 pares no Blender e os quadros 0, 90 e 179 no editor e via MCP. O segundo registro preservou banco e fontes. As peças são estáticas e o posicionamento livre ainda exige conferir os contatos. |
 | 13/12/2026 | 3.I | [Antes e depois](docs/acabamentos.jpg) e [materiais no Blender](library/objects/superficies.py). [Integração](studio/parts.integration.ts) com UV, mapas e tintas do tampo. Conferidos os 36 pares de objetos e a montagem no editor e no MCP. Os cinco [IDs antigos](library/avulsos-anteriores.json) continuam disponíveis em instalações que conservam o banco local. |
+| 13/12/2026 | 3.J | [Retratos](docs/elenco.jpg) e [ações](docs/atuacoes.jpg) de Miguel, Lara, Ayumi, Davi, Inês e Raul. [Verificações](docs/14-elenco.md#testes) de orelhas, apoios e passagem entre Biblioteca, editor e MCP. Ficam pendentes o ajuste a móveis arbitrários e a combinação de peças entre corpos. |

@@ -74,8 +74,7 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
             if (mat.map && mat.name.includes('Lâmina')) tints.add(mat.color.getHex())
             for (const map of [mat.map, mat.normalMap]) {
               if (!map) continue
-              if (!node.geometry.attributes.uv || !map.width)
-                throw Error('Textura ausente em ' + item.name)
+              if (!node.geometry.attributes.uv || !map.width) throw Error('Textura ausente em ' + item.name)
               maps.add(map.source)
             }
           }
@@ -200,7 +199,19 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
   assert.equal(contact.soles, 2)
   assert.ok(contact.worst < 0.0002)
   assert.ok(contact.enabled && contact.hidden && contact.repeat)
-  assert.deepEqual(contact.expressions, ['duvida', 'foco', 'piscar', 'sorriso', 'surpresa'])
+  assert.deepEqual(contact.expressions, [
+    'alegria',
+    'cansaco',
+    'choro',
+    'duvida',
+    'foco',
+    'medo',
+    'piscar',
+    'raiva',
+    'sorriso',
+    'surpresa',
+    'tristeza',
+  ])
   const keyboard = await page.evaluate(async items => {
     const T = await import('three')
     const path = '/engine/animation/parts.ts'
@@ -308,8 +319,8 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
   assert.deepEqual(
     doc.scene.objects.map(o => [o.action, o.wear]),
     [
-      ['caminhar', ['lenco']],
-      ['digitar', ['chapeu']],
+      ['caminhar', ['lenco', 'adereco']],
+      ['digitar', ['chapeu', 'adereco']],
     ],
   )
   await page.reload()
@@ -337,5 +348,68 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
   await ready()
   assert.equal(await page.inputValue('#duration'), '5')
   for (const frame of [0, 75, 149]) await seek(page, frame)
+  const cast = store.catalog().filter(i => i.part?.set === 'elenco')
+  assert.equal(cast.length, 5)
+  for (const a of cast) assert.ok((await stat(join(work, 'biblioteca', a.part!.key + '.blend'))).size > 0)
+  await page.evaluate(
+    async actors => {
+      const T = await import('three')
+      const path = '/engine/animation/parts.ts'
+      const { loadPart } = (await import(path)) as typeof import('../engine/animation/parts.ts')
+      for (const item of actors) {
+        const { root, apply } = await loadPart(item, [item])
+        const all = root.getObjectsByProperty('isMesh', true)
+        const soles = all.filter(o => o.name.startsWith('sola'))
+        if (soles.length !== 2 || all.filter(o => o.name.startsWith('Pavilhão_auricular')).length !== 2)
+          throw Error('Orelhas ou solas de ' + item.name)
+        // Há voo intencional entre os apoios da corrida e no arco balístico do salto.
+        const height = (action: string, t: number) => {
+          apply({ action }, t)
+          root.updateMatrixWorld(true)
+          return Math.min(...soles.map(o => new T.Box3().setFromObject(o, true).min.y))
+        }
+        for (const { id, first, last } of item.part!.actions!) {
+          for (const fps of [24, 30]) {
+            for (let f = 0; f <= ((last - first) * fps) / 24; f++) {
+              const at = (f * 24) / fps
+              const flight = (id === 'pular' && at > 15 && at < 27) || (id === 'correr' && at % 8 > 5)
+              const y = height(id, f / fps)
+              if (!Number.isFinite(y) || y < -0.0002 || (!flight && y > 0.0002))
+                throw Error(`Apoio de ${item.name} em ${id} no quadro ${f} a ${fps} fps, y = ${y}`)
+            }
+          }
+        }
+        if (height('correr', 6 / 24) < 0.03 || height('pular', 21 / 24) < 0.35)
+          throw Error('Fase aérea de ' + item.name)
+        const prop = root.getObjectByName('Escrita')!
+        const accessory = root.getObjectByName(item.part!.mounts!.find(m => m.key === 'adereco')!.node)!
+        if (prop.visible || !accessory.visible) throw Error('Objetos do salto de ' + item.name)
+        apply({ action: 'escrever', wear: [] }, 1)
+        if (!prop.visible || accessory.visible) throw Error('Objetos da escrita de ' + item.name)
+        apply({ action: 'em-pe' }, 1)
+        if (prop.visible || !accessory.visible) throw Error('Objetos em pé de ' + item.name)
+      }
+    },
+    [actor, ...cast],
+  )
+  await page.goto(site.url + '#conjunto/elenco/ayumi')
+  await ready()
+  assert.equal(await page.innerText('#count'), '6')
+  assert.equal(await page.innerText('#name'), 'Ayumi')
+  await page.uncheck('#galleryCostume input[value="oculos"]')
+  await page.selectOption('#partMotion', 'escrever')
+  await page.selectOption('#partExpression', 'cansaco')
+  await page.click('#newScene')
+  await ready()
+  await page.click('#save')
+  await page.waitForSelector('#state:has-text("revisão 1")')
+  await page.reload()
+  await ready()
+  await page.locator('#layers button').first().click()
+  assert.equal(await page.inputValue('#action'), 'escrever')
+  assert.equal(await page.inputValue('#expression'), 'cansaco')
+  assert(await page.isChecked('#supports'))
+  assert(!(await page.isChecked('#wardrobe input[value="oculos"]')))
+  assert(await page.isChecked('#wardrobe input[value="brincos"]'))
   assert.deepEqual(errors, [])
 })

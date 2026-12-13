@@ -2,10 +2,11 @@ import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import type { Document, Scene } from './local.ts'
-import type { Item } from '../library/catalog.ts'
+import { wardrobe, type Item } from '../library/catalog.ts'
+import { costumeControls } from './wardrobe.ts'
 import { stage, transform, createRenderer, type View } from './scene.ts'
 import { importer } from './import.ts'
-import { frameObject } from '../engine/animation/parts.ts'
+import { bodyFraming, frameObject } from '../engine/animation/parts.ts'
 import { dispose } from '../engine/shapes.ts'
 
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E
@@ -175,7 +176,8 @@ async function init() {
     const supports = input('supports')
     const contextual = () => {
       $('supportsRow').hidden =
-        spec.supports === undefined || !['sentar', 'ligar', 'digitar', 'sequencia'].includes(action.value)
+        spec.supports === undefined ||
+        !['sentar', 'ligar', 'digitar', 'escrever', 'sequencia'].includes(action.value)
     }
     contextual()
     supports.checked = !!spec.supports
@@ -202,32 +204,12 @@ async function init() {
       contextual()
       seek(0)
     }
-    const wardrobe = $('wardrobe')
-    const mounts = item.part?.mounts ?? []
-    wardrobe.hidden = !mounts.length
-    wardrobe.replaceChildren(
-      ...mounts.map(({ key }) => {
-        const piece = assets.find(a => a.part?.set === item.part?.set && a.part?.key === key)
-        const label = document.createElement('label'),
-          check = document.createElement('input')
-        check.type = 'checkbox'
-        check.value = key
-        check.checked = !!piece && (spec.wear?.includes(key) ?? true)
-        check.disabled = !piece
-        label.append(piece?.name ?? key, check)
-        check.onchange = () => {
-          play(false)
-          remember()
-          spec.wear = Array.from(
-            wardrobe.querySelectorAll<HTMLInputElement>('input:checked'),
-            el => el.value,
-          )
-          view.animate((data.seconds * frame) / last())
-          draw()
-        }
-        return label
-      }),
-    )
+    costumeControls($('wardrobe'), item, assets, spec.wear, wear => {
+      play(false)
+      remember()
+      spec.wear = wear
+      redraw()
+    })
   }
   function select(i: number) {
     selected = i
@@ -385,10 +367,9 @@ async function init() {
       spec.expression = item.part.expressions.find(e => e.id === params.get('expressao'))?.id
     }
     if (item.part?.mounts) {
-      const mounts = item.part.mounts
-      const available = mounts.filter(m =>
-        assets.some(a => a.part?.set === item.part?.set && a.part?.key === m.key),
-      )
+      const mounts = wardrobe(item, assets)
+      const chosen = fromLibrary ? params.get('figurino')?.split(',') : undefined
+      const available = mounts.filter(m => m.label && (!chosen || chosen.includes(m.key)))
       if (available.length !== mounts.length) spec.wear = available.map(m => m.key)
     }
     try {
@@ -551,11 +532,34 @@ async function init() {
     const spec = data.objects[selected]
     const current = assets.find(a => a.id === spec.asset)
     const { root, tick } = view.objects[selected]
+    if (spec.supports && spec.action === 'escrever') {
+      setCamera(
+        {
+          eye: root.localToWorld(new T.Vector3(-0.76, 1.38, -1.16)).toArray(),
+          target: root.localToWorld(new T.Vector3(0, 1.0, -0.32)).toArray(),
+          fov: 51,
+        },
+        record,
+      )
+      return
+    }
     if (spec.supports && (spec.action === 'digitar' || spec.action === 'ligar')) {
       setCamera(
         {
           eye: root.localToWorld(new T.Vector3(2.36, 1.38, 0.27)).toArray(),
           target: root.localToWorld(new T.Vector3(0, 0.87, -0.26)).toArray(),
+          fov: 46,
+        },
+        record,
+      )
+      return
+    }
+    if (current?.part?.expressions && spec.action !== 'sequencia') {
+      const { height: h, radius } = bodyFraming(spec.action)
+      setCamera(
+        {
+          eye: root.localToWorld(new T.Vector3(-radius * 0.44, h + 0.31, -radius * 0.9)).toArray(),
+          target: root.localToWorld(new T.Vector3(0, h, 0)).toArray(),
           fov: 46,
         },
         record,
