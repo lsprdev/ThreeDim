@@ -22,6 +22,12 @@ const routes = new Set([
   'library/catalog.ts',
   'library/objects/mouse.ts',
   'library/environments/lab.ts',
+  'library/environments/index.ts',
+  'library/environments/kit.ts',
+  'library/environments/bedroom.ts',
+  'library/environments/office.ts',
+  'library/environments/street.ts',
+  'library/environments/investigation.ts',
   'episodes/002-mouse/shots.ts',
   'node_modules/three/build/three.module.js',
   'node_modules/three/build/three.core.js',
@@ -48,7 +54,7 @@ export async function start(port = 4317) {
     for (const path of [item.model, item.thumbnail]) {
       if (
         /^episodes\/001-rockstar\/assets\/(glb\/[a-z]+\.glb|modelo\/\d\d\.jpg)$/.test(path) ||
-        /^library\/thumbs\/(wood|actor)\.jpg$/.test(path)
+        /^library\/thumbs\/(wood|actor|bedroom|office|street|investigation)\.jpg$/.test(path)
       )
         routes.add(path)
     }

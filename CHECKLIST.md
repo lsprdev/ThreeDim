@@ -40,7 +40,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 1.09 · Implementar esqueleto, poses e transições entre repouso, respiração, caminhada, corrida e digitação.
 - [x] 1.10 · Testar cinemática inversa nos pés, maçaneta, assento, teclado e telefone.
 - [x] 1.11 · Testar caminhada, olhar, abertura de porta, sentar e pegar objeto na mesma sequência.
-- [ ] 1.12 · Extrair ambientes residencial, corporativo, urbano e investigativo. Planejar natureza e história conforme os pilotos.
+- [x] 1.12 · Extrair [ambientes residencial, corporativo, urbano e investigativo](docs/08-biblioteca.md#ambientes). Planejar natureza e história conforme os pilotos.
 - [ ] 1.13 · Variar luz, clima, hora e decoração preservando geometria e pontos de contato.
 
 ### Câmera e qualidade visual
@@ -134,3 +134,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | B10 · revisão | [Cartões e player](docs/04-estudio.md) com atalhos para os dois modelos e troca de vídeo. Os [testes](studio/check.test.ts) cobrem ordem, busca, retorno ao modelo, teclado e ausência de mídia. No Chromium, confirmadas reprodução e busca até os segundos 298, 8 e 43 dos MP4 reais. Larguras de 320 a 1.336 px verificadas por emulação. B07 permanece aberto. |
 | 13/12/2026 | B07 em andamento | No WebKit 27.2, testadas grade e lista de 320 a 1.280 px e reprodução dos três vídeos. O teste em celular físico e a troca de faixa no player original continuam pendentes. |
 | 13/12/2026 | 1.06 | [Comparação](docs/07-renderizacao.md#metal) em três rodadas de 300 quadros por renderizador. Revistos 15 pares de imagens e comparadas as duas prévias H.264. A prévia completa no M4 caiu de 56,52 s para 5,18 s sem cache. Metal opcional na prévia da Rockstar. Passaram os 26 testes de motor, Studio e [integração](engine/renderer/tests/render.integration.ts), inclusive isolamento do cache. Confirmados os hashes do Reel e da prévia do mouse. |
+| 13/12/2026 | 1.12 | [Quatro ambientes](library/environments/index.ts) adaptados para Three.js r187. [Testes de geometria](library/environments/environments.test.ts) verificaram 15 contatos e 17 amostras de piso por trajeto. Os 12 enquadramentos foram revisados em janela e em 9:16 no Chromium. [Teste do Studio](studio/check.test.ts) cobre filtros, câmeras, iluminação, marcadores e retorno aos modelos. [Plano de natureza e história](docs/08-biblioteca.md#ambientes) registrado. A variação de clima, horário e decoração continua em 1.13. |

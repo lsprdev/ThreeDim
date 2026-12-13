@@ -109,8 +109,11 @@ export function form(p: T.Object3D, c: Paint, rows: [number, number, number, num
 export function dispose(root: T.Object3D) {
   const objects = new Set<T.BufferGeometry | T.Material | T.Texture>()
   root.traverse(o => {
-    if (!(o instanceof T.Mesh || o instanceof T.Line || o instanceof T.Points)) return
-    objects.add(o.geometry)
+    if (o instanceof T.Light) o.dispose()
+    if (o instanceof T.InstancedMesh) o.dispose()
+    if (!(o instanceof T.Mesh || o instanceof T.Line || o instanceof T.Points || o instanceof T.Sprite)) return
+    // Sprites compartilham a geometria interna do Three.js entre cenas.
+    if (!(o instanceof T.Sprite)) objects.add(o.geometry)
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
       objects.add(m)
       for (const val of Object.values(m)) if (val instanceof T.Texture) objects.add(val)

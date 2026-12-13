@@ -2,6 +2,7 @@ export type Item = {
   id: string
   name: string
   category: string
+  environment?: string
   origin: string
   version: number
   metersPerUnit: number

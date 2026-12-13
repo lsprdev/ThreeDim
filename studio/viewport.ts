@@ -6,6 +6,8 @@ import { dispose, drum, paint } from '../engine/shapes.ts'
 import { fade, sample, v, type Action } from '../engine/animation/motion.ts'
 import { buttonDiagram, woodenMouse } from '../library/objects/mouse.ts'
 import { lab } from '../library/environments/lab.ts'
+import { createEnvironment, type EnvironmentId } from '../library/environments/index.ts'
+import type { Environment } from '../library/environments/kit.ts'
 import { shotAt } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
 
@@ -60,10 +62,12 @@ export function viewport(canvas: HTMLCanvasElement) {
     light: 0,
     pilot: false,
     detail: false,
+    viewIndex: 0,
   }
   let imported: T.Object3D | undefined,
     request = 0
   let frame = 0
+  let environment: Environment | undefined
   const shadows = (s: number) => {
     Object.assign(key.shadow.camera, { top: s, bottom: -s, left: -s, right: s, near: 0.05, far: 12 })
     key.shadow.camera.updateProjectionMatrix()
@@ -71,6 +75,7 @@ export function viewport(canvas: HTMLCanvasElement) {
   }
   function lighting(index: number) {
     state.light = index
+    environment?.lighting(index)
     const [a, b, c, d] = [
       ['#ffdda9', '#66cfe9', '#0c1b25', 1.08],
       ['#d4e5ff', '#6487ff', '#10152b', 0.78],
@@ -113,7 +118,20 @@ export function viewport(canvas: HTMLCanvasElement) {
   function reset() {
     if (state.pilot) return
     const narrow = camera.aspect < 0.85
-    if (state.id === 'actor') {
+    orbit.minPolarAngle = 0.03
+    orbit.maxPolarAngle = Math.PI - 0.04
+    orbit.minAzimuthAngle = -Infinity
+    orbit.maxAzimuthAngle = Infinity
+    orbit.enablePan = !environment
+    if (environment) {
+      const { eye, target, fov, portrait } = environment.views[state.viewIndex]
+      place(eye, target, narrow ? portrait : fov)
+      const axis = new T.Spherical().setFromVector3(eye.clone().sub(target))
+      orbit.minAzimuthAngle = axis.theta - 0.52
+      orbit.maxAzimuthAngle = axis.theta + 0.52
+      orbit.minPolarAngle = Math.max(0.1, axis.phi - 0.26)
+      orbit.maxPolarAngle = axis.phi + 0.21
+    } else if (state.id === 'actor') {
       const a = state.action
       if (state.detail && ['mouse', 'phone', 'type'].includes(a)) {
         const x = a === 'type' ? 0 : -0.305
@@ -135,7 +153,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     }
     const dist = camera.position.distanceTo(orbit.target)
     orbit.minDistance = dist * 0.18
-    orbit.maxDistance = dist * 3.4
+    orbit.maxDistance = dist * (environment ? 1 : 3.4)
     orbit.update()
   }
   let yaw = 0,
@@ -144,6 +162,10 @@ export function viewport(canvas: HTMLCanvasElement) {
   const loader = new GLTFLoader()
   async function select(item: Item) {
     const token = ++request
+    if (environment) {
+      dispose(environment.scene)
+      environment = undefined
+    }
     if (imported) {
       scene.remove(imported)
       dispose(imported)
@@ -151,7 +173,11 @@ export function viewport(canvas: HTMLCanvasElement) {
     }
     state.id = item.id
     state.detail = false
-    if (item.model) {
+    state.viewIndex = 0
+    if (item.environment) {
+      environment = createEnvironment(item.id as EnvironmentId)
+      environment.lighting(state.light)
+    } else if (item.model) {
       if (!item.view) throw Error('Falta o ângulo de exibição do GLB')
       const asset = (await loader.loadAsync('/' + item.model)).scene
       if (token !== request) {
@@ -182,10 +208,21 @@ export function viewport(canvas: HTMLCanvasElement) {
     const ratio = Math.min(devicePixelRatio, 1.65, 1450 / Math.max(w, h))
     renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false)
     camera.aspect = w / h
+    if (environment) {
+      const view = environment.views[state.viewIndex]
+      camera.fov = camera.aspect < 0.85 ? view.portrait : view.fov
+    }
     camera.updateProjectionMatrix()
   }
   function draw(t = frame) {
     frame = t
+    if (environment && !state.pilot) {
+      // Evita que a órbita manual atravesse piso, paredes ou teto.
+      environment.cameraBounds.clampPoint(camera.position, camera.position)
+      camera.lookAt(orbit.target)
+      renderer.render(environment.scene, camera)
+      return
+    }
     const shot = shotAt(t)
     fill.visible = state.pilot && shot.scene === 'wheels'
     const object = state.pilot ? ['object', 'wheels', 'diagram'].includes(shot.scene) : state.id === 'wood'
@@ -241,5 +278,25 @@ export function viewport(canvas: HTMLCanvasElement) {
   }
   resize()
   reset()
-  return { state, draw, clothes, reset, lighting, resize, select, orbit, pilot }
+  function markers() {
+    return Object.entries(environment?.contacts ?? {}).map(([name, pos]) => ({
+      name,
+      screen: pos.clone().project(camera),
+    }))
+  }
+  return {
+    state,
+    draw,
+    clothes,
+    reset,
+    lighting,
+    resize,
+    select,
+    orbit,
+    pilot,
+    markers,
+    get views() {
+      return environment?.views ?? []
+    },
+  }
 }

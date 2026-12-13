@@ -22,6 +22,54 @@
     "license": "Produção interna · modelo procedural"
   },
   {
+    "id": "bedroom",
+    "name": "Quarto à noite",
+    "category": "Ambientes",
+    "environment": "Residencial",
+    "origin": "library/environments/bedroom.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/bedroom.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · adaptação de 001-rockstar · direitos comerciais a revisar"
+  },
+  {
+    "id": "office",
+    "name": "Escritório",
+    "category": "Ambientes",
+    "environment": "Corporativo",
+    "origin": "library/environments/office.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/office.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · adaptação de 001-rockstar · direitos comerciais a revisar"
+  },
+  {
+    "id": "street",
+    "name": "Rua de tijolos",
+    "category": "Ambientes",
+    "environment": "Urbano",
+    "origin": "library/environments/street.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/street.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · adaptação de 001-rockstar · direitos comerciais a revisar"
+  },
+  {
+    "id": "investigation",
+    "name": "Sala de pistas",
+    "category": "Ambientes",
+    "environment": "Investigativo",
+    "origin": "library/environments/investigation.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/investigation.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · adaptação de 001-rockstar · direitos comerciais a revisar"
+  },
+  {
     "id": "person",
     "name": "Mascarado",
     "category": "Personagens",
@@ -45,7 +93,7 @@
   {
     "id": "hotel",
     "name": "Fachada do hotel",
-    "category": "Cenários",
+    "category": "Maquetes",
     "model": "episodes/001-rockstar/assets/glb/hotel.glb",
     "thumbnail": "episodes/001-rockstar/assets/modelo/02.jpg",
     "origin": "001-rockstar",
@@ -66,7 +114,7 @@
   {
     "id": "room",
     "name": "Quarto",
-    "category": "Cenários",
+    "category": "Maquetes",
     "model": "episodes/001-rockstar/assets/glb/room.glb",
     "thumbnail": "episodes/001-rockstar/assets/modelo/03.jpg",
     "origin": "001-rockstar",

@@ -71,6 +71,38 @@ async function init() {
   }
   const draw = () => {
     view.draw(frame / fps)
+    const markers = $('markers')
+    markers.hidden = !input('contacts').checked || !view.views.length || s.pilot
+    if (!markers.hidden) {
+      const positions: { x: number; y: number }[] = []
+      const w = markers.clientWidth,
+        h = markers.clientHeight
+      const pins = []
+      for (const { name, screen } of view.markers().sort((a, b) => b.screen.y - a.screen.y)) {
+        if (Math.abs(screen.x) > 1 || Math.abs(screen.y) > 1 || Math.abs(screen.z) > 1) continue
+        const x = ((screen.x + 1) * w) / 2,
+          y = ((1 - screen.y) * h) / 2
+        const left = Math.max(4, Math.min(w - 106, x - 50))
+        let top = Math.max(5, Math.min(h - 31, y - 39))
+        for (
+          let step = 1;
+          positions.some(pos => Math.abs(pos.x - left) < 105 && Math.abs(pos.y - top) < 30);
+          step++
+        ) {
+          const down = y + 11 + 30 * (step - 1)
+          top = down < h - 29 ? down : y - 39 - step * 30
+        }
+        positions.push({ x: left, y: top })
+        const pin = document.createElement('span')
+        pin.textContent = name
+        pin.style.left = left + 'px'
+        pin.style.top = top + 'px'
+        pin.style.setProperty('--point-x', x - left + 'px')
+        pin.style.setProperty('--point-y', y - top + 'px')
+        pins.push(pin)
+      }
+      markers.replaceChildren(...pins)
+    }
     updateClock()
   }
   const play = (active: boolean) => {
@@ -129,13 +161,32 @@ async function init() {
     $('lightBox').hidden = s.pilot
     view.orbit.enabled = !s.pilot
     $('scenes').hidden = s.pilot || s.id !== 'wood'
+    $('environment').hidden = s.pilot || !view.views.length
+    $('angles').replaceChildren(
+      ...view.views.map(({ label }, index) => {
+        const button = document.createElement('button')
+        button.textContent = label
+        pressed(button, s.viewIndex === index)
+        button.onclick = () => {
+          s.viewIndex = index
+          Array.from($('angles').children).forEach(other => pressed(other, other === button))
+          resize(true)
+          window.scrollTo(0, 0)
+        }
+        return button
+      }),
+    )
     document.querySelector<HTMLElement>('.transport')!.hidden = !animated
     if (s.pilot) {
       $('category').textContent = 'Tecnologia  /  45 s'
       $('name').textContent = 'Mouse de madeira'
     } else {
       const asset = items.find(o => o.id === s.id)!
-      $('category').textContent = asset.model ? 'GLB  /  ' + asset.category : 'Modelo procedural'
+      $('category').textContent = asset.environment
+        ? 'Ambiente  /  ' + asset.environment
+        : asset.model
+          ? 'GLB  /  ' + asset.category
+          : 'Modelo procedural'
       $('name').textContent = asset.name
       const rows = [
         ['Identificador', asset.id],
@@ -158,7 +209,7 @@ async function init() {
           return [a, b]
         }),
       )
-      ;($('info') as HTMLDetailsElement).open = !actor
+      ;($('info') as HTMLDetailsElement).open = !actor && !asset.environment
     }
   }
   async function choose(item: Item) {
@@ -193,7 +244,7 @@ async function init() {
     text.textContent = asset.name
     el.append(img, text)
     el.onclick = () => {
-      history.replaceState(null, '', '#modelo/' + asset.id)
+      history.replaceState(null, '', (asset.environment ? '#ambientes/' : '#modelo/') + asset.id)
       choose(asset)
     }
     $('grid').append(el)
@@ -213,7 +264,7 @@ async function init() {
     for (const { el, asset } of tiles)
       el.hidden =
         !(category === 'Todos' || category === asset.category) ||
-        !normalize(asset.name + ' ' + asset.id).includes(q)
+        !normalize([asset.name, asset.id, asset.environment].join(' ')).includes(q)
     const total = tiles.filter(t => !t.el.hidden).length
     $('count').textContent = String(total)
     empty.hidden = !!total
@@ -229,6 +280,10 @@ async function init() {
     $('filters').append(el)
   }
   input('search').oninput = filter
+  input('contacts').onchange = () => {
+    draw()
+    window.scrollTo(0, 0)
+  }
   filter()
   for (const [value, label] of Object.entries(actions)) select('motion').add(new Option(label, value))
   for (const [index, shot] of shots.entries()) {
@@ -338,7 +393,15 @@ async function init() {
       resize()
       play(true)
     } else {
-      await choose(items.find(item => hash === '#modelo/' + item.id) ?? items[0])
+      const environments = hash === '#ambientes' || hash.startsWith('#ambientes/')
+      category = environments ? 'Ambientes' : 'Todos'
+      input('search').value = ''
+      filter()
+      const item = environments
+        ? (items.find(item => item.environment && hash === '#ambientes/' + item.id) ??
+          items.find(item => item.environment))
+        : items.find(item => hash === '#modelo/' + item.id)
+      await choose(item ?? items[0])
       if (hash === '#sequencia') {
         select('motion').value = 'sequence'
         select('motion').dispatchEvent(new Event('change'))

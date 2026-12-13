@@ -48,7 +48,7 @@
           </div>
           <label class="search"
             ><span data-icon="search"></span
-            ><input type="search" placeholder="Buscar modelos" aria-label="Buscar modelos" id="search"
+            ><input type="search" placeholder="Buscar no acervo" aria-label="Buscar no acervo" id="search"
           /></label>
           <div class="filters" id="filters"></div>
           <div class="grid" id="grid"></div>
@@ -66,6 +66,7 @@
         <div class="view" id="view">
           <div id="frame">
             <canvas aria-label="Visualização interativa do modelo 3D"></canvas>
+            <div id="markers" hidden></div>
             <div id="overlay" hidden>
               <div id="stamp"></div>
               <div id="line"></div>
@@ -132,6 +133,11 @@
         <div class="overline" id="category"></div>
         <h1 id="name">Manequim</h1>
         <a id="scenes" href="#cenas/mouse" hidden>Explorar as 9 cenas</a>
+        <section id="environment" hidden>
+          <h3>Enquadramentos</h3>
+          <div id="angles" role="group" aria-label="Enquadramentos"></div>
+          <label>Pontos de contato<input id="contacts" type="checkbox" /></label>
+        </section>
         <div id="actor">
           <section>
             <h3>Movimento</h3>

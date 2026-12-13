@@ -23,9 +23,11 @@ import type { Item } from '../../library/catalog.ts'
 const near = (n: number, want: number) =>
   assert.ok(Math.abs(n - want) < 1e-5, `${n} fora da tolerância para ${want}`)
 const root = resolve(import.meta.dirname, '../..')
-test('O catálogo referencia 12 GLBs íntegros e dois modelos gerados por código', () => {
+test('O catálogo referencia 12 GLBs íntegros, dois modelos procedurais e quatro ambientes', () => {
   const items: Item[] = JSON.parse(readFileSync(resolve(root, 'library/catalog.json'), 'utf8'))
-  assert.equal(new Set(items.map(a => a.id)).size, 14)
+  assert.equal(new Set(items.map(a => a.id)).size, items.length)
+  assert.equal(items.filter(a => !a.model && !a.environment).length, 2)
+  assert.equal(items.filter(a => a.environment).length, 4)
   assert.equal(items.filter(a => a.model).length, 12)
   for (const item of items) {
     assert.equal(item.metersPerUnit, 1)

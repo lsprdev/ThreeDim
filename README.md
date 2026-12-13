@@ -27,6 +27,7 @@ A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da 
 |---|---|
 | Consultar o documentário de referência | [Fontes e montagem](episodes/001-rockstar/producao/filme/fontes.md) · [Player por capítulos](episodes/001-rockstar/index.html) (requer o MP4 local) |
 | Comparar o mesmo trecho em 9:16 | [Quadros lado a lado](episodes/001-rockstar/reels/testes.jpg) · [Revisão dos planos](docs/01-experimento.md) |
+| Explorar ambientes | [Quarto, escritório, rua e sala de pistas](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
 | Inspecionar modelos e cenas | [Galeria 3D](episodes/001-rockstar/assets/index.html) · [52 planos](episodes/001-rockstar/planos-filme.jpg) |
 | Consultar o plano do produto | [Documentação](docs/README.md) · [Checklist por fase](CHECKLIST.md) |
 | Trabalhar com o agente de código | [AGENTS.md](AGENTS.md) |

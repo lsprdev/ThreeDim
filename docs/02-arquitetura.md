@@ -63,7 +63,7 @@ O [teste de contato](../engine/animation/motion.test.ts) verifica dois ajustes d
 | Natureza | Floresta, oceano, montanhas |
 | Histórico | Castelos, vilarejos, palácios |
 
-Comece pelos modelos existentes. Permita ajustar horário, clima, decoração e luz sem duplicar toda a geometria. Identifique portas, assentos, superfícies e áreas de circulação. Um ambiente pode ter várias composições. Mantenha uma versão fixa dos recursos em cada episódio finalizado.
+A [primeira versão dos ambientes](08-biblioteca.md#ambientes) traz quatro cenas com escala em metros, pontos de contato e uma linha de circulação por ambiente. Cada uma oferece três enquadramentos, além da revisão com as luzes Noir, Fria e Natural. O item 1.13 deve permitir ajustar horário, clima e decoração preservando a geometria e os contatos. Mantenha uma versão fixa dos recursos em cada episódio finalizado.
 
 ## 3 · Câmeras
 

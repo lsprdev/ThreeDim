@@ -19,6 +19,44 @@ O [catálogo](../library/catalog.json) referencia os 12 GLBs e as respectivas mi
 
 No manequim, combine três proporções de corpo com camisa, moletom ou suéter. Há opções de máscara de tecido, visor, óculos e relógio. O visor desabilita os óculos. As escolhas da galeria duram até recarregar a página. O piloto usa seu próprio figurino e iluminação. Ao voltar à biblioteca, os ajustes anteriores são restaurados.
 
+<a id="ambientes"></a>
+## Ambientes reutilizáveis
+
+Em **Biblioteca**, abra **Ambientes** ou use a [seleção direta](http://127.0.0.1:4317/#ambientes). Selecione a miniatura e escolha um dos três enquadramentos. Experimente **9:16**, arraste para girar e use a roda para aproximar. O botão **Restaurar câmera** recupera a vista selecionada. Em telas estreitas, os controles ficam abaixo da imagem. **Maquetes** reúne o quarto e a fachada em GLB para inspecionar os volumes originais.
+
+Ative **Pontos de contato** para localizar os apoios no enquadramento. As marcas são uma sobreposição de revisão. Indicam as coordenadas projetadas, inclusive quando há algo na frente do ponto. A seleção de câmera e a luz são locais à sessão. O Studio não altera roteiros nem exportações ao navegar.
+
+| Ambiente | Origem da composição | Vistas disponíveis |
+|---|---|---|
+| [Quarto à noite](http://127.0.0.1:4317/#ambientes/bedroom) | [Quarto do hotel](../episodes/001-rockstar/producao/mundo.cjs) adaptado para o [residencial](../library/environments/bedroom.ts) | Quarto, cabeceira e bancada |
+| [Escritório](http://127.0.0.1:4317/#ambientes/office) | Fileiras e mesas de [cenas.cjs](../episodes/001-rockstar/producao/filme/cenas.cjs) no [corporativo](../library/environments/office.ts) | Corredor central, estação de trabalho e vista da cidade |
+| [Rua de tijolos](http://127.0.0.1:4317/#ambientes/street) | Casas do plano `home` de [lugares.cjs](../episodes/001-rockstar/producao/filme/lugares.cjs) no [urbano](../library/environments/street.ts) | Rua, entrada e janela acesa |
+| [Sala de pistas](http://127.0.0.1:4317/#ambientes/investigation) | Painel do plano `case` de [lugares.cjs](../episodes/001-rockstar/producao/filme/lugares.cjs) com [sala e objetos fictícios](../library/environments/investigation.ts) | Sala de investigação, painel e documentos |
+
+As cenas são adaptações em Three.js r187. Os arquivos de produção em r94 e os GLBs permanecem no episódio. A [fábrica](../library/environments/index.ts) cria a cena sob demanda. Cada chamada usa recursos próprios. Dentro da mesma cena, mesas repetidas compartilham malhas e materiais. Instâncias agrupam teclas, janelas e grades. A unidade é o metro e o eixo Y representa a altura.
+
+```ts
+import { createEnvironment } from './library/environments/index.ts'
+import { dispose } from './engine/shapes.ts'
+
+const room = createEnvironment('office')
+const view = room.views[1]
+const seat = room.contacts.Assento.clone()
+const [start, end] = room.path
+// Use room.scene, view.eye e view.target na composição.
+// Ao encerrar a cena, libere os recursos.
+dispose(room.scene)
+```
+
+O [contrato de ambiente](../library/environments/kit.ts) inclui posição, alvo e campo de visão de cada câmera, limites de órbita, contatos, um trecho de circulação e iluminação. O [teste de geometria](../library/environments/environments.test.ts) confere os apoios com tolerância de 22 mm e amostra a altura do piso em 17 pontos do trajeto. O trecho serve de referência para bloquear uma caminhada. Ainda falta calcular colisões do corpo inteiro e adaptar o manequim a cada móvel.
+
+### Natureza e história nos próximos pilotos
+
+- **P2 · Mary Celeste.** Separar oceano, céu e neblina do convés. Definir apoio dos pés no convés e pontos de contato com a amurada. Conferir horizonte e silhueta em 9:16 quando o navio oscilar. Documentar o que for reconstrução.
+- **P3 · Correio pneumático.** Construir uma agência de época com balcão e encaixes modulares. Conferir as referências históricas antes de definir materiais. Separar a vista externa do corte ilustrativo do tubo.
+- **P4 · Código de barras.** Testar a reutilização da mesa do escritório, medir os ajustes no tampo e validar a distância entre o leitor e o produto.
+- **P5 · Fusos horários.** Adaptar uma estação a partir do módulo de balcão e testar relógios sincronizados. Florestas, montanhas, castelos e vilarejos aguardam pautas que os utilizem.
+
 ## Como a animação funciona
 
 Um esqueleto com 49 ossos posiciona peças rígidas. A [amostragem de poses](../engine/animation/motion.ts) recebe ação, instante e altura do assento. Ela controla oito opções de reprodução, incluindo uma sequência composta. As transições são programadas. O controle dos braços e das pernas resolve a posição de cotovelos e joelhos a partir do alcance de dois segmentos. A [bancada](../library/environments/lab.ts) e o ator usam os mesmos alvos para o botão, as teclas, o telefone e a maçaneta. A câmera acompanha o personagem durante a sequência.
