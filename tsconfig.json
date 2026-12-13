@@ -21,6 +21,7 @@
     "episodes/002-mouse/**/*.ts",
     "episodes/003-mary-celeste/**/*.ts",
     "episodes/004-codigo-de-barras/**/*.ts",
-    "episodes/005-investigador/**/*.ts"
+    "episodes/005-investigador/**/*.ts",
+    "episodes/006-ar-condicionado/**/*.ts"
   ]
 }

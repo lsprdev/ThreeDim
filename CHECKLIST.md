@@ -92,6 +92,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] P4a · Criar todos os modelos do [código de barras](docs/10-codigo-de-barras.md) no Blender, montar o Reel e validar a leitura do símbolo.
 - [ ] P4b · Reutilizar o mercado em outra história e medir trabalho evitado.
 - [x] P4c · Comparar a mesma atuação de 15 s em [Three.js, EEVEE e Cycles](docs/11-investigador.md), com geometria e câmeras do Blender.
+- [x] P4d · Produzir o [Reel do ar-condicionado](docs/15-ar-condicionado.md) e testar a troca e a retirada da inserção com voz e legendas.
 - [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
 - [ ] P6 · Comparar tempo ativo, renderização, custos, falhas e qualidade nos cinco testes. Registrar quais hipóteses se confirmaram e revisar prioridades.
 
@@ -177,3 +178,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 3.H | [Prancha dos 16 modelos](docs/objetos.jpg), [manifesto](library/avulsos.json) e [montagem de leitura](library/leitura.ts). [Teste de integração](studio/parts.integration.ts) com GLBs isolados em três proporções, escala, busca e download. Conferidos 36 pares no Blender e os quadros 0, 90 e 179 no editor e via MCP. O segundo registro preservou banco e fontes. As peças são estáticas e o posicionamento livre ainda exige conferir os contatos. |
 | 13/12/2026 | 3.I | [Antes e depois](docs/acabamentos.jpg) e [materiais no Blender](library/objects/superficies.py). [Integração](studio/parts.integration.ts) com UV, mapas e tintas do tampo. Conferidos os 36 pares de objetos e a montagem no editor e no MCP. Os cinco [IDs antigos](library/avulsos-anteriores.json) continuam disponíveis em instalações que conservam o banco local. |
 | 13/12/2026 | 3.J | [Retratos](docs/elenco.jpg) e [ações](docs/atuacoes.jpg) de Miguel, Lara, Ayumi, Davi, Inês e Raul. [Verificações](docs/14-elenco.md#testes) de orelhas, apoios e passagem entre Biblioteca, editor e MCP. Ficam pendentes o ajuste a móveis arbitrários e a combinação de peças entre corpos. |
+| 13/12/2026 | P4d | [Ar no 17 °C](docs/15-ar-condicionado.md) com 25 planos, 47 legendas e 6,3 s de demonstração da ATC. Validados o player do Studio, os nove modelos do Blender e o [corte sem campanha](engine/renderer/tests/ar.test.ts). Passaram tipos, 38 testes do motor e 20 do Studio. [Fontes e uso da voz](episodes/006-ar-condicionado/fontes.md). |

@@ -13,6 +13,7 @@ const usage =
   'pnpm threedim plan <exemplo|mary-celeste|id> [--json]\n' +
   'pnpm threedim render mary-celeste [--style ouro|gelo]\n' +
   'pnpm threedim render codigo-de-barras\n' +
+  'pnpm threedim render ar-condicionado [--sem-patrocinio]\n' +
   'pnpm threedim preview mouse\n' +
   'pnpm threedim render rockstar [--style amarelo|vermelho] [--fov corredor=62]\n' +
   'pnpm threedim preview rockstar [--metal] [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
@@ -80,6 +81,11 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
   ) {
     const { compose } = await import('../production/compose.ts')
     return compose(root)
+  }
+  if (args[0] === 'render' && ['ar-condicionado', '006-ar-condicionado'].includes(args[1])) {
+    if (args.length !== 2 && !(args.length === 3 && args[2] === '--sem-patrocinio')) throw Error(usage)
+    const { renderAir } = await import('../../episodes/006-ar-condicionado/render.ts')
+    return renderAir(root, args.length === 2)
   }
   if (args[0] === 'plan') {
     if (args.length !== 2 && !(args.length === 3 && args[2] === '--json')) throw Error(usage)

@@ -16,6 +16,7 @@ export type Vertical = {
   shots: readonly { start: number; name: string }[]
   voiceHash: string
   subtitles: () => string
+  generateSrt?: boolean
   sources: string[]
   mix: (voice: string, work: string) => string
   models?: Record<string, string>
@@ -67,7 +68,7 @@ export async function renderVertical(root: string, spec: Vertical) {
   const voice = join(folder, 'tomada/voz.mp3')
   if (!existsSync(voice) || hash(readFileSync(voice)) !== voiceHash)
     throw Error('Falta a tomada original. Restaure o MP3 local. Nenhuma síntese foi iniciada.')
-  if (readFileSync(join(folder, 'legendas.srt'), 'utf8') !== subtitles())
+  if (!spec.generateSrt && readFileSync(join(folder, 'legendas.srt'), 'utf8') !== subtitles())
     throw Error('Gere o SRT novamente com os tempos da montagem.')
   const sources = [
     'engine/renderer/vertical.ts',
