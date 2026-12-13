@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ThreeDim Library</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/studio/mark.svg" />
     <link rel="stylesheet" href="/studio/style.css" />
     <script type="importmap">
       {
@@ -17,11 +17,9 @@
   </head>
   <body>
     <header>
-      <a href="/projetos" class="brand">
-        <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
-          <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
-        >ThreeDim <span>Studio</span>
-      </a>
+      <a href="/projetos" class="brand"
+        ><img src="/studio/mark.svg" alt="" width="36" height="36" />ThreeDim <span>Studio</span></a
+      >
       <nav aria-label="Navegação principal">
         <a href="/projetos">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -38,6 +36,7 @@
           Biblioteca</a
         >
       </nav>
+      <button class="cta" id="import">Importar GLB</button>
     </header>
     <main>
       <aside id="left">
@@ -132,6 +131,7 @@
       <aside id="right">
         <div class="overline" id="category"></div>
         <h1 id="name">Manequim</h1>
+        <a id="newScene" class="soft"></a>
         <a id="scenes" href="#cenas/mouse" hidden>Explorar as 9 cenas</a>
         <section id="environment" hidden>
           <h3>Enquadramentos</h3>

@@ -13,6 +13,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "desktop/**/*.ts",
     "engine/**/*.ts",
     "library/**/*.ts",
     "studio/**/*.ts",

@@ -203,7 +203,7 @@ h1 {
   font-size: 15px;
 }
 .entry button[aria-current='true'] {
-  background: #1d231b;
+  background: #30231d;
   color: var(--accent);
 }
 .entry button[aria-current='true'] time {

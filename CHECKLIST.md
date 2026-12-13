@@ -93,6 +93,15 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 
 [Painel, editor e galeria](docs/04-estudio.md)
 
+### Primeira versão para Mac
+
+- [x] 3.A · Abrir o [aplicativo do Mac](desktop/main.swift) com identidade própria e padronizar as ações de projetos em grade e lista.
+- [x] 3.B · Montar e salvar um [rascunho 3D](studio/editor.ts), ajustar modelos, luz e câmera entre dois enquadramentos e baixar um quadro.
+- [x] 3.C · [Importar GLB](studio/import.ts) com origem, licença e miniatura, reutilizando arquivos idênticos no acervo pessoal.
+- [x] 3.D · [Conectar o agente](docs/04-estudio.md#mcp) ao mesmo acervo, pré-visualizar, salvar por revisão e proteger edições locais concorrentes.
+
+### Integração com a produção dos episódios
+
 - [ ] 3.01 · Painel local com pautas, roteiros pendentes, produção, revisões, entregas e histórico por plataforma.
 - [ ] 3.02 · Exibir duração, custo estimado e real, créditos, progresso, falhas e retomada.
 - [ ] 3.03 · Timeline com áudio, marcadores, legendas, ações, câmeras e navegação quadro a quadro.
@@ -144,3 +153,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 2.06–2.09 | [125 marcas por escuta](episodes/003-mary-celeste/palavras.json) importadas em sete seções e 30 blocos. O teste do planejador deslocou corte e ação em 18 quadros ao alongar uma fala em 0,6 s. O piloto preserva os cortes fixos. [Composição](engine/subtitles/paint.ts) com margens e retângulos manuais de proteção, sem reconhecimento automático de rostos. |
 | 13/12/2026 | 2.12–2.14 | [Comparação e medidas](docs/03-producao.md#comparacao) com imagem reutilizada, AAC idêntico e zero novos créditos. Prova Ouro em 1080 × 1920 fora da pasta da entrega. Conferidos 45 enquadramentos, som, registro, reuso e [downloads no Studio](studio/check.test.ts) de SRT, capa e descrição. A prévia é editável por JSON. A troca de estilo no Studio é temporária. |
 | 13/12/2026 | 2.05 e 2.11 em andamento | A ferramenta reconhece a voz existente e simula o custo. Faltam solicitar novas tomadas com registro de tentativas e proteção contra duplicação, além de generalizar a mixagem e os efeitos sincronizados para outros episódios. |
+| 13/12/2026 | 3.A–3.D | [Janela](desktop/main.swift) aberta no Mac e conferida com `make check-app`. [Navegação](studio/check.test.ts) e [edição integrada](studio/editor.test.ts) no Chromium com GLB de teste, JPEG e conflito entre app e agente em base temporária. Verificados início, meio e fim dos três rascunhos em 9:16. O [MCP](studio/mcp.ts) cadastrado retornou o quadro 239 da Rockstar via cliente stdio. A montagem e a exportação do episódio a partir desses rascunhos continuam em 3.08. |

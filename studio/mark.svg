@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+ <defs>
+   <linearGradient id="top" x1="11" y1="30" x2="76" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE2AB"/><stop offset=".48" stop-color="#FFA35F"/><stop offset="1" stop-color="#FF6732"/></linearGradient>
+   <linearGradient id="side" x2="1" y2=".55"><stop stop-color="#D54C19"/><stop offset="1" stop-color="#FF8036"/></linearGradient>
+   <linearGradient id="face" x1="42" y1="28" x2="78" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#FFBF71"/><stop offset=".45" stop-color="#FF872F"/><stop offset="1" stop-color="#F04B19"/></linearGradient>
+ </defs>
+ <path d="M8 29Q8 23 14 20L44 5Q49 2 55 5L86 20Q92 23 92 29L53 50Z" fill="url(#top)"/>
+ <path d="M8 28L48 48V95L14 77Q8 74 8 68Z" fill="url(#side)"/>
+ <path d="M92 28L52 48V95L86 77Q92 74 92 68Z" fill="url(#face)"/>
+ <path d="M11 26L50 45L89 26M50 46V94" stroke="#201A19" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M64 51Q64 48 67 48L81 49Q86 49 83 54L67 77Q64 81 64 77Z" fill="#251610"/>
+ <path d="M8 39L48 59V67L8 47ZM8 55L48 75V83L8 63Z" fill="#201A19"/>
+ <path d="M10 48L45 66M10 64L45 82" stroke="#FFB469" stroke-width="1.8"/>
+</svg>

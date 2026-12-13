@@ -7,7 +7,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | O que já existe e como conferir os resultados? | [01 · ThreeDim Reels e o experimento vertical](01-experimento.md) |
 | Como organizar o projeto e construir as seis partes da engine? | [02 · ThreeDim Engine e ThreeDim Library](02-arquitetura.md) |
 | Como validar um roteiro, conferir a voz e comparar legendas? | [03 · Produção por roteiro](03-producao.md) |
-| Como abrir os projetos e acompanhar novas prévias? | [04 · ThreeDim Studio, projetos e plano do editor](04-estudio.md) |
+| Como abrir o app, editar uma cena, importar GLB e conectar um agente? | [04 · ThreeDim Studio e MCP](04-estudio.md) |
 | Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
 | Quais páginas, formatos e pilotos testar primeiro? | [06 · Canais e estratégia editorial](06-canais.md) |
 | Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |

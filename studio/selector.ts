@@ -63,6 +63,8 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close()
 })
 dialog.addEventListener('close', () => {
+  const parent = (document.activeElement as HTMLElement)?.closest<HTMLDetailsElement>('.more')
+  if (parent) parent.querySelector('summary')!.focus()
   video.pause()
   video.removeAttribute('src')
   video.load()
@@ -84,45 +86,82 @@ function card(project: Project) {
   const image = el.querySelector('img')!
   const link = el.querySelector('a')!
   const actions = el.querySelector<HTMLElement>('.actions')!
-  const review = project.model ? 'Abrir em 3D' : 'Abrir biblioteca'
+  const draft = project.draft,
+    personal = project.id.startsWith('cena-')
+  const editor = '/cena/' + project.id
+  const menu = el.querySelector<HTMLElement>('.options')!
+  const more = el.querySelector<HTMLDetailsElement>('.more')!
   el.dataset.project = project.id
-  link.href = project.model ? '/#modelo/' + project.model : '/'
-  link.setAttribute('aria-label', review + ' · ' + project.title)
-  link.querySelector('.open-model span')!.textContent = review
+  link.href = personal ? editor : project.model ? '/#modelo/' + project.model : '/'
+  link.setAttribute('aria-label', (personal ? 'Editar cena' : 'Abrir em 3D') + ' · ' + project.title)
+  el.querySelector<HTMLAnchorElement>('.edit')!.href = editor
+  if (personal) el.querySelector('.inspect')!.textContent = 'Editar cena ↗'
   if (project.cover) image.src = '/media/' + project.id + '/poster?v=' + project.cover
+  else if (draft?.thumbnail) image.src = '/' + draft.thumbnail
   else image.hidden = true
-  el.querySelector('small')!.textContent = 'EP. ' + project.id.split('-')[0]
+  el.querySelector('small')!.textContent = personal ? 'Cena livre' : 'EP. ' + project.id.split('-')[0]
   el.querySelector('h2')!.textContent = project.title
-  const updated = Math.max(0, ...project.clips.map(c => c.updated))
+  const updated = Math.max(draft?.updated ?? 0, ...project.clips.map(c => c.updated))
   const time = el.querySelector('time')!
   if (updated) {
     time.dateTime = new Date(updated).toISOString()
     time.textContent = date.format(updated).replace('.,', ' ·')
-    time.title = 'Último vídeo atualizado em ' + new Date(updated).toLocaleString('pt-BR')
   } else time.remove()
-  for (const clip of project.clips) actions.append(playerButton(project, clip))
-  if (project.id === '003-mary-celeste') {
-    const board = document.createElement('a')
-    board.className = 'board'
-    board.href = '/roteiro/' + project.id
-    board.textContent = 'Roteiro e legendas'
-    actions.append(board)
+  const facts = el.querySelector('.facts')!
+  const [first, ...extra] = project.clips
+  const info = first
+    ? [
+        labels[first.kind],
+        duration(first),
+        ...(extra.length ? [extra.map(c => labels[c.kind] + ' ' + duration(c)).join(' · ')] : []),
+      ]
+    : []
+  if (first?.width && first.height && !extra.length) info.push(first.width > first.height ? '16:9' : '9:16')
+  if (personal && draft) info.push('Rascunho', draft.seconds + ' s', draft.format)
+  else if (draft) info.push('Com rascunho')
+  if (project.rendering) info.push('Renderizando…')
+  else if (!personal && (!first || first.silent)) info.push(first ? 'Sem áudio' : 'Sem vídeo local')
+  facts.textContent = info.filter(Boolean).join('  ·  ')
+  if (first) {
+    const main = playerButton(project, first)
+    main.querySelector('span')!.textContent = 'Assistir'
+    actions.insertBefore(main, more)
   }
-  if (project.rendering || !project.clips.length || project.clips[0].silent) {
-    const state = document.createElement('p')
-    state.textContent = project.rendering
-      ? 'Renderizando…'
-      : !project.clips.length
-        ? 'Sem vídeo local'
-        : 'Sem áudio'
-    actions.append(state)
+  function option(title: string, href: string, css = '') {
+    const anchor = document.createElement('a')
+    anchor.className = css
+    anchor.href = href
+    anchor.textContent = title
+    menu.append(anchor)
   }
+  if (project.id === '003-mary-celeste') option('Roteiro e legendas', '/roteiro/' + project.id, 'board')
+  if (project.id === '002-mouse') option('Revisar os 9 planos', '/#cenas/mouse')
+  if (!personal) option('Abrir modelo 3D', link.href)
+  option('Duplicar como cena', editor + '?copiar')
+  for (const clip of extra) menu.append(playerButton(project, clip))
+  more.ontoggle = () => {
+    if (more.open)
+      for (const other of grid.querySelectorAll<HTMLDetailsElement>('details[open]'))
+        if (other !== more) other.open = false
+  }
+  menu.addEventListener('click', () => {
+    more.open = false
+  })
   return el
 }
+function closeMenus() {
+  for (const menu of grid.querySelectorAll<HTMLDetailsElement>('details[open]')) menu.open = false
+}
+document.addEventListener('click', e => {
+  if (!(e.target as Element).closest('details')) closeMenus()
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMenus()
+})
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 function render() {
   const search = normalize(query.value.trim())
-  const list = data.filter(p => normalize(p.title + ' ' + p.id).includes(search))
+  const list = data.filter(p => normalize([p.title, p.draft?.title, p.id].join(' ')).includes(search))
   if (sort.value === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
   const focus = document.activeElement as HTMLElement | null
   const project = focus?.closest<HTMLElement>('[data-project]')?.dataset.project
@@ -138,7 +177,8 @@ function render() {
   message.textContent = data.length ? 'Nenhum projeto corresponde à busca.' : 'Nenhum projeto encontrado.'
 }
 async function refresh() {
-  if (document.hidden || fetching || dialog.open) return
+  if ((document.hidden && lastResponse) || fetching || dialog.open || grid.querySelector('details[open]'))
+    return
   fetching = true
   try {
     const response = await fetch('/api/projetos')

@@ -11,7 +11,7 @@ import { shots } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
 
 test('A galeria só serve os recursos públicos previstos', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -92,7 +92,7 @@ test('O filme da Rockstar vem antes dos cortes, mesmo com uma prévia mais recen
 })
 
 test('O servidor envia apenas o intervalo pedido pelo player', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -111,7 +111,7 @@ test('O servidor envia apenas o intervalo pedido pelo player', async t => {
 })
 
 test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -129,7 +129,7 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   await pilot.waitFor()
   assert.equal(await pilot.locator('.review').getAttribute('href'), '/#modelo/wood')
   assert.equal(await rockstar.locator('.review').getAttribute('href'), '/#modelo/person')
-  assert.equal(await pilot.locator('.actions p').textContent(), 'Sem vídeo local')
+  assert.equal(await pilot.locator('.facts').textContent(), 'Sem vídeo local')
   assert.equal(await page.locator('nav a').count(), 2)
   assert.equal(await page.locator('article button').count(), 0)
   await page.fill('#query', 'MÓUSE')
@@ -145,8 +145,8 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
     { kind: 'preview', seconds: 45, updated: Date.now(), silent: true },
   ]
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
-  await pilot.getByText('00:45').waitFor()
-  assert.equal(await pilot.locator('.actions p').textContent(), 'Sem áudio')
+  await pilot.locator('.facts').filter({ hasText: '00:45' }).waitFor()
+  assert.match((await pilot.locator('.facts').textContent()) ?? '', /Sem áudio/)
   await rockstar.locator('.cover').click()
   await page.waitForSelector('body[data-ready=true]')
   assert.equal(await page.locator('#name').textContent(), 'Mascarado')
@@ -166,7 +166,7 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
 })
 
 test('Filme, Reel e prévia têm controles independentes e o foco volta ao fechar o player', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -201,6 +201,7 @@ test('Filme, Reel e prévia têm controles independentes e o foco volta ao fecha
   await page.waitForFunction(() => !document.querySelector('video')!.hasAttribute('src'))
   assert.ok(await movie.evaluate(el => el === document.activeElement))
   await page.setViewportSize({ width: 320, height: 640 })
+  await article.locator('summary').click()
   await article.locator('[data-clip=preview]').click()
   assert.equal(await source(), '/media/001-rockstar/preview?v=3')
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -208,7 +209,7 @@ test('Filme, Reel e prévia têm controles independentes e o foco volta ao fecha
 })
 
 test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove cortes em 9:16', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -331,7 +332,7 @@ test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove co
 })
 
 test('A Biblioteca abre os quatro ambientes urbanos e internos, alterna câmeras e projeta os contatos em 9:16', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -392,7 +393,7 @@ test('A Biblioteca abre os quatro ambientes urbanos e internos, alterna câmeras
 })
 
 test('Mary Celeste abre em 3D pelo projeto e as variações do oceano são reversíveis', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -439,7 +440,7 @@ test('Mary Celeste abre em 3D pelo projeto e as variações do oceano são rever
 
 test('A lente não carrega rastros de um plano para outro no render do Mary Celeste', async t => {
   const { prepareFilm } = await import('./capture.ts')
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -458,7 +459,7 @@ test('A lente não carrega rastros de um plano para outro no render do Mary Cele
 })
 
 test('Roteiro e legendas têm busca por fala, estilos no mesmo quadro, SRT e prévia sem mídia', async t => {
-  const { server, url } = await start(0)
+  const { server, url } = await start(0, ':memory:')
   t.after(() => {
     server.close()
   })
@@ -476,6 +477,7 @@ test('Roteiro e legendas têm busca por fala, estilos no mesmo quadro, SRT e pr�
     assert.equal((await fetch(url + path)).status, 404)
   await page.route('**/media/003-mary-celeste/reel', route => route.fulfill({ status: 404 }))
   await page.goto(url + 'projetos')
+  await page.click('[data-project="003-mary-celeste"] summary')
   await page.click('article .board')
   await page.waitForSelector('canvas[data-frame]')
   assert.equal(await page.locator('#lines button').count(), 15)

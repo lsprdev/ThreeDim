@@ -6,22 +6,19 @@ Estúdio local para contar histórias curtas com animação 3D. A primeira refer
 
 | Nome | Função | Referência |
 |---|---|---|
-| **ThreeDim Studio** | Seleção de projetos e reprodução local | [Guia do estúdio](docs/04-estudio.md) |
+| **ThreeDim Studio** | Aplicativo para Mac, editor 3D e MCP | [Guia do estúdio](docs/04-estudio.md) |
 | **ThreeDim Engine** | Animação, câmeras e renderização com Three.js | [Arquitetura](docs/02-arquitetura.md) |
 | **ThreeDim Library** | Acervo de modelos, movimentos e objetos | [Galeria interativa e piloto](docs/08-biblioteca.md) |
 | **ThreeDim Reels** | Produção de vídeos verticais para Instagram, TikTok e YouTube | [Experimento vertical](docs/01-experimento.md) |
 
 ## Comece por aqui
 
-Com Node.js 24.12 ou mais recente, pnpm e Make instalados, execute este comando na raiz do projeto.
+No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira montagem, consulte os [requisitos do aplicativo](docs/04-estudio.md). Use `make web` para abrir [Projetos no navegador](http://127.0.0.1:4317/projetos) ou `make serve` para iniciar o servidor dos links abaixo.
 
-```sh
-make
-```
-
-O [Makefile](Makefile) instala as dependências se o Three.js estiver ausente e inicia o [ThreeDim Studio](http://127.0.0.1:4317/projetos). No macOS, a seleção de projetos abre no navegador. Use `make serve` para iniciar sem abrir uma aba ou `make PORT=4318` para mudar a porta. Sem Make, rode `pnpm install --frozen-lockfile` e `pnpm studio`.
-
-A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da capa. Na Rockstar, **Filme completo** abre os cinco minutos e **Reel** abre o corte de dez segundos. O [guia do Studio](docs/04-estudio.md) explica como acompanhar novas renderizações. A [biblioteca](http://127.0.0.1:4317/) e as [cenas do mouse](http://127.0.0.1:4317/#cenas/mouse) funcionam sem MP4 ou credenciais do ElevenLabs. A [prévia de 45 segundos](docs/08-biblioteca.md) usa cartelas provisórias e ainda não tem áudio.
+- Em **Editar cena**, ajuste câmera, objetos, horário, clima e iluminação. **Nova cena** cria um rascunho livre. O rascunho fica separado da montagem aprovada.
+- Em **Biblioteca → Importar GLB**, cadastre um modelo com a origem e a licença. O acervo pessoal fica no Mac.
+- Para pedir uma alteração, anote o ajuste, salve a cena e use **Copiar pedido com ID**. Cole o texto na conversa com o [agente conectado por MCP](docs/04-estudio.md#mcp).
+- A capa abre o modelo 3D. **Assistir** abre o vídeo principal, inclusive os cinco minutos da Rockstar. O menu **…** dá acesso aos demais cortes e às opções do episódio.
 
 | Para | Abra |
 |---|---|
@@ -31,14 +28,14 @@ A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da 
 | Revisar o Mary Celeste | [Veleiro em 3D](http://127.0.0.1:4317/#ambientes/ocean) · [Reel local de 55 s](http://127.0.0.1:4317/media/003-mary-celeste/reel) · [Roteiro, áudio e renderização](docs/09-mary-celeste.md) |
 | Explorar ambientes | [Quarto, escritório, rua, sala de pistas e oceano](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
 | Inspecionar modelos e cenas | [Galeria 3D](episodes/001-rockstar/assets/index.html) · [52 planos](episodes/001-rockstar/planos-filme.jpg) |
-| Consultar o plano do produto | [Documentação](docs/README.md) · [Checklist por fase](CHECKLIST.md) |
+| Consultar o plano do estúdio | [Documentação](docs/README.md) · [Checklist por fase](CHECKLIST.md) |
 | Trabalhar com o agente de código | [AGENTS.md](AGENTS.md) |
 
 A pasta `episodes/001-rockstar/` contém a produção existente e os testes verticais. O [catálogo](library/catalog.json) referencia esses modelos sem criar cópias. O [segundo episódio](episodes/002-mouse/fontes.md) testa o manequim articulado em uma bancada. O painel de produção ainda está em planejamento.
 
 ## O que fica na máquina de produção
 
-O Git inclui o código, os testes, os roteiros, as imagens de referência e os modelos 3D. Vídeos, áudios, dados de tomadas, `.env`, dependências instaladas, cache e entregas ficam locais. Mantenha uma cópia de segurança separada das mídias originais.
+O Git inclui o código, os testes, os roteiros, as imagens de referência e os modelos 3D do catálogo original. A pasta `local/` contém os modelos particulares e rascunhos e precisa de backup separado. Vídeos, áudios, dados de tomadas, `.env`, dependências instaladas, cache e entregas ficam locais. Mantenha uma cópia de segurança separada das mídias originais.
 
 O player horizontal usa `episodes/001-rockstar/rockstar.mp4`. A finalização vertical depende da faixa de áudio de `episodes/001-rockstar/reels/rockstar-vertical.mp4`. Sem essas mídias, é possível testar o motor com `pnpm test` e gerar a [prévia visual da Rockstar](docs/07-renderizacao.md) com `pnpm threedim preview rockstar` no macOS.
 

@@ -4,17 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Projetos · ThreeDim Studio</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/studio/mark.svg" />
     <link rel="stylesheet" href="/studio/style.css" />
     <link rel="stylesheet" href="/studio/projects.css" />
   </head>
   <body>
     <header>
-      <a href="/projetos" class="brand">
-        <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
-          <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
-        >ThreeDim <span>Studio</span>
-      </a>
+      <a href="/projetos" class="brand"
+        ><img src="/studio/mark.svg" alt="" width="36" height="36" />ThreeDim <span>Studio</span></a
+      >
       <nav aria-label="Navegação principal">
         <a href="/projetos" aria-current="page">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -31,6 +29,9 @@
           Biblioteca</a
         >
       </nav>
+      <a class="cta" href="/cena/nova"
+        ><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>Nova cena</a
+      >
     </header>
     <main>
       <div class="heading">
@@ -66,20 +67,26 @@
     <template id="card">
       <article>
         <a class="review">
-          <div class="cover"><img alt="" /></div>
+          <div class="cover"><img alt="" /><span class="inspect">Ver modelo 3D ↗</span></div>
           <div class="summary">
             <div class="meta"><small></small><time></time></div>
             <h2></h2>
+            <div class="facts"></div>
           </div>
-          <span class="open-model">
-            <svg aria-hidden="true" viewBox="0 0 20 20">
-              <path d="M10 1.7 18 6v8l-8 4.3L2 14V6zM10 18v-8L2 6m8 4 8-4" />
-            </svg>
-            <span></span>
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg>
-          </span>
         </a>
-        <div class="actions"></div>
+        <div class="actions">
+          <a class="edit"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 10 5v10l-10 5-10-5V7Zm0 20V12L2 7m10 5 10-5" /></svg
+            >Editar cena</a
+          >
+          <details class="more">
+            <summary aria-label="Mais opções" title="Mais opções">
+              <svg viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" /></svg>
+            </summary>
+            <div class="options"></div>
+          </details>
+        </div>
       </article>
     </template>
     <template id="clip">

@@ -4,12 +4,22 @@ import { stripTypeScriptTypes } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { execFile } from 'node:child_process'
-import { media, projects } from './projects.ts'
+import { media } from './projects.ts'
+import { localStore, Conflict } from './local.ts'
+import { maxModelBytes } from './glb.ts'
+import { ZodError } from 'zod'
 import { mary, readPlan } from '../engine/production/read.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const routes = new Set([
   'studio/projects.html',
+  'studio/mark.svg',
+  'studio/import.ts',
+  'studio/glb.ts',
+  'studio/editor.html',
+  'studio/editor.css',
+  'studio/editor.ts',
+  'studio/scene.ts',
   'studio/projects.css',
   'studio/board.html',
   'studio/board.css',
@@ -50,6 +60,7 @@ const routes = new Set([
   ...[
     'loaders/GLTFLoader',
     'controls/OrbitControls',
+    'controls/TransformControls',
     'geometries/RoundedBoxGeometry',
     'utils/BufferGeometryUtils',
     'utils/SkeletonUtils',
@@ -63,9 +74,11 @@ const types: Record<string, string> = {
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
   '.glb': 'model/gltf-binary',
+  '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
 }
-export async function start(port = 4317) {
+export async function start(port = 4317, folder?: string) {
+  const store = localStore(folder)
   const list = JSON.parse(await readFile(join(root, 'library/catalog.json'), 'utf8'))
   for (const item of list) {
     for (const path of [item.model, item.thumbnail]) {
@@ -79,15 +92,86 @@ export async function start(port = 4317) {
   const server = createServer(async (req, res) => {
     const uri = req.url?.split('?')[0] ?? ''
     const isMedia = uri.startsWith('/media/')
+    const write = req.method === 'POST' && (uri === '/api/cenas' || uri === '/api/modelos')
+    const origin = 'http://' + req.headers.host
     if (
+      (write && (req.headers.origin !== origin || req.headers['x-threedim'] !== 'studio')) ||
       !/^127\.0\.0\.1:\d+$/.test(req.headers.host ?? '') ||
-      (req.method !== 'GET' && !(isMedia && req.method === 'HEAD'))
+      (!write && req.method !== 'GET' && !(isMedia && req.method === 'HEAD'))
     ) {
       res.writeHead(403).end()
       return
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('X-Frame-Options', 'DENY')
+    res.setHeader(
+      'Content-Security-Policy',
+      "connect-src 'self' blob: data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    )
+
+    const file = /^\/local\/(glb-[a-f0-9]{64})\.(glb|jpg)$/.exec(uri)
+    if (file) {
+      const bytes = store.asset(file[1], file[2] === 'jpg' ? 'jpg' : 'glb')
+      if (bytes)
+        res
+          .writeHead(200, { 'Content-Type': types['.' + file[2]], 'Cache-Control': 'private, no-store' })
+          .end(bytes)
+      else res.writeHead(404).end()
+      return
+    }
+    const scene = /^\/api\/cenas\/([a-z0-9-]+)$/.exec(uri)
+    if (write || scene || uri === '/api/acervo') {
+      const respond = (code: number, value: unknown) =>
+        res
+          .writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+          .end(JSON.stringify(value))
+      try {
+        if (scene) respond(200, await store.read(scene[1]))
+        else if (!write) respond(200, store.catalog())
+        else {
+          const limit = uri === '/api/cenas' ? 64000 : maxModelBytes + 200000
+          const chunks: Buffer[] = []
+          let size = 0
+          for await (const chunk of req) {
+            size += chunk.length
+            if (size > limit) {
+              respond(413, { error: 'Arquivo grande demais.' })
+              return
+            }
+            chunks.push(chunk)
+          }
+          const data = Buffer.concat(chunks)
+          if (uri === '/api/cenas') respond(200, await store.save(JSON.parse(data.toString('utf8'))))
+          else {
+            const form = await new Response(data, {
+              headers: { 'Content-Type': req.headers['content-type'] ?? '' },
+            }).formData()
+            const file = form.get('model'),
+              thumb = form.get('thumb')
+            if (!(file instanceof File) || !(thumb instanceof File)) throw Error('Dados incompletos.')
+            respond(
+              200,
+              store.add(Buffer.from(await file.arrayBuffer()), Buffer.from(await thumb.arrayBuffer()), {
+                name: form.get('name'),
+                origin: form.get('origin'),
+                license: form.get('license'),
+              }),
+            )
+          }
+        }
+      } catch (error) {
+        respond(error instanceof Conflict ? 409 : scene ? 404 : 400, {
+          error:
+            error instanceof Conflict
+              ? error.message
+              : error instanceof ZodError
+                ? 'Confira os campos da cena e do modelo.'
+                : 'Não foi possível processar a cena ou o modelo.',
+        })
+      }
+      return
+    }
     const story = [mary, 'exemplo'].find(id => uri === '/api/roteiro/' + id)
     if (story) {
       try {
@@ -106,15 +190,16 @@ export async function start(port = 4317) {
         else
           res
             .writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
-            .end(JSON.stringify(await projects(root)))
+            .end(JSON.stringify(await store.list()))
       } catch {
         if (!res.headersSent) res.writeHead(isMedia ? 404 : 500).end()
         else res.destroy()
       }
       return
     }
-    const path =
-      uri === '/'
+    const path = /^\/cena\/[a-z0-9-]+$/.test(uri)
+      ? 'studio/editor.html'
+      : uri === '/'
         ? 'studio/index.html'
         : uri === '/projetos'
           ? 'studio/projects.html'
@@ -139,9 +224,17 @@ export async function start(port = 4317) {
       res.writeHead(404).end()
     }
   })
+  server.once('close', () => store.close())
   await new Promise<void>((ok, fail) => {
-    server.once('error', fail)
-    server.listen(port, '127.0.0.1', ok)
+    const onError = (error: Error) => {
+      store.close()
+      fail(error)
+    }
+    server.once('error', onError)
+    server.listen(port, '127.0.0.1', () => {
+      server.off('error', onError)
+      ok()
+    })
   })
   const address = server.address()
   if (!address || typeof address === 'string') throw Error('Não foi possível abrir a galeria')
@@ -159,7 +252,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
       signal: AbortSignal.timeout(1500),
     }).catch(() => null)
     if (previous?.headers.get('x-threedim') !== 'studio') {
-      console.error('Porta ocupada. Experimente outra com make PORT=' + (port + 1))
+      console.error('Porta ocupada. Experimente outra com make web PORT=' + (port + 1))
       process.exit(1)
     }
     console.log('O ThreeDim Studio já está em execução.')

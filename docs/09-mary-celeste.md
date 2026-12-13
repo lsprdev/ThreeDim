@@ -4,7 +4,7 @@
 
 ## Assistir e inspecionar
 
-Rode `make` na raiz. Em [Projetos](http://127.0.0.1:4317/projetos), clique em **Reel 00:55** para assistir ao [MP4 local](http://127.0.0.1:4317/media/003-mary-celeste/reel). A capa abre o [veleiro interativo](http://127.0.0.1:4317/#ambientes/ocean). Experimente **9:16**, **Entardecer** e **Reproduzir**. O visor da biblioteca mostra uma amostra de oito segundos. O porão, a carta, o acabamento da lente e o som fazem parte da montagem do vídeo.
+Rode `make` para o app ou `make web` para o navegador. Em [Projetos](http://127.0.0.1:4317/projetos), clique em **Assistir** no Mary Celeste para assistir ao [MP4 local](http://127.0.0.1:4317/media/003-mary-celeste/reel). A capa abre o [veleiro interativo](http://127.0.0.1:4317/#ambientes/ocean). Experimente **9:16**, **Entardecer** e **Reproduzir**. O visor da biblioteca mostra uma amostra de oito segundos. O porão, a carta, o acabamento da lente e o som fazem parte da montagem do vídeo.
 
 O [oceano](../library/environments/ocean.ts) tem casco, convés, timão, mastros, cabos, velas deformáveis e iluminação. As mesmas quatro ondas que deslocam a superfície do [mar](../library/environments/sea.ts) alimentam as amostras de altura, inclinação lateral e longitudinal do casco. A animação é determinística, com movimento aproximado. O [veleiro](../library/objects/brigantine.ts) é uma interpretação artística. A [direção dos 15 planos](../episodes/003-mary-celeste/edit.ts) distingue a reconstituição, as ilustrações e a hipótese sobre o abandono.
 

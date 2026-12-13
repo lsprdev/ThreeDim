@@ -21,6 +21,14 @@ export type Project = {
   model?: string
   clips: Clip[]
   rendering: boolean
+  draft?: {
+    title: string
+    revision: number
+    updated: number
+    thumbnail?: string
+    seconds: number
+    format: string
+  }
 }
 
 // Só arquivos em posições predefinidas. Os dados do episódio não fornecem caminhos.

@@ -1,18 +1,35 @@
 PORT ?= 4317
+APP = ThreeDim\ Studio.app/Contents/MacOS/ThreeDim
+DEPS = node_modules/@modelcontextprotocol/sdk/package.json
 
-.PHONY: studio serve setup check
+.PHONY: studio app desktop check-app web serve setup check mcp
 
-# Use "make" ou "make studio" para abrir o seletor de projetos.
-studio: node_modules/three/package.json
+studio: app
+
+app: desktop
+	@open "ThreeDim Studio.app"
+
+desktop: $(APP)
+
+$(APP): desktop/main.swift desktop/build.sh desktop/icon.ts studio/mark.svg | $(DEPS)
+	@sh desktop/build.sh
+
+check-app: desktop
+	@$(APP) --check
+
+web: $(DEPS)
 	@pnpm studio "$(PORT)" --open
 
-serve: node_modules/three/package.json
+serve: $(DEPS)
 	@pnpm studio "$(PORT)"
 
-setup node_modules/three/package.json:
+mcp:
+	@node studio/mcp.ts
+
+setup $(DEPS):
 	@pnpm install --frozen-lockfile
 
-check: node_modules/three/package.json
+check: $(DEPS)
 	@pnpm typecheck
 	@pnpm test
 	@pnpm test:studio

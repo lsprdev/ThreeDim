@@ -1,3 +1,4 @@
+import { importer } from './import.ts'
 import { viewport } from './viewport.ts'
 import { actions, duration, type Action } from '../engine/animation/motion.ts'
 import { shots, shotAt } from '../episodes/002-mouse/shots.ts'
@@ -35,7 +36,11 @@ const message = (msg = '') => {
 }
 async function init() {
   const initialHash = location.hash
-  const items: Item[] = await (await fetch('/library/catalog.json')).json()
+  const items: Item[] = await (await fetch('/api/acervo')).json()
+  $('import').onclick = importer(item => {
+    location.assign('/#modelo/' + item.id)
+    location.reload()
+  })
   const canvas = document.querySelector('canvas')!
   const view = viewport(canvas)
   const s = view.state
@@ -156,7 +161,7 @@ async function init() {
         s.pilot ||
         (!!view.views.length && (s.look.weather === 'rain' || s.id === 'ocean'))
     $('actor').hidden = !actor || s.pilot
-    $('info').hidden = s.pilot
+    $('newScene').hidden = $('info').hidden = s.pilot
     $('seatLabel').hidden = !['sit', 'phone', 'type', 'sequence', 'mouse'].includes(s.action)
     $('detail').hidden = !actor || !['mouse', 'type', 'phone'].includes(s.action)
     pressed($('detail'), s.detail)
@@ -194,6 +199,9 @@ async function init() {
           ? 'GLB  /  ' + asset.category
           : 'Modelo procedural'
       $('name').textContent = asset.name
+      const add = $('newScene') as HTMLAnchorElement
+      add.href = '/cena/nova?modelo=' + asset.id
+      add.textContent = asset.environment ? 'Criar cena neste ambiente' : 'Criar cena com este modelo'
       const rows = [
         ['Identificador', asset.id],
         ['Origem', asset.origin],

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editor de cena · ThreeDim Studio</title>
+    <link rel="icon" href="/studio/mark.svg" />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <link rel="stylesheet" href="/studio/editor.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/projetos"
+        ><img src="/studio/mark.svg" width="36" height="36" alt="" />Projetos</a
+      ><span class="sep">/</span>
+      <input id="title" maxlength="80" aria-label="Nome da cena" value="Nova cena" />
+      <span id="state" role="status">Abrindo…</span>
+      <button id="copy" class="soft">Salvar cópia</button>
+      <button id="save" class="cta">Salvar cena</button>
+    </header>
+    <main>
+      <aside id="left">
+        <div class="section-title">
+          <h2>Objetos</h2>
+          <small id="amount"></small>
+        </div>
+        <div id="layers"></div>
+        <button class="soft" id="add">＋ Adicionar modelo</button>
+        <section>
+          <h3>Ambiente</h3>
+          <select id="environment" aria-label="Ambiente">
+            <option value="studio">Estúdio</option>
+            <option value="ocean">Mary Celeste</option>
+            <option value="office">Escritório</option>
+            <option value="bedroom">Quarto</option>
+            <option value="street">Rua</option>
+            <option value="investigation">Sala de pistas</option>
+          </select>
+          <div id="outdoors">
+            <label
+              >Hora<select id="time">
+                <option value="day">Dia</option>
+                <option value="dusk">Entardecer</option>
+                <option value="night">Noite</option>
+              </select></label
+            >
+            <label
+              >Clima<select id="weather">
+                <option value="clear">Limpo</option>
+                <option value="mist">Névoa</option>
+                <option value="rain">Chuva</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Luz<select id="light">
+              <option value="0">Noir</option>
+              <option value="1">Fria</option>
+              <option value="2">Natural</option>
+            </select></label
+          >
+        </section>
+        <section>
+          <h3>Nota para o agente</h3>
+          <textarea
+            id="note"
+            aria-label="Nota para o agente"
+            rows="4"
+            maxlength="2000"
+            placeholder="Ex. Aproxime a câmera do timão no final."
+          ></textarea>
+          <p>O agente pode ler a nota salva quando você pedir a revisão.</p>
+          <button class="soft" id="prompt">Copiar pedido com ID</button>
+        </section>
+      </aside>
+      <section id="monitor">
+        <div id="bar">
+          <span>Prévia 3D</span>
+          <select id="format" aria-label="Formato">
+            <option value="9:16">9:16</option>
+            <option value="16:9">16:9</option>
+          </select>
+          <button class="soft" id="undo" disabled>Desfazer</button>
+          <button class="soft" id="reset">Restaurar câmera</button>
+        </div>
+        <div id="space">
+          <canvas id="spaceCanvas" aria-label="Editor 3D"></canvas>
+          <div id="empty" hidden>
+            <img src="/studio/mark.svg" width="54" alt="" />
+            <h2>Comece sua cena</h2>
+            <p>Adicione um modelo da biblioteca ou importe um GLB.</p>
+            <button id="browse" class="cta">Escolher modelo</button>
+          </div>
+        </div>
+        <div class="strip">
+          <button id="play" aria-label="Reproduzir">▶</button>
+          <output id="clock"></output>
+          <input type="range" min="0" step="1" id="scrub" aria-label="Quadro" />
+          <label
+            ><input
+              id="duration"
+              type="number"
+              aria-label="Duração em segundos"
+              min="1"
+              max="60"
+              value="8"
+            />
+            s</label
+          >
+        </div>
+        <p id="tip">Clique para selecionar · Arraste para orbitar · Role para aproximar</p>
+      </section>
+      <aside id="right">
+        <h2>Câmera</h2>
+        <div id="angles"></div>
+        <label>Campo de visão <input type="number" id="fov" min="12" max="110" /></label>
+        <div class="pair">
+          <button class="soft" id="start">Início</button><button class="soft" id="end">Fim</button>
+        </div>
+        <p id="motion"></p>
+        <button id="still" hidden>Remover movimento</button>
+        <section id="selected" hidden>
+          <h3 id="objectName"></h3>
+          <div class="pair">
+            <button class="soft" id="move" aria-pressed="true">Mover</button
+            ><button class="soft" id="turn" aria-pressed="false">Girar</button>
+          </div>
+          <div id="values"></div>
+          <label>Escala<input type="number" min=".001" max="1000" step=".05" id="scale" /></label>
+          <div class="pair">
+            <button class="soft" id="focus">Enquadrar</button
+            ><button class="soft" id="remove">Remover</button>
+          </div>
+        </section>
+        <section>
+          <h3>Rascunho local</h3>
+          <p id="scope">Alterações ficam separadas dos vídeos aprovados.</p>
+          <button class="soft" id="picture">Baixar quadro</button>
+        </section>
+      </aside>
+    </main>
+    <dialog id="catalog">
+      <div class="section-title">
+        <h2>Adicionar modelo</h2>
+        <button class="soft" id="import">Importar GLB</button
+        ><button id="dismiss" aria-label="Fechar">×</button>
+      </div>
+      <input type="search" aria-label="Buscar modelo" id="searchModel" placeholder="Buscar modelo" />
+      <div id="models"></div>
+    </dialog>
+    <dialog id="manual">
+      <form method="dialog">
+        <h2>Copie o pedido para o agente</h2>
+        <p>Pressione ⌘ + C e cole na conversa.</p>
+        <textarea readonly id="request" rows="6" aria-label="Pedido para o agente"></textarea
+        ><button class="soft">Fechar</button>
+      </form>
+    </dialog>
+    <dialog id="conflict">
+      <h2>Há uma nova revisão</h2>
+      <p>O agente ou outra janela salvou esta cena. Salve uma cópia para conservar suas alterações.</p>
+      <div class="pair">
+        <button class="soft" id="reload">Abrir a revisão salva</button
+        ><button class="cta" id="fork">Salvar cópia</button>
+      </div>
+    </dialog>
+    <script type="module" src="/studio/editor.ts"></script>
+  </body>
+</html>

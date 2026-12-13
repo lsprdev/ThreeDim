@@ -13,7 +13,7 @@
     "benchmark": "node engine/renderer/benchmark.ts",
     "test:render": "node --test engine/renderer/tests/render.integration.ts",
     "studio": "node studio/server.ts",
-    "test:studio": "node --test studio/check.test.ts"
+    "test:studio": "node --test studio/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -22,7 +22,9 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "three": "0.187.0"
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "type": "module"
 }
