@@ -17,17 +17,27 @@
   </head>
   <body>
     <header>
-      <div class="brand">
-        <svg viewBox="0 0 36 36" fill="currentColor">
+      <a href="/projetos" class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
           <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
-        >ThreeDim <span>Library</span>
-      </div>
+        >ThreeDim <span>Studio</span>
+      </a>
       <nav aria-label="Navegação principal">
-        <a href="/projetos">Projetos</a>
-        <button id="assets" aria-pressed="true">Biblioteca</button
-        ><button id="pilot" aria-pressed="false">Piloto 01</button>
+        <a href="/projetos">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"
+            />
+          </svg>
+          Projetos</a
+        >
+        <a href="/" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5" />
+          </svg>
+          Biblioteca</a
+        >
       </nav>
-      <div class="status"><i></i>Estúdio local</div>
     </header>
     <main>
       <aside id="left">
@@ -44,6 +54,7 @@
           <div class="grid" id="grid"></div>
         </section>
         <section id="cutlist" hidden>
+          <a href="#modelo/wood" id="return-model">← Voltar ao modelo</a>
           <div class="title">
             <h2>Planos</h2>
             <small>09</small>
@@ -120,6 +131,7 @@
       <aside id="right">
         <div class="overline" id="category"></div>
         <h1 id="name">Manequim</h1>
+        <a id="scenes" href="#cenas/mouse" hidden>Explorar as 9 cenas</a>
         <div id="actor">
           <section>
             <h3>Movimento</h3>

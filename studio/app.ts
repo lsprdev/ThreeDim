@@ -128,8 +128,7 @@ async function init() {
     $('toolbar').hidden = $('hint').hidden = s.pilot
     $('lightBox').hidden = s.pilot
     view.orbit.enabled = !s.pilot
-    pressed($('assets'), !s.pilot)
-    pressed($('pilot'), s.pilot)
+    $('scenes').hidden = s.pilot || s.id !== 'wood'
     document.querySelector<HTMLElement>('.transport')!.hidden = !animated
     if (s.pilot) {
       $('category').textContent = 'Tecnologia  /  45 s'
@@ -164,8 +163,7 @@ async function init() {
   }
   async function choose(item: Item) {
     play(false)
-    if (location.hash === '#sequencia' || location.hash.startsWith('#modelo/'))
-      history.replaceState(null, '', location.pathname)
+    window.scrollTo(0, 0)
     message('Carregando ' + item.name + '…')
     const pending = view.select(item)
     frame = item.id === 'actor' ? 63 : 0
@@ -194,7 +192,10 @@ async function init() {
     const text = document.createElement('span')
     text.textContent = asset.name
     el.append(img, text)
-    el.onclick = () => choose(asset)
+    el.onclick = () => {
+      history.replaceState(null, '', '#modelo/' + asset.id)
+      choose(asset)
+    }
     $('grid').append(el)
     return { el, asset }
   })
@@ -304,28 +305,12 @@ async function init() {
     play(!playing)
   }
   scrub.oninput = () => jump(scrub.valueAsNumber)
-  $('pilot').onclick = () => {
-    history.replaceState(null, '', '#piloto')
-    view.pilot(true)
-    controls()
-    jump(0)
-    resize()
-    play(true)
-  }
-  $('assets').onclick = () => {
-    history.replaceState(null, '', location.pathname)
-    view.pilot(false)
-    controls()
-    frame = s.id === 'actor' && s.action === 'mouse' ? 63 : 0
-    play(false)
-    resize(true)
-  }
   view.orbit.addEventListener('change', () => {
     if (!playing && !s.pilot) draw()
   })
   document.addEventListener('keydown', e => {
     if (
-      (e.target as HTMLElement).matches('input,select,button,summary') ||
+      (e.target as HTMLElement).matches('a,input,select,button,summary') ||
       e.altKey ||
       e.metaKey ||
       e.ctrlKey ||
@@ -343,21 +328,22 @@ async function init() {
     if (document.hidden) play(false)
   })
   async function navigate(hash: string) {
-    const asset = items.find(item => hash === '#modelo/' + item.id)
-    if (asset) {
-      if (s.pilot) $('assets').click()
-      await choose(asset)
-      history.replaceState(null, '', hash)
-      return
+    const scenes = hash === '#cenas/mouse' || hash === '#piloto'
+    view.pilot(scenes)
+    if (scenes) {
+      window.scrollTo(0, 0)
+      if (s.id !== 'wood') await choose(items.find(item => item.id === 'wood')!)
+      controls()
+      jump(0)
+      resize()
+      play(true)
+    } else {
+      await choose(items.find(item => hash === '#modelo/' + item.id) ?? items[0])
+      if (hash === '#sequencia') {
+        select('motion').value = 'sequence'
+        select('motion').dispatchEvent(new Event('change'))
+      }
     }
-    if (!document.body.dataset.ready) await choose(items[0])
-    if (hash === '#piloto') $('pilot').click()
-    else if (hash === '#sequencia') {
-      if (s.pilot) $('assets').click()
-      if (s.id !== 'actor') await choose(items.find(item => item.id === 'actor')!)
-      select('motion').value = 'sequence'
-      select('motion').dispatchEvent(new Event('change'))
-    } else if (s.pilot) $('assets').click()
   }
   window.addEventListener('hashchange', () => navigate(location.hash))
   await navigate(initialHash)

@@ -10,32 +10,52 @@
   </head>
   <body>
     <header>
-      <div class="brand">
+      <a href="/projetos" class="brand">
         <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
           <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
         >ThreeDim <span>Studio</span>
-      </div>
+      </a>
       <nav aria-label="Navegação principal">
-        <a href="/projetos" aria-current="page">Projetos</a>
-        <a href="/">Biblioteca</a>
-        <a href="/#piloto">Piloto 01</a>
+        <a href="/projetos" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"
+            />
+          </svg>
+          Projetos</a
+        >
+        <a href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5" />
+          </svg>
+          Biblioteca</a
+        >
       </nav>
-      <div class="status"><i></i>Estúdio local</div>
     </header>
     <main>
       <div class="heading">
         <h1>Projetos <small id="count"></small></h1>
         <div class="tools">
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6" />
+            </svg>
+            <input type="search" placeholder="Buscar projeto" aria-label="Buscar projeto" id="query" />
+          </label>
           <select id="sort" aria-label="Ordenar projetos">
             <option value="recent">Mais recentes</option>
             <option value="title">Nome de A a Z</option>
           </select>
-          <div class="toggle">
+          <div class="toggle" role="group" aria-label="Visualização">
             <button aria-label="Grade" aria-pressed="true" title="Grade">
-              <svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" />
+              </svg>
             </button>
             <button aria-label="Lista" aria-pressed="false" title="Lista">
-              <svg viewBox="0 0 20 20"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11" /></svg>
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11" />
+              </svg>
             </button>
           </div>
         </div>
@@ -45,39 +65,46 @@
     </main>
     <template id="card">
       <article>
-        <button class="cover">
-          <img alt="" />
-          <span class="badge"></span>
-          <span class="start"
-            ><svg viewBox="0 0 20 20">
-              <path d="M5 3.5Q5 2 6.5 2.8l11 6.4q1.3.8 0 1.6l-11 6.4Q5 18 5 16.5Z" /></svg
-          ></span>
-          <span class="runtime"></span>
-        </button>
-        <div class="summary">
-          <div class="meta"><small></small><time></time></div>
-          <h2></h2>
-          <p></p>
-          <div class="actions">
-            <a class="review">
-              <svg viewBox="0 0 20 20"><path d="M10 1.7 18 6v8l-8 4.3L2 14V6zM10 18v-8L2 6m8 4 8-4" /></svg>
-              <span></span>
-            </a>
+        <a class="review">
+          <div class="cover"><img alt="" /></div>
+          <div class="summary">
+            <div class="meta"><small></small><time></time></div>
+            <h2></h2>
           </div>
-        </div>
+          <span class="open-model">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M10 1.7 18 6v8l-8 4.3L2 14V6zM10 18v-8L2 6m8 4 8-4" />
+            </svg>
+            <span></span>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg>
+          </span>
+        </a>
+        <div class="actions"></div>
       </article>
+    </template>
+    <template id="clip">
+      <button>
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+          <path d="M5 3.5Q5 2 6.5 2.8l11 6.4q1.3.8 0 1.6l-11 6.4Q5 18 5 16.5Z" />
+        </svg>
+        <span></span><small></small>
+      </button>
     </template>
     <dialog aria-labelledby="playing">
       <div class="dialog-bar">
-        <h2 id="playing"></h2>
+        <div>
+          <h2 id="playing"></h2>
+          <p id="specs"></p>
+        </div>
         <button id="close" aria-label="Fechar" autofocus>
-          <svg viewBox="0 0 20 20"><path d="m4 4 12 12M16 4 4 16" /></svg>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 4 12 12M16 4 4 16" /></svg>
         </button>
       </div>
       <video playsinline controls preload="none"></video>
       <p id="failure" role="alert" hidden>
         Não foi possível reproduzir este arquivo. Feche o player e abra a versão mais recente.
       </p>
+      <div class="actions" id="versions" role="group" aria-label="Vídeos deste projeto"></div>
     </dialog>
     <script type="module" src="/studio/selector.ts"></script>
   </body>

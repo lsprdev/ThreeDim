@@ -3,7 +3,8 @@ import { join } from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { pipeline } from 'node:stream/promises'
 
-const kinds = ['preview', 'reel', 'filme'] as const
+// A ordem dos botões é estável mesmo depois de gerar uma prévia nova.
+const kinds = ['filme', 'reel', 'preview'] as const
 type Kind = (typeof kinds)[number]
 export type Clip = {
   kind: Kind
@@ -99,15 +100,15 @@ async function getProject(root: string, id: string): Promise<Project | undefined
     }
     clips.push(clip)
   }
-  clips.sort((a, b) => Number(a.kind === 'filme') - Number(b.kind === 'filme') || b.updated - a.updated)
   return { id, ...meta, cover: Math.floor((await info(src.poster))?.mtimeMs ?? 0), clips, rendering }
 }
 export async function projects(root: string) {
+  const latest = (project: Project) => Math.max(0, ...project.clips.map(c => c.updated))
   const entries = await readdir(join(root, 'episodes'), { withFileTypes: true })
   const items = await Promise.all(entries.filter(e => e.isDirectory()).map(e => getProject(root, e.name)))
   return items
     .filter((p): p is Project => !!p)
-    .sort((a, b) => (b.clips[0]?.updated ?? 0) - (a.clips[0]?.updated ?? 0) || b.id.localeCompare(a.id))
+    .sort((a, b) => latest(b) - latest(a) || b.id.localeCompare(a.id))
 }
 
 // O player solicita trechos do MP4 ao avançar ou voltar. Não carregar o filme inteiro na memória.

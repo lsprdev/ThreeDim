@@ -13,11 +13,18 @@ Na raiz, rode `make` ou `make studio`. No macOS, isso abre [Projetos](http://127
 | `make setup` | Atualiza as dependências conforme o arquivo de versões do pnpm. |
 | `make check` | Verifica os tipos e executa os testes do motor e da interface. O teste da interface requer [Chromium](08-biblioteca.md). |
 
-Escolha grade ou lista e ordene por data do vídeo ou título. A capa abre a prévia ou o Reel final, conforme o arquivo mais recente. Se os dois existirem, o outro fica disponível abaixo da capa. A Rockstar também oferece o filme completo de cinco minutos quando o original existe no computador. Feche o player com Esc ou pelo botão de fechar.
+Busque pelo título ou número do episódio. O navegador guarda a escolha entre grade e lista e a ordenação por nome ou vídeo mais recente.
+
+| Para | No cartão do projeto |
+|---|---|
+| Examinar o modelo 3D | Clique na capa, no título ou em **Abrir em 3D**. A Rockstar abre o [Mascarado](http://127.0.0.1:4317/#modelo/person) e o mouse abre o [modelo de madeira](http://127.0.0.1:4317/#modelo/wood). Arraste para girar e use a roda para aproximar. |
+| Revisar a animação do mouse | Dentro do modelo, escolha **Explorar as 9 cenas**. Selecione um plano para pausar no início dele. Use **Voltar ao modelo** para retomar a inspeção. |
+| Ver o vídeo | Use o botão com o nome e a duração abaixo da capa. O filme da Rockstar (05:00) vem antes do Reel (00:10), mesmo que haja uma prévia mais nova. A prévia do mouse (00:45) é silenciosa. |
+| Trocar de vídeo | No player, selecione outra versão do mesmo projeto. Confira as dimensões e a duração acima do vídeo. Esc ou o botão de fechar devolvem o foco ao cartão. |
 
 A lista consulta os arquivos a cada dez segundos enquanto estiver visível e ao recuperar o foco. Durante a reprodução, a consulta aguarda o fechamento do player. Uma renderização em andamento mantém o último vídeo disponível. A data corresponde à gravação do MP4 no disco. Alterações no código aparecem na cena interativa ao reabri-la. Para vê-las no MP4, é preciso gerar outra prévia.
 
-Mesmo em um clone sem vídeos, os controles de revisão abrem a [galeria local](08-biblioteca.md) ou o [piloto interativo](http://127.0.0.1:4317/#piloto). Os vídeos permanecem nas pastas de produção. O [servidor](../studio/server.ts) envia os trechos solicitados pelo player em 127.0.0.1.
+Mesmo sem MP4, a capa abre o modelo ou a [biblioteca](08-biblioteca.md) quando o projeto não indica um modelo. Só aparecem botões para vídeos presentes no computador. Os vídeos permanecem nas pastas de produção. O [servidor](../studio/server.ts) envia os trechos solicitados pelo player em 127.0.0.1.
 
 ### Incluir outro projeto
 

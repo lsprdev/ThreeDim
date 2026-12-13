@@ -13,7 +13,7 @@ Na raiz, use Node 24.12 ou mais recente e pnpm. Execute `pnpm install --frozen-l
 | Movimento completo | Abra a [sequência de 14 s](http://127.0.0.1:4317/#sequencia). O manequim se aproxima da porta, olha para ela e alcança a maçaneta aos 2 s. Ele se senta aos 7 s, digita e pega o celular entre 11 e 13 s. |
 | Contato | Escolha **Usar o mouse** e o botão **Detalhe da mão**. Pause em 02s 08f. Avance e recue um quadro por vez. Em **Digitar**, confira as teclas. Em **Pegar celular**, alterne entre o banco de 42 cm e o de 46 cm. |
 | Modelo e luz | Arraste para girar, use a roda do mouse para aproximar, escolha 9:16 e restaure a câmera. Alterne entre Noir, Fria e Natural. A busca aceita termos sem acento. |
-| Piloto | Abra [Piloto 01](http://127.0.0.1:4317/#piloto). Cada item da lista pausa no primeiro quadro do plano. Use os controles para continuar, repetir ou alterar a velocidade. A mesa aparece aos 4 s, as rodas aos 14 s e o clique entre 35 e 40 s. |
+| Cenas do mouse | Selecione **Mouse de madeira** e depois [Explorar as 9 cenas](http://127.0.0.1:4317/#cenas/mouse). Cada item da lista pausa no primeiro quadro do plano. Use os controles para continuar, repetir ou alterar a velocidade. A mesa aparece aos 4 s, as rodas aos 14 s e o clique entre 35 e 40 s. |
 
 O [catálogo](../library/catalog.json) referencia os 12 GLBs e as respectivas miniaturas da Rockstar nos caminhos originais. São modelos estáticos. A ficha registra versão, origem, uso previsto, escala em metros, dimensões e hash de integridade. O ajuste do tamanho no visor preserva o arquivo. A licença comercial ainda precisa de revisão. O [mouse de madeira](../library/objects/mouse.ts) e o [manequim](../engine/characters/actor.ts) são modelos criados por código com duas miniaturas próprias.
 

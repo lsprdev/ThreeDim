@@ -69,6 +69,28 @@ test('Um projeto novo acompanha o ciclo da prévia até a entrega sem expor arqu
   )
 })
 
+test('O filme da Rockstar vem antes dos cortes, mesmo com uma prévia mais recente', async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'threedim-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const id = '001-rockstar'
+  for (const [area, file] of [
+    ['episodes', 'rockstar.mp4'],
+    ['exports', 'reel.mp4'],
+    ['.cache/threedim', 'preview.mp4'],
+  ]) {
+    const dir = join(root, area, id)
+    await mkdir(dir, { recursive: true })
+    await writeFile(join(dir, file), 'amostra')
+  }
+  await writeFile(join(root, 'episodes', id, 'projeto.json'), JSON.stringify({ title: 'Teste' }))
+  const [project] = await projects(root)
+  assert.deepEqual(
+    project.clips.map(c => c.kind),
+    ['filme', 'reel', 'preview'],
+  )
+  assert.equal(project.clips[0].seconds, 300)
+})
+
 test('O servidor envia apenas o intervalo pedido pelo player', async t => {
   const { server, url } = await start(0)
   t.after(() => {
@@ -105,9 +127,16 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   const pilot = page.locator('[data-project="002-mouse"]')
   const rockstar = page.locator('[data-project="001-rockstar"]')
   await pilot.waitFor()
-  assert.equal(await pilot.locator('.review').getAttribute('href'), '/#piloto')
+  assert.equal(await pilot.locator('.review').getAttribute('href'), '/#modelo/wood')
   assert.equal(await rockstar.locator('.review').getAttribute('href'), '/#modelo/person')
-  assert.equal(await pilot.locator('.badge').textContent(), 'Em produção')
+  assert.equal(await pilot.locator('.actions p').textContent(), 'Sem vídeo local')
+  assert.equal(await page.locator('nav a').count(), 2)
+  assert.equal(await page.locator('article button').count(), 0)
+  await page.fill('#query', 'MÓUSE')
+  assert.equal(await page.locator('article').count(), 1)
+  await page.fill('#query', 'sem resultado')
+  assert.ok(await page.locator('#message').isVisible())
+  await page.fill('#query', '')
   await page.getByRole('button', { name: 'Lista', exact: true }).click()
   assert.ok(await page.locator('#projects.rows').isVisible())
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -117,14 +146,65 @@ test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela',
   ]
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
   await pilot.getByText('00:45').waitFor()
-  assert.equal(await pilot.locator('.badge').textContent(), 'Prévia')
-  await rockstar.locator('button.cover').click()
+  assert.equal(await pilot.locator('.actions p').textContent(), 'Sem áudio')
+  await rockstar.locator('.cover').click()
   await page.waitForSelector('body[data-ready=true]')
   assert.equal(await page.locator('#name').textContent(), 'Mascarado')
   await page.getByRole('link', { name: 'Projetos' }).click()
-  await pilot.locator('.review').click()
+  await pilot.waitFor()
+  assert.ok(await page.locator('#projects.rows').isVisible())
+  assert.equal(await page.locator('#sort').inputValue(), 'title')
+  await pilot.locator('h2').click()
   await page.waitForSelector('body[data-ready=true]')
-  assert.ok(await page.locator('#overlay').isVisible())
+  assert.equal(await page.locator('#name').textContent(), 'Mouse de madeira')
+  assert.ok(await page.locator('#hint').isVisible())
+  await page.locator('#scenes').click()
+  await page.waitForSelector('#overlay')
+  await page.goBack()
+  await page.waitForSelector('#hint')
+  assert.equal(page.url(), url + '#modelo/wood')
+})
+
+test('Filme, Reel e prévia têm controles independentes e o foco volta ao fechar o player', async t => {
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const browser = await openBrowser()
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  const items: Project[] = await (await fetch(url + 'api/projetos')).json()
+  const rockstar = items.find(p => p.id === '001-rockstar')!
+  rockstar.clips = [
+    { kind: 'filme', seconds: 300, width: 1920, height: 1080, updated: 1 },
+    { kind: 'reel', seconds: 10, width: 720, height: 1280, updated: 2 },
+    { kind: 'preview', seconds: 15, updated: 3 },
+  ]
+  await page.route('**/api/projetos', route => route.fulfill({ json: items }))
+  await page.route('**/media/001-rockstar/*?v=*', route => route.fulfill({ status: 404 }))
+  await page.goto(url + 'projetos')
+  const article = page.locator('[data-project="001-rockstar"]')
+  const movie = article.locator('[data-clip=filme]')
+  await movie.waitFor()
+  assert.equal(await article.locator('button').first().getAttribute('data-clip'), 'filme')
+  assert.equal(await movie.locator('small').textContent(), '05:00')
+  await movie.press('Enter')
+  const source = () => page.locator('video').getAttribute('src')
+  assert.equal(await source(), '/media/001-rockstar/filme?v=1')
+  assert.ok(await page.locator('dialog[open] video.wide').isVisible())
+  await page.click('dialog [data-clip=reel]')
+  assert.equal(await source(), '/media/001-rockstar/reel?v=2')
+  assert.match(await page.innerText('#specs'), /Reel · 00:10 · 9:16/)
+  await page.waitForSelector('#failure')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('dialog', { state: 'hidden' })
+  await page.waitForFunction(() => !document.querySelector('video')!.hasAttribute('src'))
+  assert.ok(await movie.evaluate(el => el === document.activeElement))
+  await page.setViewportSize({ width: 320, height: 640 })
+  await article.locator('[data-clip=preview]').click()
+  assert.equal(await source(), '/media/001-rockstar/preview?v=3')
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.click('#close')
 })
 
 test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove cortes em 9:16', async t => {
@@ -210,8 +290,10 @@ test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove co
   await click('#loop')
   assert.equal(await el('loop').getAttribute('aria-pressed'), 'false')
   await page.setViewportSize({ width: 390, height: 844 })
-  await click('#pilot')
-  assert.equal(page.url(), url + '#piloto')
+  await click('[data-id=wood]')
+  await click('#scenes')
+  await page.waitForSelector('#overlay')
+  assert.equal(page.url(), url + '#cenas/mouse')
   let first = 0
   for (const [index, shot] of shots.entries()) {
     const end = shot.end * 30
@@ -234,8 +316,11 @@ test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove co
   await page.reload()
   await page.waitForSelector('body[data-ready=true]')
   assert.ok(await el('overlay').isVisible())
-  await click('#assets')
+  await click('#return-model')
+  await page.waitForSelector('#collection')
   assert.ok(await el('collection').isVisible())
+  await page.goto(url + '#piloto')
+  await page.waitForSelector('#overlay')
   await page.goto(url + '#sequencia')
   await page.waitForFunction(
     () => document.querySelector<HTMLSelectElement>('#motion')!.value === 'sequence',

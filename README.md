@@ -21,7 +21,7 @@ make
 
 O [Makefile](Makefile) instala as dependências se o Three.js estiver ausente e inicia o [ThreeDim Studio](http://127.0.0.1:4317/projetos). No macOS, a seleção de projetos abre no navegador. Use `make serve` para iniciar sem abrir uma aba ou `make PORT=4318` para mudar a porta. Sem Make, rode `pnpm install --frozen-lockfile` e `pnpm studio`.
 
-Selecione uma capa para assistir ao vídeo local. O [guia do Studio](docs/04-estudio.md) explica como acompanhar novas renderizações. A [biblioteca](http://127.0.0.1:4317/) e o [piloto do mouse](http://127.0.0.1:4317/#piloto) funcionam sem MP4 ou credenciais do ElevenLabs. A [prévia de 45 segundos](docs/08-biblioteca.md) usa cartelas provisórias e ainda não tem áudio.
+A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da capa. Na Rockstar, **Filme completo** abre os cinco minutos e **Reel** abre o corte de dez segundos. O [guia do Studio](docs/04-estudio.md) explica como acompanhar novas renderizações. A [biblioteca](http://127.0.0.1:4317/) e as [cenas do mouse](http://127.0.0.1:4317/#cenas/mouse) funcionam sem MP4 ou credenciais do ElevenLabs. A [prévia de 45 segundos](docs/08-biblioteca.md) usa cartelas provisórias e ainda não tem áudio.
 
 | Para | Abra |
 |---|---|
