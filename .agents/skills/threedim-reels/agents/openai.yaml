@@ -1,0 +1,4 @@
+interface:
+  display_name: "ThreeDim Reels"
+  short_description: "Crie vídeos 3D com patrocínio integrado à cena"
+  default_prompt: "Use $threedim-reels para criar um Reel 3D de curiosidades em português com espaço para patrocínio na cena."

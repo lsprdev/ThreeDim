@@ -15,6 +15,8 @@ Estúdio local para contar histórias curtas com animação 3D. A primeira refer
 
 No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira montagem, consulte os [requisitos do aplicativo](docs/04-estudio.md). Use `make web` para abrir [Projetos no navegador](http://127.0.0.1:4317/projetos) ou `make serve` para iniciar o servidor dos links abaixo.
 
+No Codex, use [`$threedim-reels`](.agents/skills/threedim-reels/SKILL.md) para pedir um roteiro, um Reel completo ou a troca do [patrocinador em cena](.agents/skills/threedim-reels/references/patrocinio.md). Um exemplo de pedido seria “Use $threedim-reels para criar um Reel de 45 segundos sobre o caminho das malas no aeroporto. Reserve o bolso da mala para uma marca futura. Por enquanto, deixe a capa lisa.”
+
 - Em **Editar cena**, ajuste câmera, objetos, horário, clima e iluminação. **Nova cena** cria um rascunho livre. O rascunho fica separado da montagem aprovada.
 - Em **Biblioteca → Importar GLB**, cadastre um modelo com a origem e a licença. O acervo pessoal fica no Mac.
 - Em **[Biblioteca → Avulsos](http://127.0.0.1:4317/#conjunto/avulsos)**, escolha um dos [16 modelos independentes](docs/13-objetos.md) ou abra o [Canto de leitura](http://127.0.0.1:4317/cena/nova?conjunto=leitura).

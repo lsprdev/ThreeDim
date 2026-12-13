@@ -93,6 +93,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [ ] P4b · Reutilizar o mercado em outra história e medir trabalho evitado.
 - [x] P4c · Comparar a mesma atuação de 15 s em [Three.js, EEVEE e Cycles](docs/11-investigador.md), com geometria e câmeras do Blender.
 - [x] P4d · Produzir o [Reel do ar-condicionado](docs/15-ar-condicionado.md) e testar a troca e a retirada da inserção com voz e legendas.
+- [x] P4e · Criar a [skill ThreeDim Reels](.agents/skills/threedim-reels/SKILL.md) e verificar as entregas com e sem [patrocinador infiltrado](.agents/skills/threedim-reels/references/patrocinio.md).
 - [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
 - [ ] P6 · Comparar tempo ativo, renderização, custos, falhas e qualidade nos cinco testes. Registrar quais hipóteses se confirmaram e revisar prioridades.
 
@@ -179,3 +180,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 3.I | [Antes e depois](docs/acabamentos.jpg) e [materiais no Blender](library/objects/superficies.py). [Integração](studio/parts.integration.ts) com UV, mapas e tintas do tampo. Conferidos os 36 pares de objetos e a montagem no editor e no MCP. Os cinco [IDs antigos](library/avulsos-anteriores.json) continuam disponíveis em instalações que conservam o banco local. |
 | 13/12/2026 | 3.J | [Retratos](docs/elenco.jpg) e [ações](docs/atuacoes.jpg) de Miguel, Lara, Ayumi, Davi, Inês e Raul. [Verificações](docs/14-elenco.md#testes) de orelhas, apoios e passagem entre Biblioteca, editor e MCP. Ficam pendentes o ajuste a móveis arbitrários e a combinação de peças entre corpos. |
 | 13/12/2026 | P4d | [Ar no 17 °C](docs/15-ar-condicionado.md) com 25 planos, 47 legendas e 6,3 s de demonstração da ATC. Validados o player do Studio, os nove modelos do Blender e o [corte sem campanha](engine/renderer/tests/ar.test.ts). Passaram tipos, 38 testes do motor e 20 do Studio. [Fontes e uso da voz](episodes/006-ar-condicionado/fontes.md). |
+| 13/12/2026 | P4e | Codex reconheceu `$threedim-reels` no projeto e no perfil local. Validado o formato da skill e testado um roteiro fictício de 35 s com Lara, com e sem anúncio. O [verificador](.agents/skills/threedim-reels/scripts/revisar.mjs) leu os MP4 dos episódios 004 e 006, gerou pranchas dos 43 planos e rejeitou nove entradas inválidas. A conferência da fala e da marca na imagem continua manual. Sem nova geração de voz. |
