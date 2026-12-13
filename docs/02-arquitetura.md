@@ -13,30 +13,39 @@ Antes da entrega, compare os modelos usados em cada plano com as fontes do Blend
 
 No [episódio 004](10-codigo-de-barras.md), o [script do Blender](../library/objects/checkout_blender.py) constrói os quatro conjuntos do [manifesto](../episodes/004-codigo-de-barras/modelos.json), inclusive a gôndola e as caixas ao fundo. O [Three.js](../episodes/004-codigo-de-barras/film.ts) carrega os GLBs, anima as peças, controla câmeras e luzes e compõe o visor, o feixe de luz e as legendas.
 
+<a id="pastas"></a>
 ## Responsabilidades das pastas
 
 ```text
 ThreeDim/
-├── engine/
-│   ├── animation/     characters/    cameras/
-│   ├── lighting/      effects/       renderer/
-│   └── subtitles/     audio/
-├── library/
-│   ├── characters/    environments/  objects/
-│   └── animations/    music/         sound-effects/
 ├── channels/
-│   ├── misterios/     tecnologia/    historia/
+│   └── misterios/canal.json
+├── desktop/
+├── docs/
+├── engine/
+│   ├── animation/     cameras/       characters/    effects/
+│   └── lighting/      production/    renderer/      subtitles/
 ├── episodes/
 │   ├── 001-rockstar/
-│   │   ├── assets/    capitulos/     producao/
-│   │   └── reels/
-│   └── 002-mouse/
-├── studio/
-├── exports/
-└── docs/
+│   ├── 002-mouse/
+│   ├── 003-mary-celeste/
+│   └── 004-codigo-de-barras/
+├── library/
+│   └── environments/  objects/       thumbs/
+└── studio/
 ```
 
-O **ThreeDim Engine** (`engine/`) define o comportamento das cenas. A **ThreeDim Library** (`library/`) guarda recursos e variações, com identificador, versão, origem, licença, escala, pontos de contato e dependências. `channels/` define a identidade da página. `episodes/` guarda a obra, suas fontes e as versões usadas. `studio/` edita esses dados. `exports/` contém arquivos derivados para distribuição.
+O **ThreeDim Engine** (`engine/`) define o comportamento das cenas. A **ThreeDim Library** (`library/`) guarda recursos, geradores do Blender e o catálogo. Cada perfil em `channels/` define a identidade de uma página. Cada pasta de `episodes/` reúne roteiro, fontes, montagem, versões dos modelos e mixagem da história. O **ThreeDim Studio** combina a interface e o servidor em `studio/` com a janela nativa em `desktop/`.
+
+### Dados locais fora do Git
+
+| Caminho | Conteúdo e conservação |
+|---|---|
+| `local/` | Fontes editáveis do Blender e banco do Studio com GLBs e rascunhos. Incluir no backup. |
+| `episodes/` | Também contém mídias originais e tomadas privadas. Incluir no backup junto com as fontes. |
+| `exports/<episódio>/reel.mp4` | Uma entrega validada por episódio. |
+| `.cache/threedim/` | Prévias em uso, registros técnicos e clipes para retomar a renderização. O [motor gerencia a limpeza](07-renderizacao.md). |
+| `node_modules/` e `ThreeDim Studio.app/` | Dependências e aplicativo compilado, recriáveis com `make setup` e `make desktop`. |
 
 O [protótipo de renderização](07-renderizacao.md) usa TypeScript executado pelo Node.js, FFmpeg e um adaptador para o primeiro episódio. A timeline e o cache são compartilháveis. O adaptador ainda depende da cena e das bibliotecas do episódio. O filme usa [Three.js r94](../episodes/001-rockstar/producao/vendor/three.js), [cenas em JavaScript](../episodes/001-rockstar/producao/mundo.cjs), shaders, um [renderizador nativo](../episodes/001-rockstar/producao/render.cpp) via ANGLE/SwiftShader, Python, Swift e FFmpeg. O código novo deve respeitar as diferenças entre a revisão local e versões recentes.
 

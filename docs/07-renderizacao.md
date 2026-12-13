@@ -39,7 +39,7 @@ Cada prévia substitui a anterior em `.cache/threedim/001-rockstar/preview.mp4`.
 
 ## Ciclo dos arquivos
 
-1. Durante a revisão, o motor mantém apenas os clipes compatíveis com a sequência atual em `clips/`. Uma troca de câmera exige recalcular um único plano se os demais estiverem disponíveis.
+1. O motor cria `clips/` ao gravar o primeiro plano. Durante a revisão, mantém apenas os clipes compatíveis com a sequência atual e remove a pasta quando ela fica vazia. Uma troca de câmera exige recalcular um único plano se os demais estiverem disponíveis.
 2. Quando a edição, o áudio, os planos, o compositor e o hash do MP4 coincidem com a última entrega validada, o comando reutiliza o arquivo existente.
 3. Depois de concluir ou confirmar a entrega, o motor remove a prévia, a prancha, os clipes e os arquivos de trabalho. Ficam os binários compilados e um pequeno registro técnico em `final.json`, dentro do cache. Uma alteração futura pode exigir novo render 3D. A voz gravada continua disponível.
 4. Se a composição ou a verificação falhar, o motor preserva a última entrega e os planos completos para retomada. Repita o comando. Cada episódio admite uma execução por vez. Os [testes de armazenamento](../engine/renderer/tests/storage.test.ts) separam os dados de teste dos dados reais.

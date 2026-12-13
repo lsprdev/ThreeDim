@@ -18,6 +18,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] B08 · Adotar o nome ThreeDim na pasta, nos guias e na [identificação dos quatro componentes](README.md).
 - [x] B09 · Versionar código, acervo e guias no Git e testar uma cópia limpa sem credenciais, gravações ou vídeos locais.
 - [x] B10 · Iniciar a interface com [Make](Makefile) e selecionar projetos, prévias e entregas no [ThreeDim Studio](docs/04-estudio.md).
+- [x] B11 · Retirar pastas de reserva e criar o cache de planos somente quando houver clipes a guardar.
 
 <a id="fase-1"></a>
 ## Fase 1 · Engine básica
@@ -161,3 +162,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 3.A–3.D | [Janela](desktop/main.swift) aberta no Mac e conferida com `make check-app`. [Navegação](studio/check.test.ts) e [edição integrada](studio/editor.test.ts) no Chromium com GLB de teste, JPEG e conflito entre app e agente em base temporária. Verificados início, meio e fim dos três rascunhos em 9:16. O [MCP](studio/mcp.ts) cadastrado retornou o quadro 239 da Rockstar via cliente stdio. A montagem e a exportação do episódio a partir desses rascunhos continuam em 3.08. |
 | 13/12/2026 | P1a | [Modelo](library/objects/mouse_blender.py) montado via MCP em cena separada no Blender 5.3.1. [Revisão](docs/08-biblioteca.md#mouse-blender) do arquivo reaberto, contatos com o piso, eixos perpendiculares, duas imagens e GLB de 3,1 MiB no Studio. O piloto de 45 s permanece intacto. |
 | 13/12/2026 | P4a | [Quatro modelos](library/objects/checkout_blender.py) reproduzidos byte a byte e [Reel de 41 s](docs/10-codigo-de-barras.md) com 18 planos e 30 legendas. ZXing reconheceu o GTIN nos quadros 250 e 848. Rascunho no Studio verificado pelo MCP. Passaram tipos, 36 testes do motor e 13 do Studio. |
+| 13/12/2026 | B11 | [Mapa atualizado](docs/02-arquitetura.md#pastas). Retirados 18 marcadores, sete diretórios de reserva e quatro diretórios vazios de clipes. [Teste de armazenamento](engine/renderer/tests/storage.test.ts) cobre criação sob demanda, descarte e reuso. Passaram tipos, 37 testes do motor, 13 do Studio e quatro de integração. Conferidos os hashes de 36 arquivos de produção antes e depois da limpeza. |

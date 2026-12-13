@@ -10,7 +10,7 @@ Cada página tem uma promessa editorial. Compartilhe o acervo técnico e diferen
 | Tecnologia | Hackers, empresas, invenções e falhas históricas | Azul neon, vermelho e contrastes fortes | Voz investigativa, pulsos eletrônicos e números em destaque |
 | História | Acontecimentos reais, cultura e curiosidades históricas | Dourado, tons envelhecidos e luz lateral | Narração contextual, ambiência discreta e cartelas de data |
 
-Os perfis moram em `channels/misterios/`, `channels/tecnologia/` e `channels/historia/`. Cada um poderá escolher voz, idioma, paleta, fontes, destaque, trilha, duração preferencial e variações por rede. A linha de curiosidades atravessa os três canais.
+O perfil de [Mistérios](../channels/misterios/canal.json) já existe. Crie os diretórios de Tecnologia e História ao definir seus respectivos arquivos `canal.json`. Cada perfil poderá escolher voz, idioma, paleta, fontes, destaque, trilha, duração preferencial e variações por rede. A linha de curiosidades atravessa os três canais.
 
 ## Duração e distribuição
 

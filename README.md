@@ -36,6 +36,8 @@ A pasta `episodes/001-rockstar/` contém a produção existente e os testes vert
 
 ## O que fica na máquina de produção
 
+Consulte o [mapa de pastas e dados locais](docs/02-arquitetura.md#pastas) para localizar os arquivos editáveis, as entregas e o cache.
+
 O Git inclui o código, os testes, os roteiros, as imagens de referência e os modelos 3D do catálogo original. A pasta `local/` contém os modelos particulares e rascunhos e precisa de backup separado. Vídeos, áudios, dados de tomadas, `.env`, dependências instaladas, cache e entregas ficam locais. Mantenha uma cópia de segurança separada das mídias originais.
 
 O player horizontal usa `episodes/001-rockstar/rockstar.mp4`. A finalização vertical depende da faixa de áudio de `episodes/001-rockstar/reels/rockstar-vertical.mp4`. Sem essas mídias, é possível testar o motor com `pnpm test` e gerar a [prévia visual da Rockstar](docs/07-renderizacao.md) com `pnpm threedim preview rockstar` no macOS.

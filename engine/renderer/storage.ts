@@ -6,6 +6,7 @@ import {
   readdirSync,
   readFileSync,
   renameSync,
+  rmdirSync,
   rmSync,
   unlinkSync,
   writeFileSync,
@@ -45,7 +46,7 @@ export function workspace(root: string, episode: string) {
   const base = join(root, '.cache', 'threedim')
   const area = join(base, episode)
   const clips = join(area, 'clips')
-  mkdirSync(clips, { recursive: true })
+  mkdirSync(area, { recursive: true })
   const work = begin(area)
   const dir = join(root, 'exports', episode)
   const output = join(dir, 'reel.mp4')
@@ -65,16 +66,19 @@ export function workspace(root: string, episode: string) {
     },
     put(key, clip) {
       const file = clipPath(key)
+      mkdirSync(clips, { recursive: true })
       const tmp = join(work, key + '.tmp')
       writeFileSync(tmp, Buffer.concat([Buffer.from(hash(clip)), clip]), { flag: 'wx' })
       renameSync(tmp, file)
     },
   }
   function prune(keep: Set<string>) {
+    if (!existsSync(clips)) return
     for (const file of readdirSync(clips, { withFileTypes: true })) {
       const key = /^([a-f0-9]{64})\.bin$/.exec(file.name)?.[1]
       if (file.isFile() && key && !keep.has(key)) unlinkSync(clipPath(key))
     }
+    if (readdirSync(clips).length === 0) rmdirSync(clips)
   }
   function stage(name: string, data: string | Buffer) {
     const tmp = join(work, name)

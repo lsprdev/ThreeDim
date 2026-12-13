@@ -13,6 +13,27 @@ function sandbox(t: TestContext) {
   return lab
 }
 
+test('A pasta de clipes só existe enquanto há planos ou arquivos a preservar', t => {
+  const session = workspace(sandbox(t), 'teste')
+  const clips = join(dirname(session.work), 'clips')
+  const key = hash('plano')
+  const data = Buffer.from('amostra')
+  assert.equal(session.cache.get(key), undefined)
+  session.preview(data, data, {}, [])
+  assert.ok(!existsSync(clips))
+  session.cache.put(key, data)
+  assert.deepEqual(session.cache.get(key), data)
+  session.preview(data, data, {}, [])
+  assert.ok(!existsSync(clips))
+  session.cache.put(key, data)
+  writeFileSync(join(session.work, 'reel.mp4'), data)
+  session.finish('final', {}, () => {})
+  assert.ok(!existsSync(clips))
+  assert.ok(session.reuse('final'))
+  assert.ok(!existsSync(clips))
+  session.close()
+})
+
 test('Prévias compartilham um endereço e descartam somente os planos antigos do episódio', t => {
   const root = sandbox(t)
   const session = workspace(root, 'teste')
