@@ -9,7 +9,9 @@ import { localBackend, workspace } from './storage.ts'
 import { rockstarComposition } from './composition.ts'
 
 const usage =
-  'pnpm threedim render mary-celeste\n' +
+  'pnpm threedim compare mary-celeste\n' +
+  'pnpm threedim plan <exemplo|mary-celeste|id> [--json]\n' +
+  'pnpm threedim render mary-celeste [--style ouro|gelo]\n' +
   'pnpm threedim preview mouse\n' +
   'pnpm threedim render rockstar [--style amarelo|vermelho] [--fov corredor=62]\n' +
   'pnpm threedim preview rockstar [--metal] [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
@@ -70,11 +72,29 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
     console.log(usage)
     return
   }
+  if (
+    args.length === 2 &&
+    args[0] === 'compare' &&
+    ['mary-celeste', '003-mary-celeste'].includes(args[1])
+  ) {
+    const { compose } = await import('../production/compose.ts')
+    return compose(root)
+  }
+  if (args[0] === 'plan') {
+    if (args.length !== 2 && !(args.length === 3 && args[2] === '--json')) throw Error(usage)
+    const { report } = await import('../production/read.ts')
+    return report(root, args[1], args[2] === '--json')
+  }
   if (args.length === 2 && args[0] === 'preview' && ['mouse', '002-mouse'].includes(args[1])) {
     const { previewMouse } = await import('../../studio/preview.ts')
     return previewMouse(root)
   }
-  if (args.length === 2 && args[0] === 'render' && ['mary-celeste', '003-mary-celeste'].includes(args[1])) {
+  if (args[0] === 'render' && ['mary-celeste', '003-mary-celeste'].includes(args[1])) {
+    if (args.length === 4 && args[2] === '--style' && (args[3] === 'ouro' || args[3] === 'gelo')) {
+      const { compose } = await import('../production/compose.ts')
+      return compose(root, args[3])
+    }
+    if (args.length !== 2) throw Error(usage)
     const { renderMary } = await import('../../episodes/003-mary-celeste/render.ts')
     return renderMary(root)
   }

@@ -19,7 +19,7 @@ Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor d
 - O código da Rockstar usa Three.js r94 local em `producao/vendor/`. Os guias em `producao/studio/skills/` são de outra revisão. Verifique a API usada antes de aplicar exemplos. Preserve as licenças, a máscara, os modelos e a continuidade entre planos.
 - `engine/` recebe lógica genérica. `library/` recebe acervo com origem, versão e direitos. `channels/` define a identidade editorial. `episodes/` guarda roteiros, evidências, tomadas e decisões de cada história. `studio/` contém a galeria local. `exports/` recebe derivados entregáveis.
 - Use `make` para abrir os [projetos](docs/04-estudio.md), `make serve` para iniciar sem abrir o navegador e `make check` para testar. Ao cadastrar um episódio, inclua `projeto.json` na pasta dele. O [piloto do mouse](docs/08-biblioteca.md) usa Three.js r187. A galeria referencia os GLBs originais pelo [catálogo](library/catalog.json).
-- O material de [exemplo](docs/exemplos/episodio.json) descreve o contrato proposto. Os adaptadores ainda usam arquivos específicos de cada episódio. O [Mary Celeste](docs/09-mary-celeste.md) requer a tomada local para renderizar. Não anuncie uma interface futura como executável.
+- Use `pnpm threedim plan exemplo` ou `pnpm threedim plan <id>` para validar o [roteiro](docs/03-producao.md) e simular a voz sem custo. Os adaptadores de imagem e som ainda são específicos de cada episódio. A comparação do Mary Celeste é temporária. O comando de renderização com estilo explícito substitui a entrega após validação. O [Mary Celeste](docs/09-mary-celeste.md) requer a tomada local para renderizar. Não anuncie uma interface futura como executável.
 
 ## Produção e segurança
 

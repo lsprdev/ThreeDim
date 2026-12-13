@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roteiro · ThreeDim Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <link rel="stylesheet" href="/studio/board.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/projetos" class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
+        >ThreeDim <span>Studio</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="/projetos">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"
+            />
+          </svg>
+          Projetos</a
+        >
+        <a href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5" />
+          </svg>
+          Biblioteca</a
+        >
+      </nav>
+    </header>
+    <p id="notice" role="status">Preparando roteiro…</p>
+    <main hidden>
+      <section class="monitor" aria-label="Prévia vertical">
+        <div id="stage">
+          <canvas width="540" height="960" aria-label="Prévia 3D com legendas"></canvas>
+          <img hidden alt="Referência de cenário" />
+          <audio preload="metadata"></audio>
+        </div>
+        <div class="player">
+          <button id="play" aria-label="Reproduzir" title="Reproduzir">
+            <svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" /></svg>
+          </button>
+          <input id="position" type="range" min="0" step="1" aria-label="Quadro" />
+          <output id="clock"></output>
+        </div>
+        <div id="sound" role="status"></div>
+      </section>
+      <section class="script">
+        <div class="overline" id="episode"></div>
+        <h1></h1>
+        <div class="controls">
+          <div role="group" aria-label="Conteúdo" id="tabs">
+            <button id="plans" aria-pressed="true">Planos</button>
+            <button id="captions" aria-pressed="false">Legendas</button>
+          </div>
+          <div role="group" aria-label="Estilo da legenda" id="styles">
+            <button id="gold" aria-pressed="true">Ouro</button>
+            <button id="ice" aria-pressed="false">Gelo</button>
+          </div>
+        </div>
+        <div id="lines"></div>
+        <div class="foot">
+          <div>
+            <strong id="voice"></strong>
+            <p id="budget"></p>
+          </div>
+          <div id="downloads" role="group" aria-label="Baixar arquivos da prévia">
+            <a id="download" aria-label="Baixar SRT da prévia">SRT ↓</a>
+            <button
+              id="cover"
+              aria-label="Baixar capa do quadro pausado"
+              title="Pause para salvar este quadro sem a legenda"
+              disabled
+            >
+              Capa ↓
+            </button>
+            <a
+              id="description"
+              download="003-mary-celeste.txt"
+              href="/episodes/003-mary-celeste/descricao.txt"
+              >Descrição ↓</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="/studio/board.ts"></script>
+  </body>
+</html>

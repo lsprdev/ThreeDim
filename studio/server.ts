@@ -5,11 +5,17 @@ import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { execFile } from 'node:child_process'
 import { media, projects } from './projects.ts'
+import { mary, readPlan } from '../engine/production/read.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const routes = new Set([
   'studio/projects.html',
   'studio/projects.css',
+  'studio/board.html',
+  'studio/board.css',
+  'studio/board.ts',
+  'engine/subtitles/paint.ts',
+  'engine/subtitles/timing.ts',
   'studio/selector.ts',
   'studio/index.html',
   'studio/style.css',
@@ -21,6 +27,7 @@ const routes = new Set([
   'engine/cameras/cinematic.ts',
   'engine/effects/lens.ts',
   'episodes/003-mary-celeste/film.ts',
+  'episodes/003-mary-celeste/descricao.txt',
   'episodes/003-mary-celeste/edit.ts',
   'episodes/003-mary-celeste/interiors.ts',
   'engine/lighting/atmosphere.ts',
@@ -54,6 +61,7 @@ const types: Record<string, string> = {
   '.ts': 'text/javascript',
   '.js': 'text/javascript',
   '.json': 'application/json',
+  '.txt': 'text/plain; charset=utf-8',
   '.glb': 'model/gltf-binary',
   '.jpg': 'image/jpeg',
 }
@@ -80,6 +88,18 @@ export async function start(port = 4317) {
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     res.setHeader('X-Content-Type-Options', 'nosniff')
+    const story = [mary, 'exemplo'].find(id => uri === '/api/roteiro/' + id)
+    if (story) {
+      try {
+        const plan = readPlan(root, story)
+        res
+          .writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+          .end(JSON.stringify(plan))
+      } catch {
+        res.writeHead(422).end()
+      }
+      return
+    }
     if (isMedia || uri === '/api/projetos') {
       try {
         if (isMedia) await media(root, uri, req, res)
@@ -94,7 +114,13 @@ export async function start(port = 4317) {
       return
     }
     const path =
-      uri === '/' ? 'studio/index.html' : uri === '/projetos' ? 'studio/projects.html' : uri.slice(1)
+      uri === '/'
+        ? 'studio/index.html'
+        : uri === '/projetos'
+          ? 'studio/projects.html'
+          : uri === '/roteiro/' + mary || uri === '/roteiro/exemplo'
+            ? 'studio/board.html'
+            : uri.slice(1)
     if (!path || !routes.has(path)) {
       res.writeHead(404).end()
       return

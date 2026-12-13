@@ -101,6 +101,13 @@ function card(project: Project) {
     time.title = 'Último vídeo atualizado em ' + new Date(updated).toLocaleString('pt-BR')
   } else time.remove()
   for (const clip of project.clips) actions.append(playerButton(project, clip))
+  if (project.id === '003-mary-celeste') {
+    const board = document.createElement('a')
+    board.className = 'board'
+    board.href = '/roteiro/' + project.id
+    board.textContent = 'Roteiro e legendas'
+    actions.append(board)
+  }
   if (project.rendering || !project.clips.length || project.clips[0].silent) {
     const state = document.createElement('p')
     state.textContent = project.rendering

@@ -19,6 +19,7 @@ Busque pelo título ou número do episódio. O navegador guarda a escolha entre 
 |---|---|
 | Examinar o modelo 3D | Clique na capa, no título ou em **Abrir em 3D**. A Rockstar abre o [Mascarado](http://127.0.0.1:4317/#modelo/person) e o mouse abre o [modelo de madeira](http://127.0.0.1:4317/#modelo/wood). Arraste para girar e use a roda para aproximar. |
 | Explorar o Mary Celeste | A capa abre o [veleiro](http://127.0.0.1:4317/#ambientes/ocean). Aperte **Reproduzir** para ver as ondas e as velas. Escolha o timão ou o convés, mude o horário e o clima. Para assistir com narração e legendas, volte a **Projetos** e escolha **Reel 00:55**. |
+| Revisar falas e fontes | No Mary Celeste, escolha [Roteiro e legendas](http://127.0.0.1:4317/roteiro/003-mary-celeste). Em **Planos**, clique em uma cena para abrir as fontes. Em **Legendas**, clique em uma fala, alterne entre **Ouro** e **Gelo** e baixe o SRT atualizado. A escolha é local à prévia. [Como reproduzir a comparação](03-producao.md). |
 | Revisar a animação do mouse | Dentro do modelo, escolha **Explorar as 9 cenas**. Selecione um plano para pausar no início dele. Use **Voltar ao modelo** para retomar a inspeção. |
 | Ver o vídeo | Use o botão com o nome e a duração abaixo da capa. O filme da Rockstar (05:00) vem antes do Reel (00:10), mesmo que haja uma prévia mais nova. A prévia do mouse (00:45) é silenciosa. |
 | Trocar de vídeo | No player, selecione outra versão do mesmo projeto. Confira as dimensões e a duração acima do vídeo. Esc ou o botão de fechar devolvem o foco ao cartão. |

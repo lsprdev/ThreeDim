@@ -27,6 +27,7 @@ A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da 
 |---|---|
 | Consultar o documentário de referência | [Fontes e montagem](episodes/001-rockstar/producao/filme/fontes.md) · [Player por capítulos](episodes/001-rockstar/index.html) (requer o MP4 local) |
 | Comparar o mesmo trecho em 9:16 | [Quadros lado a lado](episodes/001-rockstar/reels/testes.jpg) · [Revisão dos planos](docs/01-experimento.md) |
+| Comparar legendas no mesmo quadro | [Roteiro e legendas](http://127.0.0.1:4317/roteiro/003-mary-celeste) · [Planejamento, voz e comparação](docs/03-producao.md) |
 | Revisar o Mary Celeste | [Veleiro em 3D](http://127.0.0.1:4317/#ambientes/ocean) · [Reel local de 55 s](http://127.0.0.1:4317/media/003-mary-celeste/reel) · [Roteiro, áudio e renderização](docs/09-mary-celeste.md) |
 | Explorar ambientes | [Quarto, escritório, rua, sala de pistas e oceano](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
 | Inspecionar modelos e cenas | [Galeria 3D](episodes/001-rockstar/assets/index.html) · [52 planos](episodes/001-rockstar/planos-filme.jpg) |

@@ -456,3 +456,76 @@ test('A lente não carrega rastros de um plano para outro no render do Mary Cele
     !first.equals(await frame(782, true, { grade: false, bloom: false, occlusion: false, contact: false })),
   )
 })
+
+test('Roteiro e legendas têm busca por fala, estilos no mesmo quadro, SRT e prévia sem mídia', async t => {
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const browser = await openBrowser()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1240, height: 840 } })
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(e.message))
+  for (const path of [
+    'api/roteiro/002-mouse',
+    'episodes/003-mary-celeste/tomada/voz.mp3',
+    'episodes/003-mary-celeste/palavras.json',
+    'engine/production/read.ts',
+  ])
+    assert.equal((await fetch(url + path)).status, 404)
+  await page.route('**/media/003-mary-celeste/reel', route => route.fulfill({ status: 404 }))
+  await page.goto(url + 'projetos')
+  await page.click('article .board')
+  await page.waitForSelector('canvas[data-frame]')
+  assert.equal(await page.locator('#lines button').count(), 15)
+  assert.match((await page.textContent('#sound'))!, /sem áudio/)
+  assert.match((await page.textContent('#lines'))!, /Hipótese/)
+  assert.equal(await page.locator('.sources:visible a').count(), 2)
+  for (const [selector, extension] of [
+    ['#cover', 'jpg'],
+    ['#description', 'txt'],
+    ['#download', 'srt'],
+  ]) {
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click(selector)])
+    assert.ok(download.suggestedFilename().endsWith('.' + extension))
+    const bytes = await (await download.createReadStream()).toArray()
+    const content = Buffer.concat(bytes)
+    if (extension === 'jpg') {
+      assert.deepEqual([...content.subarray(0, 3)], [255, 216, 255])
+      assert.ok(content.length > 10000)
+    } else assert.match(content.toString(), extension === 'txt' ? /ElevenLabs/ : /00:00:00,420/)
+    await download.delete()
+  }
+  await page.click('#captions')
+  assert.equal(await page.locator('#lines button').count(), 30)
+  await page.getByText('Em dezembro de 1872,', { exact: true }).click()
+  const canvas = page.locator('canvas')
+  await page.waitForSelector('canvas[data-frame="247"]')
+  const capture = () => canvas.evaluate(c => (c as HTMLCanvasElement).toDataURL())
+  const frame = await capture()
+  await page.click('#ice')
+  assert.equal(await canvas.getAttribute('data-frame'), '247')
+  assert.notEqual(await capture(), frame)
+  await page.click('#gold')
+  assert.equal(await capture(), frame)
+  const srt = await page
+    .locator('#download')
+    .evaluate(async a => (await fetch((a as HTMLAnchorElement).href)).text())
+  assert.match(srt, /00:00:08,210 --> 00:00:10,810\nEm dezembro de 1872,/)
+  await page.click('#play')
+  await page.waitForFunction(() => Number(document.querySelector('canvas')?.dataset.frame) > 247)
+  await page.click('#play')
+  for (const width of [320, 390, 940]) {
+    await page.setViewportSize({ width, height: 810 })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  await page.goto(url + 'roteiro/exemplo')
+  await page.waitForSelector('#stage img')
+  assert.equal(await page.locator('#lines button').count(), 8)
+  assert.equal(await page.locator('#download').isVisible(), false)
+  await page.locator('#lines button').nth(2).click()
+  await page.waitForFunction(() => document.querySelector('img')?.naturalWidth)
+  assert.equal(await page.getAttribute('#stage img', 'src'), '/library/thumbs/investigation.jpg')
+  assert.deepEqual(errors, [])
+})

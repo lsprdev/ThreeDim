@@ -8,7 +8,7 @@
   "scripts": {
     "threedim": "node engine/renderer/cli.ts",
     "reel:rockstar": "node engine/renderer/cli.ts render rockstar",
-    "test": "node --test engine/renderer/tests/*.test.ts engine/animation/*.test.ts library/environments/*.test.ts",
+    "test": "node --test engine/production/*.test.ts engine/renderer/tests/*.test.ts engine/animation/*.test.ts library/environments/*.test.ts",
     "typecheck": "tsc --noEmit",
     "benchmark": "node engine/renderer/benchmark.ts",
     "test:render": "node --test engine/renderer/tests/render.integration.ts",

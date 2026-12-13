@@ -1,0 +1,284 @@
+{
+  "id": "003-mary-celeste",
+  "title": "O mistério do Mary Celeste",
+  "channel": "misterios",
+  "duration": 55,
+  "resources": {
+    "ocean": 1,
+    "hold": 1,
+    "chart": 1
+  },
+  "sources": {
+    "carta": {
+      "url": "https://www.whalingmuseum.org/wp-content/uploads/2021/11/Old-Dartmouth-Historical-Sketches_No.74.pdf#page=14",
+      "consulted": "2026-12-13"
+    },
+    "encontro": {
+      "url": "https://www.smithsonianmag.com/smart-news/an-abandoned-merchant-ship-was-discovered-floating-in-the-atlantic-1872-the-mystery-its-missing-crew-never-solved-180985547/",
+      "consulted": "2026-12-13"
+    },
+    "relato": {
+      "url": "https://www.whalingmuseum.org/wp-content/uploads/2021/11/Old-Dartmouth-Historical-Sketches_No.74.pdf#page=16",
+      "consulted": "2026-12-13"
+    },
+    "estudo": {
+      "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/",
+      "consulted": "2026-12-13"
+    },
+    "history": {
+      "url": "https://www.history.com/articles/what-happened-to-the-mary-celeste",
+      "consulted": "2026-12-13"
+    },
+    "lousa": {
+      "url": "https://www.whalingmuseum.org/wp-content/uploads/2021/11/Old-Dartmouth-Historical-Sketches_No.74.pdf#page=15",
+      "consulted": "2026-12-13"
+    },
+    "porto": {
+      "url": "https://www.whalingmuseum.org/wp-content/uploads/2021/11/Old-Dartmouth-Historical-Sketches_No.74.pdf#page=17",
+      "consulted": "2026-12-13"
+    }
+  },
+  "scenes": [
+    {
+      "id": "partida",
+      "name": "O veleiro",
+      "heading": ["MARY CELESTE", "ATLÂNTICO   /   1872"],
+      "duration": 3.7,
+      "environment": "ocean",
+      "time": "dusk",
+      "camera": "orbit",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "carta",
+        "encontro"
+      ],
+      "narration": "Dez pessoas saíram de Nova York neste veleiro."
+    },
+    {
+      "id": "timao",
+      "name": "Timão vazio",
+      "duration": 3.8,
+      "environment": "ocean",
+      "camera": "tracking",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "relato"
+      ],
+      "narration": "Quando ele foi encontrado, não havia ninguém a bordo."
+    },
+    {
+      "id": "atlantico",
+      "name": "Atlântico",
+      "duration": 3.9,
+      "environment": "ocean",
+      "weather": "mist",
+      "camera": "orbit",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "relato"
+      ],
+      "paragraph": true,
+      "narration": "Em dezembro de mil oitocentos e setenta e dois,",
+      "caption": "Em dezembro de 1872,"
+    },
+    {
+      "id": "deriva",
+      "name": "À deriva",
+      "duration": 3.6,
+      "environment": "ocean",
+      "weather": "mist",
+      "camera": "slow-push",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "relato"
+      ],
+      "narration": "marinheiros avistaram o Mary Celeste à deriva no Atlântico."
+    },
+    {
+      "id": "chamado",
+      "name": "O chamado",
+      "duration": 3.6,
+      "environment": "ocean",
+      "camera": "tracking",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "dramatized",
+      "sourceIds": [
+        "relato"
+      ],
+      "narration": "Chamaram pelo capitão. Nenhuma resposta."
+    },
+    {
+      "id": "bote",
+      "name": "Sem o bote",
+      "duration": 2.9,
+      "environment": "ocean",
+      "camera": "orbit",
+      "action": "outline",
+      "depiction": "illustration",
+      "review": "checked",
+      "sourceIds": [
+        "estudo",
+        "history"
+      ],
+      "paragraph": true,
+      "narration": "No convés, faltava o único bote."
+    },
+    {
+      "id": "porao",
+      "name": "Porão",
+      "duration": 1.966666667,
+      "environment": "hold",
+      "camera": "slow-push",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "estudo",
+        "history"
+      ],
+      "narration": "No porão, havia água."
+    },
+    {
+      "id": "bomba",
+      "name": "A bomba",
+      "duration": 2.6,
+      "environment": "hold",
+      "camera": "rack-focus",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "estudo",
+        "history"
+      ],
+      "narration": "E uma das bombas estava desmontada."
+    },
+    {
+      "id": "registro",
+      "name": "O registro",
+      "duration": 3.5,
+      "environment": "chart",
+      "camera": "rack-focus",
+      "action": "observe",
+      "depiction": "illustration",
+      "review": "checked",
+      "sourceIds": [
+        "lousa"
+      ],
+      "paragraph": true,
+      "narration": "Mas a pista mais intrigante era uma anotação."
+    },
+    {
+      "id": "data",
+      "name": "25 de novembro",
+      "duration": 3.733333333,
+      "environment": "chart",
+      "camera": "slow-push",
+      "action": "observe",
+      "depiction": "illustration",
+      "review": "checked",
+      "sourceIds": [
+        "lousa"
+      ],
+      "narration": "Na manhã de vinte e cinco de novembro, alguém a bordo registrou",
+      "caption": "Na manhã de 25 de novembro, alguém a bordo registrou"
+    },
+    {
+      "id": "acores",
+      "name": "Santa Maria",
+      "duration": 4.1,
+      "environment": "chart",
+      "camera": "slow-push",
+      "action": "observe",
+      "depiction": "illustration",
+      "review": "checked",
+      "sourceIds": [
+        "lousa",
+        "history"
+      ],
+      "narration": "que a ilha de Santa Maria, nos Açores, estava à vista.",
+      "avoid": [
+        [
+          0.22,
+          0.39,
+          0.7,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "silencio",
+      "name": "Nove dias",
+      "heading": ["9 DIAS", "25 NOV   —   04 DEZ"],
+      "duration": 5.266666667,
+      "environment": "ocean",
+      "weather": "mist",
+      "camera": "orbit",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "encontro",
+        "relato"
+      ],
+      "paragraph": true,
+      "narration": "Dali até o dia em que encontraram o navio, são nove dias de silêncio."
+    },
+    {
+      "id": "hipotese",
+      "name": "Hipótese",
+      "duration": 3.433333333,
+      "environment": "ocean",
+      "weather": "rain",
+      "camera": "dolly-zoom",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "hypothesis",
+      "sourceIds": [
+        "estudo"
+      ],
+      "narration": "Será que o capitão achou que o veleiro ia afundar?"
+    },
+    {
+      "id": "resgate",
+      "name": "O resgate",
+      "duration": 3.366666667,
+      "environment": "ocean",
+      "time": "dusk",
+      "camera": "orbit",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "porto"
+      ],
+      "paragraph": true,
+      "narration": "O Mary Celeste chegou a Gibraltar."
+    },
+    {
+      "id": "destino",
+      "name": "Sem notícias",
+      "duration": 5.533333333,
+      "environment": "ocean",
+      "time": "dusk",
+      "camera": "orbit",
+      "action": "observe",
+      "depiction": "reconstruction",
+      "review": "checked",
+      "sourceIds": [
+        "encontro",
+        "porto"
+      ],
+      "narration": "Das dez pessoas, nunca mais se teve notícia."
+    }
+  ]
+}

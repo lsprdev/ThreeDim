@@ -1,0 +1,30 @@
+{
+  "id": "misterios",
+  "language": "pt-BR",
+  "format": "9:16",
+  "fps": 30,
+  "style": "maritime-mystery",
+  "voice": "pedro-alves",
+  "palette": {
+    "background": "#071827",
+    "primary": "#fff7e9",
+    "accent": "#ffce73"
+  },
+  "subtitles": {
+    "font": "Helvetica Neue",
+    "maxLines": 2,
+    "highlight": "active-word"
+  },
+  "music": "ocean-bells",
+  "platforms": [
+    "instagram-reels",
+    "tiktok",
+    "youtube-shorts"
+  ],
+  "speech": {
+    "model": "eleven_v4",
+    "creditsPerCharacter": 1,
+    "budget": 800,
+    "license": "noncommercial-attribution"
+  }
+}

@@ -528,3 +528,13 @@ dialog:has(#versions[hidden]) video {
     transition: none !important;
   }
 }
+.actions .board {
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 6px;
+}
+.actions .board:hover {text-decoration: underline;}

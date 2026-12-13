@@ -59,23 +59,23 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 
 ### Roteiros, narração e sincronização
 
-- [ ] 2.01 · Implementar leitura do [episódio de exemplo](docs/exemplos/episodio.json) e do [canal](docs/exemplos/canal.json). Validar identificadores, referências, duração e fps.
-- [ ] 2.02 · Associar fontes, data e estado de verificação às afirmações. Sinalizar reconstruções e hipóteses.
-- [ ] 2.03 · Converter a sequência de cenas em planos com tempos acumulados, recursos versionados e prévia visual.
-- [ ] 2.04 · Configurar vozes por página, orçamento, licença e simulação de custo antes da síntese.
+- [x] 2.01 · Implementar leitura do [episódio de exemplo](docs/exemplos/episodio.json) e do [canal](docs/exemplos/canal.json). Validar identificadores, referências, duração e fps.
+- [x] 2.02 · Associar fontes, data e estado de verificação às afirmações. Sinalizar reconstruções e hipóteses.
+- [x] 2.03 · Converter a sequência de cenas em planos com tempos acumulados, recursos versionados e prévia visual.
+- [x] 2.04 · Configurar vozes por página, orçamento, licença e simulação de custo antes da síntese.
 - [ ] 2.05 · Integrar a geração pelo ElevenLabs e a reutilização de tomadas com registro de créditos e prevenção de duplicatas.
-- [ ] 2.06 · Importar marcas temporais por palavra ou alinhar áudio e transcrição. Revisar pronúncia e pausas.
-- [ ] 2.07 · Sincronizar ações e cortes com a fala. Testar mudança da duração de uma frase.
+- [x] 2.06 · Importar marcas temporais por palavra ou alinhar áudio e transcrição. Revisar pronúncia e pausas.
+- [x] 2.07 · Sincronizar ações e cortes com a fala. Testar mudança da duração de uma frase.
 
 ### Texto, som e entrega
 
-- [ ] 2.08 · Gerar legendas em blocos, realce de palavras, nomes, datas e números e animações de entrada e saída.
-- [ ] 2.09 · Aplicar estilos por canal e detectar sobreposição com rostos, objetos e interfaces.
+- [x] 2.08 · Gerar legendas em blocos, realce de palavras, nomes, datas e números e animações de entrada e saída.
+- [x] 2.09 · Aplicar estilos por canal e detectar sobreposição com rostos, objetos e interfaces.
 - [x] 2.10 · Exportar SRT e vídeo com texto incorporado a partir dos mesmos tempos.
 - [ ] 2.11 · Sincronizar música, ambiente, passos, chuva, portas e impactos. Implementar redução da música sob a fala e normalização.
-- [ ] 2.12 · Separar composição, renderização e áudio. Trocar uma legenda sem recalcular o 3D ou consumir créditos.
-- [ ] 2.13 · Exportar MP4, SRT, capa, descrição e registro da versão. Verificar cortes, tela vertical, som, duração e quadros.
-- [ ] 2.14 · Produzir duas variações editáveis da mesma história e comparar os custos por etapa.
+- [x] 2.12 · Separar composição, renderização e áudio. Trocar uma legenda sem recalcular o 3D ou consumir créditos.
+- [x] 2.13 · Exportar MP4, SRT, capa, descrição e registro da versão. Verificar cortes, tela vertical, som, duração e quadros.
+- [x] 2.14 · Produzir duas variações editáveis da mesma história e comparar os custos por etapa.
 
 ### Rodada de validação antes do painel
 
@@ -140,3 +140,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 1.16–1.18 | [Revisão de nove comparações](docs/09-mary-celeste.md) e [lente](engine/effects/lens.ts). Conferidos PBR, oclusão, contato, movimento, foco, bloom, dispersão na névoa, cor e amostragem temporal. [Teste do corte](studio/check.test.ts) confirma independência do quadro anterior. |
 | 13/12/2026 | P2 e 2.10 | [Mary Celeste](episodes/003-mary-celeste/fontes.md), 55 s narrados, com [25 legendas](episodes/003-mary-celeste/legendas.srt) geradas pelos mesmos tempos do MP4. Conferidos 45 enquadramentos, 1.650 quadros, som e busca no player. Passaram 28 testes do motor, 10 do Studio e 4 de integração. Uma entrega local sem intermediários de vídeo. |
 | 13/12/2026 | 2.04–2.07, 2.11–2.13 em andamento | [Tomada e edição](docs/09-mary-celeste.md) específicas do piloto. Um áudio Free do ElevenLabs, 711 créditos, reutilizado na revisão. Mixagem local com redução automática da trilha. Faltam a integração genérica, o alinhamento por palavra e a recomposição só do texto. |
+| 13/12/2026 | 2.01–2.04 | [Planejador](engine/production/plan.ts) e [testes](engine/production/plan.test.ts) de entradas, orçamento, licença e referências. A prévia de exemplo usa maquetes e indica fontes pendentes. O [roteiro do Mary Celeste](episodes/003-mary-celeste/roteiro.json) reproduz os 15 cortes e distingue hipótese, dramaturgia e reconstrução. |
+| 13/12/2026 | 2.06–2.09 | [125 marcas por escuta](episodes/003-mary-celeste/palavras.json) importadas em sete seções e 30 blocos. O teste do planejador deslocou corte e ação em 18 quadros ao alongar uma fala em 0,6 s. O piloto preserva os cortes fixos. [Composição](engine/subtitles/paint.ts) com margens e retângulos manuais de proteção, sem reconhecimento automático de rostos. |
+| 13/12/2026 | 2.12–2.14 | [Comparação e medidas](docs/03-producao.md#comparacao) com imagem reutilizada, AAC idêntico e zero novos créditos. Prova Ouro em 1080 × 1920 fora da pasta da entrega. Conferidos 45 enquadramentos, som, registro, reuso e [downloads no Studio](studio/check.test.ts) de SRT, capa e descrição. A prévia é editável por JSON. A troca de estilo no Studio é temporária. |
+| 13/12/2026 | 2.05 e 2.11 em andamento | A ferramenta reconhece a voz existente e simula o custo. Faltam solicitar novas tomadas com registro de tentativas e proteção contra duplicação, além de generalizar a mixagem e os efeitos sincronizados para outros episódios. |
