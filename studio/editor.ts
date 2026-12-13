@@ -34,8 +34,10 @@ function tile(item: Item) {
 }
 
 async function init() {
-  let doc = await get<Document>('cenas/' + location.pathname.split('/').pop())
   const params = new URLSearchParams(location.search)
+  const id = location.pathname.split('/').pop()
+  const group = id === 'nova' ? params.get('conjunto') : null
+  let doc = await get<Document>('cenas/' + id + (group ? '?conjunto=' + encodeURIComponent(group) : ''))
   let data = doc.scene,
     assets = await get<Item[]>('acervo')
   const canvas = $<HTMLCanvasElement>('spaceCanvas'),
@@ -143,9 +145,9 @@ async function init() {
     uiClock()
     draw()
   }
-  function setCamera(next: View) {
+  function setCamera(next: View, record = true) {
     play(false)
-    remember()
+    if (record) remember()
     view.apply(next)
     orbit.target.copy(view.target)
     storeCamera()
@@ -157,6 +159,45 @@ async function init() {
       (n, i) => (fields[i].value = String(+n.toFixed(4))),
     )
   }
+  function customize(item: Item, spec: Scene['objects'][number]) {
+    const actions = item.part?.actions ?? []
+    const action = $<HTMLSelectElement>('action')
+    $('actionRow').hidden = !actions.length
+    action.replaceChildren(...actions.map(a => new Option(a.label, a.id)))
+    if (spec.action) action.value = spec.action
+    action.onchange = () => {
+      play(false)
+      remember()
+      spec.action = action.value
+      seek(0)
+    }
+    const wardrobe = $('wardrobe')
+    const mounts = item.part?.mounts ?? []
+    wardrobe.hidden = !mounts.length
+    wardrobe.replaceChildren(
+      ...mounts.map(({ key }) => {
+        const piece = assets.find(a => a.part?.set === item.part?.set && a.part?.key === key)
+        const label = document.createElement('label'),
+          check = document.createElement('input')
+        check.type = 'checkbox'
+        check.value = key
+        check.checked = !!piece && (spec.wear?.includes(key) ?? true)
+        check.disabled = !piece
+        label.append(piece?.name ?? key, check)
+        check.onchange = () => {
+          play(false)
+          remember()
+          spec.wear = Array.from(
+            wardrobe.querySelectorAll<HTMLInputElement>('input:checked'),
+            el => el.value,
+          )
+          view.animate((data.seconds * frame) / last())
+          draw()
+        }
+        return label
+      }),
+    )
+  }
   function select(i: number) {
     selected = i
     const spec = data.objects[i]
@@ -164,7 +205,9 @@ async function init() {
     gizmo.detach()
     if (spec) {
       gizmo.attach(view.objects[i].root)
-      $('objectName').textContent = assets.find(a => a.id === spec.asset)!.name
+      const item = assets.find(a => a.id === spec.asset)!
+      $('objectName').textContent = item.name
+      customize(item, spec)
       showValues()
     }
     Array.from($('layers').children).forEach((el, index) =>
@@ -299,6 +342,16 @@ async function init() {
       rotation: [0, 0, 0],
       scale: 1,
     }
+    const fromLibrary = !data.objects.length && doc.id === 'nova' && params.get('modelo') === item.id
+    const motion = fromLibrary ? item.part?.actions?.find(a => a.id === params.get('acao')) : undefined
+    if (motion) spec.action = motion.id
+    if (item.part?.mounts) {
+      const mounts = item.part.mounts
+      const available = mounts.filter(m =>
+        assets.some(a => a.part?.set === item.part?.set && a.part?.key === m.key),
+      )
+      if (available.length !== mounts.length) spec.wear = available.map(m => m.key)
+    }
     try {
       const root = await view.add(spec)
       const size = new T.Box3().setFromObject(root, true).getSize(new T.Vector3()).length()
@@ -306,12 +359,26 @@ async function init() {
       spec.scale = T.MathUtils.clamp((distance * 0.28) / size, 0.001, 1000)
       spec.position = [view.target.x, Math.max(0, view.target.y - size * spec.scale * 0.35), view.target.z]
       if (data.environment === 'studio') spec.position[1] = 0
+      if (item.part) {
+        spec.scale = 1
+        if (item.part.interior) spec.position = [0, 0, 0]
+        if (item.part.mounts) spec.rotation[1] = 180
+      }
       transform(root, spec)
       view.animate((data.seconds * frame) / last())
       remember()
+      if (motion && !motion.loop) {
+        data.seconds = input('duration').valueAsNumber = Math.max(
+          data.seconds,
+          Math.ceil((motion.last - motion.first) / motion.fps),
+        )
+      }
       data.objects.push(spec)
       layers()
       select(data.objects.length - 1)
+      if (data.objects.length === 1 && item.part && data.environment === 'studio') {
+        focusSelection(false)
+      }
     } catch {
       status('Falha ao carregar o modelo.', true)
     } finally {
@@ -323,11 +390,20 @@ async function init() {
   function browse() {
     play(false)
     input('searchModel').value = ''
+    $('kind').replaceChildren(
+      new Option('Todas as categorias', ''),
+      ...Array.from(
+        new Set(assets.filter(a => !a.environment).map(a => a.category)),
+        c => new Option(c, c),
+      ),
+    )
+    $('noResults').hidden = true
     $('models').replaceChildren(
       ...assets
         .filter(a => !a.environment)
         .map(item => {
           const el = tile(item)
+          el.dataset.kind = item.category
           el.onclick = () => insert(item)
           return el
         }),
@@ -336,10 +412,22 @@ async function init() {
   }
   $('add').onclick = $('browse').onclick = browse
   $('dismiss').onclick = () => catalog.close()
-  input('searchModel').oninput = () => {
-    for (const el of $('models').querySelectorAll('button'))
-      el.hidden = !el.textContent.toLowerCase().includes(input('searchModel').value.toLowerCase())
+  function filterModels() {
+    const normalize = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+    const kind = input('kind').value,
+      q = normalize(input('searchModel').value)
+    for (const el of $('models').querySelectorAll('button')) {
+      el.hidden = (!!kind && el.dataset.kind !== kind) || !normalize(el.textContent).includes(q)
+    }
+    $('noResults').hidden = !!$('models').querySelector('button:not([hidden])')
   }
+  input('searchModel').oninput = filterModels
+  input('kind').onchange = filterModels
   $('import').onclick = importer(item => {
     if (!assets.some(a => a.id === item.id)) assets.push(item)
     void insert(item)
@@ -387,16 +475,40 @@ async function init() {
       gizmo.setMode(mode)
       for (const key of ['move', 'turn']) $(key).setAttribute('aria-pressed', String(id === key))
     }
-  $('focus').onclick = () => {
-    const box = new T.Box3().setFromObject(view.objects[selected].root, true)
+  function focusSelection(record = true) {
+    const spec = data.objects[selected]
+    const current = assets.find(a => a.id === spec.asset)
+    const { root, tick } = view.objects[selected]
+    if (current?.part?.interior) {
+      setCamera(
+        {
+          eye: root.localToWorld(new T.Vector3(1.55, 1.47, 1.35)).toArray(),
+          target: root.localToWorld(new T.Vector3(-0.85, 1.4, -1.7)).toArray(),
+          fov: 60,
+        },
+        record,
+      )
+      return
+    }
+    const box = new T.Box3().setFromObject(root, true)
+    const motion = current?.part?.actions?.find(m => m.id === spec.action)
+    if (motion?.follow) {
+      // Inclui as duas pontas da caminhada sem alterar a trajetória do GLB.
+      for (const time of [0, data.seconds]) {
+        tick(time, time === data.seconds)
+        box.expandByObject(root, true)
+      }
+      view.animate((data.seconds * frame) / last())
+    }
     const target = box.getCenter(new T.Vector3())
     const eye = view.camera.position
       .clone()
       .sub(view.target)
       .setLength(box.getSize(new T.Vector3()).length() * (data.format === '9:16' ? 2.2 : 1.4))
       .add(target)
-    setCamera({ eye: eye.toArray(), target: target.toArray(), fov: 45 })
+    setCamera({ eye: eye.toArray(), target: target.toArray(), fov: 45 }, record)
   }
+  $('focus').onclick = () => focusSelection()
   $('remove').onclick = () => {
     const index = selected
     play(false)
@@ -594,7 +706,10 @@ async function init() {
     history.replaceState(null, '', '/cena/nova')
     mark()
   }
-  const model = assets.find(item => doc.id === 'nova' && item.id === params.get('modelo'))
+  if (group) mark()
+  const model = assets.find(
+    item => doc.id === 'nova' && !data.objects.length && item.id === params.get('modelo'),
+  )
   if (model) {
     data.title = model.name
     if (model.environment) data.environment = model.id as Scene['environment']

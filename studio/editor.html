@@ -129,6 +129,8 @@
         <button id="still" hidden>Remover movimento</button>
         <section id="selected" hidden>
           <h3 id="objectName"></h3>
+          <label id="actionRow" hidden>Movimento<select id="action" aria-label="Movimento do modelo"></select></label>
+          <div id="wardrobe" hidden></div>
           <div class="pair">
             <button class="soft" id="move" aria-pressed="true">Mover</button
             ><button class="soft" id="turn" aria-pressed="false">Girar</button>
@@ -153,8 +155,12 @@
         <button class="soft" id="import">Importar GLB</button
         ><button id="dismiss" aria-label="Fechar">×</button>
       </div>
-      <input type="search" aria-label="Buscar modelo" id="searchModel" placeholder="Buscar modelo" />
+      <div id="searchBar">
+        <input type="search" aria-label="Buscar modelo" id="searchModel" placeholder="Buscar modelo" />
+        <select id="kind" aria-label="Categoria do modelo"></select>
+      </div>
       <div id="models"></div>
+      <p id="noResults" hidden>Nenhum modelo encontrado.</p>
     </dialog>
     <dialog id="manual">
       <form method="dialog">

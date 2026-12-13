@@ -17,6 +17,8 @@ Para montar o aplicativo pela primeira vez, use Node 24.12 ou superior, pnpm, as
 | `make serve` ou `make serve PORT=4318` | Inicia apenas o servidor. Mantenha o terminal aberto e use Ctrl+C para fechar. |
 | `make check` | Verifica tipos, motor, catálogo, editor e MCP. Requer Chromium. |
 | `make check-app` | Confere a seleção de projetos e a cena 3D do Mary Celeste no WebKit do Mac. |
+| `make acervo` | Registra as [14 peças do escritório](12-acervo.md) a partir do Blender. |
+| `make check-acervo` | Testa a reconstrução no Blender e a edição no Chromium em uma base temporária. |
 
 ## Da ideia à revisão
 
@@ -64,8 +66,8 @@ Se a sessão ainda não listar as ferramentas, abra uma nova sessão. Para desfa
 | Ferramenta | Uso |
 |---|---|
 | `listar_projetos` | Localizar o ID e a revisão dos episódios ou cenas livres. |
-| `listar_modelos` | Ver modelos, ambientes, procedência e licença. |
-| `ler_cena` | Abrir o estado atual por `id`. Use `nova` para obter o modelo inicial. |
+| `listar_modelos` | Ver modelos, ambientes, procedência, licença e, em `part`, ações e encaixes das peças. |
+| `ler_cena` | Abrir o estado atual por `id`. Use `nova` para obter o modelo inicial e inclua `conjunto` igual a `turno` para [montar o escritório](12-acervo.md). |
 | `prever_cena` | Renderizar um JPEG a partir de `id` ou de uma proposta `scene` antes de salvar. O índice `frame` começa em zero. |
 | `salvar_cena` | Enviar `id`, `revision` lida e `scene` completa. Para criar outra cena, omitir `id` e usar revisão zero. Em conflito, reler e preservar as alterações concorrentes. |
 

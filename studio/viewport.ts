@@ -11,6 +11,7 @@ import { createEnvironment, type EnvironmentId } from '../library/environments/i
 import type { Environment } from '../library/environments/kit.ts'
 import { shotAt } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
+import { loadPart } from '../engine/animation/parts.ts'
 
 export function viewport(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
@@ -65,11 +66,14 @@ export function viewport(canvas: HTMLCanvasElement) {
     detail: false,
     viewIndex: 0,
     look: { ...original },
+    partAction: '',
   }
   let imported: T.Object3D | undefined,
     request = 0
   let frame = 0
   let environment: Environment | undefined
+  let piece: Awaited<ReturnType<typeof loadPart>> | undefined
+  let interior = false
   const shadows = (s: number) => {
     Object.assign(key.shadow.camera, { top: s, bottom: -s, left: -s, right: s, near: 0.05, far: 12 })
     key.shadow.camera.updateProjectionMatrix()
@@ -138,6 +142,8 @@ export function viewport(canvas: HTMLCanvasElement) {
         orbit.maxAzimuthAngle = Infinity
         orbit.minPolarAngle = 0.05
       }
+    } else if (interior) {
+      place(v(1.55, 1.47, 1.35), v(-0.85, 1.4, -1.7), narrow ? 64 : 51)
     } else if (state.id === 'actor') {
       const a = state.action
       if (state.detail && ['mouse', 'phone', 'type'].includes(a)) {
@@ -167,7 +173,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     elevation = 0,
     center = 0.5
   const loader = new GLTFLoader()
-  async function select(item: Item) {
+  async function select(item: Item, items: Item[]) {
     const token = ++request
     if (environment) {
       dispose(environment.scene)
@@ -179,6 +185,9 @@ export function viewport(canvas: HTMLCanvasElement) {
       imported = undefined
     }
     state.id = item.id
+    piece = undefined
+    interior = !!item.part?.interior
+    state.partAction = item.part?.actions?.[0]?.id ?? ''
     state.detail = false
     state.viewIndex = 0
     camera.far = item.id === 'ocean' ? 500 : 55
@@ -189,17 +198,21 @@ export function viewport(canvas: HTMLCanvasElement) {
       environment.style(state.look)
     } else if (item.model) {
       if (!item.view) throw Error('Falta o ângulo de exibição do GLB')
-      const asset = (await loader.loadAsync('/' + item.model)).scene
+      const loaded = item.part ? await loadPart(item, items, true) : undefined
+      const asset = loaded?.root ?? (await loader.loadAsync('/' + item.model)).scene
       if (token !== request) {
         dispose(asset)
         return false
       }
+      piece = loaded
       const bounds = new T.Box3().setFromObject(asset, true),
         scale = 1 / bounds.getSize(v()).length()
       center = ((bounds.max.y - bounds.min.y) * scale) / 2
-      asset.position.copy(bounds.getCenter(v())).multiplyScalar(-scale)
-      asset.position.y += center
-      asset.scale.setScalar(scale)
+      if (!interior) {
+        asset.position.copy(bounds.getCenter(v())).multiplyScalar(-scale)
+        asset.position.y += center
+        asset.scale.setScalar(scale)
+      }
       asset.traverse(o => {
         if (o instanceof T.Mesh) o.castShadow = o.receiveShadow = true
       })
@@ -246,7 +259,8 @@ export function viewport(canvas: HTMLCanvasElement) {
       )
     }
     mouse.root.visible = object && !diagram.root.visible
-    plate.visible = !stage.visible && !(state.pilot && shot.scene === 'wheels')
+    plate.visible = !interior && !stage.visible && !(state.pilot && shot.scene === 'wheels')
+    if (piece && !state.pilot) piece.apply({ action: state.partAction }, t)
     if (imported) imported.visible = !state.pilot
     if (state.pilot) place(shot.position, shot.target, shot.fov)
     if (stage.visible) {

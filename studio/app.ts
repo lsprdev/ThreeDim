@@ -37,6 +37,8 @@ const message = (msg = '') => {
 async function init() {
   const initialHash = location.hash
   const items: Item[] = await (await fetch('/api/acervo')).json()
+  const setLabel = 'Turno da noite'
+  const setItems = items.filter(i => i.part?.set === 'turno')
   $('import').onclick = importer(item => {
     location.assign('/#modelo/' + item.id)
     location.reload()
@@ -54,16 +56,24 @@ async function init() {
     then = 0,
     remainder = 0
   const fps = 30
-  const last = () =>
-    fps *
-    (s.pilot ? 45 : view.views.length ? 8 : s.id === 'wood' ? (2 * Math.PI) / 0.29 : duration[s.action])
+  const partMotion = () =>
+    items.find(item => item.id === s.id)?.part?.actions?.find(m => m.id === s.partAction)
+  const last = () => {
+    const motion = partMotion()
+    if (motion && !s.pilot)
+      return Math.max(1, Math.round((fps * (motion.last - motion.first)) / motion.fps))
+    return (
+      fps *
+      (s.pilot ? 45 : view.views.length ? 8 : s.id === 'wood' ? (2 * Math.PI) / 0.29 : duration[s.action])
+    )
+  }
   const time = (f: number) =>
     String(Math.floor(f / fps)).padStart(2, '0') + 's ' + String(f % fps).padStart(2, '0')
   const updateClock = () => {
     const end = Math.round(last())
     scrub.max = String(end - 1)
     scrub.value = String(frame)
-    scrub.style.setProperty('--at', (100 * frame) / (end - 1) + '%')
+    scrub.style.setProperty('--at', (100 * frame) / Math.max(1, end - 1) + '%')
     $('clock').textContent = time(frame) + 'f'
     $('total').textContent = Math.floor(end / fps) + 's'
     if (s.pilot) {
@@ -157,11 +167,25 @@ async function init() {
     const actor = s.id === 'actor',
       animated =
         actor ||
+        (last() > 1 && !!partMotion()) ||
         s.id === 'wood' ||
         s.pilot ||
         (!!view.views.length && (s.look.weather === 'rain' || s.id === 'ocean'))
     $('actor').hidden = !actor || s.pilot
     $('newScene').hidden = $('info').hidden = s.pilot
+    const asset = items.find(o => o.id === s.id)!
+    const part = asset.part
+    $('assemble').hidden = s.pilot || part?.set !== 'turno' || setItems.length !== part.setSize
+    $('partLabel').hidden = s.pilot || !part?.actions || part.actions.length < 2
+    select('partMotion').replaceChildren(
+      ...(part?.actions ?? []).map(m => new Option(m.label, m.id, false, m.id === s.partAction)),
+    )
+    const download = $('downloadPart') as HTMLAnchorElement
+    download.hidden = !part
+    if (part) {
+      download.download = part.key + '.glb'
+      download.href = '/' + asset.model
+    }
     $('seatLabel').hidden = !['sit', 'phone', 'type', 'sequence', 'mouse'].includes(s.action)
     $('detail').hidden = !actor || !['mouse', 'type', 'phone'].includes(s.action)
     pressed($('detail'), s.detail)
@@ -192,7 +216,6 @@ async function init() {
       $('category').textContent = 'Tecnologia  /  45 s'
       $('name').textContent = 'Mouse de madeira'
     } else {
-      const asset = items.find(o => o.id === s.id)!
       $('category').textContent = asset.environment
         ? 'Ambiente  /  ' + asset.environment
         : asset.model
@@ -200,7 +223,7 @@ async function init() {
           : 'Modelo procedural'
       $('name').textContent = asset.name
       const add = $('newScene') as HTMLAnchorElement
-      add.href = '/cena/nova?modelo=' + asset.id
+      add.href = '/cena/nova?modelo=' + asset.id + (s.partAction ? '&acao=' + s.partAction : '')
       add.textContent = asset.environment ? 'Criar cena neste ambiente' : 'Criar cena com este modelo'
       const rows = [
         ['Identificador', asset.id],
@@ -223,14 +246,14 @@ async function init() {
           return [a, b]
         }),
       )
-      ;($('info') as HTMLDetailsElement).open = !actor && !asset.environment
+      ;($('info') as HTMLDetailsElement).open = !actor && !asset.environment && !part
     }
   }
   async function choose(item: Item) {
     play(false)
     window.scrollTo(0, 0)
     message('Carregando ' + item.name + '…')
-    const pending = view.select(item)
+    const pending = view.select(item, items)
     frame = item.id === 'actor' ? 63 : 0
     if (item.id === 'actor') {
       s.action = 'mouse'
@@ -251,6 +274,8 @@ async function init() {
   const tiles = items.map(asset => {
     const el = document.createElement('button')
     el.dataset.id = asset.id
+    el.title = asset.name
+    if (asset.part?.mounts) el.style.order = '-1'
     const img = document.createElement('img')
     img.src = '/' + asset.thumbnail
     img.alt = ''
@@ -277,23 +302,44 @@ async function init() {
     const q = normalize(input('search').value.trim())
     for (const { el, asset } of tiles)
       el.hidden =
-        !(category === 'Todos' || category === asset.category) ||
-        !normalize([asset.name, asset.id, asset.environment].join(' ')).includes(q)
+        !(
+          category === 'Todos' ||
+          category === asset.category ||
+          (category === setLabel && setItems.includes(asset))
+        ) ||
+        !normalize(
+          [asset.name, asset.id, asset.environment, asset.part?.set, asset.part?.key].join(' '),
+        ).includes(q)
     const total = tiles.filter(t => !t.el.hidden).length
     $('count').textContent = String(total)
     empty.hidden = !!total
     Array.from($('filters').children).forEach(el => pressed(el, el.textContent === category))
   }
-  for (const label of ['Todos', ...new Set(items.map(a => a.category))]) {
+  for (const label of [
+    'Todos',
+    ...(setItems.length ? [setLabel] : []),
+    ...new Set(items.map(a => a.category)),
+  ]) {
     const el = document.createElement('button')
     el.textContent = label
     el.onclick = () => {
+      if (label === setLabel) {
+        history.replaceState(null, '', '#conjunto/turno')
+        void navigate('#conjunto/turno')
+        return
+      }
       category = label
       filter()
     }
     $('filters').append(el)
   }
   input('search').oninput = filter
+  select('partMotion').onchange = () => {
+    s.partAction = select('partMotion').value
+    controls()
+    jump(0)
+    if (last() > 1) play(true)
+  }
   for (const key of ['time', 'weather', 'decor'] as const)
     select(key).onchange = () => {
       Object.assign(s.look, { [key]: select(key).value })
@@ -417,13 +463,16 @@ async function init() {
       play(true)
     } else {
       const environments = hash === '#ambientes' || hash.startsWith('#ambientes/')
-      category = environments ? 'Ambientes' : 'Todos'
+      const group = hash === '#conjunto/turno' && setItems.length > 0
+      category = environments ? 'Ambientes' : group ? setLabel : 'Todos'
       input('search').value = ''
       filter()
       const item = environments
         ? (items.find(item => item.environment && hash === '#ambientes/' + item.id) ??
           items.find(item => item.environment))
-        : items.find(item => hash === '#modelo/' + item.id)
+        : group
+          ? (setItems.find(item => item.part?.key === 'investigador') ?? setItems[0])
+          : items.find(item => hash === '#modelo/' + item.id)
       await choose(item ?? items[0])
       if (hash === '#sequencia') {
         select('motion').value = 'sequence'

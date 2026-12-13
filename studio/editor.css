@@ -294,8 +294,29 @@ dialog::backdrop {
 #catalog h2 {
   margin-right: auto;
 }
-#searchModel {
+#searchBar {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 35%);
+  gap: 10px;
   margin: 18px 0;
+}
+#searchModel,
+#kind {
+  min-width: 0;
+  margin: 0;
+}
+#wardrobe label {
+  cursor: pointer;
+}
+#right #actionRow {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+#right #actionRow select {
+  width: 100%;
+}
+#layers button {
+  width: 100%;
 }
 #models {
   display: grid;

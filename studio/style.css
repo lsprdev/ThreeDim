@@ -892,6 +892,23 @@ header .cta {
   width: 100%;
   margin-bottom: 12px;
 }
+#assemble,
+#downloadPart {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+#right #partLabel {
+  margin: 8px 0 16px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+}
+#right #partMotion {
+  width: 100%;
+}
 .importer {
   background: var(--panel);
   color: var(--fg);

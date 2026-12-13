@@ -1,0 +1,170 @@
+[
+  {
+    "key": "chapeu",
+    "name": "Chapéu de feltro",
+    "category": "Figurino",
+    "position": [
+      0,
+      0.044,
+      -0.007
+    ],
+    "meshes": 4,
+    "sha256": "db04c6a194ee3ab041a434a6bd77b4e63eaf7821db85d93d277b4b7b106d09be"
+  },
+  {
+    "key": "lenco",
+    "name": "Lenço terracota",
+    "category": "Figurino",
+    "position": [
+      0,
+      0.175,
+      0
+    ],
+    "meshes": 6,
+    "sha256": "bfc437b238ced486e21b271c5d56134e976d0b18b1f6ef18da6d4252f1f34f6f"
+  },
+  {
+    "key": "investigador",
+    "name": "Investigador",
+    "category": "Personagens",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "meshes": 62,
+    "sha256": "2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e"
+  },
+  {
+    "key": "cadeira",
+    "name": "Cadeira giratória",
+    "category": "Móveis",
+    "position": [
+      0,
+      0,
+      0.192
+    ],
+    "meshes": 15,
+    "sha256": "4d6104df857e50287c263bd8bb6ff00d867ce2dea6a3dc1e67b46cb7a26aaad4"
+  },
+  {
+    "key": "terminal",
+    "name": "Computador CRT",
+    "category": "Eletrônicos",
+    "position": [
+      0,
+      0.776,
+      -0.927
+    ],
+    "meshes": 56,
+    "sha256": "0d968e1b137675dc0c1969f709fc287d8cdfa65d33599ec279cf7dbe0d2afa21"
+  },
+  {
+    "key": "teclado",
+    "name": "Teclado mecânico",
+    "category": "Eletrônicos",
+    "position": [
+      0,
+      0.773,
+      -0.454
+    ],
+    "meshes": 143,
+    "sha256": "99df7aeea364b0369ae47d6ba0f6ea4e65a1525284a514c9eb74fef2fbba1b36"
+  },
+  {
+    "key": "documentos",
+    "name": "Pastas e lápis",
+    "category": "Objetos",
+    "position": [
+      0.823,
+      0.758,
+      -0.691
+    ],
+    "meshes": 17,
+    "sha256": "54c710aac9f7b2311038eff6ada424856ed622a9c3b507b760a3b307201a8156"
+  },
+  {
+    "key": "caneca",
+    "name": "Caneca de café",
+    "category": "Objetos",
+    "position": [
+      -0.647,
+      0.758,
+      -0.538
+    ],
+    "meshes": 17,
+    "sha256": "4999c509af2b503e2fd74670df0dd9970959fe3f7db55683ae7e83d49d71d20b"
+  },
+  {
+    "key": "luminaria",
+    "name": "Luminária vermelha",
+    "category": "Objetos",
+    "position": [
+      -0.798,
+      0.757,
+      -1.036
+    ],
+    "meshes": 11,
+    "sha256": "536eb0d583b329c1c97f689ca1286313a8ab5d8964870a1e82c33b611feedf36"
+  },
+  {
+    "key": "mesa",
+    "name": "Mesa de madeira",
+    "category": "Móveis",
+    "position": [
+      0,
+      0,
+      -0.811
+    ],
+    "meshes": 18,
+    "sha256": "e9884b357e49c250b8fefd33be70b3bc1779c1bd59268606df0efe763a08a115"
+  },
+  {
+    "key": "arquivo",
+    "name": "Arquivo de aço",
+    "category": "Móveis",
+    "position": [
+      2.2365,
+      0,
+      -1.503
+    ],
+    "meshes": 38,
+    "sha256": "bf8cc6d4c09f4ba15b080890cfdd9bfd8320202ee9e6bfb4203237aef8227e10"
+  },
+  {
+    "key": "estante",
+    "name": "Estante de pastas",
+    "category": "Móveis",
+    "position": [
+      -2.17,
+      0,
+      -1.62
+    ],
+    "meshes": 78,
+    "sha256": "4093a87d90bbc89a1c784471f111c8ec76e0bc5615320f01887e5917cd90cacf"
+  },
+  {
+    "key": "quadros",
+    "name": "Murais de investigação",
+    "category": "Objetos",
+    "position": [
+      2.68,
+      1.2385,
+      0.859
+    ],
+    "meshes": 40,
+    "sha256": "fc77e55a45813fd406f1e148806d259c176c9cffdada1bb05d7ac1c5f7142713"
+  },
+  {
+    "key": "sala",
+    "name": "Escritório chuvoso",
+    "category": "Cenários",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "meshes": 102,
+    "sha256": "33373b6ad52280117a40079189608d7973f7293b4f4c371c166facde0f44989b"
+  }
+]

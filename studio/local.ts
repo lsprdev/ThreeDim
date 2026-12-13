@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { inspectModel } from './glb.ts'
 import { projects, type Project } from './projects.ts'
 import type { Item } from '../library/catalog.ts'
+import { describePart, assemble } from '../library/turno.ts'
 
 export const base = resolve(import.meta.dirname, '..')
 const number = z.number().min(-10000).max(10000)
@@ -31,6 +32,8 @@ export const sceneSchema = z.strictObject({
     .array(
       z.strictObject({
         asset: z.string().regex(/^[a-z0-9-]+$/),
+        action: z.string().min(1).max(64).optional(),
+        wear: z.array(z.string().min(1).max(64)).max(16).optional(),
         position: xyz,
         rotation: xyz,
         scale: z.number().min(0.001).max(1000),
@@ -40,6 +43,29 @@ export const sceneSchema = z.strictObject({
   note: z.string().max(2000),
 })
 export type Scene = z.infer<typeof sceneSchema>
+export function validateObjects(scene: Scene, items: Item[]) {
+  for (const obj of scene.objects) {
+    const item = items.find(a => a.id === obj.asset && !a.environment)
+    if (!item) throw Error('Modelo ausente no acervo.')
+    const part = item.part
+    if (obj.action && !part?.actions?.some(a => a.id === obj.action))
+      throw Error('Movimento indisponível para este modelo.')
+    if (
+      obj.wear &&
+      (!part?.mounts ||
+        new Set(obj.wear).size !== obj.wear.length ||
+        obj.wear.some(key => !part.mounts!.some(m => m.key === key)))
+    )
+      throw Error('Figurino incompatível com este modelo.')
+    for (const mount of part?.mounts ?? []) {
+      if (
+        (!obj.wear || obj.wear.includes(mount.key)) &&
+        !items.some(a => a.part?.set === part?.set && a.part?.key === mount.key)
+      )
+        throw Error('Acessório ausente no acervo.')
+    }
+  }
+}
 export type Document = { id: string; revision: number; updated: number; scene: Scene }
 export const sceneId = z.string().regex(/^(?:[0-9]+-[a-z0-9-]+|cena-[a-f0-9-]{36})$/)
 export const writeSchema = z.strictObject({
@@ -94,7 +120,7 @@ export function localStore(folder = join(base, 'local')) {
       db
         .prepare('SELECT info FROM assets ORDER BY rowid DESC')
         .all()
-        .map(row => JSON.parse(String(row.info))),
+        .map(row => describePart(JSON.parse(String(row.info)))),
     )
   }
   function asset(id: string, type: 'glb' | 'jpg') {
@@ -130,7 +156,10 @@ export function localStore(folder = join(base, 'local')) {
     const result = db
       .prepare('INSERT OR IGNORE INTO assets VALUES (?,?,?,?)')
       .run(id, JSON.stringify(item), model, thumb)
-    return { item: result.changes ? item : catalog().find(i => i.id === id)!, reused: !result.changes }
+    return {
+      item: result.changes ? describePart(item) : catalog().find(i => i.id === id)!,
+      reused: !result.changes,
+    }
   }
   async function list(): Promise<Project[]> {
     const all = await projects(base),
@@ -159,8 +188,12 @@ export function localStore(folder = join(base, 'local')) {
     const recent = (p: Project) => Math.max(p.draft?.updated ?? 0, ...p.clips.map(c => c.updated))
     return all.sort((a, b) => recent(b) - recent(a))
   }
-  async function read(id: string): Promise<Document> {
-    if (id === 'nova') return { id, revision: 0, updated: 0, scene: initial(id, 'Nova cena') }
+  async function read(id: string, group?: string): Promise<Document> {
+    if (id === 'nova') {
+      const scene = initial(id, 'Nova cena')
+      if (group) Object.assign(scene, assemble(catalog(), group))
+      return { id, revision: 0, updated: 0, scene }
+    }
     sceneId.parse(id)
     const row = db.prepare('SELECT * FROM scenes WHERE id=?').get(id)
     if (row)
@@ -179,10 +212,7 @@ export function localStore(folder = join(base, 'local')) {
     const { scene, revision } = input
     const id = input.id ?? 'cena-' + randomUUID()
     if (input.id) await read(id)
-    const items = catalog()
-    for (const obj of scene.objects)
-      if (!items.some(item => item.id === obj.asset && !item.environment))
-        throw Error('Modelo ausente no acervo.')
+    validateObjects(scene, catalog())
     const updated = Date.now(),
       content = JSON.stringify(scene)
     const result =

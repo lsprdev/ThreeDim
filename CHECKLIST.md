@@ -106,6 +106,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 3.B · Montar e salvar um [rascunho 3D](studio/editor.ts), ajustar modelos, luz e câmera entre dois enquadramentos e baixar um quadro.
 - [x] 3.C · [Importar GLB](studio/import.ts) com origem, licença e miniatura, reutilizando arquivos idênticos no acervo pessoal.
 - [x] 3.D · [Conectar o agente](docs/04-estudio.md#mcp) ao mesmo acervo, pré-visualizar, salvar por revisão e proteger edições locais concorrentes.
+- [x] 3.E · [Reutilizar as peças do escritório](docs/12-acervo.md) no editor e no MCP. Separar os GLBs no Blender, montar a cena e escolher ações e acessórios por investigador.
 
 ### Integração com a produção dos episódios
 
@@ -165,3 +166,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | P4a | [Quatro modelos](library/objects/checkout_blender.py) reproduzidos byte a byte e [Reel de 41 s](docs/10-codigo-de-barras.md) com 18 planos e 30 legendas. ZXing reconheceu o GTIN nos quadros 250 e 848. Rascunho no Studio verificado pelo MCP. Passaram tipos, 36 testes do motor e 13 do Studio. |
 | 13/12/2026 | B11 | [Mapa atualizado](docs/02-arquitetura.md#pastas). Retirados 18 marcadores, sete diretórios de reserva e quatro diretórios vazios de clipes. [Teste de armazenamento](engine/renderer/tests/storage.test.ts) cobre criação sob demanda, descarte e reuso. Passaram tipos, 37 testes do motor, 13 do Studio e quatro de integração. Conferidos os hashes de 36 arquivos de produção antes e depois da limpeza. |
 | 13/12/2026 | P4c | [Turno da noite](docs/11-investigador.md). Revisados dez planos, 360 poses de câmera e 1.080 imagens no MP4. GLB reconstruído byte a byte e contatos corrigidos em 60 quadros. [Teste do editor](studio/editor.test.ts) cobre o retorno à pose final. Passaram tipos, 37 testes do motor, 14 do Studio e quatro de integração. Falta medir a qualidade em 1080 × 1920. |
+| 13/12/2026 | 3.E | [14 peças](library/turno.json), 12 objetos e dois acessórios. As 607 malhas coincidiram com a referência nos 360 quadros. [Teste do Blender ao Studio](studio/parts.integration.ts) com reconstrução, reuso, busca, desfazer e dois investigadores salvos e reabertos. Prévia da montagem 9:16 por MCP. O paletó e a calça continuam integrados ao corpo. |

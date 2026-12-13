@@ -32,6 +32,7 @@ const routes = new Set([
   'studio/app.ts',
   'studio/viewport.ts',
   'engine/animation/motion.ts',
+  'engine/animation/parts.ts',
   'engine/characters/actor.ts',
   'engine/shapes.ts',
   'engine/cameras/cinematic.ts',
@@ -129,7 +130,14 @@ export async function start(port = 4317, folder?: string) {
           .writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
           .end(JSON.stringify(value))
       try {
-        if (scene) respond(200, await store.read(scene[1]))
+        if (scene)
+          respond(
+            200,
+            await store.read(
+              scene[1],
+              new URLSearchParams(req.url?.split('?')[1]).get('conjunto') ?? undefined,
+            ),
+          )
         else if (!write) respond(200, store.catalog())
         else {
           const limit = uri === '/api/cenas' ? 64000 : maxModelBytes + 200000

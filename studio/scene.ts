@@ -5,6 +5,7 @@ import { dispose } from '../engine/shapes.ts'
 import { woodenMouse } from '../library/objects/mouse.ts'
 import { createActor } from '../engine/characters/actor.ts'
 import { sample } from '../engine/animation/motion.ts'
+import { loadPart } from '../engine/animation/parts.ts'
 import type { Scene } from './local.ts'
 import type { Item } from '../library/catalog.ts'
 
@@ -23,10 +24,14 @@ export function transform(root: T.Group, item: ObjectSpec) {
   root.rotation.set(...(item.rotation.map(T.MathUtils.degToRad) as [number, number, number]))
   root.scale.setScalar(item.scale)
 }
-async function load(item: Item) {
+async function load(item: Item, items: Item[], spec: ObjectSpec) {
   const root = new T.Group()
   let tick = (t: number, end: boolean) => {}
-  if (item.id === 'wood') {
+  if (item.part) {
+    const piece = await loadPart(item, items)
+    root.add(piece.root)
+    tick = (t, end) => piece.apply(spec, t, end)
+  } else if (item.id === 'wood') {
     const m = woodenMouse()
     root.add(m.root)
   } else if (item.id === 'actor') {
@@ -47,7 +52,7 @@ async function load(item: Item) {
   root.traverse(node => {
     if (node instanceof T.Mesh) node.castShadow = node.receiveShadow = true
   })
-  return { root, tick }
+  return { root, tick, interior: item.part?.interior }
 }
 export function createRenderer(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
@@ -62,6 +67,7 @@ export async function stage(data: Scene, assets: Item[]) {
     camera = new T.PerspectiveCamera(43, 1, 0.01, 650)
   const target = new T.Vector3()
   const key = new T.DirectionalLight(0xffebca, 3.6)
+  const guides = new T.Group()
   if (!set) {
     world.background = new T.Color('#1f2229')
     world.fog = new T.FogExp2('#1f2229', 0.087)
@@ -79,13 +85,15 @@ export async function stage(data: Scene, assets: Item[]) {
     key.shadow.bias = -0.0001
     const rim = new T.DirectionalLight(0x87bdff, 2.7)
     rim.position.set(-4, 2, -3)
-    world.add(floor, grid, new T.HemisphereLight(0xdce7ff, 0x9d91ab, 1.5), key, rim)
+    guides.add(floor, grid)
+    world.add(guides, new T.HemisphereLight(0xdce7ff, 0x9d91ab, 1.5), key, rim)
   }
   const objects: Awaited<ReturnType<typeof load>>[] = []
   async function add(spec: ObjectSpec) {
     const item = assets.find(a => a.id === spec.asset)
     if (!item) throw Error('Modelo não encontrado. Reabra a cena.')
-    const object = await load(item)
+    const object = await load(item, assets, spec)
+    if (item.part?.interior) guides.visible = false
     transform(object.root, spec)
     objects.push(object)
     world.add(object.root)
@@ -93,6 +101,7 @@ export async function stage(data: Scene, assets: Item[]) {
   }
   function remove(index: number) {
     const [{ root }] = objects.splice(index, 1)
+    guides.visible = !objects.some(o => o.interior)
     world.remove(root)
     dispose(root)
   }

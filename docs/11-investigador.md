@@ -6,6 +6,8 @@ Um investigador entra no escritório, caminha até a mesa, senta, liga o termina
 
 ## Onde revisar
 
+Para mover os móveis e editar o investigador separadamente, abra a [montagem por peças](http://127.0.0.1:4317/cena/nova?conjunto=turno). A [Biblioteca](12-acervo.md) também oferece os objetos avulsos para outros episódios.
+
 No **Studio**, abra Projetos e procure por “Turno da noite”. Use **Assistir** para comparar os três vídeos sincronizados. Cada painel tem 450 × 800 pixels. O arquivo horizontal de 1600 × 900 inclui as três vistas verticais sem recorte e uma faixa com os tempos de renderização. A [sonoplastia](../episodes/005-investigador/sonoplastia.ts) é compartilhada, com chuva, passos, cadeira, interruptor, teclado e música sintetizados localmente. Sem narração ou serviços pagos.
 
 Clique na **capa** para acompanhar a animação com a câmera livre do Studio. O rascunho local usa uma vista contínua, a luz do editor e um único GLB animado. É possível movimentar o conjunto e trocar o enquadramento. As peças individuais, os dez planos e a luz original estão no **Blender**, em `local/005-investigador/turno.blend`. A cópia do editor e o arquivo editável são independentes.
