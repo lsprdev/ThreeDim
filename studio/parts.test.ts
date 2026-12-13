@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import pieces from '../library/turno.json' with { type: 'json' }
 import { assemble, describePart } from '../library/turno.ts'
-import { frameTime } from '../engine/animation/parts.ts'
+import { frameTime, expressionWeights } from '../engine/animation/parts.ts'
 import { sceneSchema, validateObjects } from './local.ts'
 
 const items = pieces.map(p =>
@@ -44,13 +44,36 @@ test('O escritório usa as peças uma vez, com dois acessórios fixados ao inves
   assert.equal(new Set(items.map(i => i.id)).size, 14)
   assert.equal(
     pieces.reduce((n, p) => n + p.meshes, 0),
-    607,
+    790,
   )
   assert.equal(doc.objects.filter(o => o.action === 'sequencia').length, 3)
   assert.throws(() => assemble(items.slice(1), 'turno'), /incompleto/)
   assert.throws(() => assemble(items, 'outro'), /incompleto/)
   const { part, ...sameName } = actor
   assert.equal(describePart({ ...sameName, sha256: '0'.repeat(64) }).part, undefined)
+})
+
+test('Expressões, piscada e apoio são específicos da versão com rosto', () => {
+  const doc = scene()
+  const target = doc.objects[0]
+  const sha256 = '2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e'
+  const old = describePart({ ...actor, id: 'glb-' + sha256, sha256, version: 1 })
+  assert.equal(old.part?.key, 'investigador-v1')
+  assert.equal(assemble([...items, old], 'turno').objects[0].asset, actor.id)
+  assert.equal(actor.version, 2)
+  target.expression = 'surpresa'
+  validateObjects(doc, items)
+  target.asset = old.id
+  assert.throws(() => validateObjects(doc, [...items, old]), /Expressão/)
+  delete target.expression
+  validateObjects(doc, [...items, old])
+  target.supports = true
+  assert.throws(() => validateObjects(doc, [...items, old]), /Apoios/)
+  assert.equal(expressionWeights('duvida', 'em-pe', 1).duvida, 1)
+  assert.equal(expressionWeights('neutro', 'sequencia', 217 / 24).surpresa, 0)
+  assert.equal(expressionWeights('auto', 'sequencia', 217 / 24).surpresa, 1)
+  assert.equal(expressionWeights('foco', 'em-pe', 43 / 24).piscar, 1)
+  assert.deepEqual(expressionWeights('auto', 'em-pe', 0), expressionWeights('auto', 'em-pe', 8))
 })
 
 test('Editor e MCP rejeitam movimentos e figurinos incompatíveis com o modelo', () => {

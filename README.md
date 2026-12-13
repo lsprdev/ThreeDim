@@ -18,6 +18,7 @@ No Mac, abra **ThreeDim Studio.app** na raiz ou rode `make`. Para a primeira mon
 - Em **Editar cena**, ajuste câmera, objetos, horário, clima e iluminação. **Nova cena** cria um rascunho livre. O rascunho fica separado da montagem aprovada.
 - Em **Biblioteca → Importar GLB**, cadastre um modelo com a origem e a licença. O acervo pessoal fica no Mac.
 - Em **Biblioteca → Turno da noite**, escolha uma das [14 peças do Blender](docs/12-acervo.md) ou [monte o escritório completo](http://127.0.0.1:4317/cena/nova?conjunto=turno). Em uma instalação nova, rode `make acervo`.
+- Para conferir [as expressões de Miguel](docs/12-acervo.md#miguel), abra o [retrato animado](http://127.0.0.1:4317/#conjunto/turno). O controle **Expressão** também fica no editor.
 - Para pedir uma alteração, anote o ajuste, salve a cena e use **Copiar pedido com ID**. Cole o texto na conversa com o [agente conectado por MCP](docs/04-estudio.md#mcp).
 - A capa abre o modelo 3D. **Assistir** abre o vídeo principal, inclusive os cinco minutos da Rockstar. O menu **…** dá acesso aos demais cortes e às opções do episódio.
 

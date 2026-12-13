@@ -1,7 +1,7 @@
 // Importação em lote do conjunto. O manifesto fixa a versão de cada peça.
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, copyFileSync, mkdirSync, constants } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { base, localStore } from '../studio/local.ts'
@@ -86,7 +86,11 @@ async function register(folder: string) {
           const edge = new T.DirectionalLight(0xa0bcff, 2.5)
           edge.position.set(-2, 2, -3)
           world.add(root, new T.HemisphereLight(0xf8faff, 0xb4a2ae, 1.5), key, edge)
-          if (item.part?.interior) {
+          if (item.part?.expressions) {
+            const target = root.getObjectByName('Cabeça').getWorldPosition(new T.Vector3())
+            camera.position.copy(target).add(new T.Vector3(0.235, 0.045, -0.684))
+            camera.lookAt(target)
+          } else if (item.part?.interior) {
             camera.position.set(1.55, 1.47, 1.35)
             camera.lookAt(-0.85, 1.4, -1.7)
             camera.fov = 56
@@ -126,7 +130,12 @@ try {
     await register(process.argv[2])
   } else if (!pieces.every(p => existing.has('glb-' + p.sha256))) {
     work = mkdtempSync(join(tmpdir(), 'threedim-partes-'))
-    await register(exportParts(work))
+    const folder = exportParts(work)
+    await register(folder)
+    const dir = join(process.env.THREEDIM_LOCAL ?? join(base, 'local'), '005-investigador')
+    const editable = join(dir, 'miguel.blend')
+    mkdirSync(dir, { recursive: true })
+    if (!existsSync(editable)) copyFileSync(join(folder, 'miguel.blend'), editable, constants.COPYFILE_EXCL)
   }
   console.log('Conjunto disponível no acervo. ' + pieces.length + ' peças.')
 } finally {

@@ -165,10 +165,40 @@ async function init() {
     $('actionRow').hidden = !actions.length
     action.replaceChildren(...actions.map(a => new Option(a.label, a.id)))
     if (spec.action) action.value = spec.action
+    const options = item.part?.expressions ?? []
+    const expression = $<HTMLSelectElement>('expression')
+    $('expressionRow').hidden = !options.length
+    $('portrait').hidden = !options.length
+    expression.replaceChildren(...options.map(o => new Option(o.label, o.id)))
+    expression.value = spec.expression ?? 'auto'
+    const supports = input('supports')
+    const contextual = () => {
+      $('supportsRow').hidden =
+        spec.supports === undefined || !['sentar', 'ligar', 'digitar', 'sequencia'].includes(action.value)
+    }
+    contextual()
+    supports.checked = !!spec.supports
+    const redraw = () => {
+      view.animate((data.seconds * frame) / last())
+      draw()
+    }
+    supports.onchange = () => {
+      play(false)
+      remember()
+      spec.supports = supports.checked
+      redraw()
+    }
+    expression.onchange = () => {
+      play(false)
+      remember()
+      spec.expression = expression.value
+      redraw()
+    }
     action.onchange = () => {
       play(false)
       remember()
       spec.action = action.value
+      contextual()
       seek(0)
     }
     const wardrobe = $('wardrobe')
@@ -232,7 +262,9 @@ async function init() {
       view.camera,
     )
     const roots = view.objects.map(o => o.root)
-    let node: T.Object3D | null = ray.intersectObjects(roots, true)[0]?.object ?? null
+    const visible = (node: T.Object3D | null): boolean => !node || (node.visible && visible(node.parent))
+    let node: T.Object3D | null =
+      ray.intersectObjects(roots, true).find(hit => visible(hit.object))?.object ?? null
     while (node && node.parent !== view.world) node = node.parent
     select(roots.findIndex(root => root === node))
   })
@@ -345,6 +377,12 @@ async function init() {
     const fromLibrary = !data.objects.length && doc.id === 'nova' && params.get('modelo') === item.id
     const motion = fromLibrary ? item.part?.actions?.find(a => a.id === params.get('acao')) : undefined
     if (motion) spec.action = motion.id
+    if (item.part?.supports) {
+      spec.supports = !data.objects.some(o => assets.find(a => a.id === o.asset)?.part?.key === 'cadeira')
+    }
+    if (fromLibrary && item.part?.expressions) {
+      spec.expression = item.part.expressions.find(e => e.id === params.get('expressao'))?.id
+    }
     if (item.part?.mounts) {
       const mounts = item.part.mounts
       const available = mounts.filter(m =>
@@ -377,7 +415,8 @@ async function init() {
       layers()
       select(data.objects.length - 1)
       if (data.objects.length === 1 && item.part && data.environment === 'studio') {
-        focusSelection(false)
+        if (fromLibrary && item.part.expressions && params.get('retrato') === '1') focusFace(false)
+        else focusSelection(false)
       }
     } catch {
       status('Falha ao carregar o modelo.', true)
@@ -475,10 +514,38 @@ async function init() {
       gizmo.setMode(mode)
       for (const key of ['move', 'turn']) $(key).setAttribute('aria-pressed', String(id === key))
     }
+  function focusFace(record = true) {
+    const spec = data.objects[selected]
+    const face = view.objects[selected].root.getObjectByName('Cabeça')
+    if (!face) return
+    view.animate(atEnd ? data.seconds : 0)
+    const target = face.getWorldPosition(new T.Vector3())
+    const offset =
+      spec.action && ['ligar', 'digitar', 'sequencia'].includes(spec.action)
+        ? new T.Vector3(0.42, 0.05, -0.28)
+        : new T.Vector3(-0.245, 0.02, -0.727)
+    const eye = face.localToWorld(offset)
+    setCamera(
+      { eye: eye.toArray(), target: target.toArray(), fov: data.format === '9:16' ? 46 : 39 },
+      record,
+    )
+  }
+  $('portrait').onclick = () => focusFace()
   function focusSelection(record = true) {
     const spec = data.objects[selected]
     const current = assets.find(a => a.id === spec.asset)
     const { root, tick } = view.objects[selected]
+    if (spec.supports && (spec.action === 'digitar' || spec.action === 'ligar')) {
+      setCamera(
+        {
+          eye: root.localToWorld(new T.Vector3(2.36, 1.38, 0.27)).toArray(),
+          target: root.localToWorld(new T.Vector3(0, 0.87, -0.26)).toArray(),
+          fov: 46,
+        },
+        record,
+      )
+      return
+    }
     if (current?.part?.interior) {
       setCamera(
         {

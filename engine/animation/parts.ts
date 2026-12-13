@@ -2,7 +2,34 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Item, Motion } from '../../library/catalog.ts'
 
-export type Choices = { action?: string; wear?: string[] }
+export type Choices = { action?: string; wear?: string[]; expression?: string; supports?: boolean }
+
+// Nunca acumular gestos ao voltar pela régua ou alternar expressões.
+export function expressionWeights(choice: string | undefined, action: string, t: number) {
+  const fade = T.MathUtils.smoothstep
+  const weights: Record<string, number> = { foco: 0, surpresa: 0, sorriso: 0, duvida: 0 }
+  const sequence = action === 'sequencia'
+  const f = t * 24
+  const blinks = sequence ? [16, 74, 138, 190, 232, 302, 352] : [43, 118, 163]
+  const clock = sequence ? f : f % 192
+  const blink = Math.max(0, ...blinks.map(b => fade(clock, b - 2, b) - fade(clock, b + 1, b + 4)))
+  if (choice && choice !== 'auto') {
+    if (Object.hasOwn(weights, choice)) weights[choice] = 1
+  } else if (sequence) {
+    weights.duvida = 0.9 * (fade(f, 1, 31) - fade(f, 59, 84))
+    weights.foco = 0.78 * (fade(f, 68, 98) - fade(f, 176, 198) + fade(f, 237, 258) - fade(f, 303, 325))
+    weights.surpresa = fade(f, 199, 211) - fade(f, 223, 239)
+    weights.sorriso = 0.78 * fade(f, 307, 337)
+  } else if (action === 'em-pe') {
+    const u = t % 8
+    for (const [i, k] of ['duvida', 'foco', 'surpresa', 'sorriso'].entries())
+      weights[k] = fade(u, 2 * i, 2 * i + 0.46) - fade(u, 2 * i + 1.55, 2 * i + 2)
+  } else if (action === 'ligar') weights.surpresa = fade(t, 1.84, 2.35) - fade(t, 2.88, 3.54)
+  else if (action === 'digitar') weights.foco = 0.74
+  else weights.duvida = 0.5
+  weights.piscar = blink
+  return weights
+}
 
 export function frameTime(action: Motion, seconds: number, end = false) {
   const span = action.last - action.first
@@ -14,7 +41,7 @@ export function frameTime(action: Motion, seconds: number, end = false) {
 }
 
 // Cada instância mantém seus próprios movimentos e acessórios, mesmo com o mesmo GLB.
-export async function loadPart(item: Item, items: Item[], gallery = false) {
+export async function loadPart(item: Item, items: Item[], gallery = false, allowSupports = gallery) {
   const part = item.part!
   const loader = new GLTFLoader()
   const model = await loader.loadAsync('/' + item.model)
@@ -33,24 +60,77 @@ export async function loadPart(item: Item, items: Item[], gallery = false) {
     clothes.set(key, layer)
   }
   const clip = model.animations[0]
+  const face = part.expressions ? rig.getObjectByName('Cabeça') : undefined
+  const shirt = face && rig.getObjectByName('Camisa')
+  const morphs: { name: string; index: number; values: number[]; lid: boolean }[] = []
+  face?.traverse(node => {
+    if (node instanceof T.Mesh && node.morphTargetDictionary && node.morphTargetInfluences)
+      for (const [name, index] of Object.entries(node.morphTargetDictionary))
+        morphs.push({
+          name,
+          index,
+          values: node.morphTargetInfluences,
+          lid: 'piscar' in node.morphTargetDictionary,
+        })
+  })
+  const supports: { key: string; root: T.Group; apply: (o: Choices, t: number, end: boolean) => void }[] =
+    []
+  if (allowSupports)
+    for (const key of part.supports ?? []) {
+      const p = items.find(a => a.part?.set === part.set && a.part.key === key)
+      if (!p || p.part?.supports) continue
+      const prop = await loadPart(p, items)
+      prop.root.position.fromArray(p.part!.position)
+      supports.push({ key, ...prop })
+    }
   const mixer = new T.AnimationMixer(rig)
   if (clip) mixer.clipAction(clip).play()
   if (part.actions && !clip) throw Error('Animação ausente no GLB.')
+  let rest: T.Quaternion | undefined
   function apply(options: Choices, t: number, end = false) {
     for (const [key, layer] of clothes)
       layer.visible = options.wear === undefined || options.wear.includes(key)
     const action = part.actions?.find(a => a.id === options.action) ?? part.actions?.[0]
     if (!action) return
     const seconds = frameTime(action, t, end)
+    if (shirt) shirt.visible = !clothes.get('lenco')?.visible
+    if (morphs.length) {
+      const w = expressionWeights(options.expression, action.id, t)
+      for (const m of morphs)
+        m.values[m.index] = (w[m.name] ?? 0) * (m.lid && m.name !== 'piscar' ? 1 - w.piscar : 1)
+    }
     // Uma tomada que chega ao fim conserva a última pose até a próxima ação.
     mixer.setTime(Math.min(seconds, clip.duration - 1e-6))
+    if (face && action.id === 'em-pe') {
+      const phase = (t * Math.PI) / 4
+      rest ??= face.quaternion.clone()
+      face.quaternion.copy(rest)
+      face.rotateY(0.14 * Math.sin(phase))
+      face.rotateX(0.044 * Math.sin(3 * phase))
+      face.rotateZ(0.023 * Math.sin(2 * phase))
+    }
     rig.position.set(0, 0, 0)
     const anchor = action.inPlace ?? (gallery ? action.follow : undefined)
     if (anchor) {
       const hip = rig.getObjectByName(anchor)!
       rig.position.set(-hip.position.x, 0, -hip.position.z)
     }
+    for (const prop of supports) {
+      const seated = ['ligar', 'digitar', 'sequencia'].includes(action.id)
+      const active =
+        (gallery || options.supports) && (seated || (action.id === 'sentar' && prop.key === 'cadeira'))
+      prop.root.visible = !!active
+      if (!active) continue
+      if (!prop.root.parent) rig.add(prop.root)
+      const pose =
+        action.id === 'digitar' && prop.key === 'terminal'
+          ? 'ligado'
+          : action.id === 'ligar' && prop.key === 'teclado'
+            ? 'sequencia'
+            : action.id
+      prop.apply({ action: pose }, t, end)
+    }
   }
   apply({}, 0)
-  return { root, apply }
+  return { root, apply, face }
 }

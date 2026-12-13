@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import runpy
 import sys
 from pathlib import Path
 
@@ -12,6 +13,7 @@ if not bpy.app.background:
     raise RuntimeError("Execute a exportação em segundo plano.")
 out = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
 out.mkdir(parents=True, exist_ok=False)
+runpy.run_path(str(Path(__file__).resolve().parents[1] / "characters" / "investigador.py"))
 scene = bpy.context.scene
 scene.frame_set(1)
 all_meshes = {o for o in scene.objects if o.type == "MESH"}
@@ -55,7 +57,7 @@ part(
     (0, 0, 0.175),
     [n for n in objects["Paletó"].children if n.name.startswith("lenço")],
 )
-part("investigador", "Investigador", "Personagens", (0, 0, 0), [objects["Investigador"]], True)
+part("investigador", "Miguel · Investigador", "Personagens", (0, 0, 0), [objects["Investigador"]], True)
 part("cadeira", "Cadeira giratória", "Móveis", (0, -0.192, 0), [objects["Cadeira"]])
 
 # Separar os filhos antes do grupo pai mantém cada malha em uma única peça.
@@ -145,7 +147,8 @@ for pivot, animated, data in parts:
         filepath=str(path),
         export_format="GLB",
         use_selection=True,
-        export_apply=True,
+        export_apply=data["key"] != "investigador",
+        export_morph_animation=False,
         export_texcoords=False,
         export_animations=animated,
         export_animation_mode="SCENE",

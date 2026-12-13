@@ -18,6 +18,8 @@ export type Part = {
   actions?: Motion[]
   mounts?: { key: string; node: string }[]
   interior?: boolean
+  expressions?: { id: string; label: string }[]
+  supports?: string[]
 }
 
 export type Item = {

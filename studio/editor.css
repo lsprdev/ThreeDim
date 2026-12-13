@@ -308,11 +308,13 @@ dialog::backdrop {
 #wardrobe label {
   cursor: pointer;
 }
-#right #actionRow {
+#right #actionRow,
+#right #expressionRow {
   display: grid;
   grid-template-columns: 1fr;
 }
-#right #actionRow select {
+#right #actionRow select,
+#right #expressionRow select {
   width: 100%;
 }
 #layers button {

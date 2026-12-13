@@ -40,15 +40,58 @@ const angles: Record<string, [number, number]> = {
   caneca: [-22, 29],
   chapeu: [36, 25],
 }
+const original = '2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e'
+const expressions = [
+  { id: 'auto', label: 'Automática' },
+  { id: 'neutro', label: 'Neutro' },
+  { id: 'foco', label: 'Concentração' },
+  { id: 'duvida', label: 'Dúvida' },
+  { id: 'surpresa', label: 'Surpresa' },
+  { id: 'sorriso', label: 'Sorriso' },
+]
 export function describePart(item: Item): Item {
+  if (item.sha256 === original) {
+    return {
+      ...item,
+      category: 'Anteriores',
+      view: angles.investigador,
+      part: {
+        set: 'turno',
+        setSize: pieces.length,
+        key: 'investigador-v1',
+        position: [0, 0, 0],
+        meshes: 62,
+        ...profiles.investigador,
+      },
+    }
+  }
   const piece = pieces.find(p => p.sha256 === item.sha256)
   if (!piece) return item
   const { key, category, position, meshes } = piece
+  const actor = key === 'investigador'
   return {
     ...item,
     category,
+    version: actor ? 2 : item.version,
     view: angles[key] ?? [25, 16],
-    part: { set: 'turno', setSize: pieces.length, key, position, meshes, ...profiles[key] },
+    part: {
+      set: 'turno',
+      setSize: pieces.length,
+      key,
+      position,
+      meshes,
+      ...profiles[key],
+      ...(actor
+        ? {
+            expressions,
+            supports: ['cadeira', 'mesa', 'terminal', 'teclado'],
+            mounts: [
+              { key: 'chapeu', node: 'Encaixe_do_chapéu' },
+              { key: 'lenco', node: 'Paletó' },
+            ],
+          }
+        : {}),
+    },
   }
 }
 

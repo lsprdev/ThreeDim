@@ -28,7 +28,7 @@ async function load(item: Item, items: Item[], spec: ObjectSpec) {
   const root = new T.Group()
   let tick = (t: number, end: boolean) => {}
   if (item.part) {
-    const piece = await loadPart(item, items)
+    const piece = await loadPart(item, items, false, spec.supports !== undefined)
     root.add(piece.root)
     tick = (t, end) => piece.apply(spec, t, end)
   } else if (item.id === 'wood') {

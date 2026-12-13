@@ -37,6 +37,67 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   await page.goto(site.url + '#conjunto/turno')
   await ready()
   assert.equal(await page.innerText('#count'), '14')
+  await page.selectOption('#partExpression', 'duvida')
+  await page.click('#faceView')
+  const contact = await page.evaluate(async items => {
+    const T = await import('three')
+    const path = '/engine/animation/parts.ts'
+    const { loadPart } = (await import(path)) as typeof import('../engine/animation/parts.ts')
+    const { root, apply, face } = await loadPart(
+      items.find(i => i.part?.key === 'investigador')!,
+      items,
+      false,
+      true,
+    )
+    const soles: import('three').Mesh[] = []
+    const morphs = new Set<string>()
+    root.traverse(node => {
+      if (node instanceof T.Mesh && node.name.startsWith('sola')) soles.push(node)
+      if (node instanceof T.Mesh && node.morphTargetDictionary)
+        for (const key of Object.keys(node.morphTargetDictionary)) morphs.add(key)
+    })
+    const v = new T.Vector3()
+    let worst = 0
+    for (const fps of [24, 30]) {
+      for (let frame = 0; frame < 15 * fps; frame++) {
+        apply({ action: 'sequencia' }, frame / fps)
+        root.updateMatrixWorld(true)
+        let lowest = Infinity
+        for (const shoe of soles) {
+          const pos = shoe.geometry.attributes.position
+          for (let i = 0; i < pos.count; i++)
+            lowest = Math.min(lowest, v.fromBufferAttribute(pos, i).applyMatrix4(shoe.matrixWorld).y)
+        }
+        worst = Math.max(worst, Math.abs(lowest))
+      }
+    }
+    apply({ action: 'digitar', supports: true }, 2)
+    const seat = root.getObjectByName('Cadeira')!
+    const visible = () => {
+      let result = seat.visible
+      seat.traverseAncestors(node => {
+        result = result && node.visible
+      })
+      return result
+    }
+    const enabled = visible()
+    apply({ action: 'em-pe', supports: true }, 1)
+    const end = face!.quaternion.clone()
+    apply({ action: 'em-pe', supports: true }, 2)
+    apply({ action: 'em-pe', supports: true }, 1)
+    return {
+      worst,
+      soles: soles.length,
+      expressions: [...morphs].sort(),
+      enabled,
+      hidden: !visible(),
+      repeat: end.equals(face!.quaternion),
+    }
+  }, items)
+  assert.equal(contact.soles, 2)
+  assert.ok(contact.worst < 0.0002)
+  assert.ok(contact.enabled && contact.hidden && contact.repeat)
+  assert.deepEqual(contact.expressions, ['duvida', 'foco', 'piscar', 'sorriso', 'surpresa'])
   await page.selectOption('#partMotion', 'sequencia')
   await seek(page, 120)
   await page.click('#assemble')
@@ -53,6 +114,7 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   await ready()
   assert.equal(await page.inputValue('#action'), 'caminhar')
   await page.uncheck('#wardrobe input[value="chapeu"]')
+  await page.selectOption('#expression', 'duvida')
   await page.click('#add')
   await page.selectOption('#kind', 'Figurino')
   await page.fill('#searchModel', 'lenco')
@@ -62,9 +124,15 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   await page.click('#models button[data-id="' + actor.id + '"]')
   await page.uncheck('#wardrobe input[value="lenco"]')
   await page.selectOption('#action', 'digitar')
+  await page.selectOption('#expression', 'foco')
+  assert(await page.isChecked('#supports'))
   await page.click('#save')
   await page.waitForSelector('#state:has-text("revisão 1")')
   const doc = await store.read(page.url().split('/').pop()!)
+  assert.deepEqual(
+    doc.scene.objects.map(o => o.expression),
+    ['duvida', 'foco'],
+  )
   assert.deepEqual(
     doc.scene.objects.map(o => [o.action, o.wear]),
     [
@@ -78,6 +146,7 @@ test('Do Blender ao Studio com montagem, figurino e duas atuações independente
   for (const [i, spec] of doc.scene.objects.entries()) {
     await page.locator('#layers button').nth(i).click()
     assert.equal(await page.inputValue('#action'), spec.action)
+    assert.equal(await page.inputValue('#expression'), spec.expression)
     assert.deepEqual(
       await page
         .locator('#wardrobe input:checked')

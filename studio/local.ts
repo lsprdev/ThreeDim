@@ -33,6 +33,8 @@ export const sceneSchema = z.strictObject({
       z.strictObject({
         asset: z.string().regex(/^[a-z0-9-]+$/),
         action: z.string().min(1).max(64).optional(),
+        expression: z.string().min(1).max(32).optional(),
+        supports: z.boolean().optional(),
         wear: z.array(z.string().min(1).max(64)).max(16).optional(),
         position: xyz,
         rotation: xyz,
@@ -48,6 +50,9 @@ export function validateObjects(scene: Scene, items: Item[]) {
     const item = items.find(a => a.id === obj.asset && !a.environment)
     if (!item) throw Error('Modelo ausente no acervo.')
     const part = item.part
+    if (obj.expression && !part?.expressions?.some(e => e.id === obj.expression))
+      throw Error('Expressão indisponível para este modelo.')
+    if (obj.supports && !part?.supports) throw Error('Apoios indisponíveis para este modelo.')
     if (obj.action && !part?.actions?.some(a => a.id === obj.action))
       throw Error('Movimento indisponível para este modelo.')
     if (

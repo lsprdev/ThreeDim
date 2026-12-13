@@ -900,14 +900,20 @@ header .cta {
   color: var(--accent);
   margin-bottom: 14px;
 }
-#right #partLabel {
+#right #partLabel,
+#right #facePanel label {
   margin: 8px 0 16px;
   display: grid;
   gap: 8px;
   grid-template-columns: 1fr;
 }
-#right #partMotion {
+#right #partMotion,
+#right #partExpression,
+#right #faceView {
   width: 100%;
+}
+#right #faceView {
+  margin-bottom: 16px;
 }
 .importer {
   background: var(--panel);

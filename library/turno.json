@@ -25,15 +25,15 @@
   },
   {
     "key": "investigador",
-    "name": "Investigador",
+    "name": "Miguel · Investigador",
     "category": "Personagens",
     "position": [
       0,
       0,
       0
     ],
-    "meshes": 62,
-    "sha256": "2d0af11f13924011289dd08500998e9fc8c1763d2189eb9fa5b008a195ecd19e"
+    "meshes": 245,
+    "sha256": "a055c27786f2fbab6a9a60cbf22ad80dece59bc096686a5012dd8a91aa23894b"
   },
   {
     "key": "cadeira",

@@ -67,6 +67,8 @@ export function viewport(canvas: HTMLCanvasElement) {
     viewIndex: 0,
     look: { ...original },
     partAction: '',
+    expression: 'auto',
+    faceDetail: false,
   }
   let imported: T.Object3D | undefined,
     request = 0
@@ -142,6 +144,17 @@ export function viewport(canvas: HTMLCanvasElement) {
         orbit.maxAzimuthAngle = Infinity
         orbit.minPolarAngle = 0.05
       }
+    } else if (piece?.face && state.faceDetail && imported) {
+      const target = piece.face.getWorldPosition(v())
+      const working = ['ligar', 'digitar', 'sequencia'].includes(state.partAction)
+      const offset = (working ? v(-0.47, 0.005, -0.325) : v(-0.275, 0.032, -0.713)).multiplyScalar(
+        imported.scale.x * (narrow ? 1.48 : 1),
+      )
+      place(target.clone().add(offset), target, 36)
+    } else if (piece?.face && imported && ['ligar', 'digitar', 'sequencia'].includes(state.partAction)) {
+      const scale = imported.scale.x
+      const target = v(0, 0.91, -0.26).multiplyScalar(scale).add(imported.position)
+      place(target.clone().add(v(2.63, 0.48, 0.46).multiplyScalar(scale)), target, narrow ? 50 : 39)
     } else if (interior) {
       place(v(1.55, 1.47, 1.35), v(-0.85, 1.4, -1.7), narrow ? 64 : 51)
     } else if (state.id === 'actor') {
@@ -186,6 +199,8 @@ export function viewport(canvas: HTMLCanvasElement) {
     }
     state.id = item.id
     piece = undefined
+    state.expression = 'auto'
+    state.faceDetail = !!item.part?.expressions
     interior = !!item.part?.interior
     state.partAction = item.part?.actions?.[0]?.id ?? ''
     state.detail = false
@@ -260,7 +275,14 @@ export function viewport(canvas: HTMLCanvasElement) {
     }
     mouse.root.visible = object && !diagram.root.visible
     plate.visible = !interior && !stage.visible && !(state.pilot && shot.scene === 'wheels')
-    if (piece && !state.pilot) piece.apply({ action: state.partAction }, t)
+    if (piece && !state.pilot) {
+      piece.apply({ action: state.partAction, expression: state.expression }, t)
+      if (piece.face && state.faceDetail) {
+        const target = piece.face.getWorldPosition(v())
+        camera.position.add(target.clone().sub(orbit.target))
+        orbit.target.copy(target)
+      }
+    }
     if (imported) imported.visible = !state.pilot
     if (state.pilot) place(shot.position, shot.target, shot.fov)
     if (stage.visible) {
@@ -289,7 +311,9 @@ export function viewport(canvas: HTMLCanvasElement) {
     } else {
       shadows(object ? 0.157 : 0.84)
       key.target.position.set(0, object ? 0.03 : center, 0)
-      key.position.set(-2.3, 3.26, 1.74)
+      if (piece?.face) key.position.set(2.5, 2.7, -3.2)
+      else key.position.set(-2.3, 3.26, 1.74)
+      plane.position.y = piece ? -0.015 : -0.017
       mouse.root.rotation.set(
         state.pilot && shot.scene === 'wheels' ? Math.PI : 0,
         state.pilot ? shot.u * 0.43 - 0.17 : t * 0.29,

@@ -38,7 +38,7 @@ async function init() {
   const initialHash = location.hash
   const items: Item[] = await (await fetch('/api/acervo')).json()
   const setLabel = 'Turno da noite'
-  const setItems = items.filter(i => i.part?.set === 'turno')
+  const setItems = items.filter(i => i.part?.set === 'turno' && i.category !== 'Anteriores')
   $('import').onclick = importer(item => {
     location.assign('/#modelo/' + item.id)
     location.reload()
@@ -60,6 +60,8 @@ async function init() {
     items.find(item => item.id === s.id)?.part?.actions?.find(m => m.id === s.partAction)
   const last = () => {
     const motion = partMotion()
+    if (motion?.id === 'em-pe' && items.find(i => i.id === s.id)?.part?.expressions && !s.pilot)
+      return fps * 8
     if (motion && !s.pilot)
       return Math.max(1, Math.round((fps * (motion.last - motion.first)) / motion.fps))
     return (
@@ -177,6 +179,11 @@ async function init() {
     const part = asset.part
     $('assemble').hidden = s.pilot || part?.set !== 'turno' || setItems.length !== part.setSize
     $('partLabel').hidden = s.pilot || !part?.actions || part.actions.length < 2
+    $('facePanel').hidden = s.pilot || !part?.expressions
+    $('faceView').textContent = s.faceDetail ? 'Ver corpo inteiro' : 'Aproximar rosto'
+    select('partExpression').replaceChildren(
+      ...(part?.expressions ?? []).map(e => new Option(e.label, e.id, false, e.id === s.expression)),
+    )
     select('partMotion').replaceChildren(
       ...(part?.actions ?? []).map(m => new Option(m.label, m.id, false, m.id === s.partAction)),
     )
@@ -224,6 +231,8 @@ async function init() {
       $('name').textContent = asset.name
       const add = $('newScene') as HTMLAnchorElement
       add.href = '/cena/nova?modelo=' + asset.id + (s.partAction ? '&acao=' + s.partAction : '')
+      if (part?.expressions) add.href += '&expressao=' + s.expression
+      if (s.faceDetail) add.href += '&retrato=1'
       add.textContent = asset.environment ? 'Criar cena neste ambiente' : 'Criar cena com este modelo'
       const rows = [
         ['Identificador', asset.id],
@@ -265,6 +274,7 @@ async function init() {
       if (await pending) {
         resize(true)
         message()
+        if (item.part?.expressions) play(true)
       }
     } catch (e) {
       if (s.id === item.id) message('Falha ao abrir ' + item.name)
@@ -334,8 +344,23 @@ async function init() {
     $('filters').append(el)
   }
   input('search').oninput = filter
+  select('partExpression').onchange = () => {
+    s.expression = select('partExpression').value
+    controls()
+    if (s.expression === 'auto') play(true)
+    else if (s.partAction === 'em-pe') jump(0)
+    else draw()
+  }
+  $('faceView').onclick = () => {
+    s.faceDetail = !s.faceDetail
+    view.reset()
+    controls()
+    draw()
+  }
   select('partMotion').onchange = () => {
     s.partAction = select('partMotion').value
+    s.faceDetail = false
+    view.reset()
     controls()
     jump(0)
     if (last() > 1) play(true)
