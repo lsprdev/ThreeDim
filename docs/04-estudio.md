@@ -18,6 +18,7 @@ Busque pelo título ou número do episódio. O navegador guarda a escolha entre 
 | Para | No cartão do projeto |
 |---|---|
 | Examinar o modelo 3D | Clique na capa, no título ou em **Abrir em 3D**. A Rockstar abre o [Mascarado](http://127.0.0.1:4317/#modelo/person) e o mouse abre o [modelo de madeira](http://127.0.0.1:4317/#modelo/wood). Arraste para girar e use a roda para aproximar. |
+| Explorar o Mary Celeste | A capa abre o [veleiro](http://127.0.0.1:4317/#ambientes/ocean). Aperte **Reproduzir** para ver as ondas e as velas. Escolha o timão ou o convés, mude o horário e o clima. Para assistir com narração e legendas, volte a **Projetos** e escolha **Reel 00:55**. |
 | Revisar a animação do mouse | Dentro do modelo, escolha **Explorar as 9 cenas**. Selecione um plano para pausar no início dele. Use **Voltar ao modelo** para retomar a inspeção. |
 | Ver o vídeo | Use o botão com o nome e a duração abaixo da capa. O filme da Rockstar (05:00) vem antes do Reel (00:10), mesmo que haja uma prévia mais nova. A prévia do mouse (00:45) é silenciosa. |
 | Trocar de vídeo | No player, selecione outra versão do mesmo projeto. Confira as dimensões e a duração acima do vídeo. Esc ou o botão de fechar devolvem o foco ao cartão. |
@@ -28,9 +29,9 @@ Mesmo sem MP4, a capa abre o modelo ou a [biblioteca](08-biblioteca.md) quando o
 
 ### Incluir outro projeto
 
-1. Crie `episodes/003-nome/projeto.json` com um campo `title` e, opcionalmente, `model` com o identificador de um item do [catálogo](../library/catalog.json). Veja a [Rockstar](../episodes/001-rockstar/projeto.json) e o [mouse](../episodes/002-mouse/projeto.json).
+1. Crie `episodes/004-nome/projeto.json` com um campo `title` e, opcionalmente, `model` com o identificador de um item do [catálogo](../library/catalog.json). Veja a [Rockstar](../episodes/001-rockstar/projeto.json) e o [mouse](../episodes/002-mouse/projeto.json).
 2. Coloque uma capa horizontal em `poster.jpg` na mesma pasta. O projeto também aparece sem capa.
-3. O [seletor](../studio/projects.ts) procura `.cache/threedim/003-nome/preview.mp4` e `exports/003-nome/reel.mp4`. O registro técnico do renderizador fornece duração e resolução quando disponível. Cadastrar um projeto ainda não cria um adaptador de renderização para ele.
+3. O [seletor](../studio/projects.ts) procura `.cache/threedim/004-nome/preview.mp4` e `exports/004-nome/reel.mp4`. O registro técnico do renderizador fornece duração e resolução quando disponível. Cadastrar um projeto ainda não cria um adaptador de renderização para ele.
 
 As seções a seguir descrevem as entregas futuras da fase 3. O painel de produção e a edição visual continuam no [checklist](../CHECKLIST.md#fase-3).
 

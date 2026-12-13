@@ -9,6 +9,7 @@ import { localBackend, workspace } from './storage.ts'
 import { rockstarComposition } from './composition.ts'
 
 const usage =
+  'pnpm threedim render mary-celeste\n' +
   'pnpm threedim preview mouse\n' +
   'pnpm threedim render rockstar [--style amarelo|vermelho] [--fov corredor=62]\n' +
   'pnpm threedim preview rockstar [--metal] [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
@@ -72,6 +73,10 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
   if (args.length === 2 && args[0] === 'preview' && ['mouse', '002-mouse'].includes(args[1])) {
     const { previewMouse } = await import('../../studio/preview.ts')
     return previewMouse(root)
+  }
+  if (args.length === 2 && args[0] === 'render' && ['mary-celeste', '003-mary-celeste'].includes(args[1])) {
+    const { renderMary } = await import('../../episodes/003-mary-celeste/render.ts')
+    return renderMary(root)
   }
   const { mode, ep, fmt, scene, duration, style, metal } = request(args, root)
   const session = workspace(root, ep.id)

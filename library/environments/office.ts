@@ -38,7 +38,7 @@ function monitor(seed: number) {
 }
 
 // A ilha de dois monitores segue desk() de filme/cenas.cjs. Não inclui o ator.
-export function workstation() {
+export function workstation(fabric = paint('#242d44')) {
   const unit = new T.Group()
   const metal = paint('#354459', 0.41, 0.36)
   box(unit, grain('#956960', true), 0, 0.723, 0, 1.82, 0.06, 0.802, 0.012)
@@ -67,8 +67,8 @@ export function workstation() {
   mesh(unit, new T.TorusGeometry(0.032, 0.008, 6, 16), '#bfdfde', 0.648, 0.821, 0.154)
   box(unit, '#ededdb', -0.466, 0.762, 0.18, 0.184, 0.018, 0.238).rotation.y = -0.28
   const chair = group(unit, 0, 0, 0.78)
-  box(chair, '#242d44', 0, 0.44, 0, 0.49, 0.094, 0.471, 0.04)
-  box(chair, '#242d44', 0, 0.797, 0.214, 0.49, 0.642, 0.092, 0.043).rotation.x = 0.127
+  box(chair, fabric, 0, 0.44, 0, 0.49, 0.094, 0.471, 0.04)
+  box(chair, fabric, 0, 0.797, 0.214, 0.49, 0.642, 0.092, 0.043).rotation.x = 0.127
   for (const side of [-1, 1]) {
     box(chair, ink, 0.25 * side, 0.637, 0, 0.048, 0.046, 0.312, 0.014)
     box(chair, metal, 0.25 * side, 0.536, 0, 0.025, 0.193, 0.025)
@@ -87,8 +87,9 @@ export function workstation() {
 export function office(): Environment {
   const base = environment('#45567d', 0.052, v(-6, 6, -8), 7)
   const p = base.scene
-  skyline(p, -12)
-  const floor = grain('#4b5564')
+  base.windowLight(skyline(p, -12))
+  base.rainZone(p, v(0, 0, -10.5), v(20, 5, 2.8), 3200, true)
+  const floor = base.accent(grain('#4b5564'), '#794535', '#2d6975')
   const ice = lit('#a5f1ff'),
     amber = lit('#ffad59')
   box(p, floor, 0, -0.056, -1, 18, 0.112, 18)
@@ -107,7 +108,7 @@ export function office(): Environment {
   ceiling.castShadow = false
   for (let x = -9; x <= 9; x += 1.5) box(p, ink, x, 1.93, -9, 0.09, 3.88, 0.13)
   for (const y of [0.56, 2.74]) box(p, ink, 0, y, -9, 18, 0.088, 0.13)
-  const desk = workstation()
+  const desk = workstation(base.accent(paint('#242d44'), '#c75a34', '#267d89'))
   for (let i = -3; i <= 2; i++) {
     box(p, ink, 0, 3.743, i * 2.78, 17.8, 0.096, 0.112)
   }

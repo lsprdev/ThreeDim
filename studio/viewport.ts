@@ -1,3 +1,4 @@
+import { original } from '../engine/lighting/atmosphere.ts'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -63,6 +64,7 @@ export function viewport(canvas: HTMLCanvasElement) {
     pilot: false,
     detail: false,
     viewIndex: 0,
+    look: { ...original },
   }
   let imported: T.Object3D | undefined,
     request = 0
@@ -131,6 +133,11 @@ export function viewport(canvas: HTMLCanvasElement) {
       orbit.maxAzimuthAngle = axis.theta + 0.52
       orbit.minPolarAngle = Math.max(0.1, axis.phi - 0.26)
       orbit.maxPolarAngle = axis.phi + 0.21
+      if (state.id === 'ocean' && state.viewIndex === 0) {
+        orbit.minAzimuthAngle = -Infinity
+        orbit.maxAzimuthAngle = Infinity
+        orbit.minPolarAngle = 0.05
+      }
     } else if (state.id === 'actor') {
       const a = state.action
       if (state.detail && ['mouse', 'phone', 'type'].includes(a)) {
@@ -174,9 +181,12 @@ export function viewport(canvas: HTMLCanvasElement) {
     state.id = item.id
     state.detail = false
     state.viewIndex = 0
+    camera.far = item.id === 'ocean' ? 500 : 55
+    camera.near = item.id === 'ocean' ? 0.08 : 0.003
     if (item.environment) {
       environment = createEnvironment(item.id as EnvironmentId)
       environment.lighting(state.light)
+      environment.style(state.look)
     } else if (item.model) {
       if (!item.view) throw Error('Falta o ângulo de exibição do GLB')
       const asset = (await loader.loadAsync('/' + item.model)).scene
@@ -220,6 +230,7 @@ export function viewport(canvas: HTMLCanvasElement) {
       // Evita que a órbita manual atravesse piso, paredes ou teto.
       environment.cameraBounds.clampPoint(camera.position, camera.position)
       camera.lookAt(orbit.target)
+      environment.animate(t)
       renderer.render(environment.scene, camera)
       return
     }
@@ -281,7 +292,7 @@ export function viewport(canvas: HTMLCanvasElement) {
   function markers() {
     return Object.entries(environment?.contacts ?? {}).map(([name, pos]) => ({
       name,
-      screen: pos.clone().project(camera),
+      screen: (environment?.anchor?.localToWorld(pos.clone()) ?? pos.clone()).project(camera),
     }))
   }
   return {
@@ -295,6 +306,9 @@ export function viewport(canvas: HTMLCanvasElement) {
     orbit,
     pilot,
     markers,
+    restyle() {
+      environment?.style(state.look)
+    },
     get views() {
       return environment?.views ?? []
     },

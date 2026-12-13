@@ -22,8 +22,9 @@ export function street(): Environment {
   const base = environment('#30426b', 0.049, v(-4, 7, 6), 11)
   const p = base.scene,
     rand = random(37)
-  sky(p, -12, 0x091c41, 0x806482)
-  const brick = paint('#c58167')
+  base.windowLight(sky(p, -12, 0x091c41, 0x806482))
+  base.rainZone(p, v(-0.6, 0, 6), v(27, 10, 12), 5600)
+  const brick = base.accent(paint('#c58167'), '#ff9b56', '#769abc')
   brick.map = texture(256, 256, (x, y) => {
     const row = Math.floor(y / 8)
     const mortar = y % 8 === 0 || (x + 8 * (row % 2)) % 16 === 0
@@ -39,7 +40,7 @@ export function street(): Environment {
   gardenWall.map.repeat.set(0.67, 0.22)
   const steel = paint('#31394e', 0.58, 0.42),
     stone = paint('#939093')
-  const warm = lit('#ffb864'),
+  const warm = base.windowLight(lit('#ffb864')),
     cold = lit('#94dfff'),
     dark = paint('#1c2c49', 0.23)
   box(p, grain('#343445'), 0, -0.12, 4, 54, 0.12, 24)
@@ -74,7 +75,7 @@ export function street(): Environment {
     }
     const entry = group(home, -0.973, 0, 1.98)
     box(entry, ink, 0, 1.1, 0, 1.272, 2.2, 0.294)
-    const door = paint(j === 0 ? '#90332b' : '#235263')
+    const door = base.accent(paint(j === 0 ? '#90332b' : '#235263'), '#b6802f', '#366a91')
     box(entry, door, 0, 1.09, 0.156, 1.11, 2.17, 0.07)
     box(entry, warm, 0, 1.68, 0.203, 0.88, 0.55, 0.02)
     box(entry, ink, 0, 1.68, 0.22, 0.015, 0.55, 0.013)

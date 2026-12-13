@@ -16,6 +16,7 @@
     "engine/**/*.ts",
     "library/**/*.ts",
     "studio/**/*.ts",
-    "episodes/002-mouse/**/*.ts"
+    "episodes/002-mouse/**/*.ts",
+    "episodes/003-mary-celeste/**/*.ts"
   ]
 }

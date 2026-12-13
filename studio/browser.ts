@@ -15,10 +15,12 @@ function executable() {
     .find(file => existsSync(file))
 }
 
-export function openBrowser() {
+export function openBrowser(metal = false) {
   return chromium.launch({
     executablePath: executable(),
-    args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+    args: metal
+      ? ['--use-gl=angle', '--use-angle=metal', '--ignore-gpu-blocklist']
+      : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
   })
 }
 

@@ -41,15 +41,15 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 1.10 · Testar cinemática inversa nos pés, maçaneta, assento, teclado e telefone.
 - [x] 1.11 · Testar caminhada, olhar, abertura de porta, sentar e pegar objeto na mesma sequência.
 - [x] 1.12 · Extrair [ambientes residencial, corporativo, urbano e investigativo](docs/08-biblioteca.md#ambientes). Planejar natureza e história conforme os pilotos.
-- [ ] 1.13 · Variar luz, clima, hora e decoração preservando geometria e pontos de contato.
+- [x] 1.13 · Variar luz, clima, hora e decoração preservando geometria e pontos de contato.
 
 ### Câmera e qualidade visual
 
-- [ ] 1.14 · Implementar travelling, aproximação, órbita, close, dolly zoom, acompanhamento, foco e tremor ajustável.
-- [ ] 1.15 · Reenquadrar sujeitos e objetos em 9:16 com áreas reservadas por rede e correção manual.
-- [ ] 1.16 · Comparar materiais PBR, oclusão de ambiente e sombras de contato.
-- [ ] 1.17 · Avaliar desfoque de movimento, profundidade de campo e bloom em planos móveis.
-- [ ] 1.18 · Avaliar luz volumétrica, gradação de cor e anti-aliasing temporal. Conferir rastros após cortes.
+- [x] 1.14 · Implementar travelling, aproximação, órbita, close, dolly zoom, acompanhamento, foco e tremor ajustável.
+- [x] 1.15 · Reenquadrar sujeitos e objetos em 9:16 com áreas reservadas por rede e correção manual.
+- [x] 1.16 · Comparar materiais PBR, oclusão de ambiente e sombras de contato.
+- [x] 1.17 · Avaliar desfoque de movimento, profundidade de campo e bloom em planos móveis.
+- [x] 1.18 · Avaliar luz volumétrica, gradação de cor e anti-aliasing temporal. Conferir rastros após cortes.
 - [x] 1.19 · Validar os cinco planos e registrar tempo de uma revisão isolada de câmera.
 
 <a id="fase-2"></a>
@@ -71,7 +71,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 
 - [ ] 2.08 · Gerar legendas em blocos, realce de palavras, nomes, datas e números e animações de entrada e saída.
 - [ ] 2.09 · Aplicar estilos por canal e detectar sobreposição com rostos, objetos e interfaces.
-- [ ] 2.10 · Exportar SRT e vídeo com texto incorporado a partir dos mesmos tempos.
+- [x] 2.10 · Exportar SRT e vídeo com texto incorporado a partir dos mesmos tempos.
 - [ ] 2.11 · Sincronizar música, ambiente, passos, chuva, portas e impactos. Implementar redução da música sob a fala e normalização.
 - [ ] 2.12 · Separar composição, renderização e áudio. Trocar uma legenda sem recalcular o 3D ou consumir créditos.
 - [ ] 2.13 · Exportar MP4, SRT, capa, descrição e registro da versão. Verificar cortes, tela vertical, som, duração e quadros.
@@ -82,7 +82,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 [Escopo dos pilotos](docs/06-canais.md) · [O que medir](docs/05-custos.md)
 
 - [x] P1 · Mouse de madeira. Validar contato da mão e câmera de detalhe.
-- [ ] P2 · Mary Celeste. Validar névoa, navegação e rigor da reconstrução.
+- [x] P2 · Mary Celeste. Validar névoa, navegação e rigor da reconstrução.
 - [ ] P3 · Correio pneumático. Validar cenários de época e visualização interna.
 - [ ] P4 · Código de barras. Reutilizar ambiente e medir trabalho evitado.
 - [ ] P5 · Fusos horários. Testar versão de 75 segundos e sincronização de relógios.
@@ -135,3 +135,8 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | B07 em andamento | No WebKit 27.2, testadas grade e lista de 320 a 1.280 px e reprodução dos três vídeos. O teste em celular físico e a troca de faixa no player original continuam pendentes. |
 | 13/12/2026 | 1.06 | [Comparação](docs/07-renderizacao.md#metal) em três rodadas de 300 quadros por renderizador. Revistos 15 pares de imagens e comparadas as duas prévias H.264. A prévia completa no M4 caiu de 56,52 s para 5,18 s sem cache. Metal opcional na prévia da Rockstar. Passaram os 26 testes de motor, Studio e [integração](engine/renderer/tests/render.integration.ts), inclusive isolamento do cache. Confirmados os hashes do Reel e da prévia do mouse. |
 | 13/12/2026 | 1.12 | [Quatro ambientes](library/environments/index.ts) adaptados para Three.js r187. [Testes de geometria](library/environments/environments.test.ts) verificaram 15 contatos e 17 amostras de piso por trajeto. Os 12 enquadramentos foram revisados em janela e em 9:16 no Chromium. [Teste do Studio](studio/check.test.ts) cobre filtros, câmeras, iluminação, marcadores e retorno aos modelos. [Plano de natureza e história](docs/08-biblioteca.md#ambientes) registrado. A variação de clima, horário e decoração continua em 1.13. |
+| 13/12/2026 | 1.13 | [Atmosfera](engine/lighting/atmosphere.ts) nos cinco ambientes, com horário, chuva, névoa, iluminação e paletas de decoração. [Testes](library/environments/environments.test.ts) verificaram 135 combinações, integridade das malhas e contatos. O Studio alterna e restaura as variações. |
+| 13/12/2026 | 1.14–1.15 | [Câmera](engine/cameras/cinematic.ts) aplicada a 15 planos. [Testes](engine/animation/cinematic.test.ts) cobrem acompanhamento, órbita, dolly zoom, foco, três guias verticais e correção manual por código. Guias editoriais ainda dependem da validação física de B07. |
+| 13/12/2026 | 1.16–1.18 | [Revisão de nove comparações](docs/09-mary-celeste.md) e [lente](engine/effects/lens.ts). Conferidos PBR, oclusão, contato, movimento, foco, bloom, dispersão na névoa, cor e amostragem temporal. [Teste do corte](studio/check.test.ts) confirma independência do quadro anterior. |
+| 13/12/2026 | P2 e 2.10 | [Mary Celeste](episodes/003-mary-celeste/fontes.md), 55 s narrados, com [25 legendas](episodes/003-mary-celeste/legendas.srt) geradas pelos mesmos tempos do MP4. Conferidos 45 enquadramentos, 1.650 quadros, som e busca no player. Passaram 28 testes do motor, 10 do Studio e 4 de integração. Uma entrega local sem intermediários de vídeo. |
+| 13/12/2026 | 2.04–2.07, 2.11–2.13 em andamento | [Tomada e edição](docs/09-mary-celeste.md) específicas do piloto. Um áudio Free do ElevenLabs, 711 créditos, reutilizado na revisão. Mixagem local com redução automática da trilha. Faltam a integração genérica, o alinhamento por palavra e a recomposição só do texto. |

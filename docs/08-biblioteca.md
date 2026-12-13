@@ -32,8 +32,11 @@ Ative **Pontos de contato** para localizar os apoios no enquadramento. As marcas
 | [Escritório](http://127.0.0.1:4317/#ambientes/office) | Fileiras e mesas de [cenas.cjs](../episodes/001-rockstar/producao/filme/cenas.cjs) no [corporativo](../library/environments/office.ts) | Corredor central, estação de trabalho e vista da cidade |
 | [Rua de tijolos](http://127.0.0.1:4317/#ambientes/street) | Casas do plano `home` de [lugares.cjs](../episodes/001-rockstar/producao/filme/lugares.cjs) no [urbano](../library/environments/street.ts) | Rua, entrada e janela acesa |
 | [Sala de pistas](http://127.0.0.1:4317/#ambientes/investigation) | Painel do plano `case` de [lugares.cjs](../episodes/001-rockstar/producao/filme/lugares.cjs) com [sala e objetos fictícios](../library/environments/investigation.ts) | Sala de investigação, painel e documentos |
+| [Oceano e Mary Celeste](http://127.0.0.1:4317/#ambientes/ocean) | [Mar](../library/environments/sea.ts) e [veleiro](../library/objects/brigantine.ts) procedurais do episódio 003 | Veleiro, timão e convés |
 
-As cenas são adaptações em Three.js r187. Os arquivos de produção em r94 e os GLBs permanecem no episódio. A [fábrica](../library/environments/index.ts) cria a cena sob demanda. Cada chamada usa recursos próprios. Dentro da mesma cena, mesas repetidas compartilham malhas e materiais. Instâncias agrupam teclas, janelas e grades. A unidade é o metro e o eixo Y representa a altura.
+Em **Atmosfera**, alterne entre noite, entardecer e dia. Selecione tempo limpo, névoa ou chuva. A decoração altera a paleta dos objetos. A chuva na rua e no mar ocupa um volume externo. Nos interiores ela fica junto às janelas e pode estar fora do enquadramento. O controle de reprodução aparece na chuva e no oceano, com oito segundos para inspecionar o movimento. A opção **Pontos de contato** acompanha o balanço do navio. As escolhas de atmosfera valem para a sessão da galeria. O [Reel](09-mary-celeste.md) tem direção própria por plano.
+
+As cinco cenas usam Three.js r187. Os arquivos de produção em r94 e os GLBs permanecem no episódio. A [fábrica](../library/environments/index.ts) cria a cena sob demanda. Cada chamada usa recursos próprios. Dentro da mesma cena, mesas repetidas compartilham malhas e materiais. Instâncias agrupam teclas, janelas e grades. A unidade é o metro e o eixo Y representa a altura.
 
 ```ts
 import { createEnvironment } from './library/environments/index.ts'
@@ -52,7 +55,7 @@ O [contrato de ambiente](../library/environments/kit.ts) inclui posição, alvo 
 
 ### Natureza e história nos próximos pilotos
 
-- **P2 · Mary Celeste.** Separar oceano, céu e neblina do convés. Definir apoio dos pés no convés e pontos de contato com a amurada. Conferir horizonte e silhueta em 9:16 quando o navio oscilar. Documentar o que for reconstrução.
+- **P2 · Mary Celeste.** [Reconstrução documentada](../episodes/003-mary-celeste/fontes.md). O piso e os contatos usam coordenadas locais do casco. Use `anchor.localToWorld(ponto.clone())` após `animate(t)` para projetá-los.
 - **P3 · Correio pneumático.** Construir uma agência de época com balcão e encaixes modulares. Conferir as referências históricas antes de definir materiais. Separar a vista externa do corte ilustrativo do tubo.
 - **P4 · Código de barras.** Testar a reutilização da mesa do escritório, medir os ajustes no tampo e validar a distância entre o leitor e o produto.
 - **P5 · Fusos horários.** Adaptar uma estação a partir do módulo de balcão e testar relógios sincronizados. Florestas, montanhas, castelos e vilarejos aguardam pautas que os utilizem.

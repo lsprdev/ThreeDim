@@ -63,9 +63,11 @@ O [teste de contato](../engine/animation/motion.test.ts) verifica dois ajustes d
 | Natureza | Floresta, oceano, montanhas |
 | Histórico | Castelos, vilarejos, palácios |
 
-A [primeira versão dos ambientes](08-biblioteca.md#ambientes) traz quatro cenas com escala em metros, pontos de contato e uma linha de circulação por ambiente. Cada uma oferece três enquadramentos, além da revisão com as luzes Noir, Fria e Natural. O item 1.13 deve permitir ajustar horário, clima e decoração preservando a geometria e os contatos. Mantenha uma versão fixa dos recursos em cada episódio finalizado.
+A [biblioteca de ambientes](08-biblioteca.md#ambientes) traz cinco cenas com escala em metros, pontos de contato e uma linha de circulação por ambiente. Cada uma oferece três enquadramentos, além da revisão com as luzes Noir, Fria e Natural. O [controle de atmosfera](../engine/lighting/atmosphere.ts) varia o horário, o clima e a paleta da decoração preservando os apoios. Mantenha uma versão fixa dos recursos em cada episódio finalizado.
 
 ## 3 · Câmeras
+
+O [motor de câmera](../engine/cameras/cinematic.ts) e a [lente](../engine/effects/lens.ts) foram testados no [Mary Celeste](09-mary-celeste.md). A correção de enquadramento recebe pontos 3D e deslocamento manual por código. A detecção automática de partes do corpo e o editor visual continuam no plano.
 
 Ofereça travelling, aproximação lenta, dolly zoom, órbita, close, acompanhamento de caminhada, mudança de foco e tremor discreto de câmera na mão. Cada movimento recebe sujeito, duração, posição inicial e final, distância focal, ponto de foco e curva de aceleração.
 

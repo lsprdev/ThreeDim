@@ -25,7 +25,7 @@ export function bedroom(): Environment {
   const base = environment('#253569', 0.069, v(7, 6, 4), 4)
   const p = base.scene
   const wood = grain('#975741', true)
-  const wall = grain('#585870')
+  const wall = base.accent(grain('#585870'), '#825344', '#275576')
   box(p, grain('#633e39', true), 0, -0.05, 0, 5.8, 0.1, 6.2)
   box(p, '#494257', 0, 3.06, 0, 5.83, 0.118, 6.2).castShadow = false
   box(p, wall, 0, 1.5, -3.06, 5.8, 3, 0.1)
@@ -56,7 +56,7 @@ export function bedroom(): Environment {
   box(bed, '#382438', 0, 0.21, 0, 2.18, 0.36, 2.05, 0.055)
   box(bed, '#bfbbb7', 0, 0.41, 0, 2.18, 0.25, 2.045, 0.09)
   box(bed, grain('#bed0dc'), 0.13, 0.544, 0, 1.98, 0.174, 2.13, 0.08)
-  const quilt = grain('#336676')
+  const quilt = base.accent(grain('#336676'), '#bd4930', '#4266bb')
   box(bed, quilt, 0.72, 0.625, 0, 0.88, 0.108, 2.206, 0.052)
   for (const s of [-1, 1]) {
     box(bed, quilt, 0.72, 0.467, 1.077 * s, 0.88, 0.343, 0.063, 0.03)
@@ -116,12 +116,23 @@ export function bedroom(): Environment {
   for (const s of [-1, 1]) box(table, ink, 0.17, 0.84, s * 0.54, 0.04, 0.2, 0.05)
   plant(table, 0, 0.753, -1.38, 0.83)
   light(p, '#5499ff', 4.4, 1.92, 1.44, -0.45, 4.8)
-  const rug = box(p, grain('#864658'), 0.58, 0.012, -0.36, 2.15, 0.024, 3.34, 0.009)
+  const rug = box(
+    p,
+    base.accent(grain('#864658'), '#ce8b53', '#426d84'),
+    0.58,
+    0.012,
+    -0.36,
+    2.15,
+    0.024,
+    3.34,
+    0.009,
+  )
   for (const s of [-1, 1]) box(rug, '#c48a67', s * 0.98, 0.013, 0, 0.025, 0.002, 3.2)
   // Janela panorâmica e cortinas, abertas para a câmera de frente.
   const city = group(p)
   city.rotation.y = Math.PI
-  skyline(city, -9)
+  base.windowLight(skyline(city, -9))
+  base.rainZone(city, v(0, 0, -5), v(8, 5, 3.8), 1200, true)
   for (const s of [-1, 1]) {
     box(p, wall, s * 2.11, 1.5, 2.99, 1.53, 3, 0.1)
     for (let i = 0; i < 10; i++)

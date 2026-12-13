@@ -1,3 +1,4 @@
+import { atmosphere, type Look } from '../../engine/lighting/atmosphere.ts'
 import * as T from 'three'
 import { box, drum, egg, group, mesh, paint, type Paint } from '../../engine/shapes.ts'
 import { v } from '../../engine/animation/motion.ts'
@@ -16,6 +17,9 @@ export type Environment = {
   contacts: Record<string, T.Vector3>
   path: [T.Vector3, T.Vector3]
   lighting: (index: number) => void
+  style: (look: Look) => void
+  animate: (t: number) => void
+  anchor?: T.Object3D
 }
 export function environment(sky: string, density: number, keyPosition: T.Vector3, span: number) {
   const scene = new T.Scene()
@@ -38,13 +42,7 @@ export function environment(sky: string, density: number, keyPosition: T.Vector3
   key.shadow.bias = -0.0003
   key.shadow.normalBias = span * 0.0015
   scene.add(ambient, key, key.target)
-  function lighting(index: number) {
-    ambient.intensity = [0.92, 1.24, 1.7][index]
-    key.color.set(['#92c7ff', '#669dff', '#ffe1ae'][index])
-    key.intensity = [1.25, 1.94, 2.15][index]
-  }
-  lighting(0)
-  return { scene, lighting }
+  return atmosphere(scene, ambient, key)
 }
 
 export const lit = (color: string) => new T.MeshBasicMaterial({ color, toneMapped: false })
@@ -133,6 +131,7 @@ export function shade(p: T.Object3D, x: number, z: number, w: number, d: number,
   const plane = mesh(p, new T.PlaneGeometry(w, d), mat, x, y, z)
   plane.rotation.x = -Math.PI / 2
   plane.castShadow = false
+  plane.userData.contactShade = true
 }
 
 // Fileiras de janelas, teclas e ripas compartilham uma única chamada de desenho.
@@ -156,15 +155,16 @@ export function sky(p: T.Object3D, z: number, top: number, bottom: number) {
   const dome = mesh(
     p,
     new T.PlaneGeometry(85, 32),
-    new T.MeshBasicMaterial({ map, fog: false, toneMapped: false }),
+    new T.MeshBasicMaterial({ map, toneMapped: false }),
     0,
     10,
     z,
   )
   dome.castShadow = false
+  return dome.material as T.MeshBasicMaterial
 }
 export function skyline(p: T.Object3D, z: number) {
-  sky(p, z - 7, 0x071932, 0xcc879b)
+  const skyMaterial = sky(p, z - 7, 0x071932, 0xcc879b)
   const rand = random(392)
   const windows = [lit('#f6b586'), lit('#63a5ed'), lit('#366093')]
   const rows: T.Vector3[][] = [[], [], []]
@@ -180,6 +180,7 @@ export function skyline(p: T.Object3D, z: number) {
       }
   }
   rows.forEach((points, i) => repeatBox(p, windows[i], v(0.174, 0.127, 0.014), points))
+  return skyMaterial
 }
 export function plant(p: T.Object3D, x: number, y: number, z: number, s: number) {
   const pot = group(p, x, y, z)

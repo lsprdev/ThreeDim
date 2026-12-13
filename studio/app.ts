@@ -49,7 +49,9 @@ async function init() {
     then = 0,
     remainder = 0
   const fps = 30
-  const last = () => fps * (s.pilot ? 45 : s.id === 'wood' ? (2 * Math.PI) / 0.29 : duration[s.action])
+  const last = () =>
+    fps *
+    (s.pilot ? 45 : view.views.length ? 8 : s.id === 'wood' ? (2 * Math.PI) / 0.29 : duration[s.action])
   const time = (f: number) =>
     String(Math.floor(f / fps)).padStart(2, '0') + 's ' + String(f % fps).padStart(2, '0')
   const updateClock = () => {
@@ -148,7 +150,11 @@ async function init() {
   }
   function controls() {
     const actor = s.id === 'actor',
-      animated = actor || s.id === 'wood' || s.pilot
+      animated =
+        actor ||
+        s.id === 'wood' ||
+        s.pilot ||
+        (!!view.views.length && (s.look.weather === 'rain' || s.id === 'ocean'))
     $('actor').hidden = !actor || s.pilot
     $('info').hidden = s.pilot
     $('seatLabel').hidden = !['sit', 'phone', 'type', 'sequence', 'mouse'].includes(s.action)
@@ -161,7 +167,7 @@ async function init() {
     $('lightBox').hidden = s.pilot
     view.orbit.enabled = !s.pilot
     $('scenes').hidden = s.pilot || s.id !== 'wood'
-    $('environment').hidden = s.pilot || !view.views.length
+    $('atmosphere').hidden = $('environment').hidden = s.pilot || !view.views.length
     $('angles').replaceChildren(
       ...view.views.map(({ label }, index) => {
         const button = document.createElement('button')
@@ -280,6 +286,15 @@ async function init() {
     $('filters').append(el)
   }
   input('search').oninput = filter
+  for (const key of ['time', 'weather', 'decor'] as const)
+    select(key).onchange = () => {
+      Object.assign(s.look, { [key]: select(key).value })
+      view.restyle()
+      controls()
+      if (key === 'weather') play(s.look.weather === 'rain' || s.id === 'ocean')
+      resize()
+      window.scrollTo(0, 0)
+    }
   input('contacts').onchange = () => {
     draw()
     window.scrollTo(0, 0)

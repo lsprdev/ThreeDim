@@ -18,12 +18,21 @@ const routes = new Set([
   'engine/animation/motion.ts',
   'engine/characters/actor.ts',
   'engine/shapes.ts',
+  'engine/cameras/cinematic.ts',
+  'engine/effects/lens.ts',
+  'episodes/003-mary-celeste/film.ts',
+  'episodes/003-mary-celeste/edit.ts',
+  'episodes/003-mary-celeste/interiors.ts',
+  'engine/lighting/atmosphere.ts',
   'library/catalog.json',
   'library/catalog.ts',
   'library/objects/mouse.ts',
   'library/environments/lab.ts',
   'library/environments/index.ts',
   'library/environments/kit.ts',
+  'library/environments/sea.ts',
+  'library/objects/brigantine.ts',
+  'library/environments/ocean.ts',
   'library/environments/bedroom.ts',
   'library/environments/office.ts',
   'library/environments/street.ts',
@@ -54,7 +63,7 @@ export async function start(port = 4317) {
     for (const path of [item.model, item.thumbnail]) {
       if (
         /^episodes\/001-rockstar\/assets\/(glb\/[a-z]+\.glb|modelo\/\d\d\.jpg)$/.test(path) ||
-        /^library\/thumbs\/(wood|actor|bedroom|office|street|investigation)\.jpg$/.test(path)
+        /^library\/thumbs\/(wood|actor|bedroom|office|street|investigation|ocean)\.jpg$/.test(path)
       )
         routes.add(path)
     }

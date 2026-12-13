@@ -6,13 +6,14 @@ import { dispose } from '../../engine/shapes.ts'
 import type { Item } from '../catalog.ts'
 import { createEnvironment, environments } from './index.ts'
 
-test('O catálogo separa os quatro ambientes das maquetes originais', () => {
+test('O catálogo separa os ambientes das maquetes originais', () => {
   const items: Item[] = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'))
   const rooms = items.filter(item => item.environment)
   assert.deepEqual(rooms.map(item => item.id).sort(), Object.keys(environments).sort())
   assert.deepEqual(rooms.map(item => item.environment).sort(), [
     'Corporativo',
     'Investigativo',
+    'Marítimo',
     'Residencial',
     'Urbano',
   ])
@@ -71,4 +72,42 @@ test('Instâncias do mesmo ambiente não compartilham estado nem recursos descar
   assert.notEqual(material(a.scene), material(b.scene))
   dispose(a.scene)
   dispose(b.scene)
+})
+
+test('Variações de atmosfera preservam malhas, apoios e circulação dos cinco ambientes', () => {
+  for (const create of Object.values(environments)) {
+    const room = create()
+    const meshes = () => {
+      const ids: string[] = []
+      room.scene.traverse(o => {
+        if (o instanceof T.Mesh) ids.push(o.geometry.uuid)
+      })
+      return ids
+    }
+    const before = meshes(),
+      data = JSON.stringify([room.contacts, room.path])
+    for (const time of ['night', 'dusk', 'day'] as const)
+      for (const weather of ['clear', 'mist', 'rain'] as const)
+        for (const decor of ['original', 'cool', 'warm'] as const) {
+          room.style({ time, weather, decor })
+          room.animate(0.8)
+          assert.deepEqual(meshes(), before)
+          assert.equal(JSON.stringify([room.contacts, room.path]), data)
+          const rain = room.scene.getObjectByProperty('type', 'LineSegments')
+          assert.equal(rain?.visible, weather === 'rain')
+        }
+    dispose(room.scene)
+  }
+})
+test('Convés e amurada acompanham a inclinação em todos os enquadramentos de revisão', () => {
+  const sea = createEnvironment('ocean')
+  const anchor = sea.anchor!
+  for (let i = 0; i <= 110; i++) {
+    sea.animate(i * 0.5)
+    const p = anchor.localToWorld(sea.contacts.Convés.clone())
+    const q = anchor.localToWorld(sea.contacts.Amurada.clone())
+    assert.ok(Math.abs(q.distanceTo(p) - sea.contacts.Convés.distanceTo(sea.contacts.Amurada)) < 1e-6)
+    assert.ok(Math.abs(anchor.rotation.z) < 0.08 && Math.abs(anchor.rotation.x) < 0.15)
+  }
+  dispose(sea.scene)
 })

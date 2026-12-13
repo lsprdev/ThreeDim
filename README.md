@@ -27,7 +27,8 @@ A capa e o título abrem o modelo 3D. Para assistir, escolha o vídeo abaixo da 
 |---|---|
 | Consultar o documentário de referência | [Fontes e montagem](episodes/001-rockstar/producao/filme/fontes.md) · [Player por capítulos](episodes/001-rockstar/index.html) (requer o MP4 local) |
 | Comparar o mesmo trecho em 9:16 | [Quadros lado a lado](episodes/001-rockstar/reels/testes.jpg) · [Revisão dos planos](docs/01-experimento.md) |
-| Explorar ambientes | [Quarto, escritório, rua e sala de pistas](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
+| Revisar o Mary Celeste | [Veleiro em 3D](http://127.0.0.1:4317/#ambientes/ocean) · [Reel local de 55 s](http://127.0.0.1:4317/media/003-mary-celeste/reel) · [Roteiro, áudio e renderização](docs/09-mary-celeste.md) |
+| Explorar ambientes | [Quarto, escritório, rua, sala de pistas e oceano](http://127.0.0.1:4317/#ambientes) · [Guia de enquadramentos](docs/08-biblioteca.md#ambientes) |
 | Inspecionar modelos e cenas | [Galeria 3D](episodes/001-rockstar/assets/index.html) · [52 planos](episodes/001-rockstar/planos-filme.jpg) |
 | Consultar o plano do produto | [Documentação](docs/README.md) · [Checklist por fase](CHECKLIST.md) |
 | Trabalhar com o agente de código | [AGENTS.md](AGENTS.md) |
@@ -41,5 +42,7 @@ O Git inclui o código, os testes, os roteiros, as imagens de referência e os m
 O player horizontal usa `episodes/001-rockstar/rockstar.mp4`. A finalização vertical depende da faixa de áudio de `episodes/001-rockstar/reels/rockstar-vertical.mp4`. Sem essas mídias, é possível testar o motor com `pnpm test` e gerar a [prévia visual da Rockstar](docs/07-renderizacao.md) com `pnpm threedim preview rockstar` no macOS.
 
 Com a referência de áudio local, rode `pnpm threedim render rockstar` para gerar ou reutilizar `exports/001-rockstar/reel.mp4` com voz, legendas amarelas e câmera de 62° no corredor. A [edição escolhida](episodes/001-rockstar/reels/edicao.json) fica no episódio. Consulte o [guia de prévia e entrega](docs/07-renderizacao.md) para testar mudanças sem acumular vídeos.
+
+Para remontar o [terceiro episódio](episodes/003-mary-celeste/fontes.md), rode `pnpm threedim render mary-celeste` com a tomada original no disco. O comando usa a voz existente, sem acesso à conta. A narração atual é para testes não comerciais com atribuição ao ElevenLabs.
 
 Guarde as credenciais do ElevenLabs no ambiente ou em `.env` na raiz. As vozes dos testes precisam de revisão de licença antes de uso comercial.

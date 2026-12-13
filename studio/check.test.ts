@@ -330,7 +330,7 @@ test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove co
   assert.deepEqual(errors, [])
 })
 
-test('A Biblioteca abre os quatro ambientes, alterna câmeras e projeta os contatos em 9:16', async t => {
+test('A Biblioteca abre os quatro ambientes urbanos e internos, alterna câmeras e projeta os contatos em 9:16', async t => {
   const { server, url } = await start(0)
   t.after(() => {
     server.close()
@@ -345,7 +345,7 @@ test('A Biblioteca abre os quatro ambientes, alterna câmeras e projeta os conta
   })
   await page.goto(url + '#ambientes')
   await page.waitForSelector('body[data-ready=true]')
-  assert.equal(await page.textContent('#count'), '4')
+  assert.equal(await page.textContent('#count'), '5')
   assert.equal(await page.textContent('#name'), 'Quarto à noite')
   await page.fill('#search', 'corporativo')
   assert.equal(await page.textContent('#count'), '1')
@@ -389,4 +389,70 @@ test('A Biblioteca abre os quatro ambientes, alterna câmeras e projeta os conta
   assert.ok(await page.isHidden('#environment'))
   assert.ok(await page.isHidden('#markers'))
   assert.deepEqual(errors, [])
+})
+
+test('Mary Celeste abre em 3D pelo projeto e as variações do oceano são reversíveis', async t => {
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const browser = await openBrowser()
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 1230, height: 810 } })
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(e.message))
+  page.on('response', r => {
+    if (r.status() >= 400) errors.push(r.url())
+  })
+  await page.goto(url + 'projetos')
+  await page.click('[data-project="003-mary-celeste"] .cover')
+  await page.waitForSelector('body[data-ready=true]')
+  assert.equal(await page.textContent('#name'), 'Mary Celeste')
+  await page.click('#vertical')
+  const shot = () =>
+    page.locator('canvas').evaluate(c => (c as HTMLCanvasElement).toDataURL('image/jpeg', 0.87))
+  const baseline = await shot()
+  await page.selectOption('#time', 'dusk')
+  const dusk = await shot()
+  assert.notEqual(baseline, dusk)
+  await page.selectOption('#decor', 'warm')
+  assert.notEqual(dusk, await shot())
+  await page.selectOption('#weather', 'rain')
+  await seek(page, 0)
+  const a = await shot()
+  await seek(page, 67)
+  assert.notEqual(a, await shot())
+  await seek(page, 0)
+  assert.equal(a, await shot())
+  await page.selectOption('#weather', 'clear')
+  await seek(page, 0)
+  await page.selectOption('#time', 'night')
+  await page.selectOption('#decor', 'original')
+  assert.equal(await shot(), baseline)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.check('#contacts')
+  await page.click('#angles button:last-child')
+  assert.ok(await page.locator('#markers span').count())
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.deepEqual(errors, [])
+})
+
+test('A lente não carrega rastros de um plano para outro no render do Mary Celeste', async t => {
+  const { prepareFilm } = await import('./capture.ts')
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const browser = await openBrowser()
+  t.after(() => browser.close())
+  const { frame } = await prepareFilm(await browser.newPage(), url, 180, 320)
+  const first = await frame(782)
+  const before = await frame(781)
+  assert.ok(first.length > 4000)
+  assert.ok(!first.equals(before))
+  assert.ok(first.equals(await frame(782)))
+  assert.ok(!first.equals(await frame(782, false)))
+  assert.ok(
+    !first.equals(await frame(782, true, { grade: false, bloom: false, occlusion: false, contact: false })),
+  )
 })

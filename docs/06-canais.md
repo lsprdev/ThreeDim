@@ -24,7 +24,7 @@ O calendário deve distinguir arquivo aprovado, rede de destino, conta, horário
 
 ## Cinco pilotos propostos
 
-O P1 já tem [fontes e escolhas visuais](../episodes/002-mouse/fontes.md) e uma [prévia de direção](08-biblioteca.md). Os outros quatro temas aguardam apuração. A Rockstar funciona como referência anterior aos cinco pilotos.
+O P1 já tem [fontes e escolhas visuais](../episodes/002-mouse/fontes.md) e uma [prévia de direção](08-biblioteca.md). O P2 tem [apuração](../episodes/003-mary-celeste/fontes.md) e [Reel narrado](09-mary-celeste.md). Os três temas seguintes aguardam apuração. A Rockstar funciona como referência anterior aos cinco pilotos.
 
 | Piloto | Canal e duração-alvo | Pergunta inicial | Recurso que será avaliado |
 |---|---|---|---|

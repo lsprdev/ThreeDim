@@ -11,7 +11,8 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
 | Quais páginas, formatos e pilotos testar primeiro? | [06 · Canais e estratégia editorial](06-canais.md) |
 | Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |
-| Como abrir os quatro ambientes, testar o manequim e revisar o piloto do mouse? | [08 · Galeria e animação](08-biblioteca.md) |
+| Como abrir os cinco ambientes, testar o manequim e revisar o piloto do mouse? | [08 · Galeria e animação](08-biblioteca.md) |
+| Como reproduzir o Reel narrado do Mary Celeste? | [09 · Câmera, atmosfera, áudio e revisão](09-mary-celeste.md) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 
 ## Ordem de execução

@@ -83,7 +83,7 @@ function caseBoard() {
 export function investigation(): Environment {
   const base = environment('#122332', 0.06, v(-3, 7, 5), 4)
   const p = base.scene
-  const wall = grain('#28404a'),
+  const wall = base.accent(grain('#28404a'), '#754636', '#264777'),
     wood = grain('#89513a', true),
     steel = paint('#495863', 0.52, 0.27)
   box(p, grain('#393944'), 0, -0.051, 0, 7, 0.102, 7)
@@ -112,7 +112,8 @@ export function investigation(): Environment {
   }
   const window = group(p, -3.369, 1.824, 0.38)
   window.rotation.y = Math.PI / 2
-  box(window, lit('#4fbbf4'), 0, 0, 0, 2.134, 1.92, 0.05)
+  base.rainZone(window, v(-0.1, -0.96, 0.04), v(1.66, 1.69, 0.01), 90, true)
+  box(window, base.windowLight(lit('#4fbbf4')), 0, 0, 0, 2.134, 1.92, 0.05)
   repeatBox(
     window,
     steel,
@@ -128,7 +129,17 @@ export function investigation(): Environment {
   legs(desk, ink, 2.5, 1.02, 0.67)
   box(desk, wood, 0, 0.716, 0, 2.5, 0.089, 1.02, 0.015)
   shade(desk, 0, 0.05, 4.6, 2.36)
-  box(desk, '#294644', 0.086, 0.765, 0.03, 1.32, 0.008, 0.777, 0.004)
+  box(
+    desk,
+    base.accent(paint('#294644'), '#722f30', '#245d86'),
+    0.086,
+    0.765,
+    0.03,
+    1.32,
+    0.008,
+    0.777,
+    0.004,
+  )
   for (let i = 0; i < 5; i++) {
     const file = group(desk, (i - 2) * 0.202, 0.777 + i * 0.016, Math.cos(i) * 0.099)
     file.rotation.y = Math.sin(i) * 0.4
