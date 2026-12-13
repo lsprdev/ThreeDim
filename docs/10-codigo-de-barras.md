@@ -32,6 +32,8 @@ Se o executável não estiver no PATH, use o binário em `Blender.app/Contents/M
 
 ## Medições de 13/12/2026
 
+Conferimos os hashes dos quatro GLBs do manifesto local, o gerador indicado em cada arquivo e a origem das malhas no script do Blender. A montagem carrega 492 instâncias de malha, sendo 161 da embalagem, 127 do leitor, 61 do caixa e 143 do mercado. Toda a geometria do Reel vem desses quatro conjuntos.
+
 Mac com Apple M4, macOS 27.2.1, SSD externo, Node 26.15.0, Blender 5.3.1, Three.js r187, Chromium 151.0.7922.34 via ANGLE Metal, FFmpeg 9.1. Sem cache de quadros. Segundos de máquina depois de escrever o roteiro, os modelos e a edição.
 
 | Operação | Tempo |

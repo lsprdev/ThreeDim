@@ -4,6 +4,8 @@
 
 Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique o item e a saída esperada. Ao concluir, marque `[x]` e registre data, evidência e teste na seção de histórico. Uma tarefa parcialmente testada continua em aberto com a pendência anotada. Se houver regressão, reabra o item e preserve a decisão anterior.
 
+**Em cada nova produção**, confira se 100% dos modelos 3D, inclusive os cenários e objetos de fundo, foram [modelados no Blender](docs/02-arquitetura.md#modelagem). Registre a verificação no episódio.
+
 ## Base existente · referência
 
 - [x] B01 · Preservar filme local de cinco minutos (`episodes/001-rockstar/rockstar.mp4`), sete capítulos, [legendas](episodes/001-rockstar/filme.srt), fontes e arquivos de produção.

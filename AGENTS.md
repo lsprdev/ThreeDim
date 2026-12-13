@@ -13,6 +13,12 @@ Este guia vale para toda a árvore. O projeto produz histórias originais em por
 
 Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor de animação é o **ThreeDim Engine**, o acervo é a **ThreeDim Library** e a produção de vídeos curtos é o **ThreeDim Reels**. Preserve a grafia Three.js para a biblioteca usada pelo motor. Os nomes dos episódios e os caminhos técnicos continuam independentes da marca.
 
+## Modelagem 3D obrigatória no Blender
+
+Modele **100% da geometria de cada nova produção no Blender**, inclusive cenários completos, pisos, paredes, paisagens, objetos de fundo, personagens, roupas, acessórios e peças internas. Faça as revisões de malha no Blender e mantenha a fonte editável. Para reutilizar um modelo, confira a origem. Se faltar uma peça, modele-a no Blender antes de montar o plano.
+
+Exporte os modelos em GLB e registre as versões usadas no episódio. Use o Three.js para montar e animar os modelos, controlar câmeras, luzes e efeitos e renderizar. Antes da entrega, confira a [origem de toda a geometria](docs/02-arquitetura.md#modelagem). Preserve as produções anteriores e seus arquivos.
+
 ## Onde trabalhar
 
 - `episodes/001-rockstar/` contém o player, os 12 modelos GLB, o filme de cinco minutos e os arquivos de produção. Em `reels/` há duas composições de dez segundos. Trabalhe em saídas separadas para manter a referência aprovada.

@@ -4,6 +4,15 @@
 
 O Three.js organiza geometria, hierarquias e câmeras. Já é possível [revisar um plano da Rockstar](07-renderizacao.md) e [testar um manequim em uma nova cena](08-biblioteca.md). Cada episódio ainda tem um adaptador próprio.
 
+<a id="modelagem"></a>
+## Modelagem no Blender
+
+Toda a geometria visível nas novas produções deve ser modelada no Blender, à mão ou com scripts executados nele. Isso inclui os ambientes inteiros, da arquitetura aos objetos mais distantes da câmera. Guarde a fonte editável e registre a origem e a versão de cada GLB. Apenas reexportar uma malha criada em outra ferramenta pelo Blender não atende a esse critério.
+
+Antes da entrega, compare os modelos usados em cada plano com as fontes do Blender. Verifique se a montagem adiciona malhas de cenário, adereços ou personagens por código. Se encontrar alguma, substitua-a por um modelo do Blender. A grade e o piso de referência do editor ficam fora do vídeo. Os ambientes e manequins procedurais dos pilotos anteriores continuam disponíveis para revisar essas produções.
+
+No [episódio 004](10-codigo-de-barras.md), o [script do Blender](../library/objects/checkout_blender.py) constrói os quatro conjuntos do [manifesto](../episodes/004-codigo-de-barras/modelos.json), inclusive a gôndola e as caixas ao fundo. O [Three.js](../episodes/004-codigo-de-barras/film.ts) carrega os GLBs, anima as peças, controla câmeras e luzes e compõe o visor, o feixe de luz e as legendas.
+
 ## Responsabilidades das pastas
 
 ```text
