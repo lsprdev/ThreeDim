@@ -10,6 +10,7 @@
     "reel:rockstar": "node engine/renderer/cli.ts render rockstar",
     "test": "node --test engine/renderer/tests/*.test.ts engine/animation/*.test.ts",
     "typecheck": "tsc --noEmit",
+    "benchmark": "node engine/renderer/benchmark.ts",
     "test:render": "node --test engine/renderer/tests/render.integration.ts",
     "studio": "node studio/server.ts",
     "test:studio": "node --test studio/check.test.ts"

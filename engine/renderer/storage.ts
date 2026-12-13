@@ -121,16 +121,7 @@ export function workspace(root: string, episode: string) {
 }
 
 // O backend da Rockstar carrega as bibliotecas do ANGLE para macOS.
-export function localBackend(root: string, work: string) {
-  const src = join(root, 'episodes', '001-rockstar', 'producao')
-  const engine = join(root, 'engine', 'renderer')
-  const digest = (folder: string, names: string[]) =>
-    hash(names.map(n => hash(readFileSync(join(folder, n)))).join(''))
-  const revision = digest(engine, ['timeline.ts', 'rockstar.ts', 'render.ts'])
-  const native = digest(src, ['angle.h', 'render.cpp'])
-  const file =
-    process.env.THREEDIM_RENDERER ||
-    join(root, '.cache', 'threedim', 'angle-' + process.arch + '-' + native)
+export function angleDirectory() {
   const angle =
     process.env.THREEDIM_ANGLE_DIR ||
     join(
@@ -143,9 +134,31 @@ export function localBackend(root: string, work: string) {
     )
   if (!existsSync(join(angle, 'libEGL.dylib')))
     throw Error('Defina THREEDIM_ANGLE_DIR com a pasta das bibliotecas do ANGLE.')
+  return angle
+}
+
+export function compileRenderer(root: string, file: string, metal: boolean) {
+  const flags = metal ? ['-DTHREEDIM_METAL'] : []
+  const source = join(root, 'episodes/001-rockstar/producao/render.cpp')
+  execFileSync('clang++', ['-std=c++17', '-O3', ...flags, source, '-o', file])
+}
+
+export function localBackend(root: string, work: string, metal = false) {
+  if (metal && process.env.THREEDIM_RENDERER)
+    throw Error('Remova THREEDIM_RENDERER para testar a compilação com Metal.')
+  const angle = angleDirectory()
+  const src = join(root, 'episodes', '001-rockstar', 'producao')
+  const engine = join(root, 'engine', 'renderer')
+  const digest = (folder: string, names: string[]) =>
+    hash(names.map(n => hash(readFileSync(join(folder, n)))).join(''))
+  const revision = digest(engine, ['timeline.ts', 'rockstar.ts', 'render.ts'])
+  const native = digest(src, ['angle.h', 'render.cpp'])
+  const file =
+    process.env.THREEDIM_RENDERER ||
+    join(root, '.cache', 'threedim', (metal ? 'metal-' : 'angle-') + process.arch + '-' + native)
   if (!process.env.THREEDIM_RENDERER && !existsSync(file)) {
     const tmp = join(work, 'renderer')
-    execFileSync('clang++', ['-std=c++17', '-O3', join(src, 'render.cpp'), '-o', tmp])
+    compileRenderer(root, tmp, metal)
     renameSync(tmp, file)
   }
   return nativeBackend(file, angle, revision)

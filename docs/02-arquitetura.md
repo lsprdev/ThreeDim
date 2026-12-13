@@ -86,7 +86,7 @@ O alvo é 9:16 com composição nativa. Calcule o espaço ocupado pelo rosto, m�
 
 O [shader de lente](../episodes/001-rockstar/producao/filme/lente.frag) já experimenta foco, brilho e contraste de contato. Avalie os novos efeitos isoladamente. Se um efeito usar quadros anteriores, inclua o histórico necessário ao renderizar um trecho e descarte-o no corte. Aplique a tipografia depois dos efeitos de lente.
 
-Compare o renderizador atual em software com um protótipo acelerado por Metal ou WebGPU. Meça o mesmo trecho, resolução, câmera, qualidade, tempo de preparação, memória e custo por quadro. Verifique se a leitura de pixels e a codificação se tornam o gargalo. A aceleração permanece uma hipótese.
+A [comparação entre SwiftShader e Metal](07-renderizacao.md#metal) mediu o tempo, a memória e a semelhança dos quadros no Apple M4. Para revisar a Rockstar, o motor permite optar pelo Metal. As entregas finais continuam com SwiftShader. O ganho na captura em Chromium do piloto do mouse ainda precisa de um teste próprio.
 
 ## 5 · Legendas
 

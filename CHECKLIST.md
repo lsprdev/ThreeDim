@@ -31,7 +31,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [x] 1.03 · Gerar prévias de início, meio e fim, uma prancha e uma sequência de baixa resolução.
 - [x] 1.04 · Renderizar por plano, armazenar o resultado limpo durante a edição e retomar uma execução interrompida.
 - [x] 1.05 · Isolar execuções, manter uma prévia temporária e limpar os intermediários após validar a entrega única por episódio.
-- [ ] 1.06 · Medir tempo e memória do SwiftShader e comparar com um protótipo de Metal ou WebGPU em condições equivalentes.
+- [x] 1.06 · Medir tempo e memória do SwiftShader e comparar com um [protótipo de Metal](docs/07-renderizacao.md#metal) em condições equivalentes.
 
 ### Personagens e acervo
 
@@ -132,3 +132,5 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | B09 | [ThreeDim no GitHub](https://github.com/lsprdev/ThreeDim). Conferidas as [exclusões do Git](.gitignore) e as [instruções de instalação](README.md). Em uma cópia só com arquivos versionados, passaram a verificação de tipos e 19 testes, incluindo navegador e renderização. |
 | 13/12/2026 | B10 | [Seleção de projetos](studio/projects.html) com grade, lista e reprodução local. [Testes](studio/check.test.ts) cobrem ausência de MP4, atualização da lista, leitura parcial e atalhos 3D. Testados no Chromium os vídeos de 10, 45 e 300 segundos. O painel de produção completo continua no item 3.01. |
 | 13/12/2026 | B10 · revisão | [Cartões e player](docs/04-estudio.md) com atalhos para os dois modelos e troca de vídeo. Os [testes](studio/check.test.ts) cobrem ordem, busca, retorno ao modelo, teclado e ausência de mídia. No Chromium, confirmadas reprodução e busca até os segundos 298, 8 e 43 dos MP4 reais. Larguras de 320 a 1.336 px verificadas por emulação. B07 permanece aberto. |
+| 13/12/2026 | B07 em andamento | No WebKit 27.2, testadas grade e lista de 320 a 1.280 px e reprodução dos três vídeos. O teste em celular físico e a troca de faixa no player original continuam pendentes. |
+| 13/12/2026 | 1.06 | [Comparação](docs/07-renderizacao.md#metal) em três rodadas de 300 quadros por renderizador. Revistos 15 pares de imagens e comparadas as duas prévias H.264. A prévia completa no M4 caiu de 56,52 s para 5,18 s sem cache. Metal opcional na prévia da Rockstar. Passaram os 26 testes de motor, Studio e [integração](engine/renderer/tests/render.integration.ts), inclusive isolamento do cache. Confirmados os hashes do Reel e da prévia do mouse. |

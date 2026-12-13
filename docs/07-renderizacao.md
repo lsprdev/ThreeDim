@@ -75,3 +75,39 @@ A suíte comparou os pacotes de câmera, geometria e luz com o [script original]
 O teste de retomada provocou uma falha no terceiro plano com cache no SSD. A nova execução reutilizou os dois primeiros. O teste seguinte alterou um byte de um clipe de teste e confirmou que o motor refez somente esse plano. As pastas de trabalho foram isoladas e a saída permaneceu disponível depois da limpeza.
 
 O FFprobe confirmou 10 s nas três resoluções. As quatro versões de teste com cartelas tinham 300 quadros e a mesma faixa AAC da referência, conferida por SHA-256. A simulação do player passou com e sem os arquivos opcionais. Seguem pendentes a revisão nos aplicativos em celular e o suporte a roteiros genéricos.
+
+<a id="metal"></a>
+## Comparação no Apple M4 · 13/12/2026
+
+Na Rockstar, use `pnpm threedim preview rockstar --metal --width 720` para revisar com a GPU. O comando atualiza a única prévia do episódio. Os dois renderizadores usam chaves de cache distintas. O padrão e a finalização continuam em SwiftShader. A opção exige uma compilação local e bibliotecas ANGLE com suporte a Metal. O piloto do mouse ainda usa Chromium e segue outro fluxo.
+
+Para reproduzir a medição isolada, rode `pnpm benchmark`. O [teste](../engine/renderer/benchmark.ts) compila duas variantes do mesmo código em uma pasta temporária, verifica o nome do renderizador e conta os bytes recebidos. A escolha do dispositivo em [angle.h](../episodes/001-rockstar/producao/angle.h) segue as [constantes oficiais do ANGLE](https://github.com/google/angle/blob/main/include/EGL/eglext_angle.h). O teste usa os arquivos do episódio sem precisar da voz nem dos MP4 originais. Os binários temporários são apagados ao final.
+
+### Renderização e leitura de pixels
+
+Mac com Apple M4, macOS 27.2.1, arm64, Node 26.15.0, Three.js r94, Apple clang 21.0.0 com C++17 e `-O3`, ANGLE do Chromium Headless Shell 1234. Drivers confirmados em execução pelo nome de SwiftShader 5.0.0 via Vulkan e de ANGLE Metal Renderer no M4.
+
+Os dois modos receberam os mesmos pacotes de malhas, câmeras, luzes e shaders. Foram cinco planos, corredor a 62°, 300 quadros de 720 × 1280 a 30 fps. A preparação dos pacotes levou 111 ms. A compilação levou 230 ms para SwiftShader e 222 ms para Metal. As duas etapas ficam fora da tabela.
+
+| Modo | Rodada 1 | Rodada 2 | Rodada 3 | Mediana | Por quadro | Pico de RSS¹ |
+|---|---:|---:|---:|---:|---:|---:|
+| SwiftShader | 50,028 s | 53,536 s | 54,187 s | 53,536 s | 178,45 ms | 131,39 MiB |
+| Metal | 2,213 s | 1,497 s | 1,499 s | 1,499 s | 5,00 ms | 46,56 MiB |
+
+¹ Mediana dos picos de memória residente do processo nativo medidos por `/usr/bin/time -l`. A métrica exclui o processo Node e não representa o consumo total da GPU ou do sistema.
+
+O teste alternou a ordem a cada rodada, sem reaproveitar clipes. O cache interno do driver permaneceu ativo. A medição inclui iniciar um processo por plano, desenhar, ler de volta os pixels RGBA e transferi-los ao Node. A soma dos tempos até receber o primeiro quadro de cada plano teve mediana de 3,386 s no SwiftShader e 0,331 s no Metal. A razão de 35,7× entre as medianas totais vale para essa etapa específica.
+
+### Qualidade e prévia com codificação
+
+No início, meio e fim dos cinco planos, a revisão visual em 9:16 preservou o enquadramento da máscara, do hotel, da cama e das três pessoas no corredor. O erro absoluto médio por canal RGB na escala de 0 a 255 ficou entre 0,13 e 0,31. O PSNR variou de 43,56 a 49,84 dB. A fachada com chuva apresentou a maior diferença. Há variação entre renderizadores, mesmo com os mesmos shaders.
+
+Em outro teste, rodei a função principal da CLI em uma pasta isolada no SSD externo com a mesma sequência, FFmpeg 9.1 e libx264. A coluna total inclui a preparação e a gravação. O FFprobe conferiu 300 quadros, 10 segundos e 30 fps em cada MP4. O FFmpeg mediu SSIM de 0,974592 entre os dois vídeos codificados. Os arquivos de teste foram removidos.
+
+| Prévia de imagem | Render, codificação e cache | Montagem | Prancha | Total |
+|---|---:|---:|---:|---:|
+| SwiftShader, sem clipes em cache | 55,498 s | 0,077 s | 0,638 s | 56,515 s |
+| Metal, sem clipes em cache | 4,098 s | 0,081 s | 0,623 s | 5,176 s |
+| Metal, cinco clipes reaproveitados | 0,009 s | 0,078 s | 0,624 s | 0,783 s |
+
+A prévia completa foi 10,9 vezes mais rápida nessa execução sem clipes em cache. Com Metal, transferência para o codificador, compressão e verificação passam a ter peso importante. Não houve medição individual de cada uma dessas operações. Com todos os planos em cache, a maior parcela foi a montagem da prancha. O teste não inclui narração, legendas ou finalização e não prevê o ganho na captura do Chromium.

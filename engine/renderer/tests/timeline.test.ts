@@ -35,6 +35,12 @@ test('A duração usa cortes cumulativos em fps e proporções diferentes', () =
       assert.equal(end, Math.round(fps * seconds))
     }
 })
+test('Metal é experimental e optativo nas prévias da Rockstar', () => {
+  assert.equal(request(['preview', 'rockstar'], root).metal, false)
+  assert.equal(request(['preview', 'rockstar', '--metal'], root).metal, true)
+  assert.equal(request(['render', 'rockstar'], root).metal, false)
+  assert.throws(() => request(['render', 'rockstar', '--metal'], root), /preview rockstar/)
+})
 test('A revisão de câmera invalida apenas o corredor e preserva o original', () => {
   const args = ['preview', 'rockstar']
   const base = request([...args, '--fov', '04=62'], root),

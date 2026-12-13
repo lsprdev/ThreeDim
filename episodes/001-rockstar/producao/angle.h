@@ -16,7 +16,12 @@ EGL(int,eglMakeCurrent,P,P,P,P)
 GL(const char*,glGetString,int)
 void init(int w,int h){
  if(!eg||!gl){puts(dlerror());exit(1);}
+#ifdef THREEDIM_METAL
+ // EGL_PLATFORM_ANGLE_TYPE_METAL_ANGLE, apenas no binário experimental.
+ long attrs[]={0x3203,0x3489,0x3038};
+#else
  long attrs[]={0x3203,0x3450,0x3209,0x3487,0x3038};
+#endif
  P d=eglGetPlatformDisplay(0x3202,nullptr,attrs);
  int major,minor;
  if(!eglInitialize(d,&major,&minor)){fprintf(stderr,"failed egl\n");exit(1);}

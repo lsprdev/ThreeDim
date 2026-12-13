@@ -155,3 +155,32 @@ test('Reabrir o cache e trocar a câmera altera apenas os quadros 210 a 254', as
     other.close()
   }
 })
+
+test(
+  'Uma prévia Metal tem cache próprio e não substitui uma entrega',
+  { skip: process.platform !== 'darwin' || !!process.env.THREEDIM_RENDERER },
+  async t => {
+    const lab = mkdtempSync(join(root, '.cache', 'threedim', 'test-'))
+    t.after(() => rmSync(lab, { recursive: true, force: true }))
+    const ep = rockstar(root)
+    const session = workspace(lab, ep.id)
+    try {
+      const standard = localBackend(root, session.work)
+      const metal = localBackend(root, session.work, true)
+      assert.notEqual(standard.signature, metal.signature)
+      const options = { scene: 'corredor', duration: 2 }
+      const [cpu] = await render(ep, fmt, standard, session.cache, options)
+      const [gpu] = await render(ep, fmt, metal, session.cache, options)
+      assert.notEqual(cpu.plan.key, gpu.plan.key)
+      assert.equal(gpu.reused, false)
+      assert.equal(probe(assemble([gpu], fmt)).nb_read_frames, String(cpu.plan.frames))
+      for (const backend of [metal, standard]) {
+        const [again] = await render(ep, fmt, backend, session.cache, options)
+        assert.ok(again.reused)
+      }
+      assert.ok(!existsSync(session.output))
+    } finally {
+      session.close()
+    }
+  },
+)

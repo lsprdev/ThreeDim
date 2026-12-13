@@ -11,7 +11,7 @@ import { rockstarComposition } from './composition.ts'
 const usage =
   'pnpm threedim preview mouse\n' +
   'pnpm threedim render rockstar [--style amarelo|vermelho] [--fov corredor=62]\n' +
-  'pnpm threedim preview rockstar [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
+  'pnpm threedim preview rockstar [--metal] [--format 9:16|16:9] [--width 180] [--fps 30] [--duration 10] [--scene corredor] [--fov corredor=62]'
 
 export function request(args: string[], root: string) {
   const { values, positionals } = parseArgs({
@@ -25,6 +25,7 @@ export function request(args: string[], root: string) {
       scene: { type: 'string' },
       fov: { type: 'string' },
       style: { type: 'string' },
+      metal: { type: 'boolean', default: false },
     },
   })
   const [mode, name] = positionals
@@ -35,6 +36,7 @@ export function request(args: string[], root: string) {
   )
     throw Error(usage)
   const wide = values.format === '16:9'
+  if (mode === 'render' && values.metal) throw Error('Use --metal somente com preview rockstar.')
   const width = mode === 'preview' ? (wide ? 320 : 180) : wide ? 1280 : 720
   const fmt = format(values.format, Number(values.width ?? width), Number(values.fps))
   const ep = rockstar(root)
@@ -59,7 +61,7 @@ export function request(args: string[], root: string) {
   }
   const duration = values.duration === undefined ? undefined : Number(values.duration)
   timeline(ep, fmt, 'validation', duration)
-  return { mode, ep, fmt, scene, duration, style }
+  return { mode, ep, fmt, scene, duration, style, metal: values.metal }
 }
 
 export async function main(args: string[], root = resolve(import.meta.dirname, '../..')) {
@@ -71,10 +73,10 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
     const { previewMouse } = await import('../../studio/preview.ts')
     return previewMouse(root)
   }
-  const { mode, ep, fmt, scene, duration, style } = request(args, root)
+  const { mode, ep, fmt, scene, duration, style, metal } = request(args, root)
   const session = workspace(root, ep.id)
   try {
-    const backend = localBackend(root, session.work)
+    const backend = localBackend(root, session.work, metal)
     const plans = timeline(ep, fmt, backend.signature, duration)
     const final = mode === 'render' ? rockstarComposition(root, style, fmt, plans) : undefined
     if (final && session.reuse(final.signature)) {
@@ -94,6 +96,7 @@ export async function main(args: string[], root = resolve(import.meta.dirname, '
       frames,
       seconds: frames / fmt.fps,
       three: 'r94',
+      renderer: metal ? 'Metal' : process.env.THREEDIM_RENDERER ? 'externo' : 'SwiftShader',
       backend: backend.versions,
       ms: { render: Math.round(assembled - start) },
       shots: clips.map(({ plan, reused, ms, clip }) => ({
