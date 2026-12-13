@@ -28,5 +28,6 @@ node_modules/
 
 # Estúdio pessoal, cenas e modelos licenciados
 /local/
+/episodes/*-privado-*/
 /ThreeDim Studio.app/
 *.blend[0-9]*

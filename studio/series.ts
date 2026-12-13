@@ -57,6 +57,7 @@ const asset = z.object({
   model: model.optional(),
 })
 const continuity = z.object({
+  opening: z.string().regex(/^\d+-[a-z0-9-]+$/).optional(),
   assets: z.array(asset).default([]),
   projects: z.record(z.string().regex(/^[1-9]\d*$/), z.string().regex(/^\d+-[a-z0-9-]+$/)).default({}),
 })

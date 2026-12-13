@@ -397,6 +397,47 @@ h1 {
 .project:hover {
   text-decoration: underline;
 }
+.playback,
+#watch div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.playback button,
+#dismiss {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--wine);
+  background: #f4e6df;
+}
+.playback button:first-child,
+.playback button:hover {
+  color: var(--paper);
+  background: var(--wine);
+}
+#watch {
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  width: min(94vw, 46dvh);
+}
+#watch::backdrop {
+  background: #09050aeb;
+}
+#watch div {
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+#watch video {
+  display: block;
+  width: 100%;
+  max-height: calc(94dvh - 65px);
+  aspect-ratio: 9/16;
+  background: black;
+}
 .paper p {
   color: inherit;
   font-size: inherit;

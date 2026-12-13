@@ -1,4 +1,5 @@
 import type { PageInfo, Series, Chapter } from './series.ts'
+import type { Project } from './projects.ts'
 
 const byId = (id: string) => document.getElementById(id)!
 const main = document.querySelector('main')!
@@ -8,6 +9,27 @@ const search = byId('query') as HTMLInputElement
 const chapters = byId('chapters'),
   content = byId('content')
 const status = byId('status')
+const player = byId('watch') as HTMLDialogElement
+const video = player.querySelector('video')!
+const reels = new Set<string>()
+player.onclose = () => {
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+}
+byId('dismiss').onclick = () => player.close()
+function playback(id: string, title: string) {
+  const button = el('button', '▶  ' + title)
+  button.onclick = () => {
+    byId('watchTitle').textContent = title
+    video.src = '/media/' + id + '/reel'
+    player.showModal()
+    video.play().catch(() => {
+      /* Os controles também permitem iniciar manualmente. */
+    })
+  }
+  return button
+}
 const pad = (n: number) => String(n).padStart(2, '0')
 function duration(s: number) {
   return (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60)
@@ -77,7 +99,12 @@ function script(c: Chapter) {
     cast.append(link(name, url(c.number, 'elenco') + '/' + encodeURIComponent(role(name))))
   paper.append(cast)
   const project = series.projects[c.number]
-  if (project) paper.append(link('Abrir cena 3D ↗', '/cena/' + project, 'project'))
+  const actions = el('div', '', 'playback')
+  if (project && reels.has(project))
+    actions.append(playback(project, 'Assistir ao capítulo ' + pad(c.number)))
+  if (series.opening && reels.has(series.opening)) actions.append(playback(series.opening, 'Abertura'))
+  if (project) actions.append(link('Abrir cena 3D ↗', '/cena/' + project, 'project'))
+  if (actions.childElementCount) paper.append(actions)
   for (const [i, l] of c.script.entries()) {
     const row = el('div', '', !i ? 'hook' : l.who ? 'line' : 'action')
     if (l.who) row.append(el('span', (!i ? 'Gancho  /  ' : '') + l.who))
@@ -269,6 +296,7 @@ function notice(message: string) {
   status.textContent = message
 }
 async function navigate() {
+  if (player.open) player.close()
   const seq = ++request
   try {
     const [p, s, n, v, name] = location.hash.slice(1).split('/')
@@ -278,6 +306,14 @@ async function navigate() {
     const key = page.id + '/' + choice.id
     if (path !== key) {
       const data = await get<Series>('/' + key)
+      if (data.opening || Object.keys(data.projects).length) {
+        const items: Project[] = await fetch('/api/projetos')
+          .then(r => (r.ok ? r.json() : []))
+          .catch(() => [])
+        if (seq !== request) return
+        reels.clear()
+        for (const item of items) if (item.clips.some(c => c.kind === 'reel')) reels.add(item.id)
+      }
       if (seq !== request) return
       path = key
       series = data

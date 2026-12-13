@@ -38,6 +38,8 @@ test('Páginas isola os enredos, associa o elenco e volta da ficha ao capítulo'
     await json(page + '/pagina', { title: 'Canal ' + page, genre: 'Drama', handle: '@' + page })
   }
   await json('a/01/continuidade', {
+    opening: '011-entrada',
+    projects: { 1: '012-estreia', 2: '013-roteiro' },
     assets: [{ name: 'Chave', kind: 'objeto', note: 'Detalhe de cobre.', chapters: [1, 2] }],
   })
   await symlink(join(root, 'estudio.sqlite'), join(root, 'paginas', 'a', '01', 'capa.png'))
@@ -61,14 +63,33 @@ test('Páginas isola os enredos, associa o elenco e volta da ficha ao capítulo'
   t.after(() => browser.close())
   const p = await browser.newPage({ viewport: { width: 1190, height: 800 } })
   p.setDefaultTimeout(7000)
+  await p.route('**/api/projetos', route =>
+    route.fulfill({
+      json: [
+        { id: '011-entrada', clips: [{ kind: 'reel' }] },
+        { id: '012-estreia', clips: [{ kind: 'reel' }] },
+        { id: '013-roteiro', clips: [] },
+      ],
+    }),
+  )
   await p.goto(url + 'paginas#a/01/01')
   await p.waitForSelector('.hook')
+  for (const [button, id] of [
+    ['Abertura', '011-entrada'],
+    ['Assistir ao capítulo 01', '012-estreia'],
+  ]) {
+    await p.getByRole('button', { name: button }).click()
+    assert.equal(await p.locator('dialog[open] video').getAttribute('src'), '/media/' + id + '/reel')
+    await p.click('#dismiss')
+    await p.waitForSelector('video[src]', { state: 'detached' })
+  }
   assert.equal(await p.locator('#chapters a').count(), 2)
   await p.fill('#query', 'alguem')
   assert.equal(await p.locator('#chapters a').count(), 2)
   await p.fill('#query', 'retorno')
   await p.locator('#chapters a').click()
   await p.waitForSelector('.paper h2:text("O retorno")')
+  assert.equal(await p.locator('.playback button').count(), 1)
   await p.locator('.roles a').first().click()
   await p.waitForSelector('.inventory details[open]')
   assert.equal(await p.locator('.inventory details').count(), 1)
