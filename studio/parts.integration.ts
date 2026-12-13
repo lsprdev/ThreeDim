@@ -25,7 +25,8 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
   assert.equal(singles.length, 16)
   assert.equal(new Set(singles.map(i => i.part!.key)).size, singles.length)
   for (const item of singles) {
-    const file = join(work, 'biblioteca', item.part!.key + '.blend')
+    const suffix = item.version > 1 ? '-v' + item.version : ''
+    const file = join(work, 'biblioteca', item.part!.key + suffix + '.blend')
     assert.ok((await stat(file)).size > 0)
     assert.ok(store.asset(item.id, 'jpg')!.length > 0)
   }
@@ -60,6 +61,31 @@ test('Do Blender ao Studio com peças avulsas, duas montagens, figurino e atuaç
     for (const item of singles) {
       // O GLB deve funcionar sem nenhum dos outros modelos no acervo.
       const { root } = await loadPart(item, [item])
+      if (item.version === 2) {
+        // Conferir o material lido pelo Three.js detecta perda de UV, de mapas e de tintas no GLB.
+        const maps = new Set<object>()
+        const tints = new Set<number>()
+        let leather = false
+        root.traverse(node => {
+          if (!(node instanceof T.Mesh)) return
+          for (const mat of [node.material].flat()) {
+            if (!(mat instanceof T.MeshStandardMaterial)) continue
+            if (mat.normalMap) leather = true
+            if (mat.map && mat.name.includes('Lâmina')) tints.add(mat.color.getHex())
+            for (const map of [mat.map, mat.normalMap]) {
+              if (!map) continue
+              if (!node.geometry.attributes.uv || !map.width)
+                throw Error('Textura ausente em ' + item.name)
+              maps.add(map.source)
+            }
+          }
+        })
+        const key = item.part!.key
+        if (maps.size !== (key === 'poltrona' ? 2 : 1)) throw Error('Quantidade de mapas em ' + key)
+        if (leather !== ['camera', 'mala', 'poltrona'].includes(key))
+          throw Error('Relevo do couro em ' + key)
+        if (key === 'mesa-lateral' && tints.size !== 4) throw Error('Marchetaria sem os quatro tons')
+      }
       const box = new T.Box3().setFromObject(root, true)
       const center = box.getCenter(new T.Vector3())
       const error = box.getSize(new T.Vector3()).distanceTo(new T.Vector3().fromArray(item.size!))

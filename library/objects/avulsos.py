@@ -80,6 +80,11 @@ def exportar(saida, modulo, chave, nome, categoria, vista):
     cena.name = nome
     cena.unit_settings.system = "METRIC"
     import_module(modulo).construir(chave)
+    fontes = []
+    if chave in {"poltrona", "mesa-lateral", "luminaria-piso", "mala", "camera"}:
+        fontes = import_module("superficies").aplicar(cena, chave)
+        if not fontes:
+            raise ValueError(f"Faltam materiais em {chave}")
     malhas, centro, medidas = medir(cena)
     # Centraliza o pivô em planta. O pé permanece no piso, inclusive ao girar a peça.
     deslocamento = Vector((centro.x, centro.y, centro.z - medidas.z / 2))
@@ -95,7 +100,7 @@ def exportar(saida, modulo, chave, nome, categoria, vista):
         filepath=str(glb),
         export_format="GLB",
         export_apply=True,
-        export_texcoords=False,
+        export_texcoords=bool(fontes),
         export_animations=False,
         export_lights=False,
         export_cameras=False,
@@ -107,6 +112,7 @@ def exportar(saida, modulo, chave, nome, categoria, vista):
         "view": vista,
         "size": [round(medidas[i], 6) for i in (0, 2, 1)],
         "meshes": malhas,
+        **({"version": 2, "textures": fontes} if fontes else {}),
         "sha256": hashlib.sha256(glb.read_bytes()).hexdigest(),
     }
 

@@ -9,11 +9,16 @@
     ],
     "size": [
       0.716,
-      0.865038,
+      0.865031,
       0.687
     ],
     "meshes": 4,
-    "sha256": "759c6586170032fb1166709259df9c81d2370d7d458948bcccaed52a7b6eb82e"
+    "version": 2,
+    "textures": [
+      "Brown Leather",
+      "Walnut Veneer"
+    ],
+    "sha256": "4c3f61c10533374d81f930b33c0d15fb93ddd155bfb7d994a527c963154b4d3f"
   },
   {
     "key": "mesa-lateral",
@@ -29,7 +34,11 @@
       0.552
     ],
     "meshes": 2,
-    "sha256": "8bae345ff72ca006fa08244bebe26034783ee52d26a7bad1e502285cf6ac2d47"
+    "version": 2,
+    "textures": [
+      "Walnut Veneer"
+    ],
+    "sha256": "86316609c5c7badae6b832994ca90fd0943498c9aacb4bede9707b6e0135c7f3"
   },
   {
     "key": "luminaria-piso",
@@ -45,7 +54,11 @@
       0.528
     ],
     "meshes": 2,
-    "sha256": "9622e8d2e163e7c493d10a6d9e2da906889ca34021fd54477148dfa3555ffd15"
+    "version": 2,
+    "textures": [
+      "Walnut Veneer"
+    ],
+    "sha256": "d948e9ae06d24a893d22c32220515b09d194cd05331dca1370ea29ad571039cb"
   },
   {
     "key": "planta",
@@ -88,12 +101,16 @@
       18
     ],
     "size": [
-      0.524969,
+      0.528859,
       0.396926,
       0.201001
     ],
     "meshes": 1,
-    "sha256": "a81c6018fe9661854a817c41d1955624fc2608bfdedcd3fe2330ec1c664ecfc0"
+    "version": 2,
+    "textures": [
+      "Brown Leather"
+    ],
+    "sha256": "51be7eeb0859c76c7d296fb690c6c80a76e6e8b3e4f8557f9b552754a64320ce"
   },
   {
     "key": "caderno",
@@ -253,6 +270,10 @@
       0.10807
     ],
     "meshes": 2,
-    "sha256": "74e4eedd9f8359899819a94326e5181fd7e2954f79659077eca522cbf587c652"
+    "version": 2,
+    "textures": [
+      "Brown Leather"
+    ],
+    "sha256": "a6a47588a56a6f32e6cfbb1744aea30bb6eaea3e856894e5aa86569c0d470b9e"
   }
 ]

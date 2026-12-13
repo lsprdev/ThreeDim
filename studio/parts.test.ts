@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { describeModel } from '../library/acervo.ts'
 import { readingRoom } from '../library/leitura.ts'
 import singles from '../library/avulsos.json' with { type: 'json' }
+import oldSingles from '../library/avulsos-anteriores.json' with { type: 'json' }
 import pieces from '../library/turno.json' with { type: 'json' }
 import previous from '../library/turno-anteriores.json' with { type: 'json' }
 import { assemble, describePart } from '../library/turno.ts'
@@ -50,6 +51,27 @@ test('O canto de leitura usa apenas os avulsos necessários, em escala real e co
       model: p.key + '.glb',
     }),
   )
+  const old = oldSingles.map(p => {
+    const current = assets.find(a => a.part?.key === p.key)!
+    const prior = describeModel({
+      ...current,
+      id: 'glb-' + p.sha256,
+      sha256: p.sha256,
+      origin: 'ThreeDim',
+      license: 'Original',
+    })
+    assert.equal(prior.category, 'Anteriores')
+    assert.equal(prior.version, 1)
+    assert.equal(prior.part?.key, p.key + '-v1')
+    assert.deepEqual(prior.size, p.size)
+    assert.equal(current.version, 2)
+    assert.match(current.origin, /Poly Haven/)
+    assert.match(current.license, /CC0/)
+    return prior
+  })
+  assert.equal(old.length, 5)
+  assert.deepEqual(readingRoom([...assets, ...old]), readingRoom(assets))
+  assert.equal(readingRoom([...assets.filter(i => i.version === 1), ...old]), undefined)
   const subset = assets.filter(i => i.part!.key !== 'notebook')
   const layout = readingRoom(subset)!
   assert.deepEqual(layout, readingRoom([...assets, ...items].reverse()))

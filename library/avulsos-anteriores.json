@@ -1,0 +1,87 @@
+[
+  {
+    "key": "poltrona",
+    "name": "Poltrona de couro",
+    "category": "Móveis",
+    "view": [
+      30,
+      18
+    ],
+    "size": [
+      0.716,
+      0.865038,
+      0.687
+    ],
+    "meshes": 4,
+    "sha256": "759c6586170032fb1166709259df9c81d2370d7d458948bcccaed52a7b6eb82e",
+    "version": 1
+  },
+  {
+    "key": "mesa-lateral",
+    "name": "Mesa lateral de marchetaria",
+    "category": "Móveis",
+    "view": [
+      14,
+      31
+    ],
+    "size": [
+      0.552,
+      0.54,
+      0.552
+    ],
+    "meshes": 2,
+    "sha256": "8bae345ff72ca006fa08244bebe26034783ee52d26a7bad1e502285cf6ac2d47",
+    "version": 1
+  },
+  {
+    "key": "luminaria-piso",
+    "name": "Luminária de piso",
+    "category": "Móveis",
+    "view": [
+      28,
+      9
+    ],
+    "size": [
+      0.528,
+      1.571,
+      0.528
+    ],
+    "meshes": 2,
+    "sha256": "9622e8d2e163e7c493d10a6d9e2da906889ca34021fd54477148dfa3555ffd15",
+    "version": 1
+  },
+  {
+    "key": "mala",
+    "name": "Mala de viagem",
+    "category": "Objetos",
+    "view": [
+      28,
+      18
+    ],
+    "size": [
+      0.524969,
+      0.396926,
+      0.201001
+    ],
+    "meshes": 1,
+    "sha256": "a81c6018fe9661854a817c41d1955624fc2608bfdedcd3fe2330ec1c664ecfc0",
+    "version": 1
+  },
+  {
+    "key": "camera",
+    "name": "Câmera analógica",
+    "category": "Eletrônicos",
+    "view": [
+      25,
+      19
+    ],
+    "size": [
+      0.156,
+      0.1063,
+      0.10807
+    ],
+    "meshes": 2,
+    "sha256": "74e4eedd9f8359899819a94326e5181fd7e2954f79659077eca522cbf587c652",
+    "version": 1
+  }
+]

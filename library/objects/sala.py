@@ -1,6 +1,6 @@
 """Mobiliário de leitura. Todas as medidas de oficina estão em milímetros."""
 
-from math import copysign, cos, pi, sin, tau
+from math import atan2, copysign, cos, exp, pi, sin, tau
 from random import Random
 
 import bpy
@@ -48,8 +48,76 @@ def arco(rx, ry, z, x=0, y=0, n=48, potencia=1):
     return [(x + rx * curva(cos(i * tau / n)), y + ry * curva(sin(i * tau / n)), z) for i in range(n)]
 
 
+BOTOES = [(x, y) for x in (-125, 0, 125) for y in (-73, 80)]
+
+
+def altura(x, y, costas):
+    if not costas:
+        # Centro do assento ligeiramente comprimido, com mais volume junto ao debrum.
+        return 78 - 8 * exp(-((x / 129) ** 2 + ((y - 24) / 119) ** 2)) + 1.4 * sin(x / 36) * cos(y / 59)
+    h = 81 - 5 * ((x / 218) ** 2 + (y / 151) ** 2)
+    for bx, by in BOTOES:
+        d = (x - bx) ** 2 + (y - by) ** 2
+        ang = atan2(y - by, x - bx)
+        # A tração de cada botão comprime a espuma e forma pequenas dobras radiais.
+        h -= 18 * exp(-d / 620) + 5 * exp(-d / 2440)
+        h -= 2.6 * exp(-d / 1400) * (sin(3 * ang + bx * 0.07 + by) ** 6)
+    return h
+
+
+def almofada(c, couro, orientar, costas):
+    # Tampa quadriculada. Os 192 pontos da borda se ligam ao mesmo perímetro do fole.
+    inicio = len(c.vertices)
+    n = 48
+
+    def ponto(i, j):
+        x = (i / n * 2 - 1) * 205
+        y = (j / n * 2 - 1) * (143 if costas else 197)
+        return x, y, altura(x, y, costas)
+
+    borda = (
+        [(n, j) for j in range(n // 2, n)]
+        + [(i, n) for i in range(n, 0, -1)]
+        + [(0, j) for j in range(n, 0, -1)]
+        + [(i, 0) for i in range(n)]
+        + [(n, j) for j in range(n // 2)]
+    )
+    aneis = []
+    for h, r in [
+        (-71, 113),
+        (-69, 42),
+        (-62, 19),
+        (-52, 6),
+        (-41, 2),
+        (-19, 0),
+        (19, 0),
+        (40, 2),
+        (53, 7),
+        (61, 17),
+        (67, 31),
+    ]:
+        aneis.append(arco(284 - r, (214 if costas else 274) - r, h, n=4 * n, potencia=0.34))
+    contorno = aneis[-1]
+    for k in (0.25, 0.5, 0.75, 1):
+        anel = []
+        for (u, v, _), (i, j) in zip(contorno, borda, strict=True):
+            x, y, z = ponto(i, j)
+            anel.append((u * (1 - k) + x * k, v * (1 - k) + y * k, 67 + (z - 67) * (2 * k - k * k)))
+        aneis.append(anel)
+    c.perfis(couro, [[orientar(p) for p in anel] for anel in aneis], fechar=False)
+    c.faces.append(tuple(reversed(range(inicio, inicio + 4 * n))))
+    c.acabamentos.append((couro, False))
+    c.adicionar(
+        couro,
+        [orientar(ponto(i, j)) for j in range(n + 1) for i in range(n + 1)],
+        [(a, a + 1, a + n + 2, a + n + 1) for j in range(n) for i in range(n) for a in [j * (n + 1) + i]],
+        True,
+    )
+    c.soldar(inicio)
+
+
 def poltrona(madeira, metal, feltro):
-    couro = acabamento("Telha", "B54F2C", 0.52)
+    couro = acabamento("Telha", "A64B2B", 0.41)
     cera = acabamento("Debrum", "793122", 0.49)
     linha = acabamento("Pesponto", "DA9662", 0.72)
     estrutura = Oficina()
@@ -91,7 +159,7 @@ def poltrona(madeira, metal, feltro):
         for x in (-126, 126):
             estrutura.tubo(madeira, [(x, y, h), (x, y - 51, h)], 13, 20)
             estrutura.tubo(metal, [(x, y + 14, h), (x, y + 19, h)], 7, 20)
-    estrutura.montar("Braços e montantes · jacarandá")
+    estrutura.montar("Braços e montantes · nogueira")
     for y in range(-192, 205, 55):
         base.placa(madeira, 0, y, 290, 632, 48, 309, raio=6)
     base.montar("Estrado de ripas")
@@ -107,31 +175,10 @@ def poltrona(madeira, metal, feltro):
         def contorno(h, recuo, costas=costas, orientar=orientar):
             return [
                 orientar(p)
-                for p in arco(284 - recuo, (214 if costas else 274) - recuo, h, n=96, potencia=0.34)
+                for p in arco(284 - recuo, (214 if costas else 274) - recuo, h, n=192, potencia=0.34)
             ]
 
-        c.perfis(
-            couro,
-            [
-                contorno(h, r)
-                for h, r in [
-                    (-71, 113),
-                    (-69, 42),
-                    (-62, 19),
-                    (-52, 6),
-                    (-41, 2),
-                    (-19, 0),
-                    (19, 0),
-                    (40, 2),
-                    (53, 7),
-                    (61, 17),
-                    (67, 31),
-                    (71, 54),
-                    (76, 108),
-                    (78, 168),
-                ]
-            ],
-        )
+        almofada(c, couro, orientar, costas)
         for h in (-48, 48):
             pontos = contorno(h, 3)
             c.tubo(cera, pontos + [pontos[0]], 3)
@@ -143,15 +190,14 @@ def poltrona(madeira, metal, feltro):
             for j in range(count):
                 c.tubo(linha, [a.lerp(b, j / count), a.lerp(b, (j + 0.59) / count)], 0.73, 5)
         if costas:
-            for x in (-125, 0, 125):
-                for y in (-73, 80):
-                    c.perfis(
-                        cera,
-                        [
-                            [orientar(p) for p in arco(r, r, h, x, y, 20)]
-                            for h, r in [(73, 10), (78, 12), (81, 10), (83, 7)]
-                        ],
-                    )
+            for x, y in BOTOES:
+                c.perfis(
+                    cera,
+                    [
+                        [orientar(p) for p in arco(r, r, h, x, y, 24)]
+                        for h, r in [(51, 7), (62, 11), (65, 10), (67, 7)]
+                    ],
+                )
         c.montar("Encosto inclinado" if costas else "Assento · couro pespontado")
 
 
@@ -181,7 +227,7 @@ def mesa(madeira, metal, feltro):
     b.acabamentos.append((madeira, False))
     # Marchetaria em leque coplanar, com filetes concêntricos no mesmo nível do tampo.
     tons = [
-        acabamento("Freijó " + str(i), cor, 0.38)
+        acabamento("Lâmina " + str(i), cor, 0.38)
         for i, cor in enumerate(("AB6637", "B47448", "A66037", "B87141"))
     ]
     for i in range(96):
@@ -213,7 +259,21 @@ def coluna(madeira, metal, feltro):
     a.torno(feltro, [(0, 139), (5, 143)], 72)
     a.torno(porcelana, [(5, 146), (9, 151), (32, 151), (38, 147), (41, 132)], 72)
     a.torno(metal, [(38, 93), (43, 91), (50, 68), (51, 47), (65, 32), (75, 29), (79, 18)])
-    a.torno(madeira, [(74, 22), (139, 28), (1090, 15), (1202, 19)])
+    a.torno(madeira, [(74, 22), (139, 28), (161, 27), (235, 23), (1000, 15), (1090, 15), (1202, 19)])
+    # Caneluras e duas golas torneadas acompanham a haste de madeira.
+    for i in range(16):
+        t = i * tau / 16
+        a.tubo(
+            madeira,
+            [
+                (r * cos(t), r * sin(t), h)
+                for h, r in [(153, 26), (161, 27), (235, 23), (1000, 15), (1071, 14)]
+            ],
+            1.45,
+            6,
+        )
+    for h, r in [(157, 29), (1074, 17)]:
+        a.torno(metal, [(h - 6, r - 2), (h - 4, r + 1), (h + 4, r + 1), (h + 6, r - 2)])
     for h, r in ((86, 26), (140, 29), (1090, 17), (1100, 17), (1197, 21)):
         a.torno(metal, [(h - 4, r), (h - 3, r + 1), (h + 3, r + 1), (h + 4, r)])
     a.torno(metal, [(1200, 20), (1230, 31), (1245, 30), (1253, 17), (1299, 16)])
@@ -254,6 +314,15 @@ def coluna(madeira, metal, feltro):
             [(0, 4, 5, 1), (2, 6, 7, 3), (1, 5, 6, 2), (3, 7, 4, 0)],
         )
     b.soldar(inicio)
+    for h, r in [(1188, 259), (1561, 154)]:
+        inicio = len(b.vertices)
+        b.torno(
+            metal,
+            [(h - 2, r - 1), (h - 1, r + 1), (h + 1, r + 1), (h + 2, r - 1), (h - 2, r - 1)],
+            120,
+            fechar=False,
+        )
+        b.soldar(inicio)
     b.montar("Cúpula plissada · 60 pregas")
 
 
@@ -365,7 +434,7 @@ def construir(chave):
     if chave == "planta":
         planta()
         return
-    madeira = acabamento("Jacarandá", "803F24", 0.37)
+    madeira = acabamento("Nogueira", "803F24", 0.37)
     metal = acabamento("Latão escovado", "E1AA5B", 0.3, 0.64)
     feltro = acabamento("Grafite", "282124", 0.72)
     {"mesa-lateral": mesa, "poltrona": poltrona, "luminaria-piso": coluna}[chave](madeira, metal, feltro)

@@ -191,26 +191,65 @@ def lente(f):
     f.inscricao("papel", "Nº 730481", 27, 52.49, 2.5, 61, False)
     for lado in (-1, 1):
         f.disco("rubro", lado * 27, 0, 52.4, 0.93, 0.34, 16)
-    # Reflexos de antirreflexo, diafragma octogonal e pupila.
-    f.torno("vidro", 0, 0, [(47.6, 21.2), (48.6, 19), (49.2, 15), (49.6, 9)], 64)
-    f.aro("reflexo", 0, 0, 48.2, 19.9, 19.15, 0.45, 64)
-    f.disco("azul", 0, 0, 49.05, 15.7, 0.56, 64)
-    f.disco("sombra", 0, 0, 49.61, 11.8, 0.12, 8)
-    for cor, rai, ang, abertura, largura in [
-        ("reflexo", 16.8, 126, 53, 1.3),
-        ("branco", 14.1, 122, 14, 1.1),
-        ("reflexo", 12.3, 297, 48, 0.55),
-    ]:
-        vs = []
-        for i in range(17):
-            a = radians(ang + abertura * (i / 16 - 0.5))
-            for r in (rai, rai + largura * (0.06 + sin(pi * i / 16))):
-                vs.append((r * cos(a), r * sin(a), 49.84 if rai < 16 else 49.23))
-        f.incluir(cor, vs, [(i, i + 1, i + 3, i + 2) for i in range(0, 32, 2)])
-    f.disco("branco", -6.3, 7.5, 49.7, 1.7, 0.25, 20)
+    # A abertura é formada pelas arestas internas de oito lâminas sobrepostas.
+    f.disco("sombra", 0, 0, 47.55, 21.4, 0.32, 72)
+    for j in range(8):
+        with f.painel((0, 0, 47.85), Matrix.Rotation(j * tau / 8, 3, "Z")):
+            borda = [
+                (9.5, -3.94),
+                (9.5, 3.94),
+                (8.6, 6.2),
+                (5.3, 11.7),
+                (-2.5, 17.4),
+                (3.8, 18.1),
+                (10.7, 14.6),
+                (15.5, 9.2),
+                (17, 2.4),
+                (16, -4.8),
+            ]
+            f.perfil(
+                "iris" if j % 2 else "lamina",
+                [[(x, y, h + x * 0.012 - y * 0.009) for x, y in reversed(borda)] for h in (-0.08, 0.29)],
+                suave=False,
+            )
+    f.torno(
+        "vidro",
+        0,
+        0,
+        [(47.7, 21.2), (48.2, 21.2), (48.8, 19.5), (49.2, 18.8), (48.5, 16.4), (47.7, 16.1), (47.7, 21.2)],
+        96,
+        False,
+    )
+    for r, h in ((20.3, 48.48), (18.5, 49.04), (16.7, 48.58)):
+        f.aro("reflexo", 0, 0, h - 0.16, r, r - 0.22, 0.28, 96)
+    # O verniz translúcido na superfície convexa recebe reflexos conforme o ângulo.
+    n = 96
+    raios = (21.26, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2)
+    pontos = [
+        (r * cos(i * tau / n), r * sin(i * tau / n), 49.3 + 2.14 * (1 - (r / raios[0]) ** 2))
+        for r in raios
+        for i in range(n)
+    ]
+    faces = [
+        (a, b, b + n, a + n)
+        for j in range(len(raios) - 1)
+        for i in range(n)
+        for a, b in [(j * n + i, j * n + (i + 1) % n)]
+    ]
+    centro = len(pontos)
+    pontos.append((0, 0, 51.44))
+    faces.extend((centro - n + i, centro - n + (i + 1) % n, centro) for i in range(n))
+    f.suaves.extend(range(len(f.faces), len(f.faces) + len(faces)))
+    f.incluir("cristal", pontos, faces)
 
 
 def camera(cores):
+    cores["iris"] = acabamento("Diafragma fosco", "2C4C59", 0.34, 0.45)
+    cores["lamina"] = acabamento("Diafragma azulado", "355D68", 0.36, 0.42)
+    vidro = cores["cristal"] = acabamento("Cristal da objetiva", "235E72", 0.12, 0.29)
+    vidro.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.22
+    vidro.surface_render_method = "BLENDED"
+    vidro.use_backface_culling = True
     f = Oficina(cores)
     f.bloco("chumbo", (0, 0, 40), (142, 49, 78), 10, 2.2, 8)
     f.bloco("cromo", (0, 0, 3), (144, 50, 6), 10, 1.3, 8)
@@ -299,6 +338,12 @@ def camera(cores):
             (1.5, 0.42, 0.16),
             a,
         )
+    # Escala de sensibilidade e índice do seletor.
+    f.disco("negro", 47, 0, 94.94, 11.7, 0.18, 48)
+    for i, label in enumerate(["25", "50", "100", "200", "400", "800"]):
+        a = tau * i / 6
+        with f.painel((47 - 8.6 * sin(a), 8.6 * cos(a), 95.18), Matrix.Rotation(a, 3, "Z")):
+            f.texto("rubro" if label == "400" else "marfim", label, 0, 0, 0, 2.1, 5.7)
     f.bloco("chumbo", (47, 0, 95.9), (21, 6, 2), 2)
     f.parafuso(40, 0, 96.9, 1.7)
     with f.painel((0, 0, 0), BASE):

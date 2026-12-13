@@ -21,7 +21,7 @@ CORES = {
     "marfim": ("FFEAC6", 0.62),
     "tinta": ("202831", 0.59),
     "carmim": ("CD3326", 0.28, 0.12),
-    "couro": ("A15029", 0.5),
+    "couro": ("A15029", 0.405),
     "pinhão": ("542821", 0.47),
     "vinho": ("742928", 0.52),
     "linha": ("ECB575", 0.84),
@@ -232,6 +232,28 @@ def mala(m):
                 for prof in (7, 77):
                     vivo = [(x, y, prof) for x, y in contorno(520, 320, 34)]
                     m.fio("pinhão", [*vivo, vivo[0]], 2.5)
+                # Cantoneiras de couro envolvem a curva da mala. O filete acompanha os rebites.
+                for sx in (-1, 1):
+                    for sy in (-1, 1):
+                        aneis = []
+                        for h, larg in [(54, 0), (75, 0), (83, 1.8), (89, 6.4), (92, 13.7)]:
+                            raios = (33 - larg, 37 - larg)
+                            fatia = [
+                                (sx * (226 + r * cos(t)), sy * (126 + r * sin(t)), h)
+                                for r, sentido in zip(raios, (range(12, -1, -1), range(13)), strict=True)
+                                for j in sentido
+                                for t in [j * pi / 24]
+                            ]
+                            aneis.append(fatia if sx == sy else fatia[::-1])
+                        m.perfis("pinhão", aneis)
+                        m.fio(
+                            "bronze",
+                            [
+                                (sx * (226 + 37 * cos(k * pi / 24)), sy * (126 + 37 * sin(k * pi / 24)), 59)
+                                for k in range(13)
+                            ],
+                            1.45,
+                        )
                 for sx in (-1, 1):
                     for sy in (-1, 1):
                         with m.eixo((sx * 219, sy * 120, 0)):
@@ -252,7 +274,8 @@ def mala(m):
                             m.fio("latão", [*fivela, fivela[0]], 3.75, 12)
                             m.fio("dourado", [(0, 24, 102), (0, 48, 96)], 2.5)
                             for y in (17, -3, -23, -43):
-                                m.disco("baquelite", 0, y, 95.9, 2.9, 96.6, 16)
+                                m.torno("bronze", [(95.8, 3.8), (96.65, 3.6), (96.78, 2.85)], 20, 0, y)
+                                m.disco("baquelite", 0, y, 96.68, 2.45, 96.81, 16)
                             for y in (-69, 92):
                                 m.placa("couro", 0, y, 95, 43, 14, 101, raio=4)
         # Cintas inteiriças de couro, enroladas sobre a tampa e o fundo.

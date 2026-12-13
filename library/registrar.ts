@@ -126,7 +126,7 @@ async function register(folder: string, batch: Entry[], standalone = false) {
       { items, pending: pending.map(f => f.item) },
     )
     for (const [i, { bytes, item }] of pending.entries()) {
-      const { name } = item
+      const { name, origin, license } = item
       console.log(store.add(bytes, Buffer.from(thumbs[i], 'base64'), { name, origin, license }).item.name)
     }
   } finally {
@@ -137,8 +137,11 @@ async function register(folder: string, batch: Entry[], standalone = false) {
 
 const missing = (piece: Entry) => !existing.has('glb-' + piece.sha256)
 const sources = join(localDir, 'biblioteca')
-function copySource(folder: string, destination: string, name: string) {
-  const path = join(destination, name + '.blend')
+// A primeira edição mantém o nome original, inclusive se tiver edições manuais.
+const sourceName = (piece: (typeof objects)[number]) =>
+  piece.key + (piece.version ? '-v' + piece.version : '') + '.blend'
+function copySource(folder: string, destination: string, name: string, filename = name + '.blend') {
+  const path = join(destination, filename)
   mkdirSync(destination, { recursive: true })
   if (!existsSync(path)) copyFileSync(join(folder, name + '.blend'), path, constants.COPYFILE_EXCL)
 }
@@ -155,7 +158,7 @@ try {
       await register(folder, pieces)
       copySource(folder, join(localDir, '005-investigador'), 'escritorio')
     }
-    const pending = objects.filter(p => missing(p) || !existsSync(join(sources, p.key + '.blend')))
+    const pending = objects.filter(p => missing(p) || !existsSync(join(sources, sourceName(p))))
     if (pending.length) {
       const folder = join(work, 'avulsos')
       run(
@@ -168,7 +171,7 @@ try {
         ...pending.map(p => p.key),
       )
       await register(folder, pending, true)
-      for (const p of pending) copySource(folder, sources, p.key)
+      for (const p of pending) copySource(folder, sources, p.key, sourceName(p))
     }
     console.log(`Acervo disponível com ${pieces.length} peças do escritório e ${objects.length} avulsos.`)
   }

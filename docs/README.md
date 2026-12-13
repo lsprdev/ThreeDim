@@ -17,7 +17,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | O que muda ao renderizar a mesma atuação em Three.js, EEVEE e Cycles? | [11 · Turno da noite](11-investigador.md) |
 | Como reutilizar o investigador, as ações, os acessórios e o escritório? | [12 · Peças de Turno da noite](12-acervo.md) |
 | Como conferir as teclas animadas, os objetos e os dez planos no Blender? | [12 · Detalhes do escritório](12-acervo.md#detalhes) |
-| Onde encontrar os 16 avulsos do Blender e montar uma cena com eles? | [13 · Objetos e Canto de leitura](13-objetos.md) |
+| Onde encontrar os 16 avulsos do Blender e montar uma cena com eles? | [13 · Objetos e Canto de leitura](13-objetos.md) e [comparativo de acabamentos](13-objetos.md#acabamentos) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 
 ## Ordem de execução

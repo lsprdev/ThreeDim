@@ -474,7 +474,7 @@ async function init() {
     for (const el of $('models').querySelectorAll('button')) {
       el.hidden =
         (kind === 'avulsos'
-          ? el.dataset.collection !== kind
+          ? el.dataset.collection !== kind || el.dataset.kind === 'Anteriores'
           : kind
             ? el.dataset.kind !== kind
             : el.dataset.kind === 'Anteriores') || !normalize(el.textContent).includes(q)
