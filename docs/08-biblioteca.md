@@ -74,6 +74,24 @@ A [captura](../studio/preview.ts) envia os quadros diretamente ao FFmpeg. O víd
 
 A [área de trabalho](../engine/renderer/storage.ts) substitui a prévia anterior após a verificação. Em `.cache/threedim/002-mouse/`, ficam apenas `preview.mp4`, `prancha.jpg` e `preview.json` como arquivos de revisão. A prancha mostra o início, o meio e o fim de cada plano em uma linha. A prévia do mouse recalcula todos os planos. O reaproveitamento por plano da [Rockstar](07-renderizacao.md) ainda depende do adaptador daquele episódio. A pasta de entregas fica intacta.
 
+<a id="mouse-blender"></a>
+## Mouse de madeira no Blender
+
+O [modelo do episódio 002](../library/objects/mouse_blender.py) é um estudo visual independente do [mouse em Three.js](../library/objects/mouse.ts). A caixa mede 98 × 113 mm. O encaixe do botão acompanha a referência do episódio. As duas rodas medem 28 mm de diâmetro e giram em eixos perpendiculares. Os materiais, os contatos, a fiação e os detalhes dos sensores são uma interpretação artística. Veja as [fontes do episódio](../episodes/002-mouse/fontes.md).
+
+No Mac de produção, abra **Mouse de madeira · Blender** em Projetos para revisar o enquadramento vertical. No Blender, a cena **ThreeDim · Mouse de madeira** tem nove conjuntos sob o objeto **Mouse de madeira**. O giro de cada roda usa o eixo X local do respectivo pivô. O botão vermelho tem um controle de curso próprio. Para inspecionar a montagem, oculte as hierarquias 01 a 04 ou veja a imagem do mecanismo. A edição de peças individuais é feita no Blender. O Studio permite transformar o conjunto inteiro.
+
+O arquivo de trabalho e as duas imagens ficam em `local/mouse-madeira/`. O Studio mantém o GLB no acervo privado. Esses arquivos ficam fora do Git. Para reproduzir em outra máquina com Blender 5.3.1, use na raiz o comando abaixo. Substitua `blender` pelo caminho do executável quando necessário e escolha uma pasta de saída vazia.
+
+```sh
+blender --background --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 \
+  --python library/objects/mouse_blender.py -- .cache/revisao-mouse
+```
+
+A opção `--preview` após a pasta gera somente as imagens de teste em resolução reduzida. A execução completa produz `mouse.blend`, `mouse.glb`, `previa.jpg` e `mecanismo.jpg`. O arquivo Blender preserva a textura incorporada e os modificadores. O GLB leva apenas o objeto, com menos segmentos nos chanfros, textura JPEG e sem o relevo procedural. O [Studio](04-estudio.md) aceita o arquivo em **Biblioteca → Importar GLB**.
+
+Na revisão de 13/12/2026, o arquivo reabriu com a textura de 2048 × 2048. As duas pistas e a sapata tocaram o piso em Z igual a zero. O GLB tem 93 malhas, 12 materiais e 92.304 triângulos. O editor abriu o modelo via Chromium. O MCP devolveu a mesma imagem nos quadros 0, 120 e 239 do rascunho estático em 9:16. A animação de desmontagem aguarda aprovação visual.
+
 ## Testes de 13/12/2026
 
 - `pnpm typecheck` verifica os tipos. `pnpm test` inclui o [teste de movimento](../engine/animation/motion.test.ts) com oito ações, três proporções e duas alturas, além da integridade do catálogo e da cobertura de 1.350 quadros.

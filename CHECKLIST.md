@@ -82,6 +82,8 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 [Escopo dos pilotos](docs/06-canais.md) · [O que medir](docs/05-custos.md)
 
 - [x] P1 · Mouse de madeira. Validar contato da mão e câmera de detalhe.
+- [x] P1a · Modelar o [mouse de madeira no Blender](docs/08-biblioteca.md#mouse-blender), conferir as peças e revisar o GLB no Studio.
+- [ ] P1b · Após aprovação visual, animar a separação, remontagem e clique em um estudo de dez segundos.
 - [x] P2 · Mary Celeste. Validar névoa, navegação e rigor da reconstrução.
 - [ ] P3 · Correio pneumático. Validar cenários de época e visualização interna.
 - [ ] P4 · Código de barras. Reutilizar ambiente e medir trabalho evitado.
@@ -154,3 +156,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 2.12–2.14 | [Comparação e medidas](docs/03-producao.md#comparacao) com imagem reutilizada, AAC idêntico e zero novos créditos. Prova Ouro em 1080 × 1920 fora da pasta da entrega. Conferidos 45 enquadramentos, som, registro, reuso e [downloads no Studio](studio/check.test.ts) de SRT, capa e descrição. A prévia é editável por JSON. A troca de estilo no Studio é temporária. |
 | 13/12/2026 | 2.05 e 2.11 em andamento | A ferramenta reconhece a voz existente e simula o custo. Faltam solicitar novas tomadas com registro de tentativas e proteção contra duplicação, além de generalizar a mixagem e os efeitos sincronizados para outros episódios. |
 | 13/12/2026 | 3.A–3.D | [Janela](desktop/main.swift) aberta no Mac e conferida com `make check-app`. [Navegação](studio/check.test.ts) e [edição integrada](studio/editor.test.ts) no Chromium com GLB de teste, JPEG e conflito entre app e agente em base temporária. Verificados início, meio e fim dos três rascunhos em 9:16. O [MCP](studio/mcp.ts) cadastrado retornou o quadro 239 da Rockstar via cliente stdio. A montagem e a exportação do episódio a partir desses rascunhos continuam em 3.08. |
+| 13/12/2026 | P1a | [Modelo](library/objects/mouse_blender.py) montado via MCP em cena separada no Blender 5.3.1. [Revisão](docs/08-biblioteca.md#mouse-blender) do arquivo reaberto, contatos com o piso, eixos perpendiculares, duas imagens e GLB de 3,1 MiB no Studio. O piloto de 45 s permanece intacto. |
