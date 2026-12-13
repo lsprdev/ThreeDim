@@ -1,6 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { start } from './server.ts'
+import { projects, type Project } from './projects.ts'
+import { workspace } from '../engine/renderer/storage.ts'
 import { openBrowser, seek } from './browser.ts'
 import { shots } from '../episodes/002-mouse/shots.ts'
 import type { Item } from '../library/catalog.ts'
@@ -14,12 +19,112 @@ test('A galeria só serve os recursos públicos previstos', async t => {
     '.env',
     'package.json',
     'studio/server.ts',
+    'studio/projects.ts',
+    'media/001-rockstar/elevenlabs.json',
+    'media/002-mouse/filme',
+    'media/099-exemplo/preview',
+    '.cache/threedim/002-mouse/preview.mp4',
     'exports/001-rockstar/reel.mp4',
     'episodes/001-rockstar/rockstar.mp4',
   ]) {
     assert.equal((await fetch(url + file)).status, 404)
   }
   assert.equal((await fetch(url, { method: 'POST' })).status, 403)
+})
+
+test('Um projeto novo acompanha o ciclo da prévia até a entrega sem expor arquivos externos', async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'threedim-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const id = '003-teste',
+    folder = join(root, 'episodes', id)
+  await mkdir(folder, { recursive: true })
+  assert.deepEqual(await projects(root), [])
+  await writeFile(join(folder, 'projeto.json'), JSON.stringify({ title: 'Teste', private: 'ignorar' }))
+  await symlink(join(folder, 'projeto.json'), join(folder, 'poster.jpg'))
+  const [item] = await projects(root)
+  assert.deepEqual(item, { id, title: 'Teste', model: undefined, cover: 0, rendering: false, clips: [] })
+  const session = workspace(root, id)
+  try {
+    assert.ok((await projects(root))[0].rendering)
+    session.preview(
+      Buffer.from('amostra'),
+      Buffer.from('prancha'),
+      { episode: id, width: 540, height: 960, seconds: 45, audio: false },
+      [],
+    )
+    const [clip] = (await projects(root))[0].clips
+    assert.equal(clip.kind, 'preview')
+    assert.equal(clip.silent, true)
+    assert.equal(clip.seconds, 45)
+    await writeFile(join(session.work, 'reel.mp4'), 'entrega')
+    session.finish('teste', { episode: id, format: { width: 720, height: 1280 }, seconds: 10 }, () => {})
+  } finally {
+    session.close()
+  }
+  const [ready] = await projects(root)
+  assert.equal(ready.rendering, false)
+  assert.deepEqual(
+    ready.clips.map(c => [c.kind, c.seconds, c.width]),
+    [['reel', 10, 720]],
+  )
+})
+
+test('O servidor envia apenas o intervalo pedido pelo player', async t => {
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const src = url + 'media/002-mouse/poster'
+  const head = await fetch(src, { method: 'HEAD' })
+  const size = Number(head.headers.get('content-length'))
+  assert.ok(size > 2)
+  const first = await fetch(src, { headers: { range: 'bytes=0-1' } })
+  assert.equal(first.status, 206)
+  assert.equal(first.headers.get('content-range'), 'bytes 0-1/' + size)
+  assert.deepEqual([...new Uint8Array(await first.arrayBuffer())], [255, 216])
+  const last = await fetch(src, { headers: { range: 'bytes=-2' } })
+  assert.deepEqual([...new Uint8Array(await last.arrayBuffer())], [255, 217])
+  const invalid = await fetch(src, { headers: { range: 'bytes=' + size + '-' } })
+  assert.equal(invalid.status, 416)
+})
+
+test('Projetos funciona sem MP4 e reconhece atualizações ao retornar à tela', async t => {
+  const { server, url } = await start(0)
+  t.after(() => {
+    server.close()
+  })
+  const browser = await openBrowser()
+  t.after(async () => {
+    await browser.close()
+  })
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const list: Project[] = await (await fetch(url + 'api/projetos')).json()
+  for (const item of list) item.clips = []
+  await page.route('**/api/projetos', route => route.fulfill({ json: list }))
+  await page.goto(url + 'projetos')
+  const pilot = page.locator('[data-project="002-mouse"]')
+  const rockstar = page.locator('[data-project="001-rockstar"]')
+  await pilot.waitFor()
+  assert.equal(await pilot.locator('.review').getAttribute('href'), '/#piloto')
+  assert.equal(await rockstar.locator('.review').getAttribute('href'), '/#modelo/person')
+  assert.equal(await pilot.locator('.badge').textContent(), 'Em produção')
+  await page.getByRole('button', { name: 'Lista', exact: true }).click()
+  assert.ok(await page.locator('#projects.rows').isVisible())
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.selectOption('#sort', 'title')
+  list.find(p => p.id === '002-mouse')!.clips = [
+    { kind: 'preview', seconds: 45, updated: Date.now(), silent: true },
+  ]
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await pilot.getByText('00:45').waitFor()
+  assert.equal(await pilot.locator('.badge').textContent(), 'Prévia')
+  await rockstar.locator('button.cover').click()
+  await page.waitForSelector('body[data-ready=true]')
+  assert.equal(await page.locator('#name').textContent(), 'Mascarado')
+  await page.getByRole('link', { name: 'Projetos' }).click()
+  await pilot.locator('.review').click()
+  await page.waitForSelector('body[data-ready=true]')
+  assert.ok(await page.locator('#overlay').isVisible())
 })
 
 test('Chromium abre o catálogo, muda a cena, percorre a animação e os nove cortes em 9:16', async t => {

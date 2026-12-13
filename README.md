@@ -6,21 +6,22 @@ Estúdio local para contar histórias curtas com animação 3D. A primeira refer
 
 | Nome | Função | Referência |
 |---|---|---|
-| **ThreeDim Studio** | Painel de produção e edição | [Plano do estúdio](docs/04-estudio.md) |
+| **ThreeDim Studio** | Seleção de projetos e reprodução local | [Guia do estúdio](docs/04-estudio.md) |
 | **ThreeDim Engine** | Animação, câmeras e renderização com Three.js | [Arquitetura](docs/02-arquitetura.md) |
 | **ThreeDim Library** | Acervo de modelos, movimentos e objetos | [Galeria interativa e piloto](docs/08-biblioteca.md) |
 | **ThreeDim Reels** | Produção de vídeos verticais para Instagram, TikTok e YouTube | [Experimento vertical](docs/01-experimento.md) |
 
 ## Comece por aqui
 
-Com Node.js 24.12 ou mais recente e pnpm, rode na raiz do projeto
+Com Node.js 24.12 ou mais recente, pnpm e Make instalados, execute este comando na raiz do projeto.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm studio
+make
 ```
 
-A galeria e o piloto funcionam sem credenciais do ElevenLabs. Abra a [biblioteca local](http://127.0.0.1:4317/) para girar os modelos, trocar o figurino e testar a sequência completa. A aba [Piloto 01](http://127.0.0.1:4317/#piloto) mostra o mouse de madeira em nove planos verticais. A [prévia de 45 segundos](docs/08-biblioteca.md) usa cartelas provisórias e ainda não tem áudio.
+O [Makefile](Makefile) instala as dependências se o Three.js estiver ausente e inicia o [ThreeDim Studio](http://127.0.0.1:4317/projetos). No macOS, a seleção de projetos abre no navegador. Use `make serve` para iniciar sem abrir uma aba ou `make PORT=4318` para mudar a porta. Sem Make, rode `pnpm install --frozen-lockfile` e `pnpm studio`.
+
+Selecione uma capa para assistir ao vídeo local. O [guia do Studio](docs/04-estudio.md) explica como acompanhar novas renderizações. A [biblioteca](http://127.0.0.1:4317/) e o [piloto do mouse](http://127.0.0.1:4317/#piloto) funcionam sem MP4 ou credenciais do ElevenLabs. A [prévia de 45 segundos](docs/08-biblioteca.md) usa cartelas provisórias e ainda não tem áudio.
 
 | Para | Abra |
 |---|---|

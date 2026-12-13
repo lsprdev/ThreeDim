@@ -4,6 +4,8 @@
 
 ## Abrir e revisar
 
+O comando `make` abre o [seletor de projetos](04-estudio.md) no macOS. Clique em **Biblioteca** para acessar os modelos. A aba **Projetos** leva de volta à seleção.
+
 Na raiz, use Node 24.12 ou mais recente e pnpm. Execute `pnpm install --frozen-lockfile` na primeira vez. Depois, rode `pnpm studio` e mantenha o processo ativo enquanto usa a [galeria local](http://127.0.0.1:4317/). É preciso um navegador com WebGL 2. O [servidor](../studio/server.ts) aceita apenas leitura dos recursos da interface em 127.0.0.1. Para mudar a porta, use `pnpm studio 4318` e o endereço impresso no terminal.
 
 | Para avaliar | Onde olhar |

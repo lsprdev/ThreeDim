@@ -15,6 +15,7 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 - [ ] B07 · Testar controles, troca de faixa e reprodução vertical em navegador e celular reais.
 - [x] B08 · Adotar o nome ThreeDim na pasta, nos guias e na [identificação dos quatro componentes](README.md).
 - [x] B09 · Versionar código, acervo e guias no Git e testar uma cópia limpa sem credenciais, gravações ou vídeos locais.
+- [x] B10 · Iniciar a interface com [Make](Makefile) e selecionar projetos, prévias e entregas no [ThreeDim Studio](docs/04-estudio.md).
 
 <a id="fase-1"></a>
 ## Fase 1 · Engine básica
@@ -129,3 +130,4 @@ Use um único checklist para todas as fases. Ao iniciar uma tarefa, identifique 
 | 13/12/2026 | 1.09–1.11 | [Testes de movimento e contatos](engine/animation/motion.test.ts) a 30 fps com três corpos e dois assentos. [Sequência de 14 s](docs/08-biblioteca.md) da porta ao telefone. Transições programadas e alvos específicos da bancada. |
 | 13/12/2026 | P1 visual | [Fontes](episodes/002-mouse/fontes.md) e [nove planos](episodes/002-mouse/shots.ts). Revisados 27 enquadramentos e o contato do indicador no clique. Prévia vertical de 45 s com cartelas, sem áudio. Narração, edição de legendas e teste em aparelho real permanecem abertos. |
 | 13/12/2026 | B09 | [ThreeDim no GitHub](https://github.com/lsprdev/ThreeDim). Conferidas as [exclusões do Git](.gitignore) e as [instruções de instalação](README.md). Em uma cópia só com arquivos versionados, passaram a verificação de tipos e 19 testes, incluindo navegador e renderização. |
+| 13/12/2026 | B10 | [Seleção de projetos](studio/projects.html) com grade, lista e reprodução local. [Testes](studio/check.test.ts) cobrem ausência de MP4, atualização da lista, leitura parcial e atalhos 3D. Testados no Chromium os vídeos de 10, 45 e 300 segundos. O painel de produção completo continua no item 3.01. |

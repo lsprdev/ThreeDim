@@ -80,6 +80,7 @@ summary:hover {
   color: white;
   background-color: #ffffff0f;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible,
@@ -149,6 +150,15 @@ nav {
   transform: translateX(-50%);
   gap: 32px;
 }
+nav a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+nav a:hover {
+  color: white;
+}
+nav a,
 nav button {
   font-weight: 600;
   font-size: 14px;
@@ -157,6 +167,7 @@ nav button {
   border-bottom: 2px solid transparent;
   padding: 2px 3px 0;
 }
+nav a[aria-current='page'],
 nav button[aria-pressed='true'] {
   border-color: var(--accent);
   color: white;
@@ -655,6 +666,7 @@ dd {
     transform: none;
     gap: 18px;
   }
+  nav a,
   nav button {
     font-size: 12px;
   }
@@ -712,5 +724,18 @@ dd {
   }
   #hint {
     font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  nav {
+    gap: 9px;
+  }
+  .brand svg {
+    margin-right: 5px;
+  }
+}
+@media (max-width: 345px) {
+  .brand {
+    font-size: 0;
   }
 }

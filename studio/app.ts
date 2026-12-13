@@ -164,7 +164,8 @@ async function init() {
   }
   async function choose(item: Item) {
     play(false)
-    if (location.hash === '#sequencia') history.replaceState(null, '', location.pathname)
+    if (location.hash === '#sequencia' || location.hash.startsWith('#modelo/'))
+      history.replaceState(null, '', location.pathname)
     message('Carregando ' + item.name + '…')
     const pending = view.select(item)
     frame = item.id === 'actor' ? 63 : 0
@@ -341,8 +342,15 @@ async function init() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) play(false)
   })
-  await choose(items[0])
   async function navigate(hash: string) {
+    const asset = items.find(item => hash === '#modelo/' + item.id)
+    if (asset) {
+      if (s.pilot) $('assets').click()
+      await choose(asset)
+      history.replaceState(null, '', hash)
+      return
+    }
+    if (!document.body.dataset.ready) await choose(items[0])
     if (hash === '#piloto') $('pilot').click()
     else if (hash === '#sequencia') {
       if (s.pilot) $('assets').click()

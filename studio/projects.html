@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projetos · ThreeDim Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <link rel="stylesheet" href="/studio/projects.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">
+          <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
+        >ThreeDim <span>Studio</span>
+      </div>
+      <nav aria-label="Navegação principal">
+        <a href="/projetos" aria-current="page">Projetos</a>
+        <a href="/">Biblioteca</a>
+        <a href="/#piloto">Piloto 01</a>
+      </nav>
+      <div class="status"><i></i>Estúdio local</div>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Projetos <small id="count"></small></h1>
+        <div class="tools">
+          <select id="sort" aria-label="Ordenar projetos">
+            <option value="recent">Mais recentes</option>
+            <option value="title">Nome de A a Z</option>
+          </select>
+          <div class="toggle">
+            <button aria-label="Grade" aria-pressed="true" title="Grade">
+              <svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" /></svg>
+            </button>
+            <button aria-label="Lista" aria-pressed="false" title="Lista">
+              <svg viewBox="0 0 20 20"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p id="message" role="status">Carregando projetos…</p>
+      <section id="projects" aria-label="Projetos locais"></section>
+    </main>
+    <template id="card">
+      <article>
+        <button class="cover">
+          <img alt="" />
+          <span class="badge"></span>
+          <span class="start"
+            ><svg viewBox="0 0 20 20">
+              <path d="M5 3.5Q5 2 6.5 2.8l11 6.4q1.3.8 0 1.6l-11 6.4Q5 18 5 16.5Z" /></svg
+          ></span>
+          <span class="runtime"></span>
+        </button>
+        <div class="summary">
+          <div class="meta"><small></small><time></time></div>
+          <h2></h2>
+          <p></p>
+          <div class="actions">
+            <a class="review">
+              <svg viewBox="0 0 20 20"><path d="M10 1.7 18 6v8l-8 4.3L2 14V6zM10 18v-8L2 6m8 4 8-4" /></svg>
+              <span></span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </template>
+    <dialog aria-labelledby="playing">
+      <div class="dialog-bar">
+        <h2 id="playing"></h2>
+        <button id="close" aria-label="Fechar" autofocus>
+          <svg viewBox="0 0 20 20"><path d="m4 4 12 12M16 4 4 16" /></svg>
+        </button>
+      </div>
+      <video playsinline controls preload="none"></video>
+      <p id="failure" role="alert" hidden>
+        Não foi possível reproduzir este arquivo. Feche o player e abra a versão mais recente.
+      </p>
+    </dialog>
+    <script type="module" src="/studio/selector.ts"></script>
+  </body>
+</html>

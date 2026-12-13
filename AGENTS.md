@@ -18,7 +18,7 @@ Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor d
 - `episodes/001-rockstar/` contém o player, os 12 modelos GLB, o filme de cinco minutos e os arquivos de produção. Em `reels/` há duas composições de dez segundos. Trabalhe em saídas separadas para manter a referência aprovada.
 - O código da Rockstar usa Three.js r94 local em `producao/vendor/`. Os guias em `producao/studio/skills/` são de outra revisão. Verifique a API usada antes de aplicar exemplos. Preserve as licenças, a máscara, os modelos e a continuidade entre planos.
 - `engine/` recebe lógica genérica. `library/` recebe acervo com origem, versão e direitos. `channels/` define a identidade editorial. `episodes/` guarda roteiros, evidências, tomadas e decisões de cada história. `studio/` contém a galeria local. `exports/` recebe derivados entregáveis.
-- Para a [biblioteca e o piloto](docs/08-biblioteca.md), use `pnpm studio` e `pnpm test:studio`. O piloto em `episodes/002-mouse/` usa Three.js r187. A galeria referencia os GLBs originais pelo [catálogo](library/catalog.json).
+- Use `make` para abrir os [projetos](docs/04-estudio.md), `make serve` para iniciar sem abrir o navegador e `make check` para testar. Ao cadastrar um episódio, inclua `projeto.json` na pasta dele. O [piloto do mouse](docs/08-biblioteca.md) usa Three.js r187. A galeria referencia os GLBs originais pelo [catálogo](library/catalog.json).
 - O material de [exemplo](docs/exemplos/episodio.json) descreve o contrato proposto. Os dois fluxos usam arquivos específicos de cada episódio. Não anuncie uma interface futura como executável.
 
 ## Produção e segurança

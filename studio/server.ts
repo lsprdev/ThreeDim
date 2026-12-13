@@ -3,9 +3,14 @@ import { readFile } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { execFile } from 'node:child_process'
+import { media, projects } from './projects.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const routes = new Set([
+  'studio/projects.html',
+  'studio/projects.css',
+  'studio/selector.ts',
   'studio/index.html',
   'studio/style.css',
   'studio/app.ts',
@@ -49,12 +54,32 @@ export async function start(port = 4317) {
     }
   }
   const server = createServer(async (req, res) => {
-    if (!/^127\.0\.0\.1:\d+$/.test(req.headers.host ?? '') || req.method !== 'GET') {
+    const uri = req.url?.split('?')[0] ?? ''
+    const isMedia = uri.startsWith('/media/')
+    if (
+      !/^127\.0\.0\.1:\d+$/.test(req.headers.host ?? '') ||
+      (req.method !== 'GET' && !(isMedia && req.method === 'HEAD'))
+    ) {
       res.writeHead(403).end()
       return
     }
-    const uri = req.url?.split('?')[0]
-    const path = uri === '/' ? 'studio/index.html' : uri?.slice(1)
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    if (isMedia || uri === '/api/projetos') {
+      try {
+        if (isMedia) await media(root, uri, req, res)
+        else
+          res
+            .writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+            .end(JSON.stringify(await projects(root)))
+      } catch {
+        if (!res.headersSent) res.writeHead(isMedia ? 404 : 500).end()
+        else res.destroy()
+      }
+      return
+    }
+    const path =
+      uri === '/' ? 'studio/index.html' : uri === '/projetos' ? 'studio/projects.html' : uri.slice(1)
     if (!path || !routes.has(path)) {
       res.writeHead(404).end()
       return
@@ -66,8 +91,7 @@ export async function start(port = 4317) {
         .writeHead(200, {
           'Content-Type': types[extname(path)],
           'Cache-Control': 'no-cache',
-          'X-Content-Type-Options': 'nosniff',
-          'Cross-Origin-Resource-Policy': 'same-origin',
+          'X-ThreeDim': 'studio',
         })
         .end(body)
     } catch {
@@ -83,6 +107,28 @@ export async function start(port = 4317) {
   return { server, url: 'http://127.0.0.1:' + address.port + '/' }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const { url } = await start(Number(process.argv[2] || 4317))
-  console.log('ThreeDim Library  ' + url)
+  const port = Number(process.argv[2] || 4317)
+  let url = 'http://127.0.0.1:' + port + '/'
+  try {
+    url = (await start(port)).url
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error
+    const previous = await fetch(url + 'projetos', {
+      redirect: 'error',
+      signal: AbortSignal.timeout(1500),
+    }).catch(() => null)
+    if (previous?.headers.get('x-threedim') !== 'studio') {
+      console.error('Porta ocupada. Experimente outra com make PORT=' + (port + 1))
+      process.exit(1)
+    }
+    console.log('O ThreeDim Studio já está em execução.')
+  }
+  const home = url + 'projetos'
+  console.log('ThreeDim Studio  ' + home)
+  console.log('ThreeDim Library ' + url)
+  if (process.argv.includes('--open') && process.platform === 'darwin') {
+    execFile('open', [home], error => {
+      if (error) console.log('Abra o endereço do Studio no navegador.')
+    })
+  }
 }
