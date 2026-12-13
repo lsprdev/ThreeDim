@@ -1,0 +1,276 @@
+[
+  {
+    "id": "actor",
+    "name": "Manequim",
+    "category": "Personagens",
+    "origin": "engine/characters/actor.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/actor.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · modelo procedural"
+  },
+  {
+    "id": "wood",
+    "name": "Mouse de madeira",
+    "category": "Objetos",
+    "origin": "library/objects/mouse.ts",
+    "version": 1,
+    "model": "",
+    "thumbnail": "library/thumbs/wood.jpg",
+    "metersPerUnit": 1,
+    "license": "Produção interna · modelo procedural"
+  },
+  {
+    "id": "person",
+    "name": "Mascarado",
+    "category": "Personagens",
+    "model": "episodes/001-rockstar/assets/glb/person.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/01.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.9244,
+      1.5378,
+      0.7578
+    ],
+    "view": [
+      66,
+      11
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "bb89f3dce43cb2d46686695c92999b55268d1b4ba749fe64a15028186b0d70df"
+  },
+  {
+    "id": "hotel",
+    "name": "Fachada do hotel",
+    "category": "Cenários",
+    "model": "episodes/001-rockstar/assets/glb/hotel.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/02.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      32.241,
+      11.26,
+      4.037
+    ],
+    "view": [
+      -17,
+      8
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "42ddbf9967d1b96613dda38bbcf18049d962daa7f82f2b6f9774f6681efdcd5a"
+  },
+  {
+    "id": "room",
+    "name": "Quarto",
+    "category": "Cenários",
+    "model": "episodes/001-rockstar/assets/glb/room.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/03.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      5.9,
+      3.09,
+      6.21
+    ],
+    "view": [
+      12,
+      33
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "82b784245588393dfdbd253e642cbf97355cc3f036ff88a11fbc042c03198aa1"
+  },
+  {
+    "id": "sign",
+    "name": "Letreiro",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/sign.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/04.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.9603,
+      4.28,
+      0.5241
+    ],
+    "view": [
+      46,
+      4
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "cd21acd78258481a7af7e3ca86eebd88b6e089fad61fd194119ea9d209ae7672"
+  },
+  {
+    "id": "bed",
+    "name": "Cama",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/bed.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/05.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      2.296,
+      1.414,
+      3.408
+    ],
+    "view": [
+      59,
+      23
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "b2f1c92d027360c958d6e5a4adc50fc19dc3b1ee65724f6a45c491d52c32e531"
+  },
+  {
+    "id": "lamp",
+    "name": "Abajur",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/lamp.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/06.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.378,
+      0.653,
+      0.378
+    ],
+    "view": [
+      7,
+      13
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "6cba80d286a5c8cfa53e3cd24d1a58c3229db7e51210b0e86a4de2b223bfc250"
+  },
+  {
+    "id": "desk",
+    "name": "Bancada",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/desk.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/07.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.758,
+      1.937,
+      3.62
+    ],
+    "view": [
+      -55,
+      17
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "5f50dfca3a1be62d4eba8252d6fa7b23e8bbf90f2f8e1ec09fcef0ffa84738e2"
+  },
+  {
+    "id": "tv",
+    "name": "Televisão",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/tv.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/08.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.2346,
+      1.1783,
+      1.69
+    ],
+    "view": [
+      -113,
+      10
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "3a65ae8c298d8f63e153f2f9db3dbbca2d23df9a4d9ce72ed0c8cca9502f4dc2"
+  },
+  {
+    "id": "phone",
+    "name": "Celular",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/phone.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/09.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.08,
+      0.16,
+      0.0224
+    ],
+    "view": [
+      -32,
+      11
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "3cf2280517fe4d6515a91cceb2f34077a2522b1faaa0d67c8d5a674c0608889b"
+  },
+  {
+    "id": "stick",
+    "name": "Dispositivo HDMI",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/stick.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/10.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.1328,
+      0.0204,
+      0.0693
+    ],
+    "view": [
+      -45,
+      27
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "7f08c53708fe50708febbbbca42aa1ff60e7de0c38f309766778f377bab0ec6e"
+  },
+  {
+    "id": "remote",
+    "name": "Controle remoto",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/remote.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/11.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.2344,
+      0.029,
+      0.0653
+    ],
+    "view": [
+      -29,
+      49
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "80358703698b1dc4612a329995b4a4fc807eb2364a5d0a6e8fc87221d2a7333b"
+  },
+  {
+    "id": "laptop",
+    "name": "Notebook lacrado",
+    "category": "Objetos",
+    "model": "episodes/001-rockstar/assets/glb/laptop.glb",
+    "thumbnail": "episodes/001-rockstar/assets/modelo/12.jpg",
+    "origin": "001-rockstar",
+    "version": 1,
+    "metersPerUnit": 1,
+    "size": [
+      0.4696,
+      0.0272,
+      0.3834
+    ],
+    "view": [
+      -47,
+      40
+    ],
+    "license": "Produção interna · direitos comerciais a revisar",
+    "sha256": "1137b65339e4090aeebbcb9bdf53ead4f42c0571a2d4a6bbbc58835e7ad7bfac"
+  }
+]

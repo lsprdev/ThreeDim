@@ -1,0 +1,27 @@
+{
+  "name": "threedim",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "threedim": "node engine/renderer/cli.ts",
+    "reel:rockstar": "node engine/renderer/cli.ts render rockstar",
+    "test": "node --test engine/renderer/tests/*.test.ts engine/animation/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:render": "node --test engine/renderer/tests/render.integration.ts",
+    "studio": "node studio/server.ts",
+    "test:studio": "node --test studio/check.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.187.0",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "type": "module"
+}

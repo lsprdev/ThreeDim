@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ThreeDim Library</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" fill="currentColor">
+          <path d="M18 1 34 9 18 17 2 9ZM2 13l14 7v15L2 28ZM20 20l14-7v6l-9 4.5V27l9-4.5V28l-14 7Z" /></svg
+        >ThreeDim <span>Library</span>
+      </div>
+      <nav>
+        <button id="assets" aria-pressed="true">Biblioteca</button
+        ><button id="pilot" aria-pressed="false">Piloto 01</button>
+      </nav>
+      <div class="status"><i></i>Estúdio local</div>
+    </header>
+    <main>
+      <aside id="left">
+        <section id="collection">
+          <div class="title">
+            <h2>Acervo</h2>
+            <small id="count"></small>
+          </div>
+          <label class="search"
+            ><span data-icon="search"></span
+            ><input type="search" placeholder="Buscar modelos" aria-label="Buscar modelos" id="search"
+          /></label>
+          <div class="filters" id="filters"></div>
+          <div class="grid" id="grid"></div>
+        </section>
+        <section id="cutlist" hidden>
+          <div class="title">
+            <h2>Planos</h2>
+            <small>09</small>
+          </div>
+          <div id="shots"></div>
+        </section>
+      </aside>
+      <section class="stage">
+        <div class="view" id="view">
+          <div id="frame">
+            <canvas aria-label="Visualização interativa do modelo 3D"></canvas>
+            <div id="overlay" hidden>
+              <div id="stamp"></div>
+              <div id="line"></div>
+            </div>
+          </div>
+          <div class="toolbar" id="toolbar">
+            <div class="settings">
+              <button
+                id="wide"
+                aria-pressed="true"
+                data-icon="viewport"
+                aria-label="Ajustar à janela"
+                title="Ajustar à janela"
+              ></button>
+              <button id="vertical" aria-pressed="false">9:16</button>
+            </div>
+            <div class="settings">
+              <button
+                id="detail"
+                data-icon="focus"
+                aria-label="Detalhe da mão"
+                title="Detalhe da mão"
+                aria-pressed="false"
+              ></button>
+              <button
+                id="reset"
+                data-icon="reset"
+                aria-label="Restaurar câmera"
+                title="Restaurar câmera"
+              ></button>
+              <button id="full" data-icon="full" aria-label="Tela cheia" title="Tela cheia"></button>
+            </div>
+          </div>
+          <div id="hint">
+            <span data-icon="orbit"></span> Arraste para girar <b>·</b> Role para aproximar
+          </div>
+          <div id="notice" role="status">Preparando a cena…</div>
+        </div>
+        <div class="transport">
+          <div class="transportTop">
+            <div class="buttons">
+              <button id="back" aria-label="Quadro anterior" data-icon="back"></button>
+              <button id="play" aria-label="Reproduzir" data-icon="play"></button>
+              <button id="next" aria-label="Próximo quadro" data-icon="next"></button>
+            </div>
+            <div class="clock"><output id="clock">00:00</output> <em>/</em> <span id="total"></span></div>
+            <div class="spacer"></div>
+            <button id="speed" title="Velocidade de reprodução">1×</button>
+            <button
+              id="loop"
+              aria-pressed="true"
+              title="Repetir"
+              aria-label="Repetir"
+              data-icon="loop"
+            ></button>
+          </div>
+          <div class="rail">
+            <input id="scrub" aria-label="Quadro" type="range" min="0" max="210" step="1" />
+            <div id="marks"></div>
+          </div>
+        </div>
+      </section>
+      <aside id="right">
+        <div class="overline" id="category"></div>
+        <h1 id="name">Manequim</h1>
+        <div id="actor">
+          <section>
+            <h3>Movimento</h3>
+            <select id="motion" aria-label="Movimento"></select>
+          </section>
+          <section>
+            <h3>Personagem</h3>
+            <label
+              >Proporção<select id="body">
+                <option value="regular">Média</option>
+                <option value="slim">Esguia</option>
+                <option value="broad">Larga</option>
+              </select></label
+            >
+            <label
+              >Vestuário<select id="outfit">
+                <option value="shirt">Camisa</option>
+                <option value="sweater">Suéter</option>
+                <option value="hoodie">Moletom</option>
+              </select></label
+            >
+            <label
+              >Máscara<select id="mask">
+                <option value="none">Sem máscara</option>
+                <option value="fabric">Tecido</option>
+                <option value="visor">Visor</option>
+              </select></label
+            >
+            <label>Óculos<input type="checkbox" id="glasses" checked /></label>
+            <label>Relógio<input type="checkbox" id="watch" checked /></label>
+            <label id="seatLabel" hidden
+              >Assento<select id="seat">
+                <option value="0.46">46 cm</option>
+                <option value="0.42">42 cm</option>
+              </select></label
+            >
+          </section>
+        </div>
+        <div id="episode" hidden>
+          <section>
+            <h3 id="number"></h3>
+            <p id="sentence"></p>
+          </section>
+          <section>
+            <h3>Prévia de direção</h3>
+            <p>Reconstituição artística em nove planos, com cartelas provisórias e sem narração.</p>
+          </section>
+        </div>
+        <section id="lightBox">
+          <h3>Iluminação</h3>
+          <div class="lights"><button>Noir</button><button>Fria</button><button>Natural</button></div>
+        </section>
+        <details id="info">
+          <summary>Dados do modelo</summary>
+          <dl id="meta"></dl>
+        </details>
+      </aside>
+    </main>
+    <script type="module" src="/studio/app.ts"></script>
+  </body>
+</html>

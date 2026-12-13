@@ -1,0 +1,363 @@
+import { viewport } from './viewport.ts'
+import { actions, duration, type Action } from '../engine/animation/motion.ts'
+import { shots, shotAt } from '../episodes/002-mouse/shots.ts'
+import type { Item } from '../library/catalog.ts'
+
+const $ = (id: string) => document.getElementById(id)!
+const input = (id: string) => $(id) as HTMLInputElement
+const select = (id: string) => $(id) as HTMLSelectElement
+const pressed = (el: Element, active: boolean) => el.setAttribute('aria-pressed', String(active))
+const icons: Record<string, string> = {
+  search: 'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6',
+  viewport: 'M2 5h20v14H2z',
+  focus: 'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  reset: 'M4 10a8.5 8.5 0 1 1 1 7M3 4v7h7',
+  full: 'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6',
+  orbit: 'M19 16c5-1 6-8-7-8s-14 7-2 8m-3-3 3 3-3 3M10 5a5 10 0 1 1-1 14',
+  back: 'M6 5v14M19 5 9 12l10 7Z',
+  next: 'M18 5v14M5 5l10 7-10 7Z',
+  play: 'M6 4v16l13-8Z',
+  pause: 'M6 5h4v14H6zm8 0h4v14h-4z',
+  loop: 'M17 2l4 4-4 4M21 6H8a5 5 0 0 0-5 5m4 11-4-4 4-4m-4 4h13a5 5 0 0 0 5-5',
+}
+function icon(el: HTMLElement, name: string) {
+  el.innerHTML =
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="' +
+    (['pause', 'play'].includes(name) ? 'currentColor' : 'none') +
+    '" d="' +
+    icons[name] +
+    '"/></svg>'
+}
+document.querySelectorAll<HTMLElement>('[data-icon]').forEach(el => icon(el, el.dataset.icon!))
+const message = (msg = '') => {
+  $('notice').hidden = !msg
+  $('notice').textContent = msg
+}
+async function init() {
+  const initialHash = location.hash
+  const items: Item[] = await (await fetch('/library/catalog.json')).json()
+  const canvas = document.querySelector('canvas')!
+  const view = viewport(canvas)
+  const s = view.state
+  const scrub = input('scrub')
+  let playing = false,
+    loop = true,
+    rate = 1,
+    frame = 63,
+    category = 'Todos',
+    portrait = false,
+    then = 0,
+    remainder = 0
+  const fps = 30
+  const last = () => fps * (s.pilot ? 45 : s.id === 'wood' ? (2 * Math.PI) / 0.29 : duration[s.action])
+  const time = (f: number) =>
+    String(Math.floor(f / fps)).padStart(2, '0') + 's ' + String(f % fps).padStart(2, '0')
+  const updateClock = () => {
+    const end = Math.round(last())
+    scrub.max = String(end - 1)
+    scrub.value = String(frame)
+    scrub.style.setProperty('--at', (100 * frame) / (end - 1) + '%')
+    $('clock').textContent = time(frame) + 'f'
+    $('total').textContent = Math.floor(end / fps) + 's'
+    if (s.pilot) {
+      const shot = shotAt(frame / fps)
+      $('number').textContent = 'Plano ' + String(shot.index + 1).padStart(2, '0') + ' · ' + shot.name
+      $('sentence').textContent = shot.sentence
+      $('line').textContent = shot.sentence
+      $('stamp').textContent =
+        shot.label ?? (shot.scene === 'wheels' ? 'Ilustração técnica' : 'Reconstituição')
+      Array.from($('shots').children).forEach((el, i) => pressed(el, i === shot.index))
+    }
+  }
+  const draw = () => {
+    view.draw(frame / fps)
+    updateClock()
+  }
+  const play = (active: boolean) => {
+    playing = active
+    then = performance.now()
+    remainder = 0
+    $('play').setAttribute('aria-label', playing ? 'Pausar' : 'Reproduzir')
+    icon($('play'), playing ? 'pause' : 'play')
+  }
+  function tick(now: number) {
+    if (playing) {
+      const dt = Math.max(0, now - then)
+      then = now
+      remainder += dt * 0.001 * rate * fps
+      if (remainder >= 1) {
+        frame += Math.floor(remainder)
+        remainder %= 1
+        const end = Math.round(last())
+        if (frame >= end) {
+          if (loop) frame %= end
+          else {
+            frame = end - 1
+            play(false)
+          }
+        }
+        draw()
+      }
+    }
+    requestAnimationFrame(tick)
+  }
+  const jump = (n: number) => {
+    play(false)
+    frame = Math.min(Math.round(last()) - 1, Math.max(0, n))
+    draw()
+  }
+  function resize(reset = false) {
+    $('frame').classList.toggle('portrait', s.pilot || portrait)
+    pressed($('vertical'), portrait)
+    pressed($('wide'), !portrait)
+    view.resize()
+    if (reset) view.reset()
+    draw()
+  }
+  function controls() {
+    const actor = s.id === 'actor',
+      animated = actor || s.id === 'wood' || s.pilot
+    $('actor').hidden = !actor || s.pilot
+    $('info').hidden = s.pilot
+    $('seatLabel').hidden = !['sit', 'phone', 'type', 'sequence', 'mouse'].includes(s.action)
+    $('detail').hidden = !actor || !['mouse', 'type', 'phone'].includes(s.action)
+    pressed($('detail'), s.detail)
+    $('episode').hidden = $('overlay').hidden = !s.pilot
+    $('collection').hidden = s.pilot
+    $('cutlist').hidden = !s.pilot
+    $('toolbar').hidden = $('hint').hidden = s.pilot
+    $('lightBox').hidden = s.pilot
+    view.orbit.enabled = !s.pilot
+    pressed($('assets'), !s.pilot)
+    pressed($('pilot'), s.pilot)
+    document.querySelector<HTMLElement>('.transport')!.hidden = !animated
+    if (s.pilot) {
+      $('category').textContent = 'Tecnologia  /  45 s'
+      $('name').textContent = 'Mouse de madeira'
+    } else {
+      const asset = items.find(o => o.id === s.id)!
+      $('category').textContent = asset.model ? 'GLB  /  ' + asset.category : 'Modelo procedural'
+      $('name').textContent = asset.name
+      const rows = [
+        ['Identificador', asset.id],
+        ['Origem', asset.origin],
+        ['Versão', String(asset.version)],
+        ['Escala', '1 unidade = 1 m'],
+        ['Uso', asset.license],
+      ]
+      if (asset.size)
+        rows.splice(4, 0, [
+          'Dimensões',
+          asset.size.map(x => x.toLocaleString('pt-BR', { maximumFractionDigits: 3 })).join(' × ') + ' m',
+        ])
+      $('meta').replaceChildren(
+        ...rows.flatMap(([k, v]) => {
+          const a = document.createElement('dt'),
+            b = document.createElement('dd')
+          a.textContent = k
+          b.textContent = v
+          return [a, b]
+        }),
+      )
+      ;($('info') as HTMLDetailsElement).open = !actor
+    }
+  }
+  async function choose(item: Item) {
+    play(false)
+    if (location.hash === '#sequencia') history.replaceState(null, '', location.pathname)
+    message('Carregando ' + item.name + '…')
+    const pending = view.select(item)
+    frame = item.id === 'actor' ? 63 : 0
+    if (item.id === 'actor') {
+      s.action = 'mouse'
+      select('motion').value = 'mouse'
+    }
+    controls()
+    tiles.forEach(({ el, asset }) => pressed(el, item.id === asset.id))
+    try {
+      if (await pending) {
+        resize(true)
+        message()
+      }
+    } catch (e) {
+      if (s.id === item.id) message('Falha ao abrir ' + item.name)
+      console.error(e)
+    }
+  }
+  const tiles = items.map(asset => {
+    const el = document.createElement('button')
+    el.dataset.id = asset.id
+    const img = document.createElement('img')
+    img.src = '/' + asset.thumbnail
+    img.alt = ''
+    const text = document.createElement('span')
+    text.textContent = asset.name
+    el.append(img, text)
+    el.onclick = () => choose(asset)
+    $('grid').append(el)
+    return { el, asset }
+  })
+  const empty = document.createElement('p')
+  empty.textContent = 'Nenhum modelo encontrado.'
+  empty.style.gridColumn = '1/-1'
+  $('grid').append(empty)
+  const normalize = (str: string) =>
+    str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+  function filter() {
+    const q = normalize(input('search').value.trim())
+    for (const { el, asset } of tiles)
+      el.hidden =
+        !(category === 'Todos' || category === asset.category) ||
+        !normalize(asset.name + ' ' + asset.id).includes(q)
+    const total = tiles.filter(t => !t.el.hidden).length
+    $('count').textContent = String(total)
+    empty.hidden = !!total
+    Array.from($('filters').children).forEach(el => pressed(el, el.textContent === category))
+  }
+  for (const label of ['Todos', ...new Set(items.map(a => a.category))]) {
+    const el = document.createElement('button')
+    el.textContent = label
+    el.onclick = () => {
+      category = label
+      filter()
+    }
+    $('filters').append(el)
+  }
+  input('search').oninput = filter
+  filter()
+  for (const [value, label] of Object.entries(actions)) select('motion').add(new Option(label, value))
+  for (const [index, shot] of shots.entries()) {
+    const el = document.createElement('button')
+    const start = shots[index - 1]?.end ?? 0
+    el.innerHTML = '<small>00:' + String(start).padStart(2, '0') + '</small>' + shot.name
+    el.onclick = () => jump(start * fps)
+    $('shots').append(el)
+  }
+  select('motion').onchange = () => {
+    s.action = select('motion').value as Action
+    history.replaceState(null, '', s.action === 'sequence' ? '#sequencia' : location.pathname)
+    s.detail = false
+    frame = 0
+    controls()
+    resize(true)
+    play(true)
+  }
+  select('seat').onchange = () => {
+    s.seat = Number(select('seat').value)
+    draw()
+  }
+  for (const id of ['body', 'outfit', 'mask', 'glasses', 'watch']) {
+    $(id).onchange = () => {
+      const visor = select('mask').value === 'visor'
+      input('glasses').disabled = visor
+      view.clothes({ [id]: ['watch', 'glasses'].includes(id) ? input(id).checked : select(id).value })
+      draw()
+    }
+  }
+  const lights = document.querySelectorAll<HTMLButtonElement>('.lights button')
+  lights.forEach((btn, i) => {
+    pressed(btn, i === 0)
+    btn.onclick = () => {
+      lights.forEach(b => pressed(b, b === btn))
+      view.lighting(i)
+      draw()
+    }
+  })
+  $('reset').onclick = () => {
+    s.detail = false
+    controls()
+    resize(true)
+  }
+  $('detail').onclick = () => {
+    s.detail = !s.detail
+    controls()
+    resize(true)
+  }
+  $('full').onclick = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await $('view').requestFullscreen()
+  }
+  $('vertical').onclick = () => {
+    portrait = true
+    resize(true)
+  }
+  $('wide').onclick = () => {
+    portrait = false
+    resize(true)
+  }
+  $('back').onclick = () => jump(frame - 1)
+  $('next').onclick = () => jump(frame + 1)
+  $('loop').onclick = () => {
+    loop = !loop
+    pressed($('loop'), loop)
+  }
+  $('speed').onclick = () => {
+    rate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : rate === 0.25 ? 2 : 1
+    $('speed').textContent = rate.toLocaleString('pt-BR') + '×'
+  }
+  $('play').onclick = () => {
+    if (frame === Math.round(last()) - 1) frame = 0
+    play(!playing)
+  }
+  scrub.oninput = () => jump(scrub.valueAsNumber)
+  $('pilot').onclick = () => {
+    history.replaceState(null, '', '#piloto')
+    view.pilot(true)
+    controls()
+    jump(0)
+    resize()
+    play(true)
+  }
+  $('assets').onclick = () => {
+    history.replaceState(null, '', location.pathname)
+    view.pilot(false)
+    controls()
+    frame = s.id === 'actor' && s.action === 'mouse' ? 63 : 0
+    play(false)
+    resize(true)
+  }
+  view.orbit.addEventListener('change', () => {
+    if (!playing && !s.pilot) draw()
+  })
+  document.addEventListener('keydown', e => {
+    if (
+      (e.target as HTMLElement).matches('input,select,button,summary') ||
+      e.altKey ||
+      e.metaKey ||
+      e.ctrlKey ||
+      $('play').offsetParent === null
+    )
+      return
+    if (e.code === 'Space') {
+      e.preventDefault()
+      $('play').click()
+    }
+    if (e.code === 'ArrowRight') jump(frame + 1)
+    if (e.code === 'ArrowLeft') jump(frame - 1)
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) play(false)
+  })
+  await choose(items[0])
+  async function navigate(hash: string) {
+    if (hash === '#piloto') $('pilot').click()
+    else if (hash === '#sequencia') {
+      if (s.pilot) $('assets').click()
+      if (s.id !== 'actor') await choose(items.find(item => item.id === 'actor')!)
+      select('motion').value = 'sequence'
+      select('motion').dispatchEvent(new Event('change'))
+    } else if (s.pilot) $('assets').click()
+  }
+  window.addEventListener('hashchange', () => navigate(location.hash))
+  await navigate(initialHash)
+  new ResizeObserver(() => resize()).observe($('view'))
+  requestAnimationFrame(tick)
+  document.body.dataset.ready = 'true'
+}
+init().catch(e => {
+  message('Não foi possível iniciar a cena. Confira o WebGL 2 no navegador.')
+  console.error(e)
+})
