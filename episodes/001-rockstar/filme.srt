@@ -1,0 +1,460 @@
+1
+00:00:00,650 --> 00:00:04,600
+Inglaterra. Setembro de 2022.
+
+2
+00:00:05,100 --> 00:00:07,020
+Nesse quarto de hotel,
+
+3
+00:00:07,020 --> 00:00:09,920
+a polícia protegia um garoto de 17 anos.
+
+4
+00:00:10,200 --> 00:00:13,700
+O computador dele já tinha sido apreendido.
+
+5
+00:00:14,200 --> 00:00:17,600
+Mas ainda havia uma televisão no quarto.
+
+6
+00:00:18,000 --> 00:00:19,720
+Um celular.
+
+7
+00:00:19,910 --> 00:00:21,850
+E um pequeno aparelho da Amazon.
+
+8
+00:00:22,150 --> 00:00:24,210
+Foi dali que o adolescente invadiu
+
+9
+00:00:24,210 --> 00:00:26,780
+os sistemas da Rockstar Games.
+
+10
+00:00:27,000 --> 00:00:29,110
+E roubou 90 vídeos de um jogo
+
+11
+00:00:29,110 --> 00:00:31,930
+que o mundo inteiro esperava.
+
+12
+00:00:32,000 --> 00:00:33,220
+GTA VI.
+
+13
+00:00:35,522 --> 00:00:37,882
+Em setembro de 2013,
+
+14
+00:00:37,882 --> 00:00:39,792
+a Rockstar lançou GTA V.
+
+15
+00:00:40,641 --> 00:00:43,001
+Nove anos depois, a distribuidora
+
+16
+00:00:43,001 --> 00:00:46,581
+já anunciava mais de 165 milhões
+
+17
+00:00:46,581 --> 00:00:48,201
+de cópias comercializadas.
+
+18
+00:00:48,925 --> 00:00:51,135
+Enquanto isso, dentro do estúdio,
+
+19
+00:00:51,135 --> 00:00:53,815
+outra cidade começava a ganhar forma.
+
+20
+00:00:54,949 --> 00:00:57,169
+Um passo. Uma curva.
+
+21
+00:00:57,169 --> 00:00:59,579
+O jeito de abrir a porta de um carro.
+
+22
+00:01:00,712 --> 00:01:02,522
+Cada movimento podia passar
+
+23
+00:01:02,522 --> 00:01:04,032
+por dezenas de testes
+
+24
+00:01:04,032 --> 00:01:06,012
+antes de chegar ao jogador.
+
+25
+00:01:07,145 --> 00:01:09,465
+Em fevereiro de 2022,
+
+26
+00:01:09,465 --> 00:01:11,435
+a Rockstar confirmou que o próximo jogo
+
+27
+00:01:11,435 --> 00:01:12,815
+estava em produção.
+
+28
+00:01:13,949 --> 00:01:16,369
+Mas quem esperava pelo primeiro trailer
+
+29
+00:01:16,369 --> 00:01:19,389
+acabaria vendo uma coisa bem diferente.
+
+30
+00:01:20,381 --> 00:01:22,801
+Na madrugada de domingo, 18 de setembro,
+
+31
+00:01:22,801 --> 00:01:24,811
+uma nova publicação apareceu
+
+32
+00:01:24,811 --> 00:01:26,351
+num fórum de fãs.
+
+33
+00:01:27,139 --> 00:01:29,479
+O autor usava um apelido estranho.
+
+34
+00:01:29,479 --> 00:01:31,679
+teapotuberhacker.
+
+35
+00:01:32,468 --> 00:01:34,928
+O arquivo reunia cerca de 50 minutos
+
+36
+00:01:34,928 --> 00:01:36,338
+de gravações internas,
+
+37
+00:01:36,338 --> 00:01:38,798
+divididos em 90 vídeos.
+
+38
+00:01:39,586 --> 00:01:41,676
+Havia personagens em movimento,
+
+39
+00:01:41,676 --> 00:01:42,996
+cenários inacabados
+
+40
+00:01:42,996 --> 00:01:45,396
+e até informações de teste na tela.
+
+41
+00:01:46,185 --> 00:01:48,275
+Os fãs começaram a reconhecer pistas
+
+42
+00:01:48,275 --> 00:01:51,435
+de Vice City, a cidade inspirada em Miami.
+
+43
+00:01:52,224 --> 00:01:54,164
+Enquanto as cópias se espalhavam
+
+44
+00:01:54,164 --> 00:01:56,524
+pela internet, uma dúvida persistia.
+
+45
+00:01:56,524 --> 00:01:58,104
+Era mesmo o jogo?
+
+46
+00:01:58,892 --> 00:02:00,732
+Na segunda-feira, a Rockstar
+
+47
+00:02:00,732 --> 00:02:02,092
+confirmou a invasão.
+
+48
+00:02:02,092 --> 00:02:04,592
+As imagens eram autênticas.
+
+49
+00:02:05,399 --> 00:02:07,509
+A investigação levava a um condado
+
+50
+00:02:07,509 --> 00:02:10,069
+no sul da Inglaterra. Oxfordshire.
+
+51
+00:02:10,902 --> 00:02:13,282
+Ali vivia Arion Kurtaj.
+
+52
+00:02:13,282 --> 00:02:16,782
+Aos 17 anos, ele já era conhecido da polícia.
+
+53
+00:02:17,615 --> 00:02:20,045
+Arion fazia parte do Lapsus$, grupo que
+
+54
+00:02:20,045 --> 00:02:23,055
+roubava dados de empresas para chantageá-las.
+
+55
+00:02:23,887 --> 00:02:26,417
+Entre os alvos estavam a operadora
+
+56
+00:02:26,417 --> 00:02:29,217
+britânica BT, o banco Revolut e a Uber.
+
+57
+00:02:30,050 --> 00:02:32,770
+Segundo a promotoria, só o ataque à Uber
+
+58
+00:02:32,770 --> 00:02:36,590
+custou mais de US$ 2,8 milhões.
+
+59
+00:02:37,423 --> 00:02:39,653
+A essa altura, outros hackers já tinham
+
+60
+00:02:39,653 --> 00:02:41,593
+descoberto onde Arion morava.
+
+61
+00:02:41,593 --> 00:02:43,263
+Vieram as ameaças.
+
+62
+00:02:44,096 --> 00:02:46,066
+Para protegê-lo, a polícia o levou
+
+63
+00:02:46,066 --> 00:02:47,456
+a um hotel em Bicester.
+
+64
+00:02:47,456 --> 00:02:49,566
+Foi ali que tudo mudou.
+
+65
+00:02:50,485 --> 00:02:52,335
+Imagine entrar nesse quarto.
+
+66
+00:02:52,335 --> 00:02:53,795
+Uma cama, um armário
+
+67
+00:02:53,795 --> 00:02:56,375
+e, na parede oposta, uma bancada.
+
+68
+00:02:57,418 --> 00:02:59,678
+Arion estava em liberdade provisória.
+
+69
+00:02:59,678 --> 00:03:02,788
+Uma das condições era ficar longe da internet.
+
+70
+00:03:03,831 --> 00:03:05,861
+O computador tinha sido apreendido.
+
+71
+00:03:05,861 --> 00:03:08,061
+Mas a televisão continuava ali.
+
+72
+00:03:09,104 --> 00:03:11,474
+Segundo a promotoria, Arion usou também
+
+73
+00:03:11,474 --> 00:03:13,984
+um celular e um dispositivo da Amazon.
+
+74
+00:03:13,984 --> 00:03:15,854
+O Fire TV Stick.
+
+75
+00:03:16,896 --> 00:03:18,926
+Com esses aparelhos, Arion conseguiu
+
+76
+00:03:18,926 --> 00:03:21,086
+acesso aos sistemas da Rockstar.
+
+77
+00:03:22,129 --> 00:03:23,689
+Depois de publicar os vídeos,
+
+78
+00:03:23,689 --> 00:03:25,069
+ele deixou uma ameaça
+
+79
+00:03:25,069 --> 00:03:26,849
+no canal interno da empresa.
+
+80
+00:03:27,903 --> 00:03:29,893
+A Rockstar tinha 24 horas
+
+81
+00:03:29,893 --> 00:03:31,453
+para entrar em contato.
+
+82
+00:03:32,512 --> 00:03:34,952
+Caso contrário, ele começaria a divulgar
+
+83
+00:03:34,952 --> 00:03:36,502
+o código-fonte do jogo.
+
+84
+00:03:36,502 --> 00:03:39,442
+A tentativa de extorsão estava registrada.
+
+85
+00:03:40,689 --> 00:03:43,769
+Ainda em setembro, Arion voltou a ser preso.
+
+86
+00:03:44,686 --> 00:03:47,466
+Os investigadores cruzaram datas, locais
+
+87
+00:03:47,466 --> 00:03:49,855
+e vestígios nos aparelhos para ligar
+
+88
+00:03:49,855 --> 00:03:51,855
+os apelidos a uma pessoa.
+
+89
+00:03:51,924 --> 00:03:53,727
+A Rockstar informou à Justiça
+
+90
+00:03:53,727 --> 00:03:56,891
+que a recuperação custou US$ 5 milhões
+
+91
+00:03:56,891 --> 00:03:59,355
+e milhares de horas de trabalho.
+
+92
+00:03:59,432 --> 00:04:02,327
+Em 2023, uma avaliação médica concluiu
+
+93
+00:04:02,327 --> 00:04:04,331
+que Arion não tinha condições
+
+94
+00:04:04,331 --> 00:04:06,230
+de enfrentar o julgamento.
+
+95
+00:04:06,330 --> 00:04:08,867
+O júri teve uma tarefa específica.
+
+96
+00:04:08,867 --> 00:04:11,707
+Decidir se ele havia praticado os atos.
+
+97
+00:04:11,707 --> 00:04:13,647
+A resposta foi sim.
+
+98
+00:04:13,738 --> 00:04:15,612
+Em dezembro, a Justiça determinou
+
+99
+00:04:15,612 --> 00:04:18,208
+a internação em um hospital de segurança,
+
+100
+00:04:18,208 --> 00:04:19,980
+sem prazo para terminar.
+
+101
+00:04:20,119 --> 00:04:23,029
+Em janeiro de 2026, a Justiça
+
+102
+00:04:23,029 --> 00:04:25,089
+autorizou o fim da internação.
+
+103
+00:04:25,239 --> 00:04:28,299
+Em 16 de novembro, aos 21 anos,
+
+104
+00:04:28,299 --> 00:04:31,563
+Arion se declarou culpado de seis acusações.
+
+105
+00:04:31,928 --> 00:04:35,888
+Três dias depois, GTA VI chegou às lojas.
+
+106
+00:04:36,339 --> 00:04:39,079
+No dia 23, a Justiça fixou a pena
+
+107
+00:04:39,079 --> 00:04:41,188
+em sete anos de prisão.
+
+108
+00:04:41,339 --> 00:04:42,699
+Em 4 de dezembro,
+
+109
+00:04:42,699 --> 00:04:44,369
+a pena caiu para seis anos,
+
+110
+00:04:44,369 --> 00:04:46,889
+considerando o tempo de internação.
+
+111
+00:04:47,039 --> 00:04:50,209
+Segundo a defesa, Arion saiu em liberdade
+
+112
+00:04:50,209 --> 00:04:52,409
+sob condições naquele mesmo dia.
+
+113
+00:04:52,660 --> 00:04:55,140
+Quatro anos antes, a primeira janela
+
+114
+00:04:55,140 --> 00:04:56,670
+para aquele jogo tinha sido
+
+115
+00:04:56,670 --> 00:04:58,350
+uma televisão de hotel.
+

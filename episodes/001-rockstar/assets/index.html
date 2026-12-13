@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão de assets · The Rockstar Hacker</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="dados.js"></script>
+<script defer src="camera.js"></script>
+<script defer src="inspector.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+<symbol id="prev" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M10 9l5 3-5 3Z"/></symbol>
+<symbol id="message" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13l5-5m-5 5-5-5M4 15v5h16v-5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></symbol>
+</svg>
+<main>
+<header>
+<a class="wordmark" href="../index.html">The Rockstar <b>Hacker</b></a>
+<a class="filmLink" href="../index.html"><svg><use href="#film"/></svg>Ver filme</a>
+</header>
+<section class="bar">
+<div><h1>Revisão de assets <sup>12</sup></h1><p>Selecione uma peça para girar, ampliar e comentar.</p></div>
+<div class="buttons">
+<div class="switch" aria-label="Vista da galeria" role="group">
+<button data-view="modelo" aria-pressed="true"><svg><use href="#cube"/></svg>Estúdio</button>
+<button data-view="cena" aria-pressed="false"><svg><use href="#film"/></svg>No filme</button>
+</div>
+<button id="all"><svg><use href="#message"/></svg>Notas <span id="count">0</span></button>
+</div>
+</section>
+<section id="grid" aria-label="Modelos da abertura"></section>
+<noscript><img src="prancha.jpg" alt="Prancha com os 12 modelos da abertura" style="width:100%"></noscript>
+<footer><span>ABERTURA &nbsp; / &nbsp; 00:35</span><a href="prancha.jpg" target="_blank">Abrir prancha com os 12 modelos ↗</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="name">
+<div class="top">
+<div class="pair"><button id="before" aria-label="Anterior"><svg><use href="#prev"/></svg></button><span id="counter"></span><button id="after" aria-label="Próximo"><svg><use href="#next"/></svg></button></div>
+<div class="switch" role="group" aria-label="Vista do asset"><button data-mode="modelo" aria-pressed="true">Estúdio</button><button data-mode="cena" aria-pressed="false">No filme</button></div>
+<button data-close aria-label="Fechar"><svg><use href="#close"/></svg></button>
+</div>
+<div class="work">
+<div id="stage">
+<div id="surface"><img id="still" alt=""><canvas id="spin" hidden></canvas></div>
+<div class="tools">
+<button id="out" aria-label="Diminuir">−</button><span id="level">100%</span><button id="in" aria-label="Ampliar">+</button><button id="reset" title="Vista inicial" aria-label="Vista inicial"><svg><use href="#reset"/></svg></button>
+</div>
+</div>
+<aside>
+<div class="type" id="type"></div>
+<h2 id="name"></h2>
+<p id="tip"></p>
+<button id="portrait" hidden>Ver máscara</button>
+<p id="hint"></p>
+<div class="links"><a id="glb" download><svg><use href="#download"/></svg>Modelo GLB</a><a id="jpg" target="_blank">Imagem ↗</a></div>
+<label for="note">O que você mudaria?</label>
+<textarea id="note" rows="4" placeholder="Descreva o ajuste nesta peça…"></textarea>
+<div id="status" aria-live="polite"></div>
+<button class="action" id="summary">Reunir notas</button>
+</aside>
+</div>
+</dialog>
+<dialog id="notes" aria-labelledby="notesTitle">
+<div class="top"><h2 id="notesTitle">Notas de revisão</h2><button data-close aria-label="Fechar"><svg><use href="#close"/></svg></button></div>
+<section>
+<p id="help">Copie os ajustes e cole na conversa. As notas ficam neste navegador.</p>
+<textarea id="list" readonly rows="9" aria-label="Notas reunidas"></textarea>
+<div class="buttons"><button id="copy" class="action">Copiar notas</button><button id="save">Salvar TXT</button></div>
+</section></dialog>
+</body></html>
