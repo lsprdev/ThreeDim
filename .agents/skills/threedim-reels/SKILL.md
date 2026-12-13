@@ -1,11 +1,11 @@
 ---
 name: threedim-reels
-description: Produza ou revise Reels, Shorts e TikToks de curiosidades em 3D no ThreeDim, do roteiro ao MP4 vertical, com Blender, Three.js e narração em português brasileiro. Use também para criar, trocar ou retirar um patrocinador infiltrado na cena ou repetir o estilo do Reel do ar-condicionado.
+description: Produza ou revise Reels, Shorts e TikToks de curiosidades e mininovelas em 3D no ThreeDim, do roteiro ao MP4 vertical, com Blender, Three.js e vozes em português brasileiro. Use também para organizar enredos por página e capítulo, integrar ou retirar um patrocinador em cena ou repetir o estilo do Reel do ar-condicionado.
 ---
 
 # ThreeDim Reels
 
-Use o episódio 006 como referência de direção. Preserve a qualidade que o usuário aprovou e crie uma história própria para cada assunto. Responda em português brasileiro.
+Use o episódio 006 como referência de acabamento. Para ficção em partes, siga o roteiro e a continuidade do enredo. Responda em português brasileiro.
 
 ## Escolha a entrega
 
@@ -15,7 +15,15 @@ Use o episódio 006 como referência de direção. Preserve a qualidade que o us
 
 Para executar no projeto, localize a raiz do ThreeDim, leia `AGENTS.md`, `docs/README.md` e `CHECKLIST.md` e confira as alterações locais. Se o projeto estiver ausente, ainda é possível planejar roteiro, cenas e inserção. Identifique o que depende do acervo local.
 
-## Dirija a história
+## Ficção em partes
+
+Consulte `docs/16-paginas.md` e identifique página, enredo e capítulo em `local/paginas/`. Preserve o roteiro original. Ao receber um PDF para organização, separe texto, falas, rubricas e post. Confira a soma das durações e as fichas do enredo. A importação não inicia produção de vídeo ou geração de voz.
+
+Leia também a saída do capítulo anterior e a abertura do próximo. Respeite as durações do autor e quem diz cada fala. Diferencie presença em cena, telefone, mensagem e gravação. Mantenha por personagem a voz, o modelo e as variações de roupa. Registre o estado de cada objeto antes e depois da ação. Reutilize o cenário entre capítulos, inclusive o eixo de câmera. Marque sugestões de adaptação separadamente.
+
+Preserve o gancho na primeira fala e a revelação ou pergunta no fim. Evite narrador explicativo onde o roteiro pede diálogo. Reserve a superfície de [patrocínio](references/patrocinio.md) fora das pistas. Sem campanha, preserve o ritmo original e mantenha a superfície neutra.
+
+## Dirija a história de curiosidades
 
 1. **Defina a pergunta e a imagem que vai respondê-la.** Exemplo do 006 — o controle marca 17 °C, mas dois termômetros chegam a 24 °C juntos. Confira em fontes primárias as condições em que a afirmação vale. Registre as exceções que mudam a conclusão. Identifique simulações, reconstruções e personagens fictícios.
 2. **Abra com uma ação reconhecível.** Mostre a escolha da pessoa e a consequência inesperada já nos primeiros segundos. Dê ao personagem um objetivo concreto. Escreva para a voz, em frases curtas que funcionam sem ler a tela.

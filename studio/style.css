@@ -874,13 +874,15 @@ header .cta {
     gap: 12px;
   }
 }
-@media (max-width: 506px) {
+@media (max-width: 620px) {
   header:has(.cta) .brand {
     font-size: 0;
   }
   header:has(.cta) .brand img {
     margin: 0;
   }
+}
+@media (max-width: 506px) {
   header:has(.cta) {
     gap: 10px;
   }
@@ -962,4 +964,22 @@ header .cta {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+@media (max-width: 420px) {
+  header:has(.cta) {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+  header:has(.cta) nav {
+    gap: 6px;
+  }
+  header:has(.cta) nav a {
+    padding-inline: 0;
+  }
+  header:has(.cta) .cta {
+    padding-inline: 6px;
+  }
+  header:has(.cta) .cta svg {
+    display: none;
+  }
 }

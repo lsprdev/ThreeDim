@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Páginas · ThreeDim Studio</title>
+    <link rel="icon" href="/studio/mark.svg" />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <link rel="stylesheet" href="/studio/pages.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/projetos" class="brand"
+        ><img src="/studio/mark.svg" alt="" width="36" height="36" />ThreeDim <span>Studio</span></a
+      >
+      <nav aria-label="Navegação principal">
+        <a href="/projetos">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"
+            />
+          </svg>
+          Projetos</a
+        >
+        <a href="/paginas" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 4h5a4 4 0 0 1 4 4v13a4 4 0 0 0-4-4H3zm18 0h-5a4 4 0 0 0-4 4v13a4 4 0 0 1 4-4h5z" />
+          </svg>
+          Páginas</a
+        >
+        <a href="/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5" />
+          </svg>
+          Biblioteca</a
+        >
+      </nav>
+    </header>
+    <p id="status" role="status">Abrindo páginas…</p>
+    <main hidden>
+      <div class="profile">
+        <div>
+          <div class="eyebrow" id="genre"></div>
+          <h1 id="pageName"></h1>
+        </div>
+        <div class="switch">
+          <select id="pages" aria-label="Escolher página"></select>
+          <select id="stories" aria-label="Escolher enredo"></select>
+        </div>
+      </div>
+      <div class="desk">
+        <section class="index" aria-label="Índice do enredo">
+          <div id="book">
+            <img id="cover" alt="" width="74" height="105" />
+            <div>
+              <span class="eyebrow" id="volume"></span>
+              <h2 id="storyName"></h2>
+              <div id="total"></div>
+            </div>
+          </div>
+          <div class="find">
+            <label>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                type="search"
+                id="query"
+                aria-label="Buscar no roteiro"
+                placeholder="Capítulo, fala ou personagem"
+              />
+            </label>
+            <button id="showList" aria-expanded="false" aria-controls="chapters">Índice</button>
+          </div>
+          <div id="chapters" aria-label="Capítulos"></div>
+        </section>
+        <section class="reader" aria-label="Enredo">
+          <div class="bar">
+            <div id="views">
+              <a id="scriptTab">Roteiro</a>
+              <a id="castTab">Elenco</a>
+              <a id="assetsTab">Acervo</a>
+            </div>
+            <div id="steps">
+              <a id="prev" aria-label="Capítulo anterior"
+                ><svg viewBox="0 0 20 20"><path d="m13 4-6 6 6 6" /></svg
+              ></a>
+              <span id="position"></span>
+              <a id="next" aria-label="Próximo capítulo"
+                ><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6" /></svg
+              ></a>
+            </div>
+          </div>
+          <div id="content" tabindex="0"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/studio/pages.ts"></script>
+  </body>
+</html>
