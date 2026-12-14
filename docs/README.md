@@ -9,6 +9,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como validar um roteiro, conferir a voz e comparar legendas? | [03 · Produção por roteiro](03-producao.md) |
 | Como abrir o app, editar uma cena, importar GLB e conectar um agente? | [04 · ThreeDim Studio e MCP](04-estudio.md) |
 | Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
+| Como preparar o próximo Reel de @observeacena? | [Pautas, elenco e direção da página](../channels/observeacena/README.md) |
 | Quais páginas, formatos e pilotos testar primeiro? | [06 · Canais e estratégia editorial](06-canais.md) |
 | Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |
 | Como abrir os cinco ambientes, testar o manequim e revisar o piloto do mouse? | [08 · Galeria e animação](08-biblioteca.md) |

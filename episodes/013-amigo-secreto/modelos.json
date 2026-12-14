@@ -1,0 +1,84 @@
+{
+  "Lia-fonte": {
+    "sha256": "57f82079ef165fc13cfaeb55c67bba034cea3fee701f8228e294527c1eec1ce2",
+    "malhas": 24,
+    "autor": "Canino3d",
+    "origem": "https://sketchfab.com/3d-models/free-stylized-cartoon-girl-rigged-character-dcaa822909ae4e04ad7eb85bc371a8c4",
+    "licenca": "CC BY 4.0",
+    "articulacoes": 172
+  },
+  "Caio-fonte": {
+    "sha256": "06017b554696cfd025636a24bc58c1ee792ee0427196a0bd9c5c8b43497120a0",
+    "malhas": 22,
+    "autor": "Canino3d",
+    "origem": "https://sketchfab.com/3d-models/free-cartoon-game-man-character-rigged-a69c8962f4a14ea89bf623d716a81411",
+    "licenca": "CC BY 4.0",
+    "articulacoes": 102
+  },
+  "Lia": {
+    "sha256": "165560c41444cfbe1cc736b57ed0aed927c6e149b398735be77c318ed3d396cd",
+    "malhas": 24,
+    "autor": "Canino3d",
+    "origem": "https://sketchfab.com/3d-models/free-stylized-cartoon-girl-rigged-character-dcaa822909ae4e04ad7eb85bc371a8c4",
+    "licenca": "CC BY 4.0",
+    "articulacoes": 172,
+    "fonte": "Lia-fonte.glb",
+    "adaptacao": "library/objects/natal_elenco.py",
+    "expressoes": [
+      "Piscar",
+      "Sorriso",
+      "Duvida",
+      "Bico"
+    ]
+  },
+  "Caio": {
+    "sha256": "bc3ebc5a278fb8fb45ccbf78b2bd4da1f1aa154fb0e6a7c19e83f94e3059d566",
+    "malhas": 22,
+    "autor": "Canino3d",
+    "origem": "https://sketchfab.com/3d-models/free-cartoon-game-man-character-rigged-a69c8962f4a14ea89bf623d716a81411",
+    "licenca": "CC BY 4.0",
+    "articulacoes": 102,
+    "fonte": "Caio-fonte.glb",
+    "adaptacao": "library/objects/natal_elenco.py",
+    "expressoes": [
+      "Piscar",
+      "Sorriso",
+      "Duvida",
+      "Bico"
+    ]
+  },
+  "Casa": {
+    "sha256": "d0948b403c681c81ee98ad11d4270f1209ae88156823ecc5440a74e254f8857a",
+    "malhas": 24,
+    "origem": "library/objects/natal.py",
+    "autor": "ThreeDim",
+    "fonte": "Natal.blend"
+  },
+  "Hall": {
+    "sha256": "52e70532d0a3a89b77eb6bdaaffc74ed88a481ad8161297ac2392ce9b2878bca",
+    "malhas": 27,
+    "origem": "library/objects/natal.py",
+    "autor": "ThreeDim",
+    "fonte": "Natal.blend"
+  },
+  "Sacola": {
+    "sha256": "1d4bd03d835de25301a4bd1631044ff85d1d7feb4eb64b7fedaacdf593c1f1e2",
+    "malhas": 4,
+    "origem": "library/objects/natal.py",
+    "autor": "ThreeDim",
+    "fonte": "Natal.blend"
+  },
+  "Tablet": {
+    "sha256": "7f981f3a0f7665c815e6d157aac5f2143cb41d9e9880cded146060c78f6fe99a",
+    "malhas": 4,
+    "origem": "library/objects/natal.py",
+    "autor": "ThreeDim",
+    "fonte": "Natal.blend"
+  },
+  "dialogo": {
+    "sha256": "0f6a257f042d4d1a659182d48cad2e8597484618497f793de00ddec24c13caac"
+  },
+  "foto": {
+    "sha256": "e1741646d0baad3a95625ebf01c70d11f51e78113006a95b18132b828c2b0ad0"
+  }
+}

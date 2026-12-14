@@ -13,9 +13,11 @@ Este guia vale para toda a árvore. O projeto produz histórias originais em por
 
 Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor de animação é o **ThreeDim Engine**, o acervo é a **ThreeDim Library** e a produção de vídeos curtos é o **ThreeDim Reels**. Preserve a grafia Three.js para a biblioteca usada pelo motor. Os nomes dos episódios e os caminhos técnicos continuam independentes da marca.
 
-## Modelagem 3D obrigatória no Blender
+## Acervo e modelagem 3D
 
-Modele **100% da geometria de cada nova produção no Blender**, inclusive cenários completos, pisos, paredes, paisagens, objetos de fundo, personagens, roupas, acessórios e peças internas. Faça as revisões de malha no Blender e mantenha a fonte editável. Para reutilizar um modelo, confira a origem. Se faltar uma peça, modele-a no Blender antes de montar o plano.
+Nos Reels de [@observeacena](channels/observeacena/README.md), abra com uma pergunta nos primeiros 3 s e planeje 30 a 40 s incluindo eventual patrocínio. Confira o elenco, o novo diálogo e os objetos em movimento antes da entrega.
+
+Consulte a ThreeDim Library antes de modelar. Prefira personagens, objetos e cenários prontos quando pouparem tempo e tiverem licença adequada. Guarde o original externo em `local/`, registre a autoria, a licença, a versão e as adaptações e confira o arquivo real. Use o Blender para ajustes de malha e para toda a geometria nova, incluindo fundo, roupas, adereços e partes internas. Mantenha a fonte editável.
 
 Exporte os modelos em GLB e registre as versões usadas no episódio. Use o Three.js para montar e animar os modelos, controlar câmeras, luzes e efeitos e renderizar. Antes da entrega, confira a [origem de toda a geometria](docs/02-arquitetura.md#modelagem). Preserve as produções anteriores e seus arquivos.
 

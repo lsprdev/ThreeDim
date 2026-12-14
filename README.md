@@ -34,6 +34,7 @@ No Codex, use [`$threedim-reels`](.agents/skills/threedim-reels/SKILL.md) para p
 | Comparar o mesmo trecho em 9:16 | [Quadros lado a lado](episodes/001-rockstar/reels/testes.jpg) · [Revisão dos planos](docs/01-experimento.md) |
 | Comparar legendas no mesmo quadro | [Roteiro e legendas](http://127.0.0.1:4317/roteiro/003-mary-celeste) · [Planejamento, voz e comparação](docs/03-producao.md) |
 | Revisar o Mary Celeste | [Veleiro em 3D](http://127.0.0.1:4317/#ambientes/ocean) · [Reel local de 55 s](http://127.0.0.1:4317/media/003-mary-celeste/reel) · [Roteiro, áudio e renderização](docs/09-mary-celeste.md) |
+| Revisar o amigo secreto | [Reel local de 35,8 s](http://127.0.0.1:4317/media/013-amigo-secreto/reel) · [Elenco e montagem](episodes/013-amigo-secreto/fontes.md) · [Próximas pautas](channels/observeacena/README.md) |
 | Revisar o código de barras | [Reel de 41 s](http://127.0.0.1:4317/media/004-codigo-de-barras/reel) · [Cena 3D](http://127.0.0.1:4317/cena/004-codigo-de-barras) · [Blender e renderização](docs/10-codigo-de-barras.md) |
 | Ver a demonstração de patrocínio no quarto do Davi | [Reel de 51 s](http://127.0.0.1:4317/media/006-ar-condicionado/reel) · [Cena 3D](http://127.0.0.1:4317/cena/006-ar-condicionado) · [Trocar a inserção](docs/15-ar-condicionado.md) |
 | Comparar Three.js, EEVEE e Cycles | [Turno da noite, 15 s](http://127.0.0.1:4317/media/005-investigador/reel) · [Cena 3D](http://127.0.0.1:4317/cena/005-investigador) · [Medições e reprodução](docs/11-investigador.md) |

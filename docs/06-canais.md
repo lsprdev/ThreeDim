@@ -12,9 +12,13 @@ Cada página tem uma promessa editorial. Compartilhe o acervo técnico e diferen
 
 O perfil de [Mistérios](../channels/misterios/canal.json) já existe. Crie os diretórios de Tecnologia e História ao definir seus respectivos arquivos `canal.json`. Cada perfil poderá escolher voz, idioma, paleta, fontes, destaque, trilha, duração preferencial e variações por rede. A linha de curiosidades atravessa os três canais.
 
+## @observeacena
+
+O [guia da página](../channels/observeacena/README.md) reúne as métricas informadas pelo autor, a fila de temas e o acervo reutilizável. Para essa página, a pergunta entra nos primeiros 3 segundos e o Reel dura em torno de 30 a 40 segundos, incluindo eventual inserção.
+
 ## Duração e distribuição
 
-Comece com 35 a 60 segundos em 9:16. Use 30 fps como parâmetro inicial e compare 720 × 1280 para revisão com 1080 × 1920 para entrega. Experimente cortes de 65 a 90 segundos quando houver conteúdo que justifique o desenvolvimento. A [orientação do TikTok sobre o Programa de Recompensas](https://support.tiktok.com/pt_BR/business-and-creator/creator-rewards-program/how-is-the-creator-rewards-program-different-from-the-tiktok-creator-fund) inclui originalidade, qualidade e duração superior a um minuto. Confirme a elegibilidade da conta, região e vídeo na data de publicação.
+Para os demais canais, comece com 35 a 60 segundos em 9:16. Use 30 fps como parâmetro inicial e compare 720 × 1280 para revisão com 1080 × 1920 para entrega. Experimente cortes de 65 a 90 segundos quando houver conteúdo que justifique o desenvolvimento. A [orientação do TikTok sobre o Programa de Recompensas](https://support.tiktok.com/pt_BR/business-and-creator/creator-rewards-program/how-is-the-creator-rewards-program-different-from-the-tiktok-creator-fund) inclui originalidade, qualidade e duração superior a um minuto. Confirme a elegibilidade da conta, região e vídeo na data de publicação.
 
 - **Instagram Reels** — conferir capa, primeiro quadro, posição das legendas e elementos na grade do perfil e na tela de reprodução.
 - **TikTok** — testar ritmo da primeira frase, visibilidade das ações e se o corte longo acrescenta evidência ou contexto.

@@ -33,11 +33,11 @@ Preserve o gancho na primeira fala e a revelação ou pergunta no fim. Evite nar
 4. **Prepare o patrocinador desde o roteiro.** Selecione um objeto que continuaria em cena sem anunciante. Plante-o antes, aproxime a câmera quando fizer sentido e retome a ação interrompida. Siga o [guia do patrocinador infiltrado](references/patrocinio.md), inclusive quando a superfície ficar neutra.
 5. **Feche a pergunta.** Volte ao gesto ou enquadramento inicial com uma decisão diferente ou um detalhe que agora o público entende. Corte chamadas genéricas que atrasem essa resposta.
 
-Como ponto de partida, planeje 35–60 s em 9:16, 1080 × 1920 a 30 fps. Declare se o tempo inclui a inserção. Respeite o formato pedido e ajuste os cortes à leitura real. Para cada plano, anote tempo, fala, ação, câmera e som. Use a duração necessária para ler cada detalhe em uma tela pequena.
+Para @observeacena, leia `channels/observeacena/README.md` na raiz do projeto. Faça a pergunta nos primeiros 3 s e planeje 30–40 s no total. Para os demais canais, comece com 35–60 s em 9:16, 1080 × 1920 a 30 fps. Declare se o tempo inclui a inserção. Respeite o formato pedido e ajuste os cortes à leitura real. Para cada plano, anote tempo, fala, ação, câmera e som. Use a duração necessária para ler cada detalhe em uma tela pequena.
 
 ## Limites práticos
 
-Modele toda a geometria no Blender, incluindo fundo e suporte da marca. Use Three.js para direção, movimento, luz, materiais, texto e captura. Reaproveite modelos de origem verificada. Mantenha a marca fora do GLB.
+Prefira modelos prontos de personagens, objetos e cenários quando facilitarem a produção. Verifique a origem e a licença e teste o arquivo real. Use o Blender para adaptações e para toda a geometria nova, incluindo fundo e suporte da marca. Use Three.js para direção, movimento, luz, materiais, texto e captura. Reaproveite modelos de origem verificada. Mantenha a marca fora do GLB.
 
 Antes do ElevenLabs, confira tomada existente, escopo autorizado, licença e créditos. Não herde autorização ou marca de um vídeo anterior. Diante de uma resposta de cobrança incerta, consulte o histórico antes de tentar novamente. Para testes técnicos, prefira áudio local. Publicação e envio externo exigem autorização específica.
 

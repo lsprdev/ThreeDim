@@ -11,7 +11,7 @@ Caminhos de projeto partem da raiz do repositório. O guia de [patrocínio](patr
 
 ## Blender e ThreeDim Studio
 
-- Confirme a origem de cada malha. Modele no Blender também chão, fundo, figurino, componentes internos e peças visíveis só em close. Ajuste escala real, pivôs e orientação na fonte. Separe as partes que se movem e a superfície com UV do anunciante. Use bordas, parafusos, costura, rótulos e acabamentos conforme a distância da câmera.
+- Consulte o acervo e procure modelos prontos com origem e licença verificáveis. Preserve o original externo e teste escala, texturas e articulações. Adapte no Blender e modele ali as peças que faltarem. Ajuste escala real, pivôs e orientação na fonte. Separe as partes que se movem e a superfície com UV do anunciante. Use bordas, parafusos, costura, rótulos e acabamentos conforme a distância da câmera.
 - Preserve o `.blend` editável em `local/`. Para modelagem por código, guarde o gerador em `library/`. Exporte GLBs reutilizáveis e sem marca para uma pasta temporária. Veja `library/objects/ar_condicionado.py` e `episodes/006-ar-condicionado/import.ts` para a troca de eixos, agrupamento, importação com miniatura e gravação dos identificadores em `modelos.json`. Preserve modelos usados por episódios antigos.
 - Confira se existem dois apoios sobrepostos ao combinar um personagem e os móveis. Veja os pés no chão, mãos em contato, sombras, colisões, escala e detalhes em movimento. Faça início, meio e fim dos planos em 9:16 e amostre os próprios quadros de toque.
 - Crie um rascunho navegável no Studio. Se usar o MCP, leia a revisão, execute `prever_cena` e salve com a revisão lida conforme `docs/04-estudio.md`. O rascunho não substitui a montagem final.
