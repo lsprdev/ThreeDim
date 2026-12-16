@@ -10,6 +10,9 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como abrir o app, editar uma cena, importar GLB e conectar um agente? | [04 · ThreeDim Studio e MCP](04-estudio.md) |
 | Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
 | Como preparar o próximo Reel de @observeacena? | [Pautas, elenco e direção da página](../channels/observeacena/README.md) |
+| Como criar para @HighTechInSeconds em inglês? | [Perfil, painel e identidade](../channels/hightechinseconds/README.md) · [Skill](../.agents/skills/hightechinseconds/SKILL.md) · [Primeiras pautas](../channels/hightechinseconds/plano.md) |
+| Como descobrir histórias de tecnologia e escolher o que gravar agora? | [Skill de pesquisa](../.agents/skills/pautas-tech/SKILL.md) · [Fontes e critérios](../.agents/skills/pautas-tech/references/fontes.md) · [Tier list do HTIS](../channels/hightechinseconds/pautas/2026-12-16.md) |
+| Como escolher o formato e distribuir dois curtos por dia e três longos por semana? | [Metas e painel do HTIS](../channels/hightechinseconds/README.md#semana) · [Grade semanal e capítulos](../channels/hightechinseconds/pautas/2026-12-16.md#semana) |
 | Onde continuar a série de tecnologia e como pesquisar novos temas? | [Fila e especiais](../channels/observeacena/tecnologia/README.md) · [Fichas e referências](../channels/observeacena/tecnologia/pautas.md) · [Método de pesquisa](../channels/observeacena/tecnologia/pesquisa.md) |
 | Quais páginas, formatos e pilotos testar primeiro? | [06 · Canais e estratégia editorial](06-canais.md) |
 | Como renderizar e revisar a câmera de um único plano? | [07 · Renderização por plano](07-renderizacao.md) |
@@ -23,6 +26,7 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como escolher um dos seis personagens e testar o rosto, o figurino e as 13 ações? | [14 · Elenco e atuação](14-elenco.md) |
 | Como trocar a marca na caixa, substituir a fala ou remover a inserção? | [15 · Ar-condicionado e patrocínio em cena](15-ar-condicionado.md) |
 | Como organizar novelas por página e compartilhar moradores e lugares entre enredos? | [16 · Páginas, enredos e capítulos](16-paginas.md) |
+| Como escolher vozes por formato, simular o custo e gerar efeitos? | [17 · Voz e efeitos pelo ElevenLabs](17-audio.md) |
 | Como pedir outro Reel no Codex e conferir o corte com ou sem anúncio? | [Skill ThreeDim Reels](../.agents/skills/threedim-reels/SKILL.md) · [Produção e verificação](../.agents/skills/threedim-reels/references/producao.md) |
 | O que implementar a seguir e como saber se está pronto? | [Checklist único das quatro fases](../CHECKLIST.md) |
 

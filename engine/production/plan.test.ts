@@ -35,6 +35,29 @@ function draft(): Story {
   }
 }
 
+test('O formato escolhe a voz do canal e uma direção explícita prevalece', () => {
+  const profile: Channel = JSON.parse(readFileSync(join(root, 'channels/hightechinseconds/canal.json'), 'utf8'))
+  const story = draft()
+  story.channel = profile.id
+  const short = compile(story, profile, library)
+  assert.equal(short.format, '9:16')
+  assert.equal(short.speech.language, 'en-US')
+  assert.equal(short.speech.voice, 'liam')
+  assert.equal(short.frames, 90)
+  assert.equal(short.palette.accent, '#D6FB04')
+  const wide = compile({ ...story, format: '16:9' }, profile, library)
+  assert.equal(wide.speech.voice, 'chris')
+  assert.notEqual(wide.plans[0].imageKey, short.plans[0].imageKey)
+  const other = compile({ ...story, format: '16:9', voice: profile.secondaryVoice }, profile, library)
+  assert.equal(other.speech.voice, 'bella')
+  assert.notEqual(other.speech.key, wide.speech.key)
+  assert.equal(other.plans[0].imageKey, wide.plans[0].imageKey)
+  assert.throws(() => compile({ ...story, voice: 'desconhecida' }, profile, library), /Voz ausente/)
+  profile.speech.settings = { speed: 1.07 }
+  assert.notEqual(compile(story, profile, library).speech.key, short.speech.key)
+  assert.equal(compile(draft(), channel, library).speech.language, 'pt-BR')
+})
+
 test('O exemplo usa referências de acervo e marca apuração pendente', () => {
   const example = readPlan(root, 'exemplo')
   assert.equal(example.frames, 1350)

@@ -1,0 +1,106 @@
+{
+  "id": "hightechinseconds",
+  "name": "High Tech In Seconds",
+  "handle": "@HighTechInSeconds",
+  "language": "en-US",
+  "format": "9:16",
+  "fps": 30,
+  "style": "volt-1",
+  "palette": {
+    "background": "#17191C",
+    "primary": "#F5F6F2",
+    "accent": "#D6FB04",
+    "black": "#000000",
+    "steel": "#B6BBC1"
+  },
+  "subtitles": {
+    "font": "Space Grotesk",
+    "maxLines": 2,
+    "highlight": "active-word"
+  },
+  "fonts": {
+    "headline": "HTIS Sprint",
+    "data": "DM Mono"
+  },
+  "platforms": [
+    "youtube-shorts",
+    "instagram-reels",
+    "youtube"
+  ],
+  "publishingGoals": {
+    "shortsPerDay": 2,
+    "longVideosPerWeek": 3
+  },
+  "formats": {
+    "9:16": {
+      "width": 1080,
+      "height": 1920,
+      "platforms": [
+        "youtube-shorts",
+        "instagram-reels"
+      ],
+      "targetSeconds": [
+        30,
+        45
+      ],
+      "maxBytesExclusive": 104857600
+    },
+    "16:9": {
+      "width": 1920,
+      "height": 1080,
+      "platforms": [
+        "youtube"
+      ],
+      "targetSeconds": [
+        480,
+        600
+      ]
+    }
+  },
+  "voice": "liam",
+  "voiceByFormat": {
+    "9:16": "liam",
+    "16:9": "chris"
+  },
+  "secondaryVoice": "bella",
+  "voices": {
+    "liam": {
+      "name": "Liam",
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "accent": "american",
+      "direction": "Energético e direto. Começa pela surpresa e desacelera na explicação.",
+      "preview": "https://storage.googleapis.com/eleven-public-prod/premade/voices/TX3LPaxmHKxFdv7VOQHJ/63148076-6363-42db-aea8-31424308b92c.mp3"
+    },
+    "chris": {
+      "name": "Chris",
+      "id": "iP95p4xoKVk53GoZ742B",
+      "accent": "american",
+      "direction": "Conversado e próximo. Dá espaço para acompanhar o raciocínio.",
+      "preview": "https://storage.googleapis.com/eleven-public-prod/premade/voices/iP95p4xoKVk53GoZ742B/3f4bde72-cc48-40dd-829f-57fbf906f4d7.mp3"
+    },
+    "bella": {
+      "name": "Bella",
+      "id": "hpp4J3VqNfWAUOO0d1Us",
+      "accent": "american",
+      "direction": "Clara e precisa. Boa para fazer a pergunta que falta ou contrastar duas ideias.",
+      "preview": "https://storage.googleapis.com/eleven-public-prod/premade/voices/hpp4J3VqNfWAUOO0d1Us/dab0f5ba-3aa4-48a8-9fad-f138fea1126d.mp3"
+    }
+  },
+  "speech": {
+    "model": "eleven_v4",
+    "creditsPerCharacter": 1,
+    "budget": 0,
+    "license": "review",
+    "outputFormat": "mp3_44100_192",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "speed": 1
+    }
+  },
+  "effects": {
+    "model": "eleven_text_to_sound_v3",
+    "promptInfluence": 0.36,
+    "creditsPerSecond": 40
+  }
+}

@@ -2,15 +2,24 @@
 
 [Índice](README.md) · [Modelo de canal](exemplos/canal.json) · [Checklist](../CHECKLIST.md)
 
-Cada página tem uma promessa editorial. Compartilhe o acervo técnico e diferencie a pesquisa, o ritmo, a narração e a linguagem visual. Os perfis desta tabela são propostas, ainda sem publicação.
+Cada página tem uma promessa editorial. Compartilhe o acervo técnico e diferencie a pesquisa, o ritmo, a narração e a linguagem visual. O destino do pedido ou o campo `channel` do roteiro define qual identidade usar. Uma pauta sobre tecnologia pode receber tratamentos diferentes em duas páginas.
 
 | Canal | Pauta | Tratamento visual | Som e texto |
 |---|---|---|---|
 | Mistérios | Desaparecimentos e acontecimentos sem explicação conclusiva | Azul escuro, neblina e movimentos lentos | Voz contida, silêncio antes de descobertas, tipografia espaçada |
-| Tecnologia | Hackers, empresas, invenções e falhas históricas | Azul neon, vermelho e contrastes fortes | Voz investigativa, pulsos eletrônicos e números em destaque |
+| [@HighTechInSeconds](../channels/hightechinseconds/README.md) | Como a tecnologia do dia a dia funciona por dentro | Volt e preto, mecanismo em ação e leitura de dados | Inglês americano, narrador por formato e som por ação |
+| [@observeacena](../channels/observeacena/README.md) | Curiosidades e histórias do cotidiano brasileiro | Objetos reconhecíveis, demonstrações e reações | Português brasileiro e vozes distintas nos diálogos |
 | História | Acontecimentos reais, cultura e curiosidades históricas | Dourado, tons envelhecidos e luz lateral | Narração contextual, ambiência discreta e cartelas de data |
 
-O perfil de [Mistérios](../channels/misterios/canal.json) já existe. Crie os diretórios de Tecnologia e História ao definir seus respectivos arquivos `canal.json`. Cada perfil poderá escolher voz, idioma, paleta, fontes, destaque, trilha, duração preferencial e variações por rede. A linha de curiosidades atravessa os três canais.
+O perfil de [Mistérios](../channels/misterios/canal.json) já existe. História permanece uma proposta. Para uma nova página, comece pela direção editorial e só crie a pasta quando houver arquivos concretos. Coloque lá as escolhas específicas do canal e deixe em `engine/` o que serve a várias produções.
+
+## @HighTechInSeconds
+
+A [meta do canal](../channels/hightechinseconds/README.md#semana) é de dois curtos por dia e três vídeos longos por semana no YouTube. Aponte o formato ideal e a duração de cada pauta. Os longos podem chegar a 8–10 min quando os capítulos justificarem. A [grade de 17 a 23/12](../channels/hightechinseconds/pautas/2026-12-16.md#semana) é uma proposta de distribuição, sujeita à viabilidade de gravação e revisão.
+
+Use a [skill do canal](../.agents/skills/hightechinseconds/SKILL.md) para o conteúdo em inglês. O [perfil](../channels/hightechinseconds/canal.json) escolhe Liam para 9:16 e Chris para 16:9. Bella assume a segunda voz. O [piloto do HD](../channels/hightechinseconds/plano.md) reaproveita um modelo do acervo e testa uma pergunta própria. A origem das pautas anteriores e suas entregas permanecem nas páginas em que nasceram.
+
+Para uma nova rodada, use [`$pautas-tech`](../.agents/skills/pautas-tech/SKILL.md) e registre o corte, os sinais observados e o que falta verificar. Na [tier list de 16/12](../channels/hightechinseconds/pautas/2026-12-16.md), o aquecedor com duas GPUs lidera pela demonstração visual. A proximidade de um lançamento pode antecipar a Starship na fila. Confira a data da missão antes de escolher.
 
 ## @observeacena
 

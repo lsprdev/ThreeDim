@@ -9,7 +9,7 @@ O Three.js organiza geometria, hierarquias e câmeras. Já é possível [revisar
 
 Antes de criar uma peça, consulte a ThreeDim Library. Reutilize personagens, objetos e ambientes prontos quando isso reduzir o trabalho e a licença permitir o uso previsto. Preserve o original e registre autor, origem, licença, alterações e versão de cada GLB. Modelos externos continuam identificados como tais após passar pelo Blender.
 
-Modele a geometria nova no Blender e faça ali os ajustes de malha. Guarde as fontes editáveis. Antes da entrega, compare cada plano com o manifesto, confira materiais, escala e articulações e mantenha a grade do editor fora do vídeo. O Three.js monta e anima as peças. Os ambientes procedurais dos pilotos anteriores continuam disponíveis para revisão.
+Modele a geometria nova no Blender e faça ali os ajustes de malha. Guarde as fontes editáveis. Antes da entrega, compare cada plano com o manifesto, confira materiais, escala e articulações e mantenha a grade do editor fora do vídeo. O Three.js monta e anima as peças no fluxo habitual. No [HTIS](../channels/hightechinseconds/README.md#producao), o Blender também pode animar e renderizar planos inteiros. Registre a escolha e preserve câmera, escala, duração e espaço de cor nas trocas entre ferramentas. Os ambientes procedurais dos pilotos anteriores continuam disponíveis para revisão.
 
 No [amigo secreto](../episodes/013-amigo-secreto/fontes.md), a equipe reutilizou os dois personagens fornecidos pelo autor, acrescentou expressões no Blender e preservou os esqueletos originais. O [manifesto](../episodes/013-amigo-secreto/modelos.json) distingue modelos externos, adaptações e objetos próprios.
 
@@ -22,8 +22,16 @@ No [teste do investigador](11-investigador.md), o Blender também define a atua�
 
 ```text
 ThreeDim/
+├── .agents/skills/
+│   ├── hightechinseconds/
+│   ├── pautas-tech/
+│   └── threedim-reels/
 ├── channels/
-│   └── misterios/canal.json
+│   ├── hightechinseconds/
+│   │   ├── canal.json
+│   │   └── pautas/
+│   ├── misterios/canal.json
+│   └── observeacena/README.md
 ├── desktop/
 ├── docs/
 ├── engine/
@@ -47,6 +55,7 @@ O **ThreeDim Engine** (`engine/`) define o comportamento das cenas. A **ThreeDim
 | Caminho | Conteúdo e conservação |
 |---|---|
 | `local/` | Fontes editáveis do Blender e banco do Studio com GLBs e rascunhos. Incluir no backup. |
+| `local/channels/<canal>/` | Kits privados por versão, amostras e painel local. O [manifesto do HTIS](../channels/hightechinseconds/kit.json) permite validar a cópia. |
 | `episodes/` | Também contém mídias originais e tomadas privadas. Incluir no backup junto com as fontes. |
 | `exports/<episódio>/reel.mp4` | Uma entrega validada por episódio. |
 | `.cache/threedim/` | Prévias em uso, registros técnicos e clipes para retomar a renderização. O [motor gerencia a limpeza](07-renderizacao.md). |

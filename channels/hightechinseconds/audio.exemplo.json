@@ -1,0 +1,25 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "The read head is in the right place. So why is it still waiting?"
+    },
+    {
+      "id": "busca",
+      "type": "effect",
+      "text": "One soft mechanical seek inside a working desktop hard drive. A fast, dry double tick, close perspective. No alarm, speech, music or background hum.",
+      "seconds": 1.2,
+      "loop": false
+    },
+    {
+      "id": "giro",
+      "type": "effect",
+      "text": "Steady low spindle whir of a running hard drive, close microphone, faint airflow. Even level throughout. No clicks, music or voices.",
+      "seconds": 5,
+      "loop": true
+    }
+  ]
+}

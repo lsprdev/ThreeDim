@@ -104,12 +104,13 @@ export async function start(port = 4317, folder?: string) {
   const server = createServer(async (req, res) => {
     const uri = req.url?.split('?')[0] ?? ''
     const isMedia = uri.startsWith('/media/')
+    const isPanel = uri === '/painel' || uri === '/painel/'
     const write = req.method === 'POST' && (uri === '/api/cenas' || uri === '/api/modelos')
     const origin = 'http://' + req.headers.host
     if (
       (write && (req.headers.origin !== origin || req.headers['x-threedim'] !== 'studio')) ||
       !/^127\.0\.0\.1:\d+$/.test(req.headers.host ?? '') ||
-      (!write && req.method !== 'GET' && !(isMedia && req.method === 'HEAD'))
+      (!write && req.method !== 'GET' && !((isMedia || isPanel) && req.method === 'HEAD'))
     ) {
       res.writeHead(403).end()
       return
@@ -122,6 +123,19 @@ export async function start(port = 4317, folder?: string) {
       "connect-src 'self' blob: data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     )
 
+    if (isPanel) {
+      res.setHeader('Cache-Control', 'private, no-store')
+      res.setHeader('X-ThreeDim', 'studio')
+      try {
+        const { painelAtual } = await import(new URL('../channels/hightechinseconds/pautas/montar.mjs', import.meta.url).href)
+        const html: string = painelAtual()
+        res.writeHead(200, { 'Content-Type': types['.html'] }).end(html)
+      } catch {
+        res.writeHead(422, { 'Content-Type': 'text/plain; charset=utf-8' })
+          .end('Não foi possível montar a tier list. Confira a edição mais recente em channels/hightechinseconds/pautas e o kit Volt.')
+      }
+      return
+    }
     const file = /^\/local\/(glb-[a-f0-9]{64})\.(glb|jpg)$/.exec(uri)
     if (file) {
       const bytes = store.asset(file[1], file[2] === 'jpg' ? 'jpg' : 'glb')
@@ -280,22 +294,25 @@ export async function start(port = 4317, folder?: string) {
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const port = Number(process.argv[2] || 4317)
+  const panel = process.argv.includes('--painel')
+  const page = panel ? 'painel' : 'projetos'
   let url = 'http://127.0.0.1:' + port + '/'
   try {
     url = (await start(port)).url
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error
-    const previous = await fetch(url + 'projetos', {
+    const previous = await fetch(url + page, {
+      method: panel ? 'HEAD' : 'GET',
       redirect: 'error',
       signal: AbortSignal.timeout(1500),
     }).catch(() => null)
     if (previous?.headers.get('x-threedim') !== 'studio') {
-      console.error('Porta ocupada. Experimente outra com make web PORT=' + (port + 1))
+      console.error('Porta ocupada. Experimente outra com make ' + (panel ? 'painel' : 'web') + ' PORT=' + (port + 1))
       process.exit(1)
     }
     console.log('O ThreeDim Studio já está em execução.')
   }
-  const home = url + 'projetos'
+  const home = url + page
   console.log('ThreeDim Studio  ' + home)
   console.log('ThreeDim Library ' + url)
   if (process.argv.includes('--open') && process.platform === 'darwin') {

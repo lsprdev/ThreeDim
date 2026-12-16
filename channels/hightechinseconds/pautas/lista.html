@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tier list de pautas · High Tech In Seconds</title>
+<link rel="icon" href="{{kit}}/02-Logos/SVG/HTIS-Perfil.svg">
+<style>{{tema}}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icones" aria-hidden="true">
+ <symbol id="estrela" viewBox="0 0 24 24"><path d="M12 2.5 15 9l7 .8-5.1 5 1.4 6.9-6.3-3.5-6.3 3.5 1.4-6.9-5.1-5L9 9Z"/></symbol>
+ <symbol id="lupa" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="fechar" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="ordem" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h9"/></symbol>
+ <symbol id="icone-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+</svg>
+<header>
+ <nav class="corpo">
+  <img id="marca" src="{{kit}}/02-Logos/SVG/HTIS-Volt.svg" alt="HTIS">
+  <span class="canal">@HighTechInSeconds</span>
+  <time id="data"></time>
+  <button id="metodo">Método e fontes <svg><use href="#link"/></svg></button>
+ </nav>
+</header>
+<main class="corpo">
+ <div class="titulo">
+  <h1>Tier list</h1>
+  <div class="resumo"><strong id="total"></strong><span id="divisao"></span></div>
+  <span id="ritmo"></span>
+  <button id="agenda" class="principal" aria-haspopup="dialog"><svg><use href="#ordem"/></svg><span>Plano semanal</span></button>
+ </div>
+ <div class="mesa">
+  <section class="explorar" aria-label="Ranking de pautas">
+   <div class="filtros">
+    <div id="formatos" class="formatos" role="group" aria-label="Filtrar por formato">
+     <button data-formato="todos" aria-pressed="true">Todas</button>
+     <button data-formato="Short" aria-pressed="false" title="Melhor como Short ou Reel">Curtos</button>
+     <button data-formato="YouTube" aria-pressed="false" title="Melhor como vídeo longo no YouTube">Longos</button>
+     <button data-formato="ambos" aria-pressed="false" title="Pautas com um segundo recorte para o outro formato">Ambos</button>
+    </div>
+    <button id="salvas" aria-label="Favoritas" aria-pressed="false"><svg><use href="#estrela"/></svg><span class="favoritas">Favoritas</span><span id="quantidade">0</span></button>
+   </div>
+   <div class="pesquisa">
+    <label><svg><use href="#lupa"/></svg><input type="search" id="busca" placeholder="Buscar tema ou fonte…" autocomplete="off" aria-label="Buscar pauta, empresa ou fonte"></label>
+    <select id="area" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option></select>
+    <select id="faixa" aria-label="Filtrar por classificação"><option value="">Tier</option></select>
+   </div>
+   <div class="selecao" id="selecao" hidden><span id="resultado" role="status"></span><button id="copiar" hidden><svg><use href="#icone-copiar"/></svg>Copiar seleção</button><button id="limpar">Limpar filtros</button></div>
+   <div id="lista" tabindex="0" aria-label="Pautas em ordem de prioridade"></div>
+  </section>
+  <aside id="lateral" aria-label="Ficha da pauta"></aside>
+ </div>
+</main>
+<dialog id="celular" aria-label="Ficha da pauta"></dialog>
+<dialog id="info" aria-labelledby="assunto">
+ <div class="topo"><h2 id="assunto"></h2><button data-fechar aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
+ <div id="texto"></div>
+</dialog>
+<template id="calor">
+ <figure>
+  <div class="termica">
+   <svg class="desenho" viewBox="0 0 254 124" role="img" aria-label="Duas placas transferem calor para o tanque de água. Ilustração esquemática">
+    <defs>
+     <g id="fan" fill="none" stroke="currentColor">
+      <circle r="16"/><circle r="12" opacity=".4"/><circle r="3" fill="currentColor"/>
+      <path id="pa" d="M2-2Q3-9 12-7Q7-13 2-13Q-2-7 0-3" fill="currentColor" opacity=".7"/>
+      <use href="#pa" transform="rotate(60)"/><use href="#pa" transform="rotate(120)"/><use href="#pa" transform="rotate(180)"/><use href="#pa" transform="rotate(240)"/><use href="#pa" transform="rotate(300)"/>
+     </g>
+     <g id="gpu" stroke="currentColor">
+      <path d="M0 0H6V45M6 41h20v4h50v-4M6 3H114l6 7v24l-6 7H6" fill="#141619"/>
+      <path d="M10 1H82M13 38H24M110 6h4l3 3M117 31v3l-4 4h-5" fill="none"/>
+      <use href="#fan" x="26" y="22"/><use href="#fan" x="62" y="22"/><use href="#fan" x="98" y="22"/>
+     </g>
+     <linearGradient id="agua" x1="0" x2="0" y1="1" y2="0">
+      <stop offset="0" stop-color="#D6FB04" stop-opacity=".06"/><stop offset="1" stop-color="#D6FB04" stop-opacity=".5"/>
+     </linearGradient>
+    </defs>
+    <use href="#gpu" x="3" y="11"/><use href="#gpu" x="3" y="68"/>
+    <g stroke="var(--v)" fill="none" stroke-width="1.6" stroke-linejoin="round">
+     <path d="M123 33h15q6 0 6 6v45q0 6-6 6h-15M144 61h20"/>
+     <path d="M157 36h10m-10 6h10m-10 6h10m-10 6h10m-10 13h10m-10 6h10m-10 6h10m-10 6h10"/>
+     <path d="M190 17V6h8v8m26 0V6h8v11M188 108v7h8v-5m30 0v5h8v-7"/>
+     <path d="M177 25c0-14 68-14 68 0v75c0 15-68 15-68 0Z" fill="url(#agua)"/>
+     <ellipse cx="211" cy="25" rx="34" ry="10"/>
+     <path d="M181 56h8v12h-8M184 75h5m-5 6h5m-5 6h5"/>
+     <path d="M206 81c-9-10 9-15 0-26m9 26c-9-10 9-15 0-26m9 26c-9-10 9-15 0-26" stroke-width="2.4"/>
+    </g>
+   </svg>
+   <div class="tempo"><small>Tempo estimado</small><output id="tempo" for="taxa">2h27</output><p>50 galões (EUA) <b>+18 °F</b></p></div>
+  </div>
+  <label for="taxa">Calor que chega à água <output for="taxa" id="percentual">100%</output></label>
+  <input id="taxa" type="range" min="10" max="100" step="5" value="100">
+  <figcaption>O trocador transfere calor entre circuitos separados. Simulação com duas GPUs a 450 W cada, sem aquecimento auxiliar. Aumento de 10 °C em cerca de 189 litros.</figcaption>
+ </figure>
+</template>
+<template id="padrao">
+ <figure class="tv">
+  <div class="tela" role="img" aria-label="Quadrado branco sobre fundo preto"></div>
+  <div class="fundos" role="group" aria-label="Escolher a cor de fundo">
+   <button data-fundo="preto" aria-pressed="true">Preto</button>
+   <button data-fundo="cinza" aria-pressed="false">Cinza escuro</button>
+  </div>
+  <p id="efeito" aria-live="polite"></p>
+  <figcaption>Reconstrução da mudança de cor. O resultado descrito é o do RTINGS na LG G6. Esta tela não mede a fluidez.</figcaption>
+ </figure>
+</template>
+<p id="aviso" role="status" hidden></p>
+<script id="dados" type="application/json">{{dados}}</script>
+<script type="module">{{codigo}}</script>
+</body>
+</html>

@@ -14,11 +14,16 @@ Para montar o aplicativo pela primeira vez, use Node 24.12 ou superior, pnpm, as
 | `make desktop` | Compila o aplicativo e gera o ícone a partir da [marca](../studio/mark.svg). |
 | `make`, `make app` ou `make studio` | Abre o app local no Mac. |
 | `make web` | Abre [Projetos](http://127.0.0.1:4317/projetos) no navegador do Mac. Os links locais dos guias usam essa porta. |
+| `make painel` | Abre a [tier list do HTIS](http://127.0.0.1:4317/painel) no navegador do Mac. Reutiliza o Studio se já estiver rodando na mesma porta. |
 | `make serve` ou `make serve PORT=4318` | Inicia apenas o servidor. Mantenha o terminal aberto e use Ctrl+C para fechar. |
-| `make check` | Verifica tipos, motor, catálogo, editor e MCP. Requer Chromium. |
+| `make check` | Verifica áudio, pautas, tipos, motor, catálogo, editor e MCP. Requer Chromium e as ferramentas do teste de áudio. |
+| `make check-audio` | Testa o [adaptador do ElevenLabs](17-audio.md) sem rede com Python 3, FFmpeg e FFprobe. |
+| `make check-pautas` | Confere a coleta, a classificação, os formatos e a grade semanal com dados locais. |
 | `make check-app` | Confere a seleção de projetos e a cena 3D do Mary Celeste no WebKit do Mac. |
 | `make acervo` | Registra as [14 peças do escritório](12-acervo.md) a partir do Blender. |
 | `make check-acervo` | Testa a reconstrução no Blender e a edição no Chromium em uma base temporária. |
+
+Acesse o [plano semanal](http://127.0.0.1:4317/painel#semana) diretamente com o servidor ativo. A cada recarga, o Studio monta a edição de data mais recente em `channels/hightechinseconds/pautas/`. O [guia do painel](../channels/hightechinseconds/README.md#pautas) explica como guardar escolhas e abrir edições anteriores.
 
 ## Da ideia à revisão
 

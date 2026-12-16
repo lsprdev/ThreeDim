@@ -30,10 +30,37 @@ test('A galeria só serve os recursos públicos previstos', async t => {
     'episodes/004-codigo-de-barras/modelos.json',
     'local/004-codigo-de-barras/caixa.blend',
     'local/005-investigador/turno.blend',
+    'local/channels/hightechinseconds/pautas/evidencias-2026-12-16.json',
+    'local/channels/hightechinseconds/volt-1.0/02-Logos/SVG/HTIS-Volt.svg',
+    'channels/hightechinseconds/pautas/2026-12-16.json',
+    'painel/montar.mjs',
   ]) {
     assert.equal((await fetch(url + file)).status, 404)
   }
   assert.equal((await fetch(url, { method: 'POST' })).status, 403)
+})
+
+test('O painel de pautas é uma página local de leitura, independente do HTML gerado', async t => {
+  const { server, url } = await start(0, ':memory:')
+  t.after(() => { server.close() })
+  const response = await fetch(url + 'painel')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /^text\/html/)
+  assert.match(response.headers.get('cache-control') ?? '', /no-store/)
+  const html = await response.text()
+  assert.match(html, /<h1>Tier list<\/h1>/)
+  assert.doesNotMatch(html, /\{\{kit\}\}|\.\.\/volt-|\/local\/channels\//)
+  assert.match(html, /<strong>HTIS<\/strong>|<img id="marca" src="data:image\/svg\+xml;base64,/)
+  const json = html.match(/<script id="dados" type="application\/json">([\s\S]*?)<\/script>/)
+  assert(json)
+  const dados = JSON.parse(json[1])
+  assert.equal(dados.canal, 'hightechinseconds')
+  assert(dados.pautas.length > 0)
+  const head = await fetch(url + 'painel/', { method: 'HEAD' })
+  assert.equal(head.status, 200)
+  assert.equal(head.headers.get('x-threedim'), 'studio')
+  assert.equal(await head.text(), '')
+  assert.equal((await fetch(url + 'painel', { method: 'POST' })).status, 403)
 })
 
 test('Um projeto novo acompanha o ciclo da prévia até a entrega sem expor arquivos externos', async t => {

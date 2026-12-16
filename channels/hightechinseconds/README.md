@@ -1,0 +1,106 @@
+# High Tech In Seconds
+
+[@HighTechInSeconds no YouTube](https://www.youtube.com/@HighTechInSeconds) · [Instagram](https://www.instagram.com/hightechinseconds/) · [Skill](../../.agents/skills/hightechinseconds/SKILL.md) · [Perfil de produção](canal.json)
+
+O canal mostra em inglês americano o mecanismo escondido numa situação cotidiana. Uma boa história começa com uma coisa que alguém reconhece, entra no objeto ou no sistema e volta para resolver a dúvida. No ThreeDim, mantenha a conversa e os registros internos em português. Tudo o que chegar à audiência sai em en-US.
+
+<a id="semana"></a>
+## Meta semanal
+
+Planeje **2 vídeos curtos por dia e 3 longos por semana no YouTube**. São 17 produções em sete dias. Cada curto conta uma vez, mesmo quando também vai para o Instagram. A configuração está em `publishingGoals` e `formats` no [perfil](canal.json).
+
+| Formato ideal | O que a pauta pede | Duração de referência |
+|---|---|---|
+| Curto · Liam | Uma pergunta com uma ação que revela a resposta. No aquecedor, a câmera segue o calor e volta ao relógio. | 30–45 s |
+| Longo · Chris | Experimento, contexto, comparação e limites em capítulos. Na IA local, compare a previsão de memória com o que realmente cabe e com a velocidade obtida. | Até 10 min. Mire 8–10 min quando cada etapa acrescentar uma descoberta. |
+| Ambos | Escolha um formato principal. Para a segunda versão, mude a pergunta, o enquadramento e o desfecho. A resposta do curto precisa ficar completa. | Estime cada montagem separadamente. |
+
+Na [proposta de 17 a 23/12](pautas/2026-12-16.md#semana), os 14 curtos somam 9 min 4 s e os três longos somam 26 min. São estimativas de conteúdo. Os dias dos vídeos longos podem mudar e a capacidade de produção ainda precisa ser medida. Ao escolher a próxima semana, confira com antecedência os testes e a obtenção dos modelos para os longos. Revise as notícias perto da gravação e reserve assuntos independentes de datas.
+
+<a id="pautas"></a>
+## Como escolher o assunto
+
+Peça “Use $pautas-tech para buscar assuntos desta semana para o HTIS e montar uma tier list”. A [skill de pesquisa](../../.agents/skills/pautas-tech/SKILL.md) funciona para vários canais. O [método de coleta](../../.agents/skills/pautas-tech/references/fontes.md) separa o interesse observado da qualidade da demonstração e da evidência disponível.
+
+Na raiz do ThreeDim, rode **`make painel`**. O comando inicia o servidor local ou aproveita o Studio aberto na mesma porta. No Mac, ele abre a [tier list](http://127.0.0.1:4317/painel) no navegador. Para ir direto à grade, salve o [atalho do plano semanal](http://127.0.0.1:4317/painel#semana). Para encerrar, use Ctrl+C no terminal que iniciou o servidor.
+
+Cada recarga usa o JSON com a data mais recente em `channels/hightechinseconds/pautas/`, no formato `AAAA-MM-DD.json`. O kit Volt é aplicado quando disponível. Se a porta estiver ocupada por outro programa, use `make painel PORT=4318`. As favoritas e os ajustes ficam no perfil do navegador, separados por edição e endereço. As escolhas feitas no HTML aberto como arquivo ou em outra porta permanecem no endereço original.
+
+Na [edição de 16/12/2026](pautas/2026-12-16.md), cada uma das 32 pautas tem formato ideal, duração, motivo da escolha, dois ganchos em inglês, primeiro plano, explicação, prazo, ressalvas e referências. Veja os [dados da edição](pautas/2026-12-16.json) e o [cálculo das notas](pautas/montar.mjs). Os filtros **Curtos** e **Longos** usam a recomendação principal. **Ambos** reúne nove pautas com um segundo recorte. As posições do ranking permanecem as mesmas. Marque as estrelas para copiar suas **Favoritas**.
+
+1. Abra **Plano semanal** para conferir os dias, os totais e as duas reservas. Clique numa pauta para abrir a ficha. Os três longos da proposta inicial têm título, chamada de capa e capítulos com tempos estimados.
+2. Em **Ajustar**, escolha um tema no dia desejado. Se ele já estiver na semana, as duas posições são trocadas. Para mover um longo para um dia livre, selecione o título na nova data. Para substituir um longo por outro em dia diferente, libere primeiro o dia antigo. Uma vaga aberta reduz a contagem. O cálculo exclui reservas e pautas em espera.
+3. **Salvar plano** guarda a escolha no navegador para essa edição. Para desfazer, selecione **Usar sugestão original** e salve. **Copiar plano** leva a seleção ao texto, inclusive quando a persistência local está bloqueada. Os arquivos de pesquisa permanecem intactos. O painel não publica nem agenda envios.
+
+As duas primeiras fichas incluem demonstrações. A conta do aquecedor usa 50 galões americanos, cerca de 1 kg/L, calor específico de 4.184 J/(kg·°C), variação de 10 °C e duas placas a 450 W cada. Divida a energia pelo calor transferido por segundo. O controle muda a fração da potência que chega à água. A 100%, a estimativa fica em 147 minutos. A segunda ficha ilustra a troca do fundo usado no teste da TV. Nenhuma das demonstrações mede um aparelho real.
+
+Para abrir uma edição específica em arquivo, rode `node channels/hightechinseconds/pautas/montar.mjs 2026-12-16` e abra `local/channels/hightechinseconds/pautas/2026-12-16.html`. Ao editar o JSON, acrescente `--guia` ao comando para atualizar também o Markdown. Valide com `make check-pautas` e confira o painel em um navegador. Para uma nova data, siga a [edição de uma rodada](../../.agents/skills/pautas-tech/references/fontes.md#edicao).
+
+## Como começar
+
+No Codex, peça “Use $hightechinseconds para planejar um Short sobre o atraso no streaming e mostre os ganchos em inglês” ou “Faça a versão de YouTube horizontal da pauta do disco para o HTIS”. A skill também deve ser escolhida quando o nome do canal vier do contexto. Dentro de `episodes/<id>/roteiro.json`, use `"channel": "hightechinseconds"`. Escolha `"format": "16:9"` para o vídeo convencional. O perfil padrão é vertical. O mesmo tema pode entrar em outra página com outra pesquisa, outra voz e outra edição.
+
+| Decisão | YouTube Shorts e Instagram Reels | YouTube convencional |
+|---|---|---|
+| Tela inicial | 1080 × 1920, 30 fps | 1920 × 1080, 30 fps. Usar 4K quando o detalhe justificar |
+| Primeira hipótese | 30–45 s, uma pergunta | 8–10 min para um experimento com capítulos. Encurte quando a história se resolver antes. |
+| Voz escolhida | Liam | Chris |
+| Abertura | Ação no primeiro quadro, conflito até cerca de 3 s | Capa e título prometem a mesma descoberta que o começo demonstra |
+| Composição | Um elemento decisivo no centro ou à esquerda, fácil de ver em tela pequena | Espaço para causa e consequência simultâneas, diagramas e relações de escala |
+| Revisão | Capa e legibilidade em cada aplicativo. Abaixo de 100 MiB para os curtos, por preferência do criador | Thumbnail própria. Dimensionar a compressão pela duração e pelas texturas |
+| Aprendizado | Escolha de assistir e porcentagem média vista no Shorts. Tempo médio e compartilhamentos no Instagram | Cliques por impressão, permanência aos 30 s e quedas por capítulo |
+
+**Bella** entra como segunda voz nos dois formatos. Use o mesmo papel e timbre ao retomar alguém. Os nomes, IDs do catálogo, parâmetros e estimativas ficam no [perfil](canal.json). As amostras oficiais para escolha de timbre ficam separadas das tomadas de produção. Para áudio novo, use o [adaptador de fala e som](../../docs/17-audio.md). A velocidade de partida é 1,0. Confira com a fala em contexto antes de fechar os cortes.
+
+Os tempos são pontos de partida. Confira a [regra atual de classificação de Shorts](https://support.google.com/youtube/answer/15424877?hl=en) e reivindicações musicais se o corte passar de 1 min. Em 16/12/2026 o YouTube descrevia Shorts verticais ou quadrados de até 3 min para novos envios normais. As entregas HTIS verticais usam 9:16. Respeite pedidos de outra duração.
+
+<a id="volt"></a>
+## Identidade Volt 1.0
+
+O kit fornecido pelo titular fica em `local/channels/hightechinseconds/volt-1.0/`. O [manifesto de 50 arquivos](kit.json) conserva versão, origem e SHA-256. Logos, TTF, WOFF, artes editáveis, guia e licenças acompanham a cópia privada. O repositório conserva receitas e referências. Guarde um backup do kit. Em outro Mac, importe a pasta HTIS pelo caminho escolhido. Na raiz, use os comandos abaixo.
+
+```sh
+node channels/hightechinseconds/kit.mjs --importar "$HOME/Downloads/HTIS"
+node channels/hightechinseconds/kit.mjs --conferir
+node channels/hightechinseconds/kit.mjs --painel
+```
+
+O importador verifica a origem antes de copiar e reutiliza uma versão idêntica. Se chegar uma revisão de identidade, preserve a antiga e dê um novo identificador ao manifesto. O painel é uma revisão privada, gravada em `local/channels/hightechinseconds/index.html`, que abre diretamente no navegador. Os modelos de arte vêm do kit. O ensaio interativo usa o GLB do 014 quando disponível. Na ausência dele, as capas e as amostras continuam acessíveis. Sem áudio local em `amostras/`, os botões de voz acessam a prévia pública ao reproduzir. Preserve as amostras para avaliação interna.
+
+No painel, alterne a capa com a cena de seis segundos. Ative o alto-falante e dê play para ouvir o giro e a busca reaproveitados do episódio 014. Os botões das vozes pausam a cena. Os ganchos são propostas de texto, separados das amostras públicas. O [ensaio](ensaio.mjs) representa uma volta em 4,8 s de tela. A cabeça se alinha em 0,60 s e volta a encontrar o setor em 5,25 s. Em um disco a 7.200 RPM, essa fração de volta equivale a cerca de 8,07 ms. A guia da trilha e o ponto Volt são ilustrações.
+
+| Elemento | Aplicação do Guia HTIS |
+|---|---|
+| Marca | Preferir os vetores de `02-Logos/SVG`. Iniciais HTIS em avatar, canto de thumbnail e marca-d’água. Nome completo no banner e abertura quando houver. Respiro de ao menos metade da altura do H, sem distorção ou degradê. Fundo liso sobre textura. |
+| Paleta | Volt `#D6FB04` + Black `#000000`. Na capa, preto sobre Volt. Na cena escura, destaque em Volt, texto Ice `#F5F6F2` sobre Graphite `#17191C` e medidas ou divisórias Steel `#B6BBC1`. Destacar o que precisa ser percebido primeiro. |
+| Tipos | HTIS Sprint para títulos curtos em caixa alta. Resolver símbolos ausentes com Space Grotesk em vez de deformar a fonte. Space Grotesk 400 e 700 para explicações e legendas de até duas linhas. DM Mono para medições e índices. Para o logo, usar sempre a arte vetorial. |
+| Modelos | Em uma cópia de `07-Modelos`, trocar assunto, número e grupo HDD. Usar `Shorts.svg` para a capa vertical e `Thumbnail.svg` para a horizontal. `Legenda.svg` é uma identificação de peça com transparência, distinta da transcrição. `Abertura.svg` é estática. Evitar atrasar o gancho com uma vinheta. |
+| Perfil | Em `01-YouTube`, avatar quadrado de 4096 px com margem para o corte circular e banner JPG 4K ou 2560. Conferir recortes no Studio. Manter o grupo Hardware unido no banner editável e preservar os arquivos OFL das fontes de apoio. |
+
+Em projetos web, carregue as fontes locais com `@font-face` ou `FontFace` antes de medir o texto. No Blender, carregue os TTF da versão usada no episódio. O nome do perfil é sempre `@HighTechInSeconds`. Use-o com discrição na tela ou na assinatura final. No primeiro quadro confira título, logo e foco visual em tamanho de celular. Antes de publicar, confirme as áreas cobertas pelos controles reais de cada aplicativo.
+
+<a id="producao"></a>
+## Escolha da produção 3D
+
+A origem do objeto e o motor da animação são decisões separadas.
+
+| Quando usar | Caminho | Prova antes de produzir |
+|---|---|---|
+| Existe um objeto pronto e fiel | Consulte a ThreeDim Library e modelos externos com licença adequada. Verifique o arquivo e importe uma cópia no Blender se necessário | Escala, faces, UVs, texturas, eixos, rig, ações, autoria, link, condições comerciais e atribuição |
+| A parte interna ou a articulação é a explicação | Faça ou adapte a peça no Blender. Preserve o `.blend` e a versão GLB para reutilização | Confrontar uma vista de corte com o manual e distinguir medidas reais de reconstruções |
+| Várias revisões, fluxos de dados, movimentos com relógio preciso e interfaces | Animar e renderizar em Three.js. Referência de montagem e som no [016](../../episodes/016-aproximacao/fontes.md) | Início, meio e fim do movimento, rastros, colisões, reflexos e leitura dos dados |
+| Atuação com rig, deformações, simulações ou materiais complexos | Animar e renderizar diretamente no Blender. EEVEE para iteração, Cycles quando reflexo, transparência ou macro compensarem o tempo | Provar o plano mais difícil em resolução de entrega, conferindo ruído e estabilidade temporal |
+| Planos com necessidades diferentes | Combinar Blender e Three.js por plano. Se precisar transferir um clipe, grave as restrições em chaves e valide o GLB no destino | Compartilhar fps, quadro inicial, escala, transformação de cor, continuidade de luz e referências de câmera |
+
+O [teste do episódio 005](../../docs/11-investigador.md) registrou 4,28 s no Three.js, 139,10 s em EEVEE e 402,12 s em Cycles em uma passagem de 360 quadros no M4. As configurações e a resolução eram específicas daquela comparação. Faça um teste curto no plano atual antes de estimar o custo do filme inteiro.
+
+Guarde fontes privadas em `local/<id>/`, roteiro, direitos, direção e versões em `episodes/<id>/`. A marca, os dados editoriais e a publicidade ficam em camadas trocáveis. Para Blender, use uma sequência temporária de quadros com a profundidade e a transformação de cor apropriadas. Componha letreiros, sons e legendas à parte. Confira o primeiro, o quadro de contato e o último em cada movimento. Para 16:9 e 9:16, reposicione câmera, texto e ação antes de ajustar o corte.
+
+<a id="entrega"></a>
+## Entrega e publicação
+
+- Consulte o [plano editorial](plano.md) e a [revisão dos ganchos](../../.agents/skills/hightechinseconds/references/ganchos.md). Registre fontes e datas por afirmação. Cada plano justifica o próximo. Compare o fechamento com os primeiros segundos, em exibição contínua.
+- Verifique o inglês do áudio, do SRT, das imagens e dos metadados. Confirme se uma troca de formato preserva narração e direitos. Separe título, thumbnail e descrição do YouTube, com capítulos se pertinentes, da legenda do Instagram. Para campanha confirmada, siga as regras de identificação do projeto e confira as exigências da plataforma. Sem campanha mantenha o espaço de marca neutro.
+- O [planejador](../../docs/03-producao.md) lê os dois formatos em roteiros compatíveis. Cada episódio ainda fornece seu adaptador de render. O [verificador de Reels](../../.agents/skills/threedim-reels/scripts/revisar.mjs) é vertical. No horizontal, confira resolução, fps, número de quadros, integridade e duração do áudio com [validateVideo](../../engine/renderer/vertical.ts) quando o formato for H.264 com AAC estéreo 48 kHz. Confira ainda os cortes, a transcrição, a miniatura e a reprodução real.
+- Conserve um único MP4 aprovado em `exports/<id>/reel.mp4`. O nome técnico também serve para o horizontal. Quando solicitarem duas versões permanentes, use IDs de edição distintos e relacione a mesma pauta. Não substitua os episódios do canal anterior.
+- Publicação em YouTube ou Instagram requer pedido específico de envio, conta e destino. Antes disso, revise direitos comerciais, atribuições, conteúdo sintético e os controles de publicidade de cada rede. Compare desempenho por canal e plataforma.

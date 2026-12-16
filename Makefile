@@ -2,7 +2,7 @@ PORT ?= 4317
 APP = ThreeDim\ Studio.app/Contents/MacOS/ThreeDim
 DEPS = node_modules/@modelcontextprotocol/sdk/package.json
 
-.PHONY: studio app desktop check-app web serve setup check mcp acervo check-acervo
+.PHONY: studio app desktop check-app web painel serve setup check mcp acervo check-acervo check-audio check-pautas
 
 studio: app
 
@@ -20,6 +20,9 @@ check-app: desktop
 web: $(DEPS)
 	@pnpm studio "$(PORT)" --open
 
+painel: $(DEPS)
+	@pnpm studio "$(PORT)" --painel --open
+
 serve: $(DEPS)
 	@pnpm studio "$(PORT)"
 
@@ -35,7 +38,14 @@ mcp:
 setup $(DEPS):
 	@pnpm install --frozen-lockfile
 
-check: $(DEPS)
+check-audio:
+	@python3 -B -m unittest engine.production.test_elevenlabs
+
+check-pautas:
+	@python3 -B .agents/skills/pautas-tech/scripts/test_coletar.py
+	@node --test channels/hightechinseconds/pautas/montar.test.mjs
+
+check: $(DEPS) check-audio check-pautas
 	@pnpm typecheck
 	@pnpm test
 	@pnpm test:studio

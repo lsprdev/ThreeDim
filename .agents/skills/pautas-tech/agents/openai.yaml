@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pautas de tecnologia"
+  short_description: "Classifique pautas de tecnologia para curtos e longos"
+  default_prompt: "Use $pautas-tech para pesquisar o que está em discussão e montar uma tier list com formato ideal, duração, fontes, ganchos e uma proposta de semana para o canal."

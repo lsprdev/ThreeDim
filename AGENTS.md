@@ -1,6 +1,6 @@
 # ThreeDim · orientação para agentes
 
-Este guia vale para toda a árvore. O projeto produz histórias originais em português brasileiro para Reels, TikTok e Shorts. Preserve o filme horizontal como referência enquanto extrai recursos reutilizáveis para vídeos verticais.
+Este guia vale para toda a árvore. O projeto produz histórias originais para Reels, TikTok, Shorts e YouTube horizontal. O canal determina o idioma público e a direção editorial. Preserve o filme de referência e as produções anteriores.
 
 ## Antes de editar
 
@@ -13,13 +13,19 @@ Este guia vale para toda a árvore. O projeto produz histórias originais em por
 
 Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor de animação é o **ThreeDim Engine**, o acervo é a **ThreeDim Library** e a produção de vídeos curtos é o **ThreeDim Reels**. Preserve a grafia Three.js para a biblioteca usada pelo motor. Os nomes dos episódios e os caminhos técnicos continuam independentes da marca.
 
-## Acervo e modelagem 3D
+## Escolha do canal
+
+Para pesquisar novos temas de tecnologia e classificá-los, use [`$pautas-tech`](.agents/skills/pautas-tech/SKILL.md). Confira as datas e a fonte de cada afirmação. Registre a prioridade editorial e os prazos que podem mudar a ordem de produção. Guarde a rodada no canal de destino.
+
+Quando o pedido, o contexto ou o roteiro identificar HighTechInSeconds, High Tech In Seconds, HTIS ou @HighTechInSeconds, use a [skill do canal](.agents/skills/hightechinseconds/SKILL.md) e o [perfil Volt](channels/hightechinseconds/README.md). Mantenha roteiro público, imagem, locução e material de publicação em inglês americano. Para esse canal, escolha Three.js, Blender ou uma combinação por plano. Um tema de tecnologia sozinho não define o canal.
 
 Nos Reels de [@observeacena](channels/observeacena/README.md), abra com uma pergunta nos primeiros 3 s e planeje 30 a 40 s incluindo eventual patrocínio. Confira o elenco, o novo diálogo e os objetos em movimento antes da entrega.
 
+## Acervo e modelagem 3D
+
 Consulte a ThreeDim Library antes de modelar. Prefira personagens, objetos e cenários prontos quando pouparem tempo e tiverem licença adequada. Guarde o original externo em `local/`, registre a autoria, a licença, a versão e as adaptações e confira o arquivo real. Use o Blender para ajustes de malha e para toda a geometria nova, incluindo fundo, roupas, adereços e partes internas. Mantenha a fonte editável.
 
-Exporte os modelos em GLB e registre as versões usadas no episódio. Use o Three.js para montar e animar os modelos, controlar câmeras, luzes e efeitos e renderizar. Antes da entrega, confira a [origem de toda a geometria](docs/02-arquitetura.md#modelagem). Preserve as produções anteriores e seus arquivos.
+Exporte os modelos em GLB e registre as versões usadas no episódio. Quando o canal não indicar outro fluxo, use o Three.js para montar e animar os modelos, controlar câmeras, luzes e efeitos e renderizar. Antes da entrega, confira a [origem de toda a geometria](docs/02-arquitetura.md#modelagem). Preserve as produções anteriores e seus arquivos.
 
 ## Onde trabalhar
 
@@ -37,15 +43,15 @@ Exporte os modelos em GLB e registre as versões usadas no episódio. Use o Thre
 
 - Separe apuração, dramatização e hipóteses. Registre fontes por afirmação relevante, datas de consulta e divergências. Evite apresentar uma cena reconstruída como registro real.
 - Mantenha `.env` privado na raiz. Não copie chaves, links assinados, identificadores de sessão ou credenciais para scripts, player, logs, documentação ou entregas.
-- Antes de gerar voz, procure uma tomada compatível e confira custo, licença e escopo autorizado. Use a simulação local se estiver apenas testando. Registre custos reais e reprocessamentos separadamente. Não repita automaticamente uma geração paga que possa ter concluído.
-- Reserve em cada novo vídeo [um espaço de patrocínio substituível no Three.js](docs/15-ar-condicionado.md). Sem campanha confirmada, deixe a superfície neutra. Em simulação solicitada, identifique a demonstração. Para publicidade, use uma única marca por vídeo e no máximo dois vídeos patrocinados ao dia. Identifique o patrocinador na fala de 5 a 8 segundos, explique o que faz e onde encontrá-lo, retome a história e comece a descrição com `#publi`.
+- Antes de gerar [voz ou efeitos](docs/17-audio.md), procure uma tomada compatível e confira custo, licença e escopo autorizado. Use a simulação local se estiver apenas testando. Registre custos reais e reprocessamentos separadamente. Não repita automaticamente uma geração paga que possa ter concluído.
+- Reserve em cada novo vídeo [um espaço de patrocínio substituível no Three.js](docs/15-ar-condicionado.md) ou a camada equivalente num plano do Blender. Sem campanha confirmada, deixe a superfície neutra. Em simulação solicitada, identifique a demonstração. Para publicidade, use uma única marca por vídeo e no máximo dois vídeos patrocinados ao dia. Identifique o patrocinador na fala de 5 a 8 segundos, explique o que faz e onde encontrá-lo, retome a história e comece a descrição com `#publi`.
 - Não publique ou envie material para contas externas sem autorização específica. Para publicação comercial, confira direitos da voz, música e demais mídias.
 - Mantenha uma única entrega em `exports/<episódio>/reel.mp4`. Gere outra versão permanente apenas a pedido do usuário. Registre as escolhas de edição em arquivos pequenos que permitam reproduzir o vídeo.
 - Trabalhe em uma pasta temporária por execução. Durante a edição, mantenha uma única prévia e os planos úteis em `.cache/threedim/<episódio>/`. Depois de validar imagem e áudio, substitua a entrega e remova os intermediários do episódio. Em caso de falha preserve o último vídeo válido e os planos recuperáveis. Confira [o ciclo de produção](docs/07-renderizacao.md).
 
 ## Validação e registro
 
-- Para mudanças em documentação, teste os links locais, a leitura dos JSON e a soma das durações. Para mudanças de câmera ou rig, confira o início, meio e fim de cada plano afetado em 9:16.
+- Para mudanças em documentação, teste os links locais, a leitura dos JSON e a soma das durações. Para mudanças de câmera ou rig, confira o início, meio e fim de cada plano afetado em cada proporção de entrega.
 - Para a referência, siga os [comandos locais](docs/01-experimento.md). Confira dimensões, quadros, áudio, cortes, legibilidade, áreas ocupadas pelos aplicativos, continuidade e sincronização. Diferencie validação simulada do player e teste em navegador ou aparelho real.
 - Preserve voz e imagem em camadas separadas. Nos testes de desempenho, registre equipamento, versão, resolução, fps, tempo por etapa e presença de cache.
 - Atualize [CHECKLIST.md](CHECKLIST.md) junto com a implementação. Marque somente itens testados, ligue-os à evidência e registre pendências. Atualize o documento correspondente se houver mudança de formato ou decisão arquitetural. Informe o que foi validado e o que ficou em aberto.

@@ -22,6 +22,12 @@ O [planejador](../engine/production/plan.ts) e o [leitor](../engine/production/r
 
 **Para substituir a entrega**, use `pnpm threedim render mary-celeste --style ouro` ou `pnpm threedim render mary-celeste --style gelo`. Cada comando produz um único Reel 1080 × 1920, valida e atualiza o registro local. Sem `--style`, o comando original recompõe a [referência por frase](09-mary-celeste.md). Após o descarte dos intermediários, mudar o estilo de uma entrega pronta exige gerar a imagem novamente. Nenhum desses comandos chama o ElevenLabs.
 
+## Canal e voz
+
+Em `episodes/<id>/roteiro.json`, `channel` escolhe o perfil em `channels/<canal>/canal.json`. O [HTIS](../channels/hightechinseconds/README.md) usa `hightechinseconds`. O campo `format` do roteiro prevalece sobre o formato do canal. Para a voz principal o planejador consulta, na ordem, `voice` do roteiro, `voiceByFormat` do perfil e `voice` do perfil. Quando houver catálogo `voices`, o nome deve existir nele. O identificador de voz, o formato de áudio e os parâmetros entram no cálculo de reuso. Perfis anteriores sem essas opções conservam as chaves existentes.
+
+O [plano de som](17-audio.md) acrescenta papéis e efeitos por item, com consulta e geração separadas. A simulação de roteiro continua local. A síntese de uma fala não realiza a mixagem nem renderiza um episódio.
+
 ## Fluxo por episódio
 
 | Ordem | Trabalho | Saída e verificação |

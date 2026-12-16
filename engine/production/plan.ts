@@ -38,9 +38,19 @@ export type Story = Look & {
 }
 export type Channel = Look & {
   id: string
+  voiceByFormat?: Record<string, string>
+  secondaryVoice?: string
+  voices?: Record<string, { id: string }>
   palette: { background: string; primary: string; accent: string }
   subtitles: { font: string; maxLines: number; highlight: string }
-  speech: { model: string; creditsPerCharacter: number; budget: number; license: string }
+  speech: {
+    model: string
+    creditsPerCharacter: number
+    budget: number
+    license: string
+    settings?: Record<string, number | boolean>
+    outputFormat?: string
+  }
 }
 export type Asset = Pick<Item, 'id' | 'version' | 'category' | 'name' | 'thumbnail'>
 export type Take = { voiceKey: string; sha256: string; credits: number; license: string }
@@ -78,7 +88,9 @@ export function compile(story: Story, channel: Channel, assets: Asset[], take?: 
   if (!Number.isInteger(fps) || fps < 1 || fps > 120) throw Error('FPS inválido')
   if (!['9:16', '16:9'].includes(format)) throw Error('Proporção inválida')
   const style = checkId(story.style ?? channel.style ?? 'documentary')
-  const voice = checkId(story.voice ?? channel.voice ?? '')
+  const voice = checkId(story.voice ?? channel.voiceByFormat?.[format] ?? channel.voice ?? '')
+  const voiceId = channel.voices?.[voice]?.id
+  if (channel.voices && !voiceId) throw Error('Voz ausente no perfil do canal: ' + voice)
   const language = required(story.language ?? channel.language ?? 'pt-BR', 'o idioma')
   const { model, budget, license, creditsPerCharacter } = channel.speech
   checkId(model)
@@ -252,7 +264,12 @@ export function compile(story: Story, channel: Channel, assets: Asset[], take?: 
     throw Error('A soma dos planos difere da duração do episódio')
   if (words && (words.map(w => w.text).join(' ') !== text.split(/\s+/).join(' ') || frame > 3600 * fps))
     throw Error('Tempos incompatíveis com o roteiro')
-  const key = hash(JSON.stringify([voice, language, model, text]))
+  // Preserve a chave dos canais que ainda usam apenas o nome da voz.
+  const { settings, outputFormat } = channel.speech
+  const identity: unknown[] = [voice, language, model, text]
+  if (voiceId || settings || outputFormat)
+    identity.push(voiceId, outputFormat, Object.entries(settings ?? {}).sort())
+  const key = hash(JSON.stringify(identity))
   const reusable =
     !!take && take.voiceKey === key && take.license === license && /^[a-f0-9]{64}$/.test(take.sha256)
   const estimate = Math.ceil(Array.from(text).length * creditsPerCharacter)
