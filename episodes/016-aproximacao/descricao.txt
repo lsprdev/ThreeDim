@@ -1,0 +1,15 @@
+Como esse cartão acende sem bateria? 🚇
+
+O trem no cartão é uma pista. Em 1997, o Octopus deixou passageiros de Hong Kong usar um só cartão em vários transportes, sem procurar o troco certo. A partir de 2000, o mesmo passe começou a pagar compras no comércio.
+
+Em 2002, Sony e Philips anunciaram o desenvolvimento do NFC. A ideia era fazer aparelhos diferentes se entenderem de perto, mantendo a compatibilidade com sistemas de cartões que já existiam, como FeliCa e MIFARE.
+
+E a energia? A maquininha cria um campo magnético variável. Ele induz uma tensão na antena do cartão e alimenta o chip. O chip responde variando a carga ligada à antena. O leitor percebe essas mudanças.
+
+Alguns cartões especiais também conseguem acender um desenho. A luz mostra que chegou energia. A confirmação da compra vem à parte.
+
+O que você quer ver por dentro no próximo vídeo? Segue @observeacena.
+
+Animação 3D e trilha originais. A estação e o pagamento são reconstruções. A estampa do trem é fictícia. O campo e a corrente aparecem em câmera lenta e com cores ilustrativas. Referências da Octopus, Sony, Philips, NXP e IDEMIA. Voz e efeitos com ElevenLabs.
+
+#NFC #tecnologia #comofunciona #eletronica #animacao3d

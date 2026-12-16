@@ -1,0 +1,13 @@
+Qual dos dois faz esse barulho? 🔊
+
+O HD e o SSD guardam a mesma foto. Um precisa encontrar a trilha e esperar o disco girar. O outro consulta um mapa e lê a memória eletronicamente. Segue os oito bits até o final pra descobrir que pedacinho da foto eles representam.
+
+Qual aparelho você quer ver por dentro na próxima? @observeacena
+
+Reconstrução 3D baseada no Seagate ST1000DM003 e no Samsung 980 PRO de 1 TB. Movimentos desacelerados, cortes ampliados e trajetos ilustrativos. Sons recriados. O exemplo usa um arquivo PGM de 8 bits em tons de cinza.
+
+Referências de pesquisa — IBM, Computer History Museum, Seagate, Kioxia, Samsung e TechInsights.
+Foto de Tunahan Kuzgun no Unsplash, adaptada para tons de cinza. https://unsplash.com/photos/NbrmKH6kYC4
+Narração e efeitos gerados com ElevenLabs. Animação e desenho de som de @observeacena.
+
+#tecnologia #hardware #ssd #hd #comofunciona

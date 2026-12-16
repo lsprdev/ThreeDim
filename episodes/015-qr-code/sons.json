@@ -1,0 +1,22 @@
+{
+  "pecas": [
+    3.6,
+    false,
+    "Foley studio recording, intimate macro sound. A few tiny hard plastic board game pieces skittering quickly over a varnished countertop, followed by a little scatter of several more pieces. Distinct short bright ticks, light clatter, then silence. Dry and isolated. No music, voices, or other objects."
+  ],
+  "fita": [
+    1.6,
+    false,
+    "Short comical fast rewind on a small cassette tape player, high pitched whirring gears spool backwards, ending in a precise mechanical stop and a small click. Close-up clean dry foley. No speech, no music."
+  ],
+  "loja": [
+    6,
+    true,
+    "Quiet evening neighborhood grocery store interior, distant smooth refrigerator hum, soft ventilator, very faint rustling of paper at a distance, still and warm. Stereo room ambience only. No footsteps, talking, beeps, music, or distinct events."
+  ],
+  "guizo": [
+    1.8,
+    false,
+    "Foley recording, one tiny brass jingle bell on a cat collar. Two short, bright, uneven shakes, distinctive high sparkling metallic trills, with a soft natural ring trailing off into quiet. Very close, clean, dry, isolated. No animal vocalization, no music, no chime melody, no voice."
+  ]
+}

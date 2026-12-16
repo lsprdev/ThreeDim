@@ -1,0 +1,90 @@
+1
+00:00:00,133 --> 00:00:02,600
+Como esse cartão
+acende sem bateria?
+
+2
+00:00:02,933 --> 00:00:05,100
+A pista tá no metrô
+de Hong Kong.
+
+3
+00:00:05,233 --> 00:00:07,667
+Pra ninguém ficar
+catando moeda pra passagem,
+
+4
+00:00:07,667 --> 00:00:09,500
+lançaram o cartão
+Octopus.
+
+5
+00:00:09,733 --> 00:00:11,367
+Aproximou, passou.
+
+6
+00:00:11,700 --> 00:00:14,300
+Logo, dava até pra pagar
+o café com ele.
+
+7
+00:00:14,367 --> 00:00:16,500
+Pra outros aparelhos
+conversarem assim,
+
+8
+00:00:16,500 --> 00:00:19,767
+a Sony e a Philips
+criaram o NFC.
+
+9
+00:00:20,000 --> 00:00:21,933
+Mas de onde
+vem a energia?
+
+10
+00:00:22,400 --> 00:00:23,367
+Da maquininha.
+
+11
+00:00:23,567 --> 00:00:25,633
+Essa bobina cria
+um campo magnético
+
+12
+00:00:25,633 --> 00:00:27,067
+que muda o tempo todo.
+
+13
+00:00:27,167 --> 00:00:29,233
+Essa mudança gera
+eletricidade
+
+14
+00:00:29,233 --> 00:00:30,467
+na antena do cartão.
+
+15
+00:00:30,533 --> 00:00:32,167
+O chip liga e responde
+
+16
+00:00:32,167 --> 00:00:33,933
+alterando esse
+mesmo campo.
+
+17
+00:00:34,067 --> 00:00:35,533
+E nesse modelo especial,
+
+18
+00:00:35,533 --> 00:00:36,967
+acende até o trem.
+
+19
+00:00:37,300 --> 00:00:38,433
+Afastou...
+
+20
+00:00:38,433 --> 00:00:39,067
+apagou.

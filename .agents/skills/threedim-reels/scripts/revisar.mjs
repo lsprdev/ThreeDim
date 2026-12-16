@@ -57,7 +57,13 @@ function sheets(movie, starts, frames) {
   })
   check(new Set(picks).size === picks.length, 'Plano com menos de 3 quadros. Revise o corte individualmente.')
   const out = mkdtempSync(join('.cache', 'revisao-reel-'))
-  const filter = 'select=' + picks.map(n => 'eq(n\\,' + n + ')').join('+') +
+  // Uma soma linear de centenas de amostras estoura o limite de profundidade do FFmpeg.
+  function escolher(quadros) {
+    if (quadros.length <= 16) return quadros.map(n => 'eq(n\\,' + n + ')').join('+')
+    const meio = Math.floor(quadros.length / 2)
+    return '(' + escolher(quadros.slice(0, meio)) + ')+(' + escolher(quadros.slice(meio)) + ')'
+  }
+  const filter = 'select=' + escolher(picks) +
     ',scale=180:320,tile=6x4:padding=4:color=0x222831'
   execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-nostdin', '-i', movie, '-an', '-vf', filter,
     '-fps_mode', 'passthrough', '-q:v', '2', join(out, '%03d.jpg')])

@@ -1,0 +1,1048 @@
+{
+  "fps": 30,
+  "quadros": 4467,
+  "marcos": [
+    {
+      "inicio": 0,
+      "fim": 1.8,
+      "fala": "Qual dos dois faz esse barulho?"
+    },
+    {
+      "inicio": 3,
+      "fim": 4.96,
+      "fala": "É o HD buscando uma foto."
+    },
+    {
+      "inicio": 5.16,
+      "fim": 8,
+      "fala": "Agora, a mesma foto no SSD."
+    },
+    {
+      "inicio": 9,
+      "fim": 11.84,
+      "fala": "Seu áudio tá bom. O que sumiu foi o motor."
+    },
+    {
+      "inicio": 12.040000000000001,
+      "fim": 14.48,
+      "fala": "Mas por que o SSD é mais rápido?"
+    },
+    {
+      "inicio": 14.680000000000001,
+      "fim": 17.08,
+      "fala": "Segue esse byte. São oito bits."
+    },
+    {
+      "inicio": 17.24,
+      "fim": 19.12,
+      "fala": "Já já você vai ver o que eles desenham."
+    },
+    {
+      "inicio": 19.32,
+      "fim": 23.68,
+      "fala": "Em 1956, a IBM resolveu um problemão."
+    },
+    {
+      "inicio": 23.8,
+      "fim": 27.84,
+      "fala": "Pra achar um registro numa fita, era preciso passar pelos anteriores."
+    },
+    {
+      "inicio": 27.96,
+      "fim": 31,
+      "fala": "A equipe empilhou cinquenta discos magnéticos."
+    },
+    {
+      "inicio": 31.080000000000002,
+      "fim": 33.44,
+      "fala": "Um braço ia direto ao disco certo."
+    },
+    {
+      "inicio": 33.56,
+      "fim": 36.04,
+      "fala": "Nascia o primeiro HD comercial."
+    },
+    {
+      "inicio": 36.199999999999996,
+      "fim": 38.959999999999994,
+      "fala": "Nesse aqui, um tera cabe num prato só."
+    },
+    {
+      "inicio": 39.08,
+      "fim": 41.959999999999994,
+      "fala": "Ele gira cento e vinte vezes por segundo!"
+    },
+    {
+      "inicio": 42.12,
+      "fim": 45.48,
+      "fala": "O braço posiciona a cabeça de leitura sobre a trilha certa."
+    },
+    {
+      "inicio": 45.559999999999995,
+      "fim": 47.4,
+      "fala": "Ela voa sem encostar."
+    },
+    {
+      "inicio": 47.559999999999995,
+      "fim": 50.839999999999996,
+      "fala": "Só que o nosso pedaço da foto... acabou de passar."
+    },
+    {
+      "inicio": 51.2,
+      "fim": 51.88,
+      "fala": "E agora?"
+    },
+    {
+      "inicio": 52,
+      "fim": 53.12,
+      "fala": "Tem que esperar voltar."
+    },
+    {
+      "inicio": 53.54666666666667,
+      "fim": 56.10666666666667,
+      "fala": "A cabeça detecta variações magnéticas."
+    },
+    {
+      "inicio": 56.18666666666667,
+      "fim": 58.986666666666665,
+      "fala": "A eletrônica recupera os dados. Achou!"
+    },
+    {
+      "inicio": 59.14666666666667,
+      "fim": 62.626666666666665,
+      "fala": "Uma volta leva pouco mais de oito milésimos de segundo."
+    },
+    {
+      "inicio": 62.74666666666666,
+      "fim": 66.50666666666666,
+      "fala": "Agora imagina abrir um jogo com milhares de pedaços espalhados."
+    },
+    {
+      "inicio": 66.66666666666667,
+      "fim": 70.06666666666666,
+      "fala": "O braço vai e volta. E as esperas se somam."
+    },
+    {
+      "inicio": 70.42,
+      "fim": 72.1,
+      "fala": "E se a gente tirasse o braço?"
+    },
+    {
+      "inicio": 72.26,
+      "fim": 76.3,
+      "fala": "Nos anos setenta já tinha SSD com memória RAM e bateria."
+    },
+    {
+      "inicio": 76.42,
+      "fim": 78.14,
+      "fala": "Depois veio a memória flash."
+    },
+    {
+      "inicio": 78.26,
+      "fim": 82.54,
+      "fala": "Em 1987, a Toshiba apresentou a flash NAND."
+    },
+    {
+      "inicio": 82.66,
+      "fim": 85.02,
+      "fala": "Ela guarda dados mesmo sem energia."
+    },
+    {
+      "inicio": 85.14,
+      "fim": 91.78,
+      "fala": "Quatro anos depois, a SunDisk combinou flash e controlador num protótipo de SSD pra IBM."
+    },
+    {
+      "inicio": 92.06,
+      "fim": 94.58,
+      "fala": "Hoje, um tera cabe nessa plaquinha."
+    },
+    {
+      "inicio": 94.7,
+      "fim": 97.06,
+      "fala": "O computador pede os dados por endereço."
+    },
+    {
+      "inicio": 97.18,
+      "fim": 101.82000000000001,
+      "fala": "Esse chip, o controlador, consulta um mapa pra localizar os dados na memória."
+    },
+    {
+      "inicio": 101.873,
+      "fim": 102.78,
+      "fala": "Vamos entrar aqui."
+    },
+    {
+      "inicio": 103.14,
+      "fim": 105.18,
+      "fala": "Olha as camadas de células!"
+    },
+    {
+      "inicio": 105.30000000000001,
+      "fim": 110.66000000000001,
+      "fala": "A carga elétrica presa em cada célula muda a tensão necessária pra ela conduzir corrente."
+    },
+    {
+      "inicio": 110.74000000000001,
+      "fim": 114.02000000000001,
+      "fala": "Aqui, o circuito distingue oito faixas de tensão."
+    },
+    {
+      "inicio": 114.10000000000001,
+      "fim": 116.10000000000001,
+      "fala": "Isso dá três bits por célula."
+    },
+    {
+      "inicio": 116.18,
+      "fim": 119.30000000000001,
+      "fala": "O SSD pode ler várias partes em paralelo."
+    },
+    {
+      "inicio": 119.34,
+      "fim": 122.74000000000001,
+      "fala": "O controlador reorganiza os bytes e manda pro computador."
+    },
+    {
+      "inicio": 122.78,
+      "fim": 126.58000000000001,
+      "fala": "É por isso que o SSD costuma ganhar nas leituras espalhadas."
+    },
+    {
+      "inicio": 126.66000000000001,
+      "fim": 129.38,
+      "fala": "Não tem braço pra mover, nem disco pra esperar."
+    },
+    {
+      "inicio": 129.59966666666668,
+      "fim": 130.82666666666668,
+      "fala": "Lembra dos oito bits?"
+    },
+    {
+      "inicio": 130.94666666666666,
+      "fim": 134.26666666666665,
+      "fala": "Nos dois, o mesmo valor. Duzentos e catorze."
+    },
+    {
+      "inicio": 134.34666666666666,
+      "fim": 137.86666666666667,
+      "fala": "Nessa foto em preto e branco, é o tom de cinza de um pixel."
+    },
+    {
+      "inicio": 137.94666666666666,
+      "fim": 139.94666666666666,
+      "fala": "Bem aqui, no brilho do olho..."
+    },
+    {
+      "inicio": 140.42666666666668,
+      "fim": 141.38666666666666,
+      "fala": "desse gato."
+    },
+    {
+      "inicio": 142.01333333333335,
+      "fim": 145.53333333333333,
+      "fala": "Setenta anos de engenharia pra abrir foto de gato."
+    },
+    {
+      "inicio": 145.61333333333334,
+      "fim": 148.33333333333334,
+      "fala": "Segue o Observe a Cena. O que a gente abre agora?"
+    }
+  ],
+  "trechos": [
+    [
+      0,
+      1.9,
+      0
+    ],
+    [
+      1.9,
+      7.1,
+      1
+    ],
+    [
+      7.1,
+      49.120000000000005,
+      1.8
+    ],
+    [
+      49.120000000000005,
+      51.2,
+      2
+    ],
+    [
+      51.2,
+      67.86,
+      2.2666666666666666
+    ],
+    [
+      67.86,
+      89.32,
+      2.5
+    ],
+    [
+      89.32,
+      100.16,
+      2.7
+    ],
+    [
+      100.16,
+      126.5065,
+      2.9000000000000004
+    ],
+    [
+      126.5065,
+      136.92000000000002,
+      3.066666666666667
+    ],
+    [
+      136.92000000000002,
+      138,
+      3.466666666666667
+    ],
+    [
+      138,
+      144.4,
+      3.9333333333333336
+    ]
+  ],
+  "planos": [
+    {
+      "id": "duelo",
+      "frame": 0,
+      "fala": 0,
+      "camera": "HD e SSD suspensos em escalas diferentes. O HD já aparece aberto. A câmera avança.",
+      "som": "Somente a pergunta, depois a busca em primeiro plano."
+    },
+    {
+      "id": "abrir",
+      "frame": 90,
+      "fala": 1,
+      "camera": "A tampa e os parafusos se afastam e descobrem o prato. O braço procura a foto.",
+      "som": "Trava metálica e mecanismo bem perto."
+    },
+    {
+      "id": "mudo",
+      "frame": 155,
+      "fala": 2,
+      "camera": "Cortar do HD aberto para o SSD descoberto. A placa gira e o pedido corre até a memória.",
+      "som": "Tirar o motor com o corte. Pausa real depois da sigla."
+    },
+    {
+      "id": "motor",
+      "frame": 270,
+      "fala": 3,
+      "camera": "O SSD fica imóvel enquanto a luz percorre a placa. Voltar ao eixo do HD na palavra motor.",
+      "som": "O giro retorna com o eixo."
+    },
+    {
+      "id": "eixo",
+      "frame": 323,
+      "fala": 3,
+      "camera": "Macro do cubo com reflexos escovados e parafusos.",
+      "som": "Motor em perspectiva."
+    },
+    {
+      "id": "par",
+      "frame": 361,
+      "fala": 4,
+      "camera": "Dois aparelhos e a mesma capacidade, com movimento em sentidos opostos.",
+      "som": "Duas notas curtas."
+    },
+    {
+      "id": "oito",
+      "frame": 440,
+      "fala": 5,
+      "camera": "Sair das trilhas para oito sinais suspensos. Acender os valores do arquivo em sequência.",
+      "som": "Oito notas codificam o byte."
+    },
+    {
+      "id": "segredo",
+      "frame": 517,
+      "fala": 6,
+      "camera": "Afastar um pouco do ponto de luz. Mostrar só uma região de pixels, sem revelar a foto.",
+      "som": "Uma nota fica sustentada."
+    },
+    {
+      "id": "ano",
+      "frame": 580,
+      "fala": 7,
+      "camera": "Uma pilha de discos cresce dentro do gabinete do IBM 350, em luz quente.",
+      "som": "Entram ar e relés dos anos 50."
+    },
+    {
+      "id": "fita",
+      "frame": 714,
+      "fala": 8,
+      "camera": "Seguir a fita passando de um carretel para o outro. Os registros passam em sequência.",
+      "som": "Correia e tique curto por registro."
+    },
+    {
+      "id": "pilha",
+      "frame": 839,
+      "fala": 9,
+      "camera": "Percorrer a coluna de cinquenta discos de baixo para cima.",
+      "som": "Batidas em grupos de dez."
+    },
+    {
+      "id": "elevador",
+      "frame": 932,
+      "fala": 10,
+      "camera": "Chegar perto do carro que escolhe um disco e avança entre dois pratos.",
+      "som": "Servo e clique de encaixe."
+    },
+    {
+      "id": "ramac",
+      "frame": 1007,
+      "fala": 11,
+      "camera": "Abrir o plano para ver todo o gabinete. Aproximar do eixo para ligar as épocas.",
+      "som": "O ambiente antigo se dissolve."
+    },
+    {
+      "id": "prato",
+      "frame": 1086,
+      "fala": 12,
+      "camera": "Vista explodida do Seagate. A tampa sobe e a câmera desce até o prato.",
+      "som": "Partida do motor e liberação da tampa."
+    },
+    {
+      "id": "rpm",
+      "frame": 1172,
+      "fala": 13,
+      "camera": "Acelerar o reflexo do cubo e trocar rpm por voltas por segundo.",
+      "som": "Subida de tom até o giro estável."
+    },
+    {
+      "id": "busca",
+      "frame": 1264,
+      "fala": 14,
+      "camera": "Ver de cima o pivô e o braço varrendo o prato. Marcar a trilha em âmbar.",
+      "som": "Busca irregular acompanha o braço."
+    },
+    {
+      "id": "voo",
+      "frame": 1367,
+      "fala": 15,
+      "camera": "Descer até quase tocar o prato. Mostrar a suspensão e o vão ampliado sob o leitor.",
+      "som": "Abafar o motor sob um fio de ar."
+    },
+    {
+      "id": "perde",
+      "frame": 1427,
+      "fala": 16,
+      "camera": "A câmera sobe. Um setor luminoso se aproxima do ponto de leitura antes de a cabeça se alinhar.",
+      "som": "Assobio passa pela cabeça."
+    },
+    {
+      "id": "passou",
+      "frame": 1490,
+      "fala": 16,
+      "camera": "O setor passa antes do alinhamento completo. Acompanhar a distância aumentando.",
+      "som": "Cortar o assobio."
+    },
+    {
+      "id": "agora",
+      "frame": 1536,
+      "fala": 17,
+      "camera": "Suspender a ação no instante da pergunta.",
+      "som": "Quase silêncio."
+    },
+    {
+      "id": "volta",
+      "frame": 1560,
+      "fala": 18,
+      "camera": "Retomar a rotação didática e completar o arco até a cabeça.",
+      "som": "Varredura que termina num pulso."
+    },
+    {
+      "id": "campo",
+      "frame": 1606,
+      "fala": 19,
+      "camera": "Rasante sobre a trilha, transições de magnetização coloridas sob o sensor.",
+      "som": "Pequenos estalos, cada vez mais definidos."
+    },
+    {
+      "id": "decodifica",
+      "frame": 1686,
+      "fala": 20,
+      "camera": "O sinal lido se transforma numa sequência binária. Destacar o byte procurado.",
+      "som": "Volta o motivo de oito notas."
+    },
+    {
+      "id": "relogio",
+      "frame": 1774,
+      "fala": 21,
+      "camera": "Uma volta ampliada com contador sincronizado. Distinguir duração da volta e tempo de busca.",
+      "som": "Motor ao fundo e toque ao completar a volta."
+    },
+    {
+      "id": "jogo",
+      "frame": 1882,
+      "fala": 22,
+      "camera": "Visão geral do disco. Vários pedidos de um jogo se espalham pelas trilhas.",
+      "som": "A busca fica mais densa."
+    },
+    {
+      "id": "saltos",
+      "frame": 1944,
+      "fala": 22,
+      "camera": "A câmera acompanha a cabeça saltando entre os setores destacados.",
+      "som": "Clusters de leitura curtos."
+    },
+    {
+      "id": "fila",
+      "frame": 2000,
+      "fala": 23,
+      "camera": "Afastar do mecanismo. Os pedidos espalhados deixam evidente a espera.",
+      "som": "Cliques sucessivos que param juntos."
+    },
+    {
+      "id": "retira",
+      "frame": 2113,
+      "fala": 24,
+      "camera": "Suspender o conjunto do atuador numa desmontagem virtual. Cortar para a placa.",
+      "som": "Desaceleração e trava."
+    },
+    {
+      "id": "ram",
+      "frame": 2168,
+      "fala": 25,
+      "camera": "Uma placa com bancos de RAM ligados à bateria. O caminho de alimentação se ilumina.",
+      "som": "Relés distantes e pulso baixo."
+    },
+    {
+      "id": "flash",
+      "frame": 2293,
+      "fala": 26,
+      "camera": "Aproximar dos contatos de um circuito integrado, isolando a memória.",
+      "som": "A nota sobe uma oitava."
+    },
+    {
+      "id": "nand",
+      "frame": 2348,
+      "fala": 27,
+      "camera": "Descer até uma linha de células num esquema da NAND plana.",
+      "som": "Arpejo discreto."
+    },
+    {
+      "id": "energia",
+      "frame": 2480,
+      "fala": 28,
+      "camera": "Apagar a alimentação externa e manter as cargas nas células.",
+      "som": "Corte elétrico."
+    },
+    {
+      "id": "prototipo",
+      "frame": 2554,
+      "fala": 29,
+      "camera": "Diagrama histórico. Aproximar o controlador do conjunto de memórias.",
+      "som": "Dois encaixes secos."
+    },
+    {
+      "id": "ponte",
+      "frame": 2662,
+      "fala": 29,
+      "camera": "O controlador e a flash trocam seus primeiros sinais. Transição por aproximação para a placa atual.",
+      "som": "Som de conexão e passagem."
+    },
+    {
+      "id": "placa",
+      "frame": 2762,
+      "fala": 30,
+      "camera": "Percorrer os oitenta milímetros do 980 PRO, da ponta ao conector dourado.",
+      "som": "Pulso grave de chegada."
+    },
+    {
+      "id": "entrada",
+      "frame": 2841,
+      "fala": 31,
+      "camera": "Viajar do conector até o controlador acompanhando o pedido de leitura.",
+      "som": "Sinal curto em estéreo."
+    },
+    {
+      "id": "controle",
+      "frame": 2915,
+      "fala": 32,
+      "camera": "Aproximar da tampa metálica do Elpis. Identificar a memória de apoio e o controlador.",
+      "som": "Dois cliques discretos."
+    },
+    {
+      "id": "mapa",
+      "frame": 2982,
+      "fala": 32,
+      "camera": "A câmera sobe para mostrar o pedido lógico chegando à região de memória física.",
+      "som": "Pulso se bifurca."
+    },
+    {
+      "id": "mergulho",
+      "frame": 3056,
+      "fala": 33,
+      "camera": "Atravessar o encapsulamento da NAND.",
+      "som": "Mergulho microscópico."
+    },
+    {
+      "id": "camadas",
+      "frame": 3094,
+      "fala": 34,
+      "camera": "Separar lâminas, girar ao redor da matriz e entrar entre os canais verticais.",
+      "som": "Sons subindo em camadas."
+    },
+    {
+      "id": "celula",
+      "frame": 3159,
+      "fala": 35,
+      "camera": "Isolar um canal cilíndrico. A câmera orbita a camada que retém carga.",
+      "som": "Som elétrico suave."
+    },
+    {
+      "id": "conduz",
+      "frame": 3241,
+      "fala": 35,
+      "camera": "Aumentar a tensão ilustrada e mostrar o início da condução no canal.",
+      "som": "Subida curta com nota sustentada."
+    },
+    {
+      "id": "faixas",
+      "frame": 3322,
+      "fala": 36,
+      "camera": "Mostrar oito intervalos e deslocar a indicação do limiar.",
+      "som": "Oito alturas."
+    },
+    {
+      "id": "bits",
+      "frame": 3423,
+      "fala": 37,
+      "camera": "Uma das oito possibilidades fica acesa. Destacar três bits como capacidade da célula.",
+      "som": "Acorde de três notas."
+    },
+    {
+      "id": "paralelo",
+      "frame": 3485,
+      "fala": 38,
+      "camera": "Recuar e ver vários grupos de células respondendo. Canais simultâneos nas duas memórias.",
+      "som": "Sinais simultâneos separados no estéreo."
+    },
+    {
+      "id": "canais",
+      "frame": 3532,
+      "fala": 38,
+      "camera": "Voltar ao topo do SSD. Caminhos saem dos encapsulamentos e convergem no controlador.",
+      "som": "Duas respostas, uma de cada lado."
+    },
+    {
+      "id": "saida",
+      "frame": 3580,
+      "fala": 39,
+      "camera": "Seguir os dados do controlador ao conector e ver o mesmo byte se recompor.",
+      "som": "Motivo do byte."
+    },
+    {
+      "id": "corrida",
+      "frame": 3683,
+      "fala": 40,
+      "camera": "Alternar pedidos nas duas unidades. Contrapor busca física e resposta eletrônica.",
+      "som": "Giro de um lado, sinal do outro."
+    },
+    {
+      "id": "contraste",
+      "frame": 3800,
+      "fala": 41,
+      "camera": "Sobrepor o braço em movimento à placa silenciosa por corte de posição.",
+      "som": "O motor cessa."
+    },
+    {
+      "id": "quieto",
+      "frame": 3842,
+      "fala": 41,
+      "camera": "A placa ocupa o centro, sem movimento mecânico.",
+      "som": "Só resta a voz."
+    },
+    {
+      "id": "lembrar",
+      "frame": 3888,
+      "fala": 42,
+      "camera": "Reencontrar o mesmo byte das duas leituras.",
+      "som": "Motivo binário nas duas leituras."
+    },
+    {
+      "id": "valor",
+      "frame": 3928,
+      "fala": 43,
+      "camera": "Reunir os pesos dos bits ativos para recuperar o valor decimal medido.",
+      "som": "Acorde resolvido."
+    },
+    {
+      "id": "pixel",
+      "frame": 4030,
+      "fala": 44,
+      "camera": "Converter o número em cinza e cercar o pixel de seus vizinhos do arquivo PGM.",
+      "som": "Clique e aproximação sutil."
+    },
+    {
+      "id": "olho",
+      "frame": 4138,
+      "fala": 45,
+      "camera": "Afastar do pixel até reconhecer o brilho na pupila.",
+      "som": "Abrir o estéreo e dar espaço à fala."
+    },
+    {
+      "id": "gato",
+      "frame": 4213,
+      "fala": 46,
+      "camera": "A foto finalmente aparece, com o gato de língua de fora.",
+      "som": "Miado curto."
+    },
+    {
+      "id": "piada",
+      "frame": 4260,
+      "fala": 47,
+      "camera": "Retomar a pilha de discos de 1956 e cortar para a foto no mesmo enquadramento.",
+      "som": "Só a voz na volta ao arquivo histórico."
+    },
+    {
+      "id": "retrato",
+      "frame": 4321,
+      "fala": 47,
+      "camera": "A foto ocupa a tela outra vez. Deixar a piada respirar.",
+      "som": "Um clique de câmera."
+    },
+    {
+      "id": "fim",
+      "frame": 4368,
+      "fala": 48,
+      "camera": "Voltar aos dois aparelhos da pergunta com o perfil em destaque. Encerrar no ângulo da abertura.",
+      "som": "Motivo curto e cauda suave."
+    }
+  ],
+  "legendas": [
+    [
+      0,
+      57,
+      "Qual dos dois|faz esse barulho?"
+    ],
+    [
+      90,
+      152,
+      "É o HD buscando|uma foto."
+    ],
+    [
+      155,
+      243,
+      "Agora, a mesma|foto no SSD."
+    ],
+    [
+      270,
+      304,
+      "Seu áudio tá bom."
+    ],
+    [
+      304,
+      358,
+      "O que sumiu foi o motor."
+    ],
+    [
+      361,
+      437,
+      "Mas por que o SSD|é mais rápido?"
+    ],
+    [
+      440,
+      476,
+      "Segue esse byte."
+    ],
+    [
+      476,
+      515,
+      "São oito bits."
+    ],
+    [
+      517,
+      577,
+      "Já já você vai ver|o que eles desenham."
+    ],
+    [
+      580,
+      713,
+      "Em 1956, a IBM|resolveu um problemão."
+    ],
+    [
+      714,
+      772,
+      "Pra achar um registro|numa fita,"
+    ],
+    [
+      772,
+      838,
+      "era preciso passar|pelos anteriores."
+    ],
+    [
+      839,
+      932,
+      "A equipe empilhou cinquenta|discos magnéticos."
+    ],
+    [
+      932,
+      1006,
+      "Um braço ia direto|ao disco certo."
+    ],
+    [
+      1007,
+      1084,
+      "Nascia o primeiro|HD comercial."
+    ],
+    [
+      1086,
+      1172,
+      "Nesse aqui, um tera|cabe num prato só."
+    ],
+    [
+      1172,
+      1262,
+      "Ele gira cento e vinte|vezes por segundo!"
+    ],
+    [
+      1264,
+      1328,
+      "O braço posiciona|a cabeça de leitura"
+    ],
+    [
+      1328,
+      1367,
+      "sobre a trilha certa."
+    ],
+    [
+      1367,
+      1425,
+      "Ela voa sem encostar."
+    ],
+    [
+      1427,
+      1493,
+      "Só que o nosso|pedaço da foto..."
+    ],
+    [
+      1493,
+      1528,
+      "acabou de passar."
+    ],
+    [
+      1536,
+      1559,
+      "E agora?"
+    ],
+    [
+      1560,
+      1597,
+      "Tem que esperar voltar."
+    ],
+    [
+      1606,
+      1686,
+      "A cabeça detecta|variações magnéticas."
+    ],
+    [
+      1686,
+      1773,
+      "A eletrônica recupera|os dados. Achou!"
+    ],
+    [
+      1774,
+      1832,
+      "Uma volta leva|pouco mais de"
+    ],
+    [
+      1832,
+      1882,
+      "oito milésimos|de segundo."
+    ],
+    [
+      1882,
+      1930,
+      "Agora imagina|abrir um jogo"
+    ],
+    [
+      1930,
+      1998,
+      "com milhares|de pedaços espalhados."
+    ],
+    [
+      2000,
+      2060,
+      "O braço vai e volta."
+    ],
+    [
+      2060,
+      2105,
+      "E as esperas se somam."
+    ],
+    [
+      2113,
+      2166,
+      "E se a gente|tirasse o braço?"
+    ],
+    [
+      2168,
+      2237,
+      "Nos anos setenta|já tinha SSD"
+    ],
+    [
+      2237,
+      2292,
+      "com memória|RAM e bateria."
+    ],
+    [
+      2293,
+      2347,
+      "Depois veio|a memória flash."
+    ],
+    [
+      2348,
+      2479,
+      "Em 1987, a Toshiba|apresentou a flash NAND."
+    ],
+    [
+      2480,
+      2554,
+      "Ela guarda dados|mesmo sem energia."
+    ],
+    [
+      2554,
+      2674,
+      "Quatro anos depois, a SunDisk|combinou flash e controlador"
+    ],
+    [
+      2674,
+      2756,
+      "num protótipo|de SSD pra IBM."
+    ],
+    [
+      2762,
+      2840,
+      "Hoje, um tera cabe|nessa plaquinha."
+    ],
+    [
+      2841,
+      2915,
+      "O computador pede|os dados por endereço."
+    ],
+    [
+      2915,
+      2997,
+      "Esse chip, o controlador,|consulta um mapa"
+    ],
+    [
+      2997,
+      3056,
+      "pra localizar|os dados na memória."
+    ],
+    [
+      3056,
+      3086,
+      "Vamos entrar aqui."
+    ],
+    [
+      3094,
+      3158,
+      "Olha as camadas|de células!"
+    ],
+    [
+      3159,
+      3239,
+      "A carga elétrica presa|em cada célula muda"
+    ],
+    [
+      3239,
+      3322,
+      "a tensão necessária|pra ela conduzir corrente."
+    ],
+    [
+      3322,
+      3423,
+      "Aqui, o circuito distingue|oito faixas de tensão."
+    ],
+    [
+      3423,
+      3485,
+      "Isso dá três|bits por célula."
+    ],
+    [
+      3485,
+      3580,
+      "O SSD pode ler várias|partes em paralelo."
+    ],
+    [
+      3580,
+      3683,
+      "O controlador reorganiza|os bytes e manda pro computador."
+    ],
+    [
+      3683,
+      3754,
+      "É por isso que o SSD|costuma ganhar"
+    ],
+    [
+      3754,
+      3800,
+      "nas leituras espalhadas."
+    ],
+    [
+      3800,
+      3842,
+      "Não tem braço pra mover,"
+    ],
+    [
+      3842,
+      3884,
+      "nem disco pra esperar."
+    ],
+    [
+      3888,
+      3928,
+      "Lembra dos oito bits?"
+    ],
+    [
+      3928,
+      3986,
+      "Nos dois, o mesmo valor."
+    ],
+    [
+      3986,
+      4030,
+      "Duzentos e catorze."
+    ],
+    [
+      4030,
+      4075,
+      "Nessa foto|em preto e branco,"
+    ],
+    [
+      4075,
+      4138,
+      "é o tom de cinza|de um pixel."
+    ],
+    [
+      4138,
+      4201,
+      "Bem aqui, no brilho|do olho..."
+    ],
+    [
+      4213,
+      4245,
+      "desse gato."
+    ],
+    [
+      4260,
+      4368,
+      "Setenta anos de engenharia|pra abrir foto de gato."
+    ],
+    [
+      4368,
+      4413,
+      "Segue o Observe a Cena."
+    ],
+    [
+      4413,
+      4453,
+      "O que a gente|abre agora?"
+    ]
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "fps": 30,
+  "quadros": 1180,
+  "marcos": [
+    {
+      "inicio": 0,
+      "fim": 2.2,
+      "fala": "Qual desses dois o celular ainda lê?"
+    },
+    {
+      "inicio": 2.6999999999999997,
+      "fim": 4.54,
+      "fala": "E quem tá roubando as pecinhas?"
+    },
+    {
+      "inicio": 4.866666666666667,
+      "fim": 6.226666666666667,
+      "fala": "Era o mesmo código."
+    },
+    {
+      "inicio": 6.386666666666667,
+      "fim": 9.586666666666666,
+      "fala": "Sumiram trinta e três quadradinhos pretos de cada um."
+    },
+    {
+      "inicio": 9.666666666666666,
+      "fim": 10.466666666666667,
+      "fala": "A ou B?"
+    },
+    {
+      "inicio": 11.32,
+      "fim": 12.8,
+      "fala": "Testei em dois leitores."
+    },
+    {
+      "inicio": 12.92,
+      "fim": 14.52,
+      "fala": "Os dois só leram o B!"
+    },
+    {
+      "inicio": 14.913333333333334,
+      "fim": 18.073333333333334,
+      "fala": "Esses três alvos ajudam a câmera a encontrar o código."
+    },
+    {
+      "inicio": 18.193333333333335,
+      "fim": 20.193333333333335,
+      "fala": "No A, sumiu um alvo inteiro."
+    },
+    {
+      "inicio": 20.353333333333335,
+      "fim": 22.073333333333334,
+      "fala": "No B, os três ficaram."
+    },
+    {
+      "inicio": 22.193333333333335,
+      "fim": 23.033333333333335,
+      "fala": "E tem mais!"
+    },
+    {
+      "inicio": 23.153333333333336,
+      "fim": 27.593333333333334,
+      "fala": "Nesse código, o buraco só atingiu dados extras que servem pra corrigir erros."
+    },
+    {
+      "inicio": 27.713333333333335,
+      "fim": 29.393333333333334,
+      "fala": "A mensagem ficou intacta!"
+    },
+    {
+      "inicio": 29.553333333333335,
+      "fim": 31.313333333333333,
+      "fala": "Arroba Observe a Cena."
+    },
+    {
+      "inicio": 31.74,
+      "fim": 33.18,
+      "fala": "Pera aí... volta a câmera!"
+    },
+    {
+      "inicio": 34.306666666666665,
+      "fim": 35.66666666666667,
+      "fala": "Você de novo?!"
+    },
+    {
+      "inicio": 36.873333333333335,
+      "fim": 38.67333333333333,
+      "fala": "Me segue antes que ele leve o resto!"
+    }
+  ],
+  "trechos": [
+    [
+      0,
+      2.34,
+      0
+    ],
+    [
+      2.34,
+      4.335,
+      0.3
+    ],
+    [
+      4.335,
+      10.255,
+      0.4666666666666667
+    ],
+    [
+      10.255,
+      13.655,
+      1
+    ],
+    [
+      13.655,
+      30.215,
+      1.2333333333333334
+    ],
+    [
+      30.215,
+      31.735,
+      1.5
+    ],
+    [
+      31.735,
+      33.1825,
+      2.466666666666667
+    ],
+    [
+      33.1825,
+      35.04,
+      3.6333333333333337
+    ]
+  ],
+  "planos": [
+    {
+      "id": "aposta",
+      "frame": 0,
+      "fala": 0,
+      "camera": "Duas placas em relevo. A câmera mergulha e os vãos ganham contorno.",
+      "som": "Duas pancadas de plástico."
+    },
+    {
+      "id": "flagra",
+      "frame": 75,
+      "fala": 1,
+      "camera": "Recorte da câmera 02. Uma peça escapa. Uma sombra atravessa o balcão.",
+      "som": "Guizo à direita e uma peça arrastada."
+    },
+    {
+      "id": "copias",
+      "frame": 146,
+      "fala": 2,
+      "camera": "Voltar ao instante em que as placas estavam inteiras. Separar as cópias.",
+      "som": "Rebobinada curta."
+    },
+    {
+      "id": "canto",
+      "frame": 192,
+      "fala": 3,
+      "camera": "As 33 peças escuras do canto de A se soltam em sequência.",
+      "som": "Cascata de estalos."
+    },
+    {
+      "id": "meio",
+      "frame": 241,
+      "fala": 3,
+      "camera": "No mesmo eixo, levantar 33 peças do centro de B.",
+      "som": "A mesma cascata, mais aguda."
+    },
+    {
+      "id": "escolha",
+      "frame": 290,
+      "fala": 4,
+      "camera": "Retomar a vista de cima. A e B no eixo vertical.",
+      "som": "Pausa para escolher."
+    },
+    {
+      "id": "celular",
+      "frame": 340,
+      "fala": 5,
+      "camera": "O telefone entra com a câmera apontada para as placas.",
+      "som": "Clique de foco."
+    },
+    {
+      "id": "leituraA",
+      "frame": 358,
+      "fala": 5,
+      "camera": "Vista perpendicular de A. Os dois leitores falham.",
+      "som": "Pulso grave."
+    },
+    {
+      "id": "leituraB",
+      "frame": 388,
+      "fala": 6,
+      "camera": "B sozinho e sem grafismo sobre a margem. Ambos decodificam o texto.",
+      "som": "Dois bipes ascendentes."
+    },
+    {
+      "id": "alvo",
+      "frame": 445,
+      "fala": 7,
+      "camera": "Macro rasante do primeiro padrão de localização no código intacto.",
+      "som": "Um clique."
+    },
+    {
+      "id": "tres",
+      "frame": 482,
+      "fala": 7,
+      "camera": "A câmera sobe. Marcar os três alvos sem incluir o pequeno padrão de alinhamento.",
+      "som": "Mais dois cliques."
+    },
+    {
+      "id": "perda",
+      "frame": 546,
+      "fala": 8,
+      "camera": "Voltar ao canto de A e levar o alvo para fora.",
+      "som": "Falta a terceira nota."
+    },
+    {
+      "id": "registrar",
+      "frame": 611,
+      "fala": 9,
+      "camera": "Os três alvos de B fixam as referências na vista inclinada.",
+      "som": "Acorde completo."
+    },
+    {
+      "id": "mergulho",
+      "frame": 666,
+      "fala": 10,
+      "camera": "Entrar no centro da grade.",
+      "som": "Aproximação curta."
+    },
+    {
+      "id": "lacuna",
+      "frame": 695,
+      "fala": 11,
+      "camera": "Delimitar a área central perdida e mostrar as posições ausentes.",
+      "som": "Estalos suaves."
+    },
+    {
+      "id": "correcao",
+      "frame": 759,
+      "fala": 11,
+      "camera": "Erguer a região de redundância real do QR e mostrar quais peças faltam nela.",
+      "som": "Pulsos em sequência."
+    },
+    {
+      "id": "dados",
+      "frame": 831,
+      "fala": 12,
+      "camera": "Destacar os bits que carregam a mensagem e percorrê-los até o visor.",
+      "som": "Notas sobem da direita para a esquerda."
+    },
+    {
+      "id": "texto",
+      "frame": 887,
+      "fala": 13,
+      "camera": "O telefone se vira e mostra a saída dos leitores.",
+      "som": "Bip de confirmação."
+    },
+    {
+      "id": "camera",
+      "frame": 946,
+      "fala": 14,
+      "camera": "Lente da câmera de segurança. Reconhecer o ruído da primeira pista.",
+      "som": "Mesmo guizo."
+    },
+    {
+      "id": "replay",
+      "frame": 980,
+      "fala": 14,
+      "camera": "Rebobinar o movimento da peça no mesmo enquadramento da abertura.",
+      "som": "Fita acelerada e parada mecânica."
+    },
+    {
+      "id": "culpado",
+      "frame": 1012,
+      "fala": 15,
+      "camera": "Abrir o enquadramento da câmera 02. A pata apanha a peça e o guizo balança.",
+      "som": "Repetir o som do furto."
+    },
+    {
+      "id": "miado",
+      "frame": 1064,
+      "fala": 15,
+      "camera": "Retrato em câmera baixa. O gato olha para nós e abre a boca.",
+      "som": "O miado do episódio 014 responde."
+    },
+    {
+      "id": "seguir",
+      "frame": 1106,
+      "fala": 16,
+      "camera": "Acompanhar a pata, o gato e a pilha de módulos. Mostrar o perfil.",
+      "som": "Retomar o tema com pizzicato."
+    },
+    {
+      "id": "volta",
+      "frame": 1158,
+      "fala": 16,
+      "camera": "Cobrir a lente com uma peça para fechar o ciclo.",
+      "som": "Impulso de ar e encaixe."
+    }
+  ],
+  "legendas": [
+    [
+      0,
+      69,
+      "Qual desses dois|o celular ainda lê?"
+    ],
+    [
+      81,
+      139,
+      "E quem tá roubando|as pecinhas?"
+    ],
+    [
+      146,
+      190,
+      "Era o mesmo código."
+    ],
+    [
+      192,
+      228,
+      "Sumiram trinta e três"
+    ],
+    [
+      228,
+      290,
+      "quadradinhos|pretos de cada um."
+    ],
+    [
+      290,
+      317,
+      "A ou B?"
+    ],
+    [
+      340,
+      387,
+      "Testei em dois leitores."
+    ],
+    [
+      388,
+      439,
+      "Os dois só leram o B!"
+    ],
+    [
+      447,
+      509,
+      "Esses três alvos|ajudam a câmera"
+    ],
+    [
+      509,
+      545,
+      "a encontrar o código."
+    ],
+    [
+      546,
+      609,
+      "No A, sumiu|um alvo inteiro."
+    ],
+    [
+      611,
+      665,
+      "No B, os três ficaram."
+    ],
+    [
+      666,
+      694,
+      "E tem mais!"
+    ],
+    [
+      695,
+      757,
+      "Nesse código,|o buraco só atingiu"
+    ],
+    [
+      757,
+      831,
+      "dados extras que servem|pra corrigir erros."
+    ],
+    [
+      831,
+      885,
+      "A mensagem|ficou intacta!"
+    ],
+    [
+      887,
+      942,
+      "Arroba Observe a Cena."
+    ],
+    [
+      952,
+      998,
+      "Pera aí...|volta a câmera!"
+    ],
+    [
+      1029,
+      1073,
+      "Você de novo?!"
+    ],
+    [
+      1106,
+      1163,
+      "Me segue antes|que ele leve o resto!"
+    ]
+  ]
+}

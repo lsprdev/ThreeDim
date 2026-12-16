@@ -1,0 +1,73 @@
+{
+  "pacotes": {
+    "qrcode": "8.3",
+    "numpy": "2.5.5",
+    "opencv-python-headless": "5.1.0.95",
+    "zxing-cpp": "3.2.2",
+    "qrcodegen": "1.8.0",
+    "reedsolo": "1.7.0"
+  },
+  "controle": {
+    "original": [
+      "@observeacena",
+      "@observeacena"
+    ],
+    "A": [
+      null,
+      null
+    ],
+    "B": [
+      "@observeacena",
+      "@observeacena"
+    ]
+  },
+  "sha256": "f3eb7b38668eeebb1cb7ab8eaca5e87e7d9d7da71bdfb88a76436acf5499f06c",
+  "intervalosComFimExclusivo": {
+    "A": [
+      358,
+      388
+    ],
+    "B": [
+      388,
+      445
+    ]
+  },
+  "ordem": [
+    "ZXing-C++",
+    "OpenCV"
+  ],
+  "leiturasComTextoCorreto": {
+    "1080": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        57,
+        57
+      ]
+    },
+    "720": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        57,
+        57
+      ]
+    },
+    "540": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        57,
+        57
+      ]
+    }
+  },
+  "texto": "@observeacena",
+  "quadros": 87
+}

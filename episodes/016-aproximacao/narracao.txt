@@ -1,0 +1,13 @@
+Como esse cartão acende sem bateria?
+A pista tá no metrô de Hong Kong.
+Pra ninguém ficar catando moeda pra passagem, lançaram o cartão Octopus.
+Aproximou, passou.
+Logo, dava até pra pagar o café com ele.
+Pra outros aparelhos conversarem assim, a Sony e a Philips criaram o NFC.
+Mas de onde vem a energia?
+Da maquininha.
+Essa bobina cria um campo magnético que muda o tempo todo.
+Essa mudança gera eletricidade na antena do cartão.
+O chip liga e responde alterando esse mesmo campo.
+E nesse modelo especial, acende até o trem.
+Afastou... apagou.

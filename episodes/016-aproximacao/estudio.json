@@ -1,0 +1,66 @@
+{
+  "title": "Como esse cartão acende sem bateria?",
+  "format": "9:16",
+  "seconds": 6,
+  "environment": "studio",
+  "time": "dusk",
+  "weather": "clear",
+  "light": 0,
+  "camera": {
+    "eye": [
+      -0.75,
+      2.52,
+      2.81
+    ],
+    "target": [
+      0,
+      0.53,
+      -0.04
+    ],
+    "fov": 42
+  },
+  "endCamera": {
+    "eye": [
+      0.48,
+      2.83,
+      1.86
+    ],
+    "target": [
+      -0.034,
+      0.56,
+      -0.04
+    ],
+    "fov": 46
+  },
+  "objects": [
+    {
+      "asset": "glb-16d9afc424a61e88ecb78d977c90a8b4535e41c971f2f6a6f45e584717903e2d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        -6,
+        0
+      ],
+      "scale": 9.1
+    },
+    {
+      "asset": "glb-c3befde02f4a8f61ce07a9ba6990648434ea3e7e1c749999af0f42a83c97d7b2",
+      "position": [
+        0,
+        1.07,
+        -0.29
+      ],
+      "rotation": [
+        22,
+        8,
+        -4
+      ],
+      "scale": 9.1
+    }
+  ],
+  "note": "Estudo de câmera de seis segundos. A bobina fica em volta da placa do leitor. O trem iluminado está na estampa do cartão especial. O Reel inclui a viagem à estação, a abertura das camadas e a resposta do chip. O vídeo e a cena de estudo são independentes."
+}

@@ -1,0 +1,80 @@
+{
+  "HD.glb": {
+    "origem": "Blender 5.3.1 · reconstrução da família ST1000DM003, 1 TB e um prato",
+    "sha256": "571e89cd6515b1ea8ec90903f012c3e977077497a40f7e3e181ead3380d18451",
+    "pecas": [
+      "Atuador",
+      "Chassi",
+      "Fixadores",
+      "Ima",
+      "Rotor",
+      "Tampa"
+    ]
+  },
+  "SSD.glb": {
+    "origem": "Blender 5.3.1 · reconstrução do MZ-V8P1T0, 1 TB sem dissipador",
+    "sha256": "228b602e4824c618b58027a867889237ab35905f5e48e08ed89dc097631214c9",
+    "pecas": [
+      "DRAM",
+      "Elpis",
+      "NAND1",
+      "NAND2",
+      "Placa"
+    ]
+  },
+  "Historia.glb": {
+    "origem": "Blender 5.3.1 · maquete IBM 350 e esquemas históricos",
+    "sha256": "7c329344e4fc48655d8b570e9eae5d717c02bbba08fd42657a53f9080dba43a1",
+    "pecas": [
+      "Bateria",
+      "Bobina",
+      "CargaPlana",
+      "Carro",
+      "ComandoAntigo",
+      "Deck",
+      "DiscoAntigo",
+      "FlashAntiga",
+      "Gabinete",
+      "Garra",
+      "PlacaRAM",
+      "Planar",
+      "Superficie"
+    ]
+  },
+  "Detalhes.glb": {
+    "origem": "Blender 5.3.1 · malhas dos indicadores, byte e modelos explicativos",
+    "sha256": "4d89ac8e26e639110e92642d926e6d3b8ab00df8b5d2c8b50b7c017d827eee45",
+    "pecas": [
+      "Bit",
+      "Canal",
+      "Carga",
+      "Dominio",
+      "Fatia",
+      "Lamina",
+      "Porta",
+      "Pulso",
+      "Setor",
+      "Trilha"
+    ]
+  },
+  "Armazenamento.blend": {
+    "origem": "ThreeDim Library · fonte gerada por library/objects/armazenamento.py",
+    "sha256": "ec1bba885e54c6ee018e803cdcfbee685f965d60e77e534b857159a8c9129113"
+  },
+  "foto.jpg": {
+    "origem": "Tunahan Kuzgun / Unsplash · NbrmKH6kYC4 · 1200 × 800",
+    "sha256": "44bf28096b18039c4e307b0b983bd4cbbb5decc96a1c94944b2a91ee564fb5c2"
+  },
+  "misterio.pgm": {
+    "origem": "Conversão monocromática P5 da foto, máximo 255",
+    "sha256": "4653305c1e3ad091bf2171b18fdb4491670e1aa80de25149d8d05960a7a227f2",
+    "x": 252,
+    "y": 207,
+    "offset": 248668,
+    "valor": 214
+  },
+  "soma.wav": {
+    "origem": "Locução, ambientes, efeitos e síntese · mixar.py",
+    "sha256": "454a9c393fb6037deeb4e59efa0a68a1aced36525ce3b8fcca1fa236a19764c5"
+  }
+}

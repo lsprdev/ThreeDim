@@ -1,0 +1,197 @@
+{
+  "Bancada.glb": {
+    "origem": "Blender 5.3.1 · library/objects/qr_code.py · componentes móveis e câmera",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "4a6939855300eada84ac82ad736706e7daf60d675a66a10192e60c0f379c89d6",
+    "bytes": 688876,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 65,
+    "malhas": 65,
+    "pecas": [
+      "Argola",
+      "BaseCamera",
+      "Bocal",
+      "Borda",
+      "Botao",
+      "Calha",
+      "Camera",
+      "Chassi",
+      "Coleira",
+      "Cristal",
+      "Decalque",
+      "Emenda",
+      "Encosto",
+      "Etiqueta",
+      "Face",
+      "Faixa",
+      "Fenda",
+      "Filete",
+      "Fixador",
+      "Foco",
+      "Friso",
+      "Furo",
+      "Gravando",
+      "Guizo",
+      "Haste",
+      "LetraA",
+      "LetraB",
+      "Modulo",
+      "Papel",
+      "Patrocinio",
+      "Pe",
+      "Pedestal",
+      "PedestalFriso",
+      "Rasgo",
+      "Reserva",
+      "Tapete",
+      "Trilho",
+      "Vento"
+    ]
+  },
+  "Mostruario.glb": {
+    "origem": "Blender 5.3.1 · library/objects/qr_code.py · cópias A e B para o Studio",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "8f9a776d4801a6c70e1c0d7be51b5dd0eda914e0c36e5112cc39833ea23c5808",
+    "bytes": 9413988,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 38,
+    "malhas": 34
+  },
+  "Bancada.blend": {
+    "origem": "Blender 5.3.1 · library/objects/qr_code.py · cena editável",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "93f8300119224089b5e55ccd35041ab07ad4520c7717d63f1064b5185dc3a4be",
+    "bytes": 1967035
+  },
+  "Mercado.glb": {
+    "origem": "ThreeDim · mercado do episódio 004",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "c9314d0ce8ad524e76c9c8668315a95f3ed17521f5eea945316532364f5967e6",
+    "bytes": 189932,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 144,
+    "malhas": 13
+  },
+  "Caixa.glb": {
+    "origem": "ThreeDim · caixa do episódio 004",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "05cd1a5232627e0f917a8d7d4ff8023f2a734caf918555cb3001b3a3042f4ac8",
+    "bytes": 489848,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 64,
+    "malhas": 16
+  },
+  "Fone.glb": {
+    "origem": "ThreeDim · telefone do episódio 013",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "d7a5576213c489b9d14adcc9778152019fd0581b3fdbdfa7ac0293d93eca8025",
+    "bytes": 14588,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 4,
+    "malhas": 3
+  },
+  "Gato.glb": {
+    "origem": "Vuena · Cute Pets & Wildlife · gato da amostra grátis",
+    "licenca": "CC0 1.0 · amostra gratuita",
+    "sha256": "f7fd289ba4c23159a1aff9714afb675b4b36a88623034525a6955853c17db045",
+    "bytes": 958452,
+    "gerador": "Khronos glTF Blender I/O v4.5.51",
+    "nos": 22,
+    "malhas": 2,
+    "autor": "Vuena",
+    "fonte": "https://vuena.itch.io/blocky-pets-free",
+    "versao": "Amostra pública · 4.0.1 · cat_LOD0",
+    "clipes": [
+      "idle",
+      "idle_alt",
+      "walk",
+      "run",
+      "jump",
+      "eat",
+      "sit",
+      "sleep",
+      "attack",
+      "call",
+      "hit",
+      "death",
+      "assist"
+    ],
+    "usados": [
+      "idle",
+      "idle_alt",
+      "call"
+    ]
+  },
+  "soma.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "bb03d0f6e0ca6f6eff8d80b442409fda2133f3f0357af08f0277e5f2003a8553",
+    "bytes": 11328102
+  },
+  "locucao.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "c340c458d496265a1681625ed30f72f32bd0083898de7561b55c81b6b11d9843",
+    "bytes": 5664102
+  },
+  "efeitos.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "bcf13eafa64738c991715cf7832054cdcb10f9b75a26b244d04949af5929e140",
+    "bytes": 11328102
+  },
+  "trilha.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim",
+    "sha256": "aaafd89078a421d8ef81d70a0f7ba3f27c69b74832115bdb3c2f1b2ffb0f955c",
+    "bytes": 11328102
+  },
+  "ambiente.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "51167de94e5df67d00073b25c51abb231137e8263091e1e5974128e40f633a15",
+    "bytes": 11328102
+  },
+  "episodes/015-qr-code/tomada/voz.mp3": {
+    "origem": "015-qr-code · eleven_v4",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "e3fd52b30bca56b01ae9332842e67d0bd7f8bc6e021e9e03efa9d2d4964edcba",
+    "bytes": 842648
+  },
+  "episodes/015-qr-code/tomada/pecas.mp3": {
+    "origem": "015-qr-code · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "5f94ca97382b427899b6cbf307326fd8c1c81607ebdaa858905e3d06c7f04e29",
+    "bytes": 87187
+  },
+  "episodes/015-qr-code/tomada/fita.mp3": {
+    "origem": "015-qr-code · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "f4c8473b39fd2524591cb1ec23a748fd3b811fc4acd0e31c7c010d8e4cb893c1",
+    "bytes": 40167
+  },
+  "episodes/015-qr-code/tomada/loja.mp3": {
+    "origem": "015-qr-code · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "e82d86942565d1496e421d6819fddb113ec531a81e633f312dd50011a8210227",
+    "bytes": 145492
+  },
+  "episodes/015-qr-code/tomada/guizo.mp3": {
+    "origem": "015-qr-code · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "82d4f4aa92280da9095bab1d36ff09bcde892e401216af7dc2b158887f19ee1b",
+    "bytes": 43928
+  },
+  "episodes/014-hd-ssd/tomada/gato.mp3": {
+    "origem": "014-hd-ssd · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "a8914c71a05ddac8353209e01988bc516dfbd92241d13f4ce61d2b7c6232fd33",
+    "bytes": 40167
+  },
+  "episodes/014-hd-ssd/tomada/micro.mp3": {
+    "origem": "014-hd-ssd · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "479f7ed3d889a1db9b671555e6989cb558b1406fd1c7174778ee748946c28833",
+    "bytes": 60856
+  }
+}

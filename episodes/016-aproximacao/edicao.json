@@ -1,0 +1,368 @@
+{
+  "fps": 30,
+  "quadros": 1189,
+  "marcos": [
+    {
+      "inicio": 0.13333333333333333,
+      "fim": 2.493333333333333,
+      "fala": "Como esse cartão acende sem bateria?"
+    },
+    {
+      "inicio": 2.9266666666666667,
+      "fim": 5.006666666666666,
+      "fala": "A pista tá no metrô de Hong Kong."
+    },
+    {
+      "inicio": 5.233333333333333,
+      "fim": 9.393333333333334,
+      "fala": "Pra ninguém ficar catando moeda pra passagem, lançaram o cartão Octopus."
+    },
+    {
+      "inicio": 9.733333333333333,
+      "fim": 11.253333333333334,
+      "fala": "Aproximou, passou."
+    },
+    {
+      "inicio": 11.706666666666665,
+      "fim": 14.186666666666666,
+      "fala": "Logo, dava até pra pagar o café com ele."
+    },
+    {
+      "inicio": 14.379999999999999,
+      "fim": 19.66,
+      "fala": "Pra outros aparelhos conversarem assim, a Sony e a Philips criaram o NFC."
+    },
+    {
+      "inicio": 19.986666666666668,
+      "fim": 21.826666666666668,
+      "fala": "Mas de onde vem a energia?"
+    },
+    {
+      "inicio": 22.386666666666667,
+      "fim": 23.266666666666666,
+      "fala": "Da maquininha."
+    },
+    {
+      "inicio": 23.56,
+      "fim": 26.959999999999997,
+      "fala": "Essa bobina cria um campo magnético que muda o tempo todo."
+    },
+    {
+      "inicio": 27.18,
+      "fim": 30.38,
+      "fala": "Essa mudança gera eletricidade na antena do cartão."
+    },
+    {
+      "inicio": 30.520000000000003,
+      "fim": 33.84,
+      "fala": "O chip liga e responde alterando esse mesmo campo."
+    },
+    {
+      "inicio": 34.053333333333335,
+      "fim": 36.85333333333333,
+      "fala": "E nesse modelo especial, acende até o trem."
+    },
+    {
+      "inicio": 37.300000000000004,
+      "fim": 38.980000000000004,
+      "fala": "Afastou... apagou."
+    }
+  ],
+  "trechos": [
+    [
+      0,
+      2.3857,
+      0.13333333333333333
+    ],
+    [
+      2.3857,
+      4.6741,
+      0.3666666666666667
+    ],
+    [
+      4.6741,
+      9.0406,
+      0.43333333333333335
+    ],
+    [
+      9.0406,
+      10.8187,
+      0.5333333333333333
+    ],
+    [
+      10.8187,
+      13.5434,
+      0.6666666666666666
+    ],
+    [
+      13.5434,
+      18.9676,
+      0.7
+    ],
+    [
+      18.9676,
+      21.0042,
+      0.8666666666666666
+    ],
+    [
+      21.0042,
+      22.0427,
+      1.2666666666666666
+    ],
+    [
+      22.0427,
+      25.5764,
+      1.4
+    ],
+    [
+      25.5764,
+      28.8099,
+      1.5
+    ],
+    [
+      28.8099,
+      32.2033,
+      1.6
+    ],
+    [
+      32.2033,
+      35.0542,
+      1.7333333333333334
+    ],
+    [
+      35.0542,
+      36.88,
+      2.1
+    ]
+  ],
+  "planos": [
+    {
+      "id": "toque",
+      "frame": 0,
+      "fala": 0,
+      "camera": "O cartão desce. Os faróis do trem acendem enquanto o leitor ainda lê.",
+      "som": "Um par de notas de vidro nasce do toque."
+    },
+    {
+      "id": "farol",
+      "frame": 62,
+      "fala": 0,
+      "camera": "A câmera mergulha no farol até o branco ocupar o quadro.",
+      "som": "O ruído dos trilhos invade o café."
+    },
+    {
+      "id": "plataforma",
+      "frame": 92,
+      "fala": 1,
+      "camera": "O mesmo farol se afasta. Uma composição chega à plataforma de Hong Kong.",
+      "som": "Freios e reverberação nos azulejos."
+    },
+    {
+      "id": "troco",
+      "frame": 157,
+      "fala": 2,
+      "camera": "Uma moeda cambaleia na borda do guichê. As outras já pararam.",
+      "som": "Metal sobre pedra."
+    },
+    {
+      "id": "octopus",
+      "frame": 227,
+      "fala": 2,
+      "camera": "O bilhete entra no mesmo eixo da moeda. 1997.",
+      "som": "Uma virada curta na trilha."
+    },
+    {
+      "id": "catraca",
+      "frame": 292,
+      "fala": 3,
+      "camera": "O passe desce sobre o alvo amarelo, o leitor destrava e os braços giram.",
+      "som": "Estalo, sinal e uma volta da catraca."
+    },
+    {
+      "id": "cafe",
+      "frame": 351,
+      "fala": 4,
+      "camera": "O gesto se repete no caixa. O café pousa ao lado do passe.",
+      "som": "O clique vira o som da louça."
+    },
+    {
+      "id": "aparelhos",
+      "frame": 431,
+      "fala": 5,
+      "camera": "O celular entra sobre o mesmo leitor. A câmera sobe junto com ele.",
+      "som": "O ritmo da estação vira um pulso."
+    },
+    {
+      "id": "nfc",
+      "frame": 493,
+      "fala": 5,
+      "camera": "O símbolo de aproximação na tela dá lugar à sigla. 2002 marca a colaboração.",
+      "som": "Um acorde com três notas."
+    },
+    {
+      "id": "pergunta",
+      "frame": 600,
+      "fala": 6,
+      "camera": "O cartão do início volta. Um giro rente à borda revela sua espessura.",
+      "som": "Os sons da loja recuam."
+    },
+    {
+      "id": "origem",
+      "frame": 672,
+      "fala": 7,
+      "camera": "O foco desce até a maquininha. O visor se destaca do gabinete.",
+      "som": "Desencaixe mecânico."
+    },
+    {
+      "id": "cobre",
+      "frame": 707,
+      "fala": 8,
+      "camera": "Rasante pelo cobre da bobina na borda do visor.",
+      "som": "Entra um grave contínuo."
+    },
+    {
+      "id": "campo",
+      "frame": 742,
+      "fala": 8,
+      "camera": "A câmera recua. O campo desenha anéis azuis que pulsam acima do leitor.",
+      "som": "O grave ganha harmônicos."
+    },
+    {
+      "id": "antena",
+      "frame": 815,
+      "fala": 9,
+      "camera": "A impressão sobe e deixa à vista a antena do cartão. O dourado percorre o cobre.",
+      "som": "Brilho ascendente."
+    },
+    {
+      "id": "chip",
+      "frame": 916,
+      "fala": 10,
+      "camera": "Acompanhamos o fio até o circuito. O silício desperta.",
+      "som": "Duas batidas digitais."
+    },
+    {
+      "id": "resposta",
+      "frame": 965,
+      "fala": 10,
+      "camera": "As duas antenas no mesmo quadro. A luminosidade do campo acompanha a resposta do chip.",
+      "som": "Eco das duas batidas."
+    },
+    {
+      "id": "volta",
+      "frame": 1022,
+      "fala": 11,
+      "camera": "As camadas fecham. O desenho do trem se ilumina como no início.",
+      "som": "O acorde e o trem voltam juntos."
+    },
+    {
+      "id": "afastou",
+      "frame": 1119,
+      "fala": 12,
+      "camera": "A câmera acompanha a retirada. O trem apaga. Só o visor confirma o pagamento.",
+      "som": "O brilho se desfaz. Bip independente da luz."
+    }
+  ],
+  "legendas": [
+    [
+      4,
+      78,
+      "Como esse cartão|acende sem bateria?"
+    ],
+    [
+      88,
+      153,
+      "A pista tá no metrô|de Hong Kong."
+    ],
+    [
+      157,
+      230,
+      "Pra ninguém ficar|catando moeda pra passagem,"
+    ],
+    [
+      230,
+      285,
+      "lançaram o cartão|Octopus."
+    ],
+    [
+      292,
+      341,
+      "Aproximou, passou."
+    ],
+    [
+      351,
+      429,
+      "Logo, dava até pra pagar|o café com ele."
+    ],
+    [
+      431,
+      495,
+      "Pra outros aparelhos|conversarem assim,"
+    ],
+    [
+      495,
+      593,
+      "a Sony e a Philips|criaram o NFC."
+    ],
+    [
+      600,
+      658,
+      "Mas de onde|vem a energia?"
+    ],
+    [
+      672,
+      701,
+      "Da maquininha."
+    ],
+    [
+      707,
+      769,
+      "Essa bobina cria|um campo magnético"
+    ],
+    [
+      769,
+      812,
+      "que muda o tempo todo."
+    ],
+    [
+      815,
+      877,
+      "Essa mudança gera|eletricidade"
+    ],
+    [
+      877,
+      914,
+      "na antena do cartão."
+    ],
+    [
+      916,
+      965,
+      "O chip liga e responde"
+    ],
+    [
+      965,
+      1018,
+      "alterando esse|mesmo campo."
+    ],
+    [
+      1022,
+      1066,
+      "E nesse modelo especial,"
+    ],
+    [
+      1066,
+      1109,
+      "acende até o trem."
+    ],
+    [
+      1119,
+      1153,
+      "Afastou..."
+    ],
+    [
+      1153,
+      1172,
+      "apagou."
+    ]
+  ]
+}

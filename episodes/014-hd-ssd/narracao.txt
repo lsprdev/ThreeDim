@@ -1,0 +1,54 @@
+Qual dos dois faz esse barulho?
+É o HD buscando uma foto.
+Agora, a mesma foto no SSD.
+Seu áudio tá bom. O que sumiu foi o motor.
+Mas por que o SSD é mais rápido?
+Segue esse byte. São oito bits.
+Já já você vai ver o que eles desenham.
+
+Em 1956, a IBM resolveu um problemão.
+Pra achar um registro numa fita, era preciso passar pelos anteriores.
+A equipe empilhou cinquenta discos magnéticos.
+Um braço ia direto ao disco certo.
+Nascia o primeiro HD comercial.
+
+Nesse aqui, um tera cabe num prato só.
+Ele gira cento e vinte vezes por segundo!
+O braço posiciona a cabeça de leitura sobre a trilha certa.
+Ela voa sem encostar.
+Só que o nosso pedaço da foto... acabou de passar.
+E agora?
+Tem que esperar voltar.
+A cabeça detecta variações magnéticas.
+A eletrônica recupera os dados. Achou!
+Uma volta leva pouco mais de oito milésimos de segundo.
+Agora imagina abrir um jogo com milhares de pedaços espalhados.
+O braço vai e volta. E as esperas se somam.
+
+E se a gente tirasse o braço?
+Nos anos setenta já tinha SSD com memória RAM e bateria.
+Depois veio a memória flash.
+Em 1987, a Toshiba apresentou a flash NAND.
+Ela guarda dados mesmo sem energia.
+Quatro anos depois, a SunDisk combinou flash e controlador num protótipo de SSD pra IBM.
+
+Hoje, um tera cabe nessa plaquinha.
+O computador pede os dados por endereço.
+Esse chip, o controlador, consulta um mapa pra localizar os dados na memória.
+Vamos entrar aqui.
+Olha as camadas de células!
+A carga elétrica presa em cada célula muda a tensão necessária pra ela conduzir corrente.
+Aqui, o circuito distingue oito faixas de tensão.
+Isso dá três bits por célula.
+O SSD pode ler várias partes em paralelo.
+O controlador reorganiza os bytes e manda pro computador.
+É por isso que o SSD costuma ganhar nas leituras espalhadas.
+Não tem braço pra mover, nem disco pra esperar.
+
+Lembra dos oito bits?
+Nos dois, o mesmo valor. Duzentos e catorze.
+Nessa foto em preto e branco, é o tom de cinza de um pixel.
+Bem aqui, no brilho do olho...
+desse gato.
+Setenta anos de engenharia pra abrir foto de gato.
+Segue o Observe a Cena. O que a gente abre agora?

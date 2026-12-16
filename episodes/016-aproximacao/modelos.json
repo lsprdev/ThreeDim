@@ -1,0 +1,206 @@
+{
+  "Cartao.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "2135b0301255b4c187ceb9ce1ef4220a370873fcbcd5e58fc80b190dd77b6060",
+    "bytes": 1164368,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 10,
+    "malhas": 10,
+    "triangulos": 63954
+  },
+  "Passe.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "ce5123c8d2049207e6c8c4f63fc534534ca11e283a0f74836ce06b34dd7607db",
+    "bytes": 13696,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 2,
+    "malhas": 2,
+    "triangulos": 638
+  },
+  "Terminal.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "269470f75c87cab30c100cd9da6b08f7c41b2cb10bd989ffb8e4c64779dca189",
+    "bytes": 2547544,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 13,
+    "malhas": 13,
+    "triangulos": 139792
+  },
+  "Catraca.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "a8fa3866ddb6ee3a0aa51c640e1117f746281cf8790fafec0fbd74af04b88e9a",
+    "bytes": 588772,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 5,
+    "malhas": 5,
+    "triangulos": 32094
+  },
+  "Estacao.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "052885e016e02deeeaed5fad68834aba047a7b7998bbba54c1e390e0c60d1498",
+    "bytes": 2058012,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 23,
+    "malhas": 23,
+    "triangulos": 110840
+  },
+  "Trem.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "3b058be509efb5385487d27cec76e82c1a309bb995e3f81b320c7179891d3a0a",
+    "bytes": 2853560,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 4,
+    "malhas": 4,
+    "triangulos": 157398
+  },
+  "Moeda.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "e9da3aa7ce34956a2298e31d252e312637b64d2a8227bbec5ba2ff9678cfbc18",
+    "bytes": 1278432,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 1,
+    "malhas": 1,
+    "triangulos": 70292
+  },
+  "Guiche.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "9ed272490abcbaebdc45b79bc1a06519b8c6ac97784a0fb0dac1e1d28ac1bd8b",
+    "bytes": 44736,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 1,
+    "malhas": 1,
+    "triangulos": 2544
+  },
+  "Balcao.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "156fb4bebd07ac3cc3a70742ce1a902cf5574e9a1e70b81df057cf4d80a52a01",
+    "bytes": 1226392,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 7,
+    "malhas": 7,
+    "triangulos": 67644
+  },
+  "Campo.glb": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "6871ce48043c03b1fa571d38e6fa2f0a8772045f0d166a834ef9396f5d087499",
+    "bytes": 512764,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 25,
+    "malhas": 25,
+    "triangulos": 39456
+  },
+  "Cafe.glb": {
+    "origem": "ThreeDim Library · caneca de Turno da Noite · escala de 65,4% e rotação em cena",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "6da8a1a76535941501401bdab2161494b63c58f38362d9639f611eced0a71347",
+    "bytes": 494908,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 3,
+    "malhas": 2,
+    "triangulos": 18144
+  },
+  "Fone.glb": {
+    "origem": "ThreeDim · aparelho de 013-amigo-secreto · visor com textura animada",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "d7a5576213c489b9d14adcc9778152019fd0581b3fdbdfa7ac0293d93eca8025",
+    "bytes": 14588,
+    "gerador": "Khronos glTF Blender I/O v5.3.43",
+    "nos": 4,
+    "malhas": 3,
+    "triangulos": 534
+  },
+  "Aproximacao.blend": {
+    "origem": "Blender 5.3.1 · library/objects/aproximacao.py · coleções por elemento",
+    "licenca": "Malhas próprias do ThreeDim",
+    "sha256": "2dafafcf80cfa20f828db8dead5abc971521c4c5a4cce720339bc4b42b336006",
+    "bytes": 7183308
+  },
+  "soma.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "7d370700a8ec0e10609beba3d891a26f90994531915891cf726edb1797ecd98b",
+    "bytes": 11414502
+  },
+  "locucao.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "71c3bb3bdece748d93d4048425ab6667a24d0dab735ed52f64d54bd5ec351466",
+    "bytes": 5707302
+  },
+  "trilha.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim",
+    "sha256": "950d75550fb7abd7a131b3bb53f8fc5fd5a57263c753f4fecccca2a427ee017e",
+    "bytes": 11414502
+  },
+  "efeitos.wav": {
+    "origem": "mixar.py · PCM 24 bits a 48 kHz",
+    "licenca": "ThreeDim e ElevenLabs Creator",
+    "sha256": "130fdb47c2dbc7d8cfb3c660468472f55575cadb1d790971b148e917ba5da176",
+    "bytes": 11414502
+  },
+  "episodes/016-aproximacao/tomada/voz.mp3": {
+    "origem": "016-aproximacao · eleven_v4",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "983375bc5b434b8877c40a38c2796d25b1b11b46fed1e6a35c5975d5c6946fc5",
+    "bytes": 886534
+  },
+  "episodes/016-aproximacao/tomada/estacao.mp3": {
+    "origem": "016-aproximacao · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "1e84b787dae63dd16f939e1136a1bf57a847c977f7ac9d9d8743aa42a1e12ddb",
+    "bytes": 145492
+  },
+  "episodes/016-aproximacao/tomada/moeda.mp3": {
+    "origem": "016-aproximacao · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "01a68a52ef6c9d29bf5c9d92c9dc843646893898f8dafa9a7900c7e070aa4a5a",
+    "bytes": 65871
+  },
+  "episodes/016-aproximacao/tomada/catraca.mp3": {
+    "origem": "016-aproximacao · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "3756f2459d7f86f0b336c8386cee8a944e35baf8ccdd46a73a617ea32ac0827d",
+    "bytes": 43928
+  },
+  "episodes/016-aproximacao/tomada/cafe.mp3": {
+    "origem": "016-aproximacao · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "cd74cea5712b826aabf7d473db7b670f5cc227f586676d1bc7f79935213acd4f",
+    "bytes": 51452
+  },
+  "episodes/016-aproximacao/tomada/inducao.mp3": {
+    "origem": "016-aproximacao · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "87611b9b6903552089d0bd25bc7bfa2e6e3d944050837f55cacc04bc0d2e399c",
+    "bytes": 85306
+  },
+  "episodes/014-hd-ssd/tomada/micro.mp3": {
+    "origem": "014-hd-ssd · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "479f7ed3d889a1db9b671555e6989cb558b1406fd1c7174778ee748946c28833",
+    "bytes": 60856
+  },
+  "episodes/014-hd-ssd/tomada/trava.mp3": {
+    "origem": "014-hd-ssd · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "9076995831b56676047833f7e679c7d71ff92d72e8840a7ae05acd61ad7afa9e",
+    "bytes": 32016
+  },
+  "episodes/015-qr-code/tomada/loja.mp3": {
+    "origem": "015-qr-code · eleven_text_to_sound_v2",
+    "licenca": "ElevenLabs Creator",
+    "sha256": "e82d86942565d1496e421d6819fddb113ec531a81e633f312dd50011a8210227",
+    "bytes": 145492
+  }
+}

@@ -1,0 +1,11 @@
+A ou B? Qual QR Code o seu celular ainda lê? 👀
+
+Duas cópias do mesmo código, 33 quadradinhos pretos a menos em cada uma. Faz tua aposta e presta atenção no barulhinho do começo. A câmera do caixa pegou tudo.
+
+Conta se você acertou os dois mistérios. Segue @observeacena pra ver mais tecnologia por dentro.
+
+Testamos os códigos separadamente com ZXing e OpenCV. O resultado vale pra este par de códigos e estes leitores. O conteúdo é texto simples. Nenhum dos dois inicia pagamento ou abre um link.
+
+Animação 3D e trilha original de @observeacena. A cena no mercado é fictícia. Referências técnicas da DENSO WAVE. Gato de Vuena, amostra CC0. Voz e efeitos com ElevenLabs.
+
+#QRCode #tecnologia #comofunciona #programação #animacao3d
