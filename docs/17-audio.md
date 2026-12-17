@@ -19,6 +19,8 @@ O teste usa um som sintético local, FFmpeg e FFprobe. A simulação do exemplo 
 
 ## Preparar o episódio
 
+Para o HTIS, conclua a [revisão de contexto do roteiro](../.agents/skills/hightechinseconds/SKILL.md#contexto) antes de gerar voz ou efeitos. Se o texto mudar durante a montagem, confira de novo o sentido do trecho no vídeo inteiro antes de solicitar outra tomada.
+
 Em `episodes/<id>/audio.json`, informe `channel`, `format` e `items` como no exemplo. Se houver `roteiro.json`, mantenha o mesmo canal e formato. O áudio pode herdar o formato e a voz do roteiro. Para cada item use um `id` estável, em letras minúsculas, números, hífen ou sublinhado, e um `text`.
 
 | Tipo | Texto e parâmetros | Direção |

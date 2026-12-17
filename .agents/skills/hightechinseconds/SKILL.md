@@ -24,6 +24,19 @@ Para descobrir temas atuais, pesquisar o X ou comparar novas ideias em uma tier 
 - Reserve 2,2 s depois da resposta principal para um dos [três finais aprovados](../../../episodes/018-htis-finais/README.md) com Liam. Use a [rotação do canal](../../../channels/hightechinseconds/README.md#finais) em todo vídeo do HTIS. A cada três episódios, sorteie Lente, Clique e Segundos sem reposição e evite a repetição entre trios. Conserve a escolha a cada revisão e ao publicar o mesmo vídeo em outra rede. Reaproveite a gravação, a batida e os efeitos. Deixe o @ só na imagem e evite outro pedido para seguir no roteiro.
 - Para finalizar o vertical, configure `finalizacao` em `edicao.json` e rode `node channels/hightechinseconds/motion/finalizar.mjs <id>`. O comando registra a escolha e monta MP4 e SRT. Confira a saída da última fala, o convite e o retorno à abertura. Para 16:9, use a mesma [rotação](../../../channels/hightechinseconds/motion/rotacao.mjs) com a arte recomposta para a tela horizontal.
 
+<a id="contexto"></a>
+## Contexto e revisão antes de produzir
+
+Defina em uma frase o que a pessoa deve entender ao final e por que isso importa. Ao apresentar uma tecnologia, ferramenta, produto ou peça de hardware, dedique alguns segundos à situação que motivou sua criação. Na primeira menção, situe a empresa, equipe ou comunidade pelo que faz e explique o que criou, para quem e qual problema procura resolver. Quando o tema for um princípio geral, use uma situação familiar. Explique siglas e acontecimentos anteriores no momento em que fazem falta. Integre isso à ação, sem impor uma duração fixa.
+
+**Depois de escrever o roteiro completo de cada Short, Reel ou vídeo longo, revise antes de animar ou gastar créditos com voz, efeitos ou imagens.** Faça uma leitura contínua na ordem dos cortes, usando só a fala e o que estará visível e legível. Desconsidere o briefing, a descrição, os links e qualquer vídeo anterior.
+
+1. Reconte a ideia em linguagem comum, como alguém que acabou de conhecer o assunto. Localize na fala ou na imagem onde se entende o que é, quem está por trás, por que existe, como funciona e o que muda na prática.
+2. Confira se cada descoberta prepara a próxima. Verifique se o público consegue distinguir uma medição, uma hipótese da simulação e uma promessa da empresa.
+3. Responda ao gancho com o que o vídeo mostrou. Compare a resposta e a última fala antes do convite com a ideia inicial. Qual conclusão equivocada alguém poderia tirar, inclusive por causa de uma piada ou de um número?
+
+Se o espectador precisar buscar uma resposta fora do vídeo ou se o desfecho sugerir outra mensagem, corrija a fala ou a cena e repita a leitura **antes de gerar mídia**. Refaça a revisão se a edição remover contexto ou mudar a conclusão. Veja o [caso do I2C e um exemplo sem marca](references/ganchos.md#contexto).
+
 ## Imagem e som
 
 1. Confira o kit com `node channels/hightechinseconds/kit.mjs --conferir`. Se faltar o material, siga [identidade e instalação local](../../../channels/hightechinseconds/README.md#volt). Use os SVGs originais e as fontes do kit. Em cortes sem assets disponíveis, ainda se pode planejar e registrar a pendência.

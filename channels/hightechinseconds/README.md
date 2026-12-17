@@ -4,6 +4,8 @@
 
 O canal mostra em inglês americano o mecanismo escondido numa situação cotidiana. Uma boa história começa com uma coisa que alguém reconhece, entra no objeto ou no sistema e volta para resolver a dúvida. No ThreeDim, mantenha a conversa e os registros internos em português. Tudo o que chegar à audiência sai em en-US.
 
+Ao terminar cada roteiro, faça a [revisão de contexto](../../.agents/skills/hightechinseconds/SKILL.md#contexto) antes da animação e de qualquer geração paga. Quem vê o tema pela primeira vez deve conseguir explicar a proposta, quem está por trás dela e a utilidade do resultado só com o que viu e ouviu. O [caso do I2C](../../.agents/skills/hightechinseconds/references/ganchos.md#contexto) mostra como um cálculo correto pode deixar essa dúvida em aberto.
+
 <a id="semana"></a>
 ## Meta semanal
 
@@ -11,7 +13,7 @@ Planeje **2 vídeos curtos por dia e 3 longos por semana no YouTube**. São 17 p
 
 | Formato ideal | O que a pauta pede | Duração de referência |
 |---|---|---|
-| Curto · Liam | Uma pergunta com uma ação que revela a resposta. No aquecedor, a câmera segue o calor e volta ao relógio. | 45 s a 3 min, incluindo o encerramento. O tema determina o ritmo. |
+| Curto · Liam | Uma pergunta com uma ação que revela a resposta. No exemplo do aquecedor, siga o calor das placas até o tanque e mostre quando a água armazenada será usada. | 45 s a 3 min, incluindo o encerramento. O tema determina o ritmo. |
 | Longo · Chris | Experimento, contexto, comparação e limites em capítulos. Na IA local, compare a previsão de memória com o que realmente cabe e com a velocidade obtida. | Até 10 min. Mire 8–10 min quando cada etapa acrescentar uma descoberta. |
 | Ambos | Escolha um formato principal. Para a segunda versão, mude a pergunta, o enquadramento e o desfecho. A resposta do curto precisa ficar completa. | Estime cada montagem separadamente. |
 
