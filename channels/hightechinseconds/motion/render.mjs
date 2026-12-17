@@ -12,7 +12,7 @@ const uri=(caminho,tipo)=>'data:'+tipo+';base64,'+lerRecurso(caminho).toString('
 const ttf=(familia,nome)=>uri('04-Fontes/'+familia+'/'+nome+'.ttf','font/ttf')
 const svg=nome=>uri('02-Logos/SVG/'+nome+'.svg','image/svg+xml')
 const ler=p=>readFileSync(p,'utf8')
-export async function abrirPulso({modulos,entrada,formato,largura,dados}){
+export async function abrirPulso({modulos,entrada,formato,largura,dados,imagens={},three=false,metal=false}){
   const perfil=JSON.parse(ler(join(import.meta.dirname,'../canal.json')))
   const {width,height}=perfil.formats[formato]
   const altura=largura*height/width
@@ -24,9 +24,9 @@ export async function abrirPulso({modulos,entrada,formato,largura,dados}){
       ['Grotesk',ttf('Space-Grotesk','SpaceGrotesk_700Bold'),'700'],
       ['Mono',ttf('DM-Mono','DMMono_400Regular'),'400']
     ],
-    simbolos:{volt:svg('HTIS-Volt'),branco:svg('HTIS-Branco'),preto:svg('HTIS-Preto')}
+    simbolos:{...imagens,volt:svg('HTIS-Volt'),branco:svg('HTIS-Branco'),preto:svg('HTIS-Preto')}
   }
-  const browser=await openBrowser()
+  const browser=await openBrowser(metal)
   try{
     const pagina=await browser.newPage()
     const falhas=[]
@@ -34,10 +34,22 @@ export async function abrirPulso({modulos,entrada,formato,largura,dados}){
     console.log('Chromium',browser.version(),largura,'×',altura)
     // Origem virtual privada. Nenhuma leitura fora dos módulos selecionados.
     const fontes=new Map([...Object.entries(modulos),['pulso.mjs',join(import.meta.dirname,'pulso.mjs')]])
+    // Os planos híbridos usam os mesmos módulos locais do Studio, sem CDN.
+    const imports={}
+    if(three){
+      const base=join(import.meta.dirname,'../../../node_modules/three')
+      for(const nome of ['three.module.js','three.core.js'])fontes.set('three/'+nome,join(base,'build',nome))
+      for(const nome of ['loaders/GLTFLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js']){
+        fontes.set('addons/'+nome,join(base,'examples/jsm',nome))
+      }
+      imports.three='/three/three.module.js'
+      imports['three/addons/']='/addons/'
+    }
     await pagina.route('**/*',r=>{
       const url=new URL(r.request().url())
       if(url.origin!=='http://127.0.0.1')return r.abort()
-      if(url.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><canvas></canvas>'})
+      if(url.pathname==='/')return r.fulfill({contentType:'text/html',
+        body:'<!doctype html><meta charset=utf-8><script type="importmap">'+JSON.stringify({imports})+'</script><canvas></canvas>'})
       const arquivo=fontes.get(url.pathname.slice(1))
       if(!arquivo)return r.abort()
       return r.fulfill({contentType:'text/javascript',body:ler(arquivo)})
@@ -61,7 +73,8 @@ export async function abrirPulso({modulos,entrada,formato,largura,dados}){
       canvas.height=altura
       const {iniciar,desenhar}=await import('./pulso.mjs')
       iniciar(canvas,imgs,perfil,formato)
-      const {cena}=await import('./'+entrada)
+      const {cena,preparar}=await import('./'+entrada)
+      if(preparar)await preparar(dados)
       window.pintar=([chave,frame])=>{
         desenhar(frame,perfil.fps,()=>cena(chave,dados))
         return canvas.toDataURL('image/png').split(',')[1]

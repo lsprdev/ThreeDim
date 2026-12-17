@@ -10,5 +10,9 @@
   {
     "episodio": "020-gpu",
     "final": "seconds"
+  },
+  {
+    "episodio": "021-mar",
+    "final": "curious"
   }
 ]

@@ -1,0 +1,29 @@
+Why Would You Put a Launchpad on a Ship?
+
+Watch the bottom of the rocket. Even after the engine shuts down and that first stage breaks away, it keeps moving forward. Where will it fall?
+
+The orbit a satellite needs helps determine the direction of launch. In our example, moving the pad out to sea lets the rocket fly the same direction while shifting the drop zone away from a town. Crews still have to keep that stretch of ocean clear. And the rocket has to know which way it’s pointing on a rolling deck.
+
+CAS Space builds rockets that carry satellites into orbit. On December 1, 2026, its Kinetica-1 launched from the sea for the first time, carrying three satellites off Guangdong in southern China. Fifteen days later, another Kinetica-1 lifted off near Rizhao, much farther north, with two more.
+
+The 2022 archive images show two different launches. The December liftoff is a 3D illustration. The town is fictional, and the two mission markers show approximate regions.
+
+Animation and sound design by @HighTechInSeconds
+Coastlines by Natural Earth
+
+Mission reports from CAS Space
+https://www.cas-space.com/article/632.html
+https://www.cas-space.com/article/641.html
+
+Archive images, cropped and scaled under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Jielong-3 • China News Service, Dec 9, 2022
+https://www.youtube.com/watch?v=RsnvlnDQyCQ
+https://commons.wikimedia.org/wiki/File:Jielong-3_Carrier_Rocket_Maidan_Flight.png
+
+Kinetica-1 • He Zhu, National Science Review, launch on Jul 27, 2022
+https://doi.org/10.1093/nsr/nwad058
+https://commons.wikimedia.org/wiki/File:ZK-1A_launch.jpg
+
+#Spaceflight #RocketLaunch #Engineering

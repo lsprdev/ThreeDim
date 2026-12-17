@@ -1,0 +1,20 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Why would you put a launchpad on a ship? Keep an eye on this piece. It's coming back down. Here's a real launch off China's coast in twenty twenty-two. Now meet a different rocket. Kinetica One. It's built by Cass Space, a Chinese company that puts satellites into orbit. For years, this rocket flew from land. Suppose a customer needs a satellite to circle Earth like this. That path helps determine which way you launch. Remember the piece we marked? That's the first stage. It powers the climb. When it runs out of fuel, it separates. But look. It's still moving forward. Launch from here, and it could come down near a town. So that route's out. Keep the direction. Move the launchpad. Now the drop zone is over open water. There's one catch. The ground moves. The rocket has to know which way it's pointing, even as the deck rolls. On December first, Kinetica One made its first launch at sea. Three satellites, off southern China. Just fifteen days later, two more, much farther north. So how do you change where that piece comes down? You change where it goes up."
+    },
+    {
+      "id": "ondas",
+      "type": "effect",
+      "seconds": 6,
+      "loop": true,
+      "influence": 0.46,
+      "text": "Close recording beside a large steel ship at anchor in the open ocean. Small rolling waves slap against the hull and wash away in stereo, with a soft low metallic creak and a little sea foam fizz. Natural calm swells, clear water detail. Seamless background, no music, birds, speech or engines."
+    }
+  ]
+}

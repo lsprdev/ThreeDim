@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { comEncerramento, escolher } from './rotacao.mjs'
 import { legendas } from './finalizar.mjs'
 import { aquecimento, duracao, legivel } from '../../../episodes/020-gpu/calor.mjs'
+import { fala, rota, validar } from '../../../episodes/021-mar/rota.mjs'
 
 const raiz = resolve(import.meta.dirname, '../../..')
 const canal = 'channels/hightechinseconds'
@@ -136,5 +137,52 @@ test('o Short das GPUs usa a faixa do HTIS e preserva a narração e o convite',
     assert(srt.includes('a backup heater.\n\n44\n00:01:08,700 --> '))
     assert(srt.endsWith(' --> 00:01:10,900\n' + opcao.legendagem.at(-1)[2] + '\n'))
     assert.equal(srt.match(/ --> /g).length, 45)
+  }
+})
+
+test('o exemplo do navio preserva a direção e afasta a área de queda da cidade', () => {
+  const corpo = ler('episodes/021-mar/edicao.json')
+  validar(corpo)
+  const { exemplo } = corpo
+  const [pad, cidade] = rota(exemplo, 0)
+  const [navio, mar] = rota(exemplo, 1)
+  assert(Math.hypot(mar[0] - cidade[0], mar[1] - cidade[1]) > 2 * exemplo.raio)
+  assert(navio[1] > pad[1])
+  for (const k of [0, .25, .5, .75, 1]) {
+    const [[x, y], [u, v]] = rota(exemplo, k)
+    assert.equal(u - x, cidade[0] - pad[0])
+    assert.equal(y, v)
+  }
+  exemplo.deslocamento[1] = exemplo.raio
+  assert.throws(() => validar(corpo), /rotas/)
+})
+
+test('os arquivos de 2022 e as duas missões de 2026 têm contextos distintos', () => {
+  const corpo = ler('episodes/021-mar/edicao.json')
+  const { arquivo, missoes } = corpo
+  assert.deepEqual(arquivo.map(a => [a.nome, a.dia, a.credito]), [
+    ['Jielong-3', '2022-12-09', 'China News Service'], ['Kinetica-1', '2022-07-27', 'He Zhu'],
+  ])
+  assert.deepEqual(missoes.map(a => [a.regiao, a.data, a.satelites]), [
+    ['Guangdong', '2026-12-01', 3], ['Rizhao', '2026-12-16', 2],
+  ])
+  assert.throws(() => validar({ ...corpo, arquivo: [] }), /arquivos/)
+  assert.throws(() => validar({ ...corpo, missoes: missoes.slice().reverse() }), /lançamentos/)
+  arquivo[0].credito = ''
+  assert.throws(() => validar(corpo), /arquivos/)
+})
+
+test('o Short do navio preserva a narração e os três convites possíveis', () => {
+  const corpo = ler('episodes/021-mar/edicao.json')
+  const voz = ler('episodes/021-mar/audio.json').items.find(item => item.id === 'voz')
+  assert.equal(corpo.legendas.map(([, , texto]) => fala(texto)).join(' '), voz.text)
+  assert.equal(corpo.finalizacao.quadros, corpo.legendas.at(-1)[1] * corpo.fps)
+  assert.equal(corpo.finalizacao.quadros + finais.quadros, 2241)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    assert(srt.includes('CAS Space,') && !srt.includes('Cass Space'))
+    assert(srt.includes('it goes up.\n\n45\n00:01:12,500 --> '))
+    assert(srt.endsWith(' --> 00:01:14,700\n' + opcao.legendagem.at(-1)[2] + '\n'))
+    assert.equal(srt.match(/ --> /g).length, 46)
   }
 })

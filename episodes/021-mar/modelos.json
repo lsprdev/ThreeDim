@@ -1,0 +1,52 @@
+{
+  "modelo": "plataforma.glb",
+  "versao": 1,
+  "origem": "Modelagem original do ThreeDim em Blender",
+  "blender": "5.3.1",
+  "fonte": "modelar.py",
+  "sha256": "e01b135d3b42665f615ac3e42c19dd2a55c2f117c317b700ef810c7b3bdeacd8",
+  "grupos": [
+    "Navio",
+    "Estrutura",
+    "Berco",
+    "Kinetica",
+    "Estagio1",
+    "Identificador",
+    "Superior",
+    "Ogiva",
+    "Satelite",
+    "Terra",
+    "Oceano"
+  ],
+  "dimensoesIlustrativasEmMetros": {
+    "navio": [
+      160,
+      40
+    ],
+    "foguete": 30
+  },
+  "materiais": [
+    "Casco",
+    "Silhueta",
+    "Quilha",
+    "Prata",
+    "Metal",
+    "Ferro",
+    "Cinza",
+    "Piso",
+    "Vidro",
+    "Branco",
+    "Marfim",
+    "Aviso",
+    "Boia",
+    "Vermelho",
+    "Dourado",
+    "Motor",
+    "Grafite",
+    "Sombra",
+    "Luz",
+    "Painel",
+    "Mar",
+    "Faixa"
+  ]
+}

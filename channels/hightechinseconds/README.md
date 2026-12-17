@@ -88,6 +88,8 @@ Em projetos web, carregue as fontes locais com `@font-face` ou `FontFace` antes 
 <a id="motion"></a>
 ## Motion 2D e animação 3D
 
+No [Short dos lançamentos no mar](../../episodes/021-mar/fontes.md), a câmera 3D revela o navio, os dois [registros de arquivo](../../episodes/021-mar/fontes.md#imagens-de-arquivo) situam os foguetes reais e o mapa isola o efeito de deslocar o ponto de partida. Ao combinar as três técnicas, identifique cada registro com data, veículo e crédito. Diferencie o mapa de exemplo das regiões reais. Leve autoria, licença, fonte e alterações de enquadramento para a descrição de cada rede.
+
 Para a cadência diária de verticais, comece avaliando se a causa pode ser demonstrada em **motion 2D**. Para explicar sinais, dados e comparações, faça o próprio desenho se transformar em resposta. Use **3D** quando o interior, a distância, o encaixe ou o ponto de vista forem decisivos. O assunto e o pedido do criador determinam a linguagem em qualquer proporção.
 
 **D · Pulso é a direção aprovada para o motion do HTIS.** Nos próximos vídeos, parta da [montagem dos fones](../../episodes/017-anc/fontes.md). Ela combina o desenho técnico detalhado de A com a tipografia cinética, a criatividade e a batida de B. Mantenha o grafite como base, o traço claro com detalhes de construção e o verde Volt em pequenos acentos. Evite painéis inteiros em Volt, inclusive nas transições. A direção C com nuvens de partículas foi descartada. A e B ficam como referências de comparação.
