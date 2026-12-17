@@ -4,7 +4,7 @@
 
 O canal mostra em inglês americano o mecanismo escondido numa situação cotidiana. Uma boa história começa com uma coisa que alguém reconhece, entra no objeto ou no sistema e volta para resolver a dúvida. No ThreeDim, mantenha a conversa e os registros internos em português. Tudo o que chegar à audiência sai em en-US.
 
-Ao terminar cada roteiro, faça a [revisão de contexto](../../.agents/skills/hightechinseconds/SKILL.md#contexto) antes da animação e de qualquer geração paga. Quem vê o tema pela primeira vez deve conseguir explicar a proposta, quem está por trás dela e a utilidade do resultado só com o que viu e ouviu. O [caso do I2C](../../.agents/skills/hightechinseconds/references/ganchos.md#contexto) mostra como um cálculo correto pode deixar essa dúvida em aberto.
+Ao terminar cada roteiro, faça a [revisão de contexto](../../.agents/skills/hightechinseconds/SKILL.md#contexto) e a [leitura independente pelo Claude Opus 5.5](#leitura) antes da animação e da geração de mídia. Quem vê o tema pela primeira vez deve conseguir explicar a proposta, quem está por trás dela e a utilidade do resultado só com o que viu e ouviu. O [caso do I2C](../../.agents/skills/hightechinseconds/references/ganchos.md#contexto) mostra como um cálculo correto pode deixar essa dúvida em aberto.
 
 <a id="semana"></a>
 ## Meta semanal
@@ -78,6 +78,52 @@ No Codex, peça “Use $hightechinseconds para planejar um Short sobre o atraso 
 Desde 17/12/2026, os novos Shorts e Reels têm de **45 a 180 segundos** com o convite final. Escreva a pergunta, a demonstração e a resposta antes de estimar a duração. Deixe o público observar o detalhe decisivo e termine quando a ideia estiver clara. Evite repetir a pergunta ou alongar a locução para chegar a um minuto. Se o tema for curto demais, procure uma demonstração que mude a compreensão do assunto ou escolha outra pauta. Se for amplo demais, delimite a pergunta ou reserve a explicação completa para o horizontal. As estimativas da rodada de 16/12 são históricas. Reavalie cada uma ao entrar em produção.
 
 Confira a [regra de classificação de Shorts](https://support.google.com/youtube/answer/15424877?hl=en) e reivindicações musicais se o corte passar de 1 min. Em 16/12/2026 o YouTube descrevia Shorts verticais ou quadrados de até 3 min para novos envios normais. As entregas HTIS verticais usam 9:16. Respeite pedidos de outra duração.
+
+<a id="leitura"></a>
+### O que uma pessoa entende na primeira vez
+
+A [skill do HTIS](../../.agents/skills/hightechinseconds/SKILL.md#contexto) faz a revisão editorial e pede uma segunda leitura ao [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview). A pergunta é se alguém que nunca viu a página consegue recontar o mecanismo e a utilidade do que acabou de ver. O parecer serve para localizar lacunas de compreensão. A apuração das fontes e o teste da prévia continuam a cargo da produção.
+
+Em `episodes/<id>/leitura.json`, registre cada cena na ordem final. Use `format` igual a `9:16` ou `16:9`. Em `fala`, copie as palavras da locução e dos diálogos. Em `tela`, escreva o texto legível. Em `imagem`, descreva o que a câmera mostra, sem explicar a intenção do diretor. Se souber o tempo previsto, inclua `segundos`. Omita os campos que não se aplicam. Este trecho ilustra o formato de uma cena.
+
+```json
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "Watch the boxes. Each new second pushes the oldest one out.",
+      "tela": "1 second | 1 second | 1 second",
+      "imagem": "Three video thumbnails slide left. A new one enters as the oldest disappears.",
+      "segundos": 4
+    }
+  ]
+}
+```
+
+A revisão real usa o roteiro completo. Inclua a fala do patrocinador e a volta à história quando houver. O convite padrão reutilizado entra depois da resposta. Para um convite escrito para o episódio, inclua também o novo fechamento. Deixe fora o briefing, a conclusão desejada, os pareceres anteriores, os links de pesquisa, as credenciais e o histórico de pautas.
+
+Com o [Claude Code](https://code.claude.com/docs/en/cli-reference) autenticado, a skill chama o [revisor](revisar.mjs) em uma sessão isolada, sem ferramentas de projeto. A primeira chamada de cada versão usa a cota do Claude. Substitua `<id>` pelo episódio.
+
+```sh
+E='episodes/<id>'
+node channels/hightechinseconds/revisar.mjs "$E/leitura.json"
+```
+
+| Saída | Ação |
+|---|---|
+| `0` · APROVADO | Compare o reconto, a pergunta e a resposta com a mensagem pretendida. Estando de acordo, prossiga com a etapa pedida. |
+| `2` · REVISAR | Localize a cena e a dúvida, corrija o que falta e envie a nova versão inteira. |
+| `1` · Sem aprovação | Confira a entrada e o acesso ao modelo. Interrompa a produção se o parecer continuar indisponível, incompleto ou contraditório. |
+
+O comando verifica o modelo informado pelo Claude Code. Cada parecer fica em `local/channels/hightechinseconds/revisoes/`, identificado pelo conteúdo da leitura, pelo modelo e pelos critérios. O mesmo texto reaproveita inclusive uma recusa. Registre em `revisao.md` a data, o modelo, a identificação da versão e as correções. Trate o parecer como material editorial e preserve a autoria do roteiro.
+
+Antes de gravar, confira a versão e as falas com o comando abaixo. Ele funciona sem rede, compara os itens `speech` em ordem e ignora os efeitos. Separe as falas em cortes diferentes conforme necessário. Mesmo uma alteração em um número exige conferir a nova versão. Uma mudança só de timbre ou mixagem preserva a leitura. Para conferir a leitura antes de criar o manifesto de áudio, omita o último argumento.
+
+```sh
+node channels/hightechinseconds/revisar.mjs "$E/leitura.json" --conferir "$E/audio.json"
+```
+
+Use `make check-roteiro-htis` para testar a conferência local sem consultar o Claude ou o ElevenLabs.
 
 <a id="volt"></a>
 ## Identidade Volt 1.0

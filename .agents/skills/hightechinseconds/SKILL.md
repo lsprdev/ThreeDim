@@ -39,6 +39,15 @@ Defina em uma frase o que a pessoa deve entender ao final e por que isso importa
 
 Se o espectador precisar buscar uma resposta fora do vídeo ou se o desfecho sugerir outra mensagem, corrija a fala ou a cena e repita a leitura **antes de gerar mídia**. Refaça a revisão se a edição remover contexto ou mudar a conclusão. Veja o [caso do I2C e um exemplo sem marca](references/ganchos.md#contexto).
 
+### Leitura independente com Claude Opus 5.5
+
+Em todo roteiro completo do HTIS, faça também uma leitura independente com **Claude Opus 5.5** (`claude-opus-5-5`) antes da animação e da geração de mídia. Aplique aos dois formatos. Uma lista de pautas ou de ganchos soltos ainda não é um roteiro.
+
+1. Prepare `episodes/<id>/leitura.json` na [ordem exata de exibição](../../../channels/hightechinseconds/README.md#leitura). Envie só as falas, o texto legível e a ação visível. Guarde para si a tese, o briefing, a conversa, as fontes e a sua revisão. Rode `node channels/hightechinseconds/revisar.mjs episodes/<id>/leitura.json` por conta própria.
+2. Compare o reconto e a resposta do Claude com a ideia que você definiu. Se vier **REVISAR**, corrija as cenas apontadas, confira os fatos e submeta a nova versão inteira em uma leitura limpa. Faça o mesmo se o reconto revelar um mal-entendido. Trate o parecer como crítica editorial. Preserve a precisão mesmo que uma sugestão introduza um erro.
+3. Só avance com **APROVADO** para a versão atual, sem ajustes pendentes e com a mensagem pretendida. Se a produção já foi pedida, continue sem pedir outra aprovação. Em caso de indisponibilidade, erro, modelo divergente ou impasse, avise o criador e suspenda a produção. Não substitua o modelo nem repita a mesma consulta até conseguir um sim.
+4. Registre a versão, o veredito e as mudanças em `revisao.md`. Antes das tomadas, confira localmente com `node channels/hightechinseconds/revisar.mjs episodes/<id>/leitura.json --conferir episodes/<id>/audio.json`. Se mudar a fala, o que se vê ou a ordem, atualize a leitura e obtenha novo parecer. Preserve os vídeos já aprovados.
+
 ## Imagem e som
 
 1. Confira o kit com `node channels/hightechinseconds/kit.mjs --conferir`. Se faltar o material, siga [identidade e instalação local](../../../channels/hightechinseconds/README.md#volt). Use os SVGs originais e as fontes do kit. Em cortes sem assets disponíveis, ainda se pode planejar e registrar a pendência.

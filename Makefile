@@ -2,7 +2,7 @@ PORT ?= 4317
 APP = ThreeDim\ Studio.app/Contents/MacOS/ThreeDim
 DEPS = node_modules/@modelcontextprotocol/sdk/package.json
 
-.PHONY: studio app desktop check-app web painel serve setup check mcp acervo check-acervo check-audio check-pautas check-finais
+.PHONY: studio app desktop check-app web painel serve setup check mcp acervo check-acervo check-audio check-pautas check-roteiro-htis check-finais
 
 studio: app
 
@@ -45,10 +45,13 @@ check-pautas: $(DEPS)
 	@python3 -B .agents/skills/pautas-tech/scripts/test_coletar.py
 	@node --test channels/hightechinseconds/pautas/montar.test.mjs
 
+check-roteiro-htis: $(DEPS)
+	@node --test channels/hightechinseconds/revisar.test.mjs
+
 check-finais: $(DEPS)
 	@node --test channels/hightechinseconds/motion/finalizar.test.mjs
 
-check: $(DEPS) check-audio check-pautas check-finais
+check: $(DEPS) check-audio check-pautas check-roteiro-htis check-finais
 	@pnpm typecheck
 	@pnpm test
 	@pnpm test:studio

@@ -19,7 +19,7 @@ O teste usa um som sintético local, FFmpeg e FFprobe. A simulação do exemplo 
 
 ## Preparar o episódio
 
-Para o HTIS, conclua a [revisão de contexto do roteiro](../.agents/skills/hightechinseconds/SKILL.md#contexto) antes de gerar voz ou efeitos. Se o texto mudar durante a montagem, confira de novo o sentido do trecho no vídeo inteiro antes de solicitar outra tomada.
+Para o HTIS, conclua a [revisão de contexto do roteiro](../.agents/skills/hightechinseconds/SKILL.md#contexto) e obtenha a [aprovação do Claude Opus 5.5](../channels/hightechinseconds/README.md#leitura) antes de gerar voz ou efeitos. Na skill, rode `node channels/hightechinseconds/revisar.mjs "$E/leitura.json" --conferir "$E/audio.json"` com `E` apontando para o episódio. Avance apenas com saída 0. O comando compara a locução com a versão aprovada sem enviar dados. Se o roteiro mudar, atualize a leitura e submeta a versão completa antes de solicitar outra tomada.
 
 Em `episodes/<id>/audio.json`, informe `channel`, `format` e `items` como no exemplo. Se houver `roteiro.json`, mantenha o mesmo canal e formato. O áudio pode herdar o formato e a voz do roteiro. Para cada item use um `id` estável, em letras minúsculas, números, hífen ou sublinhado, e um `text`.
 
