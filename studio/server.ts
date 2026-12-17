@@ -12,6 +12,7 @@ import { ZodError } from 'zod'
 import { mary, readPlan } from '../engine/production/read.ts'
 
 const root = resolve(import.meta.dirname, '..')
+const painelHTIS = () => import(new URL('../channels/hightechinseconds/pautas/montar.mjs', import.meta.url).href)
 const routes = new Set([
   'studio/pages.html',
   'studio/pages.ts',
@@ -105,7 +106,8 @@ export async function start(port = 4317, folder?: string) {
     const uri = req.url?.split('?')[0] ?? ''
     const isMedia = uri.startsWith('/media/')
     const isPanel = uri === '/painel' || uri === '/painel/'
-    const write = req.method === 'POST' && (uri === '/api/cenas' || uri === '/api/modelos')
+    const pautas = uri === '/api/pautas'
+    const write = req.method === 'POST' && (uri === '/api/cenas' || uri === '/api/modelos' || pautas)
     const origin = 'http://' + req.headers.host
     if (
       (write && (req.headers.origin !== origin || req.headers['x-threedim'] !== 'studio')) ||
@@ -126,9 +128,15 @@ export async function start(port = 4317, folder?: string) {
     if (isPanel) {
       res.setHeader('Cache-Control', 'private, no-store')
       res.setHeader('X-ThreeDim', 'studio')
+      res.setHeader('X-ThreeDim-Pautas', '1')
       try {
-        const { painelAtual } = await import(new URL('../channels/hightechinseconds/pautas/montar.mjs', import.meta.url).href)
-        const html: string = painelAtual()
+        const { painelAtual, resumoAtual } = await painelHTIS()
+        const consulta = new URL(req.url!,origin).searchParams
+        if (consulta.get('resumo') === '1') {
+          res.writeHead(200, { 'Content-Type': types['.json'] }).end(JSON.stringify(resumoAtual()))
+          return
+        }
+        const html: string = painelAtual(consulta.get('edicao'), store.pautas.listar())
         res.writeHead(200, { 'Content-Type': types['.html'] }).end(html)
       } catch {
         res.writeHead(422, { 'Content-Type': 'text/plain; charset=utf-8' })
@@ -147,13 +155,17 @@ export async function start(port = 4317, folder?: string) {
       return
     }
     const scene = /^\/api\/cenas\/([a-z0-9-]+)$/.exec(uri)
-    if (write || scene || uri === '/api/acervo') {
+    if (write || scene || uri === '/api/acervo' || pautas) {
       const respond = (code: number, value: unknown) =>
         res
           .writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
           .end(JSON.stringify(value))
       try {
-        if (scene)
+        if (pautas && !write) {
+          const catalogo = (await painelHTIS()).catalogoPautas()
+          respond(200, catalogo.colecao(store.pautas.listar()))
+        }
+        else if (scene)
           respond(
             200,
             await store.read(
@@ -163,7 +175,7 @@ export async function start(port = 4317, folder?: string) {
           )
         else if (!write) respond(200, store.catalog())
         else {
-          const limit = uri === '/api/cenas' ? 64000 : maxModelBytes + 200000
+          const limit = uri === '/api/modelos' ? maxModelBytes + 200000 : 64000
           const chunks: Buffer[] = []
           let size = 0
           for await (const chunk of req) {
@@ -175,7 +187,12 @@ export async function start(port = 4317, folder?: string) {
             chunks.push(chunk)
           }
           const data = Buffer.concat(chunks)
-          if (uri === '/api/cenas') respond(200, await store.save(JSON.parse(data.toString('utf8'))))
+          if (pautas) {
+            const catalogo = (await painelHTIS()).catalogoPautas()
+            store.pautas.alterar(JSON.parse(data.toString('utf8')), catalogo.resolver)
+            respond(200, catalogo.colecao(store.pautas.listar()))
+          }
+          else if (uri === '/api/cenas') respond(200, await store.save(JSON.parse(data.toString('utf8'))))
           else {
             const form = await new Response(data, {
               headers: { 'Content-Type': req.headers['content-type'] ?? '' },
@@ -198,6 +215,7 @@ export async function start(port = 4317, folder?: string) {
           error:
             error instanceof Conflict
               ? error.message
+              : pautas ? 'Não foi possível atualizar as pautas selecionadas.'
               : error instanceof ZodError
                 ? 'Confira os campos da cena e do modelo.'
                 : 'Não foi possível processar a cena ou o modelo.',
@@ -296,22 +314,32 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const port = Number(process.argv[2] || 4317)
   const panel = process.argv.includes('--painel')
   const page = panel ? 'painel' : 'projetos'
-  let url = 'http://127.0.0.1:' + port + '/'
-  try {
-    url = (await start(port)).url
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error
-    const previous = await fetch(url + page, {
-      method: panel ? 'HEAD' : 'GET',
-      redirect: 'error',
-      signal: AbortSignal.timeout(1500),
-    }).catch(() => null)
-    if (previous?.headers.get('x-threedim') !== 'studio') {
-      console.error('Porta ocupada. Experimente outra com make ' + (panel ? 'painel' : 'web') + ' PORT=' + (port + 1))
+  async function abrir(alvo: number): Promise<string> {
+    try {
+      return (await start(alvo)).url
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EADDRINUSE') throw error
+      const url = 'http://127.0.0.1:' + alvo + '/'
+      const previous = await fetch(url + page, {
+        method: panel ? 'HEAD' : 'GET',
+        redirect: 'error',
+        signal: AbortSignal.timeout(1500),
+      }).catch(() => null)
+      if (previous?.headers.get('x-threedim') === 'studio') {
+        if (!panel || previous.headers.get('x-threedim-pautas') === '1') {
+          console.log('O ThreeDim Studio já está em execução.')
+          return url
+        }
+        if (alvo === port && port < 65535) {
+          console.log('O Studio na porta ' + port + ' ainda salva as estrelas no navegador. Abrindo a versão atual na porta ' + (port + 1) + '.')
+          return abrir(port + 1)
+        }
+      }
+      console.error('Porta ocupada. Experimente outra com make ' + (panel ? 'painel' : 'web') + ' PORT=' + (alvo + 1))
       process.exit(1)
     }
-    console.log('O ThreeDim Studio já está em execução.')
   }
+  const url = await abrir(port)
   const home = url + page
   console.log('ThreeDim Studio  ' + home)
   console.log('ThreeDim Library ' + url)

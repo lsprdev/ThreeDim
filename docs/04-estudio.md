@@ -14,7 +14,7 @@ Para montar o aplicativo pela primeira vez, use Node 24.12 ou superior, pnpm, as
 | `make desktop` | Compila o aplicativo e gera o ícone a partir da [marca](../studio/mark.svg). |
 | `make`, `make app` ou `make studio` | Abre o app local no Mac. |
 | `make web` | Abre [Projetos](http://127.0.0.1:4317/projetos) no navegador do Mac. Os links locais dos guias usam essa porta. |
-| `make painel` | Abre a [tier list do HTIS](http://127.0.0.1:4317/painel) no navegador do Mac. Reutiliza o Studio se já estiver rodando na mesma porta. |
+| `make painel` | Abre a [tier list do HTIS](http://127.0.0.1:4317/painel) no navegador do Mac. Reutiliza o Studio que oferece o histórico na mesma porta. Se o Studio em execução tiver apenas as estrelas antigas, tenta a porta seguinte sem interrompê-lo. |
 | `make serve` ou `make serve PORT=4318` | Inicia apenas o servidor. Mantenha o terminal aberto e use Ctrl+C para fechar. |
 | `make check` | Verifica áudio, pautas, tipos, motor, catálogo, editor e MCP. Requer Chromium e as ferramentas do teste de áudio. |
 | `make check-audio` | Testa o [adaptador do ElevenLabs](17-audio.md) sem rede com Python 3, FFmpeg e FFprobe. |
@@ -23,7 +23,9 @@ Para montar o aplicativo pela primeira vez, use Node 24.12 ou superior, pnpm, as
 | `make acervo` | Registra as [14 peças do escritório](12-acervo.md) a partir do Blender. |
 | `make check-acervo` | Testa a reconstrução no Blender e a edição no Chromium em uma base temporária. |
 
-Acesse o [plano semanal](http://127.0.0.1:4317/painel#semana) diretamente com o servidor ativo. A cada recarga, o Studio monta a edição de data mais recente em `channels/hightechinseconds/pautas/`. O [guia do painel](../channels/hightechinseconds/README.md#pautas) explica como guardar escolhas e abrir edições anteriores.
+Acesse o [plano semanal](http://127.0.0.1:4317/painel#semana) diretamente com o servidor ativo. O Studio acompanha o corte da pesquisa mais recente enquanto a aba está visível e aguarda o fim de ajustes na grade. Selecione uma data no cabeçalho para consultar uma edição anterior. O [guia do painel](../channels/hightechinseconds/README.md#pautas) explica como guardar escolhas e abrir edições anteriores.
+
+O painel reúne [Favoritas e Produzidos](../channels/hightechinseconds/README.md#colecoes) de todas as pesquisas do canal. O Studio importa as estrelas do navegador quando você volta ao endereço original. O banco `local/estudio.sqlite` guarda as fichas e as marcações mesmo ao trocar de pesquisa. Para alterar uma marca, o painel envia ao Studio apenas a referência da ficha e a escolha. O servidor consulta os dados do próprio projeto. Os planos semanais permanecem no navegador.
 
 ## Da ideia à revisão
 

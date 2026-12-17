@@ -1,1 +1,9 @@
-{"title":"How Can More Sound Make It Quieter?"}
+{
+  "title": "How Can More Sound Make It Quieter?",
+  "pauta": {
+    "id": "anc",
+    "nome": "Como os fones cancelam o ruído com mais som?",
+    "area": "Áudio",
+    "resumo": "Uma segunda onda sonora reduz o ruído no ponto de escuta. O episódio acompanha o microfone do fone, a inversão de fase e o que chega ao ouvido."
+  }
+}

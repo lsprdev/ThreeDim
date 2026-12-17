@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
 import { mkdir, mkdtemp, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { start } from './server.ts'
+import { guardarPautas } from './pautas.ts'
 import { projects, type Project } from './projects.ts'
 import { workspace } from '../engine/renderer/storage.ts'
 import { openBrowser, seek } from './browser.ts'
@@ -56,11 +58,197 @@ test('O painel de pautas é uma página local de leitura, independente do HTML g
   const dados = JSON.parse(json[1])
   assert.equal(dados.canal, 'hightechinseconds')
   assert(dados.pautas.length > 0)
+  const resumo = await fetch(url + 'painel?resumo=1')
+  assert.equal(resumo.headers.get('x-threedim'), 'studio')
+  assert.match(resumo.headers.get('cache-control') ?? '', /no-store/)
+  assert.deepEqual(await resumo.json(), { data: dados.data, corte: dados.corte })
+  assert.equal(dados.edicoes[0], dados.data)
+  for (const invalida of ['../.env', '2026-12-16.json', '2026-11-31', '']) {
+    const resposta = await fetch(url + 'painel?edicao=' + encodeURIComponent(invalida))
+    assert.equal(resposta.status, 422)
+    assert.doesNotMatch(await resposta.text(), /<script|\.env/)
+  }
   const head = await fetch(url + 'painel/', { method: 'HEAD' })
   assert.equal(head.status, 200)
   assert.equal(head.headers.get('x-threedim'), 'studio')
+  assert.equal(head.headers.get('x-threedim-pautas'), '1')
   assert.equal(await head.text(), '')
   assert.equal((await fetch(url + 'painel', { method: 'POST' })).status, 403)
+})
+
+test('O painel acompanha a pesquisa mais recente, preserva o ajuste aberto e dá acesso ao histórico', async t => {
+  const { server, url } = await start(0, ':memory:')
+  t.after(() => { server.close() })
+  const navegador = await openBrowser()
+  t.after(() => navegador.close())
+  const painel = url + 'painel'
+  const anterior = painel + '?edicao=2026-12-16'
+  const arquivo = await (await fetch(anterior)).text()
+  const resumo = await (await fetch(painel + '?resumo=1')).json() as {data:string}
+  const pagina = await navegador.newPage()
+  pagina.setDefaultTimeout(5000)
+  const erros:string[] = []
+  pagina.on('pageerror', erro => erros.push(erro.message))
+  const edicao = () => pagina.inputValue('#edicoes')
+  // Simula uma aba que permaneceu aberta desde a rodada anterior, sem alterar os arquivos de pesquisa.
+  await pagina.route(painel, rota => rota.fulfill({contentType:'text/html',body:arquivo}), {times:1})
+  await pagina.goto(painel)
+  assert.equal(await edicao(),'2026-12-16')
+  await pagina.click('.linha [data-fav="banho"]')
+  await pagina.waitForSelector('.linha [data-fav="banho"][aria-pressed=true]')
+  await pagina.click('#agenda')
+  await pagina.click('#editar-semana')
+  assert.equal(await pagina.locator('#editor option[value="banho"]').count(),1)
+  assert.equal(await pagina.locator('#editor option[value="banho"]:checked').count(),1)
+  assert.match(await pagina.innerText('#editor option[value="banho"]'),/✓/)
+  const opcao=pagina.locator('[data-dia="0"][data-col="0"] option:not(:checked):not([value=""])')
+  const substituta=await opcao.count() ? await opcao.first().getAttribute('value') || '' : ''
+  await pagina.selectOption('[data-dia="0"][data-col="0"]',substituta)
+  const consulta = pagina.waitForResponse(painel+'?resumo=1')
+  await pagina.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await consulta
+  assert.equal(await pagina.inputValue('[data-dia="0"][data-col="0"]'),substituta)
+  await pagina.click('#salvar')
+  const recarga=pagina.waitForNavigation({waitUntil:'domcontentloaded'})
+  await pagina.click('#info [data-fechar]')
+  await recarga
+  assert.equal(await edicao(),resumo.data)
+  assert.equal(await pagina.textContent('#quantidade'),'1')
+  await pagina.click('#salvas')
+  await pagina.waitForSelector('[data-id="banho"]')
+  assert.equal(await pagina.locator('.linha').count(),1)
+  assert.match(await pagina.innerText('.ficha'),/020-gpu/)
+  await pagina.selectOption('#edicoes','2026-12-16')
+  await pagina.waitForURL(anterior)
+  await pagina.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await pagina.click('#agenda')
+  await pagina.click('#editar-semana')
+  assert.equal(await pagina.inputValue('[data-dia="0"][data-col="0"]'),substituta)
+  assert.equal(await pagina.textContent('#quantidade'),'1')
+  await pagina.click('#info [data-fechar]')
+  await pagina.selectOption('#edicoes',resumo.data)
+  await pagina.waitForURL(painel)
+  assert.equal(await edicao(),resumo.data)
+  assert.deepEqual(erros,[])
+})
+
+test('A ficha salva preserva a pesquisa e pode ser desmarcada mesmo sem a edição de origem', t => {
+  const db = new DatabaseSync(':memory:')
+  t.after(() => db.close())
+  const colecao = guardarPautas(db)
+  const ref = {id:'arquivo',data:'2026-12-17'}
+  const ficha = {id:ref.id,edicao:ref.data,gancho:'What makes it work?',explicacao:'Resposta original',
+    fontes:[{nome:'Referência',url:'https://example.org/referencia'}]}
+  const salvar = {...ref,campo:'favorita',valor:true}
+  colecao.alterar(salvar, () => ficha)
+  const ausente = () => undefined
+  colecao.alterar({...salvar,campo:'produzida'},ausente)
+  assert.deepEqual(colecao.listar(),[{ficha,favorita:true,produzida:true}])
+  assert.throws(()=>colecao.alterar({...salvar,data:'2026-12-18',valor:false},ausente))
+  colecao.alterar({...salvar,valor:false},ausente)
+  assert.deepEqual(colecao.listar(),[{ficha,favorita:false,produzida:true}])
+  colecao.alterar({...salvar,campo:'produzida',valor:false},ausente)
+  assert.deepEqual(colecao.listar(),[])
+})
+
+// Os próximos episódios podem transformar qualquer uma das sugestões em um vídeo da rotação.
+async function pautaLivre(url: string, data: string) {
+  const html = await (await fetch(url+'painel?edicao='+data)).text()
+  const json = html.match(/<script id="dados" type="application\/json">([\s\S]*?)<\/script>/)
+  assert(json)
+  const d = JSON.parse(json[1]) as {pautas:{id:string}[],colecao:{produzidas:string[]}}
+  const livre = d.pautas.find(p => !d.colecao.produzidas.includes(p.id))
+  assert(livre)
+  return livre.id
+}
+
+test('O Studio importa estrelas de todas as pesquisas e separa favoritas de produzidos', async t => {
+  const {server,url} = await start(0, ':memory:')
+  t.after(() => { server.close() })
+  const navegador = await openBrowser()
+  t.after(() => navegador.close())
+  const pagina = await navegador.newPage({viewport:{width:390,height:844}})
+  pagina.setDefaultTimeout(6000)
+  const erros: string[] = []
+  pagina.on('pageerror', erro => erros.push(erro.message))
+  const painel = url + 'painel?edicao=2026-12-17'
+  const antiga = await pautaLivre(url,'2026-12-16')
+  const nova = await pautaLivre(url,'2026-12-17')
+  await pagina.goto(painel)
+  await pagina.evaluate(({antiga,nova}) => {
+    localStorage.setItem('threedim:pautas:hightechinseconds:2026-12-16', JSON.stringify([antiga,'banho','ausente']))
+    localStorage.setItem('threedim:pautas:hightechinseconds:2026-12-17', JSON.stringify([nova]))
+    localStorage.setItem('threedim:pautas:hightechinseconds:2026-12-17:produzidas', JSON.stringify([nova,'ausente']))
+  },{antiga,nova})
+  await pagina.reload()
+  await pagina.click('#salvas')
+  assert.equal(await pagina.locator('.linha').count(),3)
+  await pagina.click(`[data-id="${nova}"]`)
+  await pagina.click(`[data-feita="${nova}"][aria-pressed=true]`)
+  await pagina.waitForSelector(`[data-feita="${nova}"][aria-pressed=false]`)
+  await pagina.click('#celular [data-fechar]')
+  await pagina.click(`[data-id="${antiga}"]`)
+  await pagina.click(`[data-feita="${antiga}"]`)
+  await pagina.waitForSelector(`[data-feita="${antiga}"][aria-pressed=true]`)
+  await pagina.click('#celular [data-fechar]')
+  await pagina.click('#feitos')
+  assert.equal(await pagina.locator(`.linha [data-id="${antiga}"]`).count(),1)
+  await pagina.click('[data-id="anc"]')
+  assert.match(await pagina.innerText('#conteudo'),/fase/)
+  assert.equal(await pagina.locator('[data-feita="anc"]').count(),0)
+  await pagina.click('#celular [data-fechar]')
+  await pagina.click(`[data-id="${antiga}"]`)
+  await pagina.click(`[data-feita="${antiga}"]`)
+  await pagina.waitForSelector(`[data-id="${antiga}"]`,{state:'detached'})
+  await pagina.click('#celular [data-fechar]')
+  const outra = await navegador.newPage()
+  await outra.goto(painel+'#favoritas')
+  assert.equal(await outra.locator('.linha').count(),3)
+  await outra.click(`.linha [data-fav="${antiga}"]`)
+  await outra.waitForSelector(`[data-id="${antiga}"]`,{state:'detached'})
+  await pagina.reload()
+  assert.equal(await pagina.textContent('#quantidade'),'2','Uma importação antiga não pode ressuscitar a estrela removida.')
+  assert.equal(await pagina.getAttribute('#feitos','aria-pressed'),'true')
+  assert.equal(pagina.url(),painel+'#produzidos')
+  assert.equal(await pagina.locator(`[data-id="${nova}"]`).count(),0)
+  await pagina.click('#feitos')
+  await pagina.evaluate(()=>{
+    const botoes = document.querySelectorAll<HTMLButtonElement>('.linha [data-fav][aria-pressed=false]')
+    botoes[0].click()
+    botoes[1].click()
+  })
+  await pagina.waitForFunction(()=>document.querySelector('#quantidade')?.textContent==='4')
+  await pagina.reload()
+  assert.equal(await pagina.textContent('#quantidade'),'4')
+  assert.deepEqual(erros,[])
+})
+
+test('Marcações persistem no banco local e aceitam apenas referências válidas do painel', async t => {
+  const pasta = await mkdtemp(join(tmpdir(), 'threedim-pautas-'))
+  t.after(() => rm(pasta,{recursive:true,force:true}))
+  const a = await start(0,pasta)
+  t.after(() => { if(a.server.listening) a.server.close() })
+  const mudar = async (body:unknown, origem=a.url.slice(0,-1)) =>
+    fetch(a.url+'api/pautas',{method:'POST',headers:{origin:origem,'x-threedim':'studio','content-type':'application/json'},body:JSON.stringify(body)})
+  const estrela={id:await pautaLivre(a.url,'2026-12-17'),data:'2026-12-17',campo:'favorita',valor:true}
+  assert.equal((await mudar(estrela,'https://example.org')).status,403)
+  for(const op of [{...estrela,id:'../segredo'},{...estrela,id:'ausente'},{...estrela,html:'texto'},
+    {...estrela,id:'mar',data:'2026-12-16',campo:'produzida',valor:false},{...estrela,data:'2000-01-01'},
+    {...estrela,id:'anc',data:'2026-13-54'}, {importar:[],campo:'outro'}, {...estrela,valor:'sim'}]) {
+    assert.equal((await mudar(op)).status,400)
+  }
+  assert.equal((await mudar('x'.repeat(65000))).status,413)
+  assert.equal((await mudar(estrela)).status,200)
+  assert.equal((await mudar({...estrela,campo:'produzida'})).status,200)
+  await new Promise<void>(resolve => a.server.close(()=>resolve()))
+  const b = await start(0,pasta)
+  t.after(() => { b.server.close() })
+  const res = await fetch(b.url+'api/pautas')
+  assert.match(res.headers.get('cache-control')||'',/no-store/)
+  const salvo = await res.json() as {favoritas:string[],produzidas:string[],arquivo:{id:string,edicao:string}[]}
+  assert.deepEqual(salvo.favoritas,[estrela.id])
+  for (const id of [estrela.id,'mar','anc','banho','starship']) assert(salvo.produzidas.includes(id))
+  assert.equal(salvo.arquivo.find(p=>p.id===estrela.id)?.edicao,estrela.data)
 })
 
 test('Um projeto novo acompanha o ciclo da prévia até a entrega sem expor arquivos externos', async t => {

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { classificar, ordenar, tabela, pagina, ultimaEdicao } from './montar.mjs'
+import { atualizarPainel, catalogoPautas, classificar, ordenar, tabela, pagina, resumoAtual, ultimaEdicao } from './montar.mjs'
+import { compararProduzidos } from './historico.mjs'
 import { contarGrade, posicoes, trocarPauta } from './grade.mjs'
 
 const ler = arquivo => readFileSync(new URL(arquivo,import.meta.url),'utf8')
@@ -22,6 +23,89 @@ test('O painel acompanha a data da edição e ignora cópias, links e datas inv�
   writeFileSync(join(dir, '2027-01-01.json'), '{}')
   writeFileSync(join(dir, '2026-11-19.json'), '{}')
   assert.equal(ultimaEdicao(dir), '2027-01-01')
+})
+
+test('A inclusão atualiza guia, painel e histórico somente depois de validar a rodada', t => {
+  const dir=mkdtempSync(join(tmpdir(),'threedim-pesquisa-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const entrada=join(dir,'pesquisa.json')
+  const saida=join(dir,'local')
+  const inserir=pesquisa=>{
+    writeFileSync(entrada, JSON.stringify(pesquisa))
+    return atualizarPainel(entrada,dir,saida)
+  }
+  const ontem=dados()
+  const hoje=JSON.parse(ler('2026-12-17.json'))
+  inserir(ontem)
+  const anterior=readFileSync(join(dir,ontem.data+'.json'),'utf8')
+  const invalida=structuredClone(hoje)
+  invalida.pautas[0].fontes=[]
+  assert.throws(()=>inserir(invalida))
+  assert.equal(ultimaEdicao(dir),ontem.data)
+  const {dados:lista,arquivo}=inserir(hoje)
+  assert.deepEqual(resumoAtual(dir),{data:hoje.data,corte:hoje.corte})
+  assert.equal(readFileSync(join(dir,hoje.data+'.md'),'utf8'),tabela(lista))
+  assert.match(readFileSync(arquivo,'utf8'),/How did an antenna this big/)
+  assert.deepEqual(inserir(hoje).dados,lista)
+  assert.throws(()=>inserir(ontem),/anterior/)
+  const complemento=structuredClone(hoje)
+  complemento.pautas.push({...hoje.pautas[0],id:'extra',nome:'Teste adicional'})
+  assert.throws(()=>inserir(complemento),/horário de corte/)
+  complemento.corte=new Date(Date.parse(hoje.corte)+1000).toISOString()
+  assert.equal(inserir(complemento).dados.pautas.length,hoje.pautas.length+1)
+  assert.throws(()=>inserir({...hoje,corte:new Date(Date.parse(hoje.corte)+2000).toISOString()}),/preserve/)
+  assert.equal(resumoAtual(dir).corte,complemento.corte)
+  assert.equal(readFileSync(join(dir,ontem.data+'.json'),'utf8'),anterior)
+})
+
+test('A rotação fornece o histórico real, sem contar testes de estilo ou o encerramento separado', () => {
+  const canal=catalogoPautas()
+  const historico=canal.colecao()
+  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar'}
+  const videos = new Map(historico.arquivo.map(p=>[p.id,p.video.episodio]))
+  for (const [id,episodio] of Object.entries(esperados)) {
+    assert(historico.produzidas.includes(id))
+    assert.equal(videos.get(id),episodio)
+  }
+  assert(![...videos.values()].includes('018-htis-finais'))
+  for (const p of historico.arquivo.filter(p=>p.edicao))
+    assert(p.notas && p.fontes.length,'Verifique o vínculo de '+p.video.episodio+' com a edição '+p.edicao)
+  assert.equal(canal.resolver('2026-12-16','mar').video.tempo,'1 min 15 s')
+  assert.deepEqual(compararProduzidos({...historico,produzidas:Object.keys(esperados)},[
+    {id:'banho',nome:'Novo título'},
+    {id:'mesma-pergunta',gancho:'WHY would you put a launchpad on a ship!'},
+    {id:'outra-antena',gancho:'How did an antenna this big fit inside that rocket?'}
+  ]),[{id:'banho',produzido:'banho'},{id:'mesma-pergunta',produzido:'mar'}])
+})
+
+test('Sem a edição antiga, mantém os vídeos, as fontes da favorita e o acesso à nova edição', t => {
+  const dir=mkdtempSync(join(tmpdir(),'threedim-acervo-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  writeFileSync(join(dir,'2026-12-17.json'),ler('2026-12-17.json'))
+  const ficha=catalogoPautas().resolver('2026-12-16','mar')
+  const reduzido=catalogoPautas(dir)
+  assert.equal(reduzido.resolver('2026-12-16','mar').video.episodio,'021-mar')
+  assert.equal(reduzido.resolver('2026-12-17','antena').id,'antena')
+  const colecao=reduzido.colecao([{ficha,favorita:true,produzida:false}])
+  const salvas=colecao.arquivo.filter(p=>p.id==='mar')
+  assert.deepEqual(salvas,[ficha])
+  assert(colecao.produzidas.includes('mar') && colecao.favoritas.includes('mar'))
+  assert.equal(colecao.arquivo.find(p=>p.id==='banho').video.episodio,'020-gpu')
+})
+
+test('Uma favorita sozinha não bloqueia uma pauta. Produzi-la impede repetir a pergunta em outra pesquisa', t => {
+  const dir=mkdtempSync(join(tmpdir(),'threedim-duplicadas-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const entrada=join(dir,'proposta.json')
+  const proposta=JSON.parse(ler('2026-12-17.json'))
+  const ficha=proposta.pautas.find(p=>p.id==='antena')
+  writeFileSync(entrada,JSON.stringify(proposta))
+  const estado={arquivo:[{...ficha,id:'anterior'}],favoritas:['anterior'],produzidas:['anterior']}
+  const incluir=()=>atualizarPainel(entrada,dir,join(dir,'local'),estado)
+  assert.throws(incluir,/antena → anterior/)
+  assert.throws(()=>ultimaEdicao(dir))
+  estado.produzidas=[]
+  assert.equal(incluir().dados.data,proposta.data)
 })
 
 test('Régua editorial, cortes e limite por evidência', () => {
@@ -155,6 +239,43 @@ test('Edição de dezembro tem origem, agenda, ganchos, vozes e guia coerentes',
   assert.equal([...urls].filter(url=>url.startsWith('https://x.com/')).length,12)
   assert.deepEqual(d.fontes.filter(f=>f.indireto).map(f=>f.id),['fortune'])
   assert.equal(tabela(d),ler('2026-12-16.md'),'Recrie o guia da edição com --guia.')
+})
+
+test('Rodada de 17/12 traz novos temas, recortes do canal e uma grade completa com reservas', () => {
+  const anterior = dados().pautas
+  const d = ordenar(JSON.parse(ler('2026-12-17.json')))
+  const {pautas,semana,leitura} = d
+  assert(pautas.length>=28)
+  assert(pautas.filter(p=>p.formato==='Short').length>=20)
+  assert(pautas.filter(p=>p.outroFormato).length>=12)
+  const ganchos = new Set(anterior.flatMap(p=>[p.gancho,p.alternativa]))
+  const formatos = JSON.parse(ler('../canal.json')).formats
+  for (const p of pautas) {
+    assert(!anterior.some(a=>a.id===p.id || a.nome===p.nome))
+    for (const gancho of [p.gancho,p.alternativa,p.outroFormato?.gancho].filter(Boolean)) {
+      assert(!ganchos.has(gancho),gancho)
+      ganchos.add(gancho)
+    }
+    for (const v of [p,p.outroFormato].filter(Boolean)) {
+      const [min,max]=formatos[v.quadro].targetSeconds
+      assert(v.segundos>=min && v.segundos<=max,p.id)
+      assert.equal(v.voz,v.quadro==='9:16'?'Liam':'Chris')
+    }
+    if (p.formato==='YouTube') assert(p.planoLongo?.capitulos.length>=2,p.id)
+    if (p.notas[3]<3) assert.equal(p.prazo,'Aguardar')
+  }
+  assert.deepEqual([semana.inicio,semana.dias.at(-1).data],['2026-12-18','2026-12-24'])
+  assert.deepEqual([semana.curtos,semana.longos,semana.reservas.length],[14,3,2])
+  assert.equal(semana.total,'41 min 17 s')
+  assert.deepEqual(pautas.filter(p=>['antena','arvore','buffer'].includes(p.id)).map(p=>p.id),['antena','arvore','buffer'])
+  const urls = new Set(pautas.flatMap(p=>p.fontes.map(f=>f.url)))
+  assert(urls.size>=97)
+  assert([...urls].filter(u=>new URL(u).hostname==='x.com').length>=6)
+  assert(leitura.linksGrok>=16)
+  assert.deepEqual(d.fontes.filter(f=>f.indireto).map(f=>f.id),['fortune'])
+  const html=pagina(d,false)
+  for(const id of ['antena','buffer']) assert(html.includes('<template id="'+id+'">'))
+  assert.equal(tabela(d),ler('2026-12-17.md'),'Recrie o guia da edição com --guia.')
 })
 
 test('Rejeita links inseguros, fontes repetidas e contagens inconsistentes', () => {

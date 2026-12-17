@@ -17,12 +17,14 @@
  <symbol id="fechar" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
  <symbol id="ordem" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h9"/></symbol>
  <symbol id="icone-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+ <symbol id="concluido" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.7 12 3 3 5.8-6"/></symbol>
 </svg>
 <header>
  <nav class="corpo">
   <img id="marca" src="{{kit}}/02-Logos/SVG/HTIS-Volt.svg" alt="HTIS">
   <span class="canal">@HighTechInSeconds</span>
   <time id="data"></time>
+  <select id="edicoes" hidden aria-label="Edição da pesquisa"></select>
   <button id="metodo">Método e fontes <svg><use href="#link"/></svg></button>
  </nav>
 </header>
@@ -42,8 +44,12 @@
      <button data-formato="YouTube" aria-pressed="false" title="Melhor como vídeo longo no YouTube">Longos</button>
      <button data-formato="ambos" aria-pressed="false" title="Pautas com um segundo recorte para o outro formato">Ambos</button>
     </div>
-    <button id="salvas" aria-label="Favoritas" aria-pressed="false"><svg><use href="#estrela"/></svg><span class="favoritas">Favoritas</span><span id="quantidade">0</span></button>
+    <div class="colecoes" role="group" aria-label="Meu acervo">
+     <button id="salvas" aria-label="Favoritas" aria-pressed="false"><svg><use href="#estrela"/></svg>Favoritas <span id="quantidade">0</span></button>
+     <button id="feitos" aria-label="Produzidos" aria-pressed="false"><svg><use href="#concluido"/></svg>Produzidos <span id="total-feitos">0</span></button>
+    </div>
    </div>
+   <p id="falha-salvar" role="alert" hidden></p>
    <div class="pesquisa">
     <label><svg><use href="#lupa"/></svg><input type="search" id="busca" placeholder="Buscar tema ou fonte…" autocomplete="off" aria-label="Buscar pauta, empresa ou fonte"></label>
     <select id="area" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option></select>
@@ -60,6 +66,95 @@
  <div class="topo"><h2 id="assunto"></h2><button data-fechar aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
  <div id="texto"></div>
 </dialog>
+<template id="antena">
+ <figure class="orbita">
+  <svg viewBox="0 0 472 178" role="img" aria-label="Esquema do Taijing-6 dobrado dentro da carenagem e com a antena em órbita">
+   <defs>
+    <linearGradient id="metal">
+     <stop stop-color="#22262b"/><stop offset=".23" stop-color="#777d83"/><stop offset=".46" stop-color="#393e44"/><stop offset="1" stop-color="#121518"/>
+    </linearGradient>
+    <pattern id="celulas" width="9" height="6" patternUnits="userSpaceOnUse">
+     <rect width="9" height="6" fill="#22272b" stroke="#848b93" stroke-width=".55"/>
+    </pattern>
+    <g id="painel-solar" stroke="currentColor">
+     <path d="M19 27h21m-21 5h21"/>
+     <path d="M39 18h72v24H39z" fill="url(#celulas)"/>
+     <path d="M75 18v24" stroke-width="2"/>
+    </g>
+    <g id="haste" fill="none" stroke-width="1.4" stroke="var(--v)">
+     <path d="M52 102l-8-45 6 36 3-41 1 50"/>
+    </g>
+   </defs>
+   <g fill="none" stroke="currentColor" stroke-linejoin="round">
+    <path d="M8 155H98M53 2v170M16 71H91" stroke-dasharray="3 4" opacity=".33"/>
+    <path d="M20 155V73Q21 38 53 9Q85 38 86 73V155Z" fill="url(#metal)" stroke-width="1.4"/>
+    <path d="M28 148V74Q28 48 53 21Q78 48 78 74V148Z" fill="#101315"/>
+    <path d="M20 72h8m50 0h8M20 143h8m50 0h8M41 39l8-11" stroke-width="2"/>
+    <path d="M34 148v-6h38v6M38 142v-6h30v6M39 136v-33h28v33Z" fill="#252a2f"/>
+    <path d="M43 131v-21h20v21ZM34 106h3v27h-3zm35 0h3v27h-3zM48 115h10v7H48z"/>
+    <use href="#haste"/><use href="#haste" transform="translate(106 0) scale(-1 1)"/>
+    <path d="M42 102h22M43 94h20M48 49h10v4H48z" stroke="var(--v)"/>
+    <path d="M65 74h45l25-26h44" stroke="var(--v)" stroke-dasharray="4 4"/>
+    <circle cx="64" cy="74" r="2.4" fill="var(--v)" stroke="none"/>
+    <path d="M171 44l9 4-9 4" stroke="var(--v)" stroke-width="1.5"/>
+   </g>
+   <g font-family="var(--mono)">
+    <text x="106" y="112" font-size="13" fill="currentColor">ÁREA ABERTA</text>
+    <text x="104" y="140" font-size="25" fill="var(--v)">&gt; 30 m²</text>
+   </g>
+   <g transform="translate(332 99) rotate(-12)" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <use href="#painel-solar"/><use href="#painel-solar" transform="scale(-1 1)"/>
+    <path d="M-23 7H23V39L14 46H-14L-23 39Z" fill="url(#metal)"/>
+    <path d="M-15 15h30v27h-30zM-23 36l8 6m30 0 8-6M-17 8v34M17 8v34" fill="#24292f"/>
+    <path d="M-10 22H3v13H-10zM8 22h2m-2 4h2m-2 4h2M-9 46v4H9v-4"/>
+    <ellipse rx="19" ry="9" fill="#24292f"/>
+    <path id="membrana" fill="var(--v)" fill-opacity=".1" stroke="var(--v)" stroke-width="1.6"/>
+    <path id="malha" stroke="var(--v)" opacity=".38" stroke-width=".68"/>
+    <path id="varetas" stroke="var(--v)" stroke-width="1" opacity=".9"/>
+    <path id="cabos"/>
+    <ellipse rx="8" ry="4" fill="#383d3d"/>
+    <path d="M-3 0v-56h6V0" fill="#17191c"/>
+    <path d="M-6-55h12v-9H-6zM-3-64v-3h6v3" fill="url(#metal)"/>
+   </g>
+  </svg>
+  <label for="dobras">Desdobrar a antena <output id="fase" for="dobras"></output></label>
+  <input id="dobras" type="range" min="0" max="100" value="100">
+  <figcaption>Esquema sem escala. A MinoSpace informa que o refletor aberto passa de 30 m², mais que uma sala de 20 por 16 pés.</figcaption>
+ </figure>
+</template>
+<template id="buffer">
+ <figure class="rede">
+  <div class="termica">
+   <svg class="desenho" viewBox="0 0 256 140" role="img" aria-label="Reserva de vídeo ao longo dos primeiros doze segundos">
+    <defs>
+     <linearGradient id="reserva" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="var(--v)" stop-opacity=".32"/><stop offset="1" stop-color="var(--v)" stop-opacity=".04"/>
+     </linearGradient>
+    </defs>
+    <g stroke="currentColor" fill="none">
+     <path d="M32 8V110H242" opacity=".65"/>
+     <path d="M32 70H242M32 30H242M102 10V110M172 10V110M242 10V110" stroke-dasharray="3 4" opacity=".28"/>
+    </g>
+    <g fill="currentColor" font-family="var(--mono)" font-size="13">
+     <text x="0" y="35">8 s</text><text x="0" y="75">4 s</text>
+     <g text-anchor="middle"><text x="32" y="131">0</text><text x="102" y="131">4 s</text><text x="172" y="131">8 s</text><text x="240" y="131">12 s</text></g>
+    </g>
+    <path id="saldo" fill="url(#reserva)"/>
+    <path id="curva" stroke="var(--v)" stroke-width="2.6" fill="none"/>
+    <circle cx="32" cy="70" r="4" fill="var(--v)"/>
+    <circle id="fim-reserva" r="5.5" fill="var(--v)" stroke="#101315" stroke-width="2"/>
+   </svg>
+   <div class="tempo">
+    <small id="medida"></small>
+    <output id="pausa" for="entrada"></output>
+    <p id="estado-reserva"></p>
+   </div>
+  </div>
+  <label for="entrada">Chegada de vídeo <output for="entrada" id="velocidade"></output></label>
+  <input id="entrada" type="range" min="0" max="30" step="1" value="10">
+  <figcaption>O vídeo consome 20 Mb/s e começa com 4 s de reserva. A linha mostra quanto resta até a primeira pausa ou 12 s de reprodução. Simulação com taxas constantes.</figcaption>
+ </figure>
+</template>
 <template id="calor">
  <figure>
   <div class="termica">
@@ -108,6 +203,7 @@
   <figcaption>Reconstrução da mudança de cor. O resultado descrito é o do RTINGS na LG G6. Esta tela não mede a fluidez.</figcaption>
  </figure>
 </template>
+<button id="novidade" hidden>Nova pesquisa disponível ↗</button>
 <p id="aviso" role="status" hidden></p>
 <script id="dados" type="application/json">{{dados}}</script>
 <script type="module">{{codigo}}</script>

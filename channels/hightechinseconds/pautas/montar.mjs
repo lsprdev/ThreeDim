@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
+import { DatabaseSync } from 'node:sqlite'
+import { lerPautas } from '../../../studio/pautas.ts'
+import { compararProduzidos, entregas, reunir } from './historico.mjs'
 import { conferir, lerRecurso, marca, pasta } from '../kit.mjs'
 import { tratarFormato, planejarSemana, guiaDaSemana, guiaDoFormato } from './semana.mjs'
 
@@ -47,7 +51,7 @@ export function ordenar(dados) {
   }
   const ids = new Set()
   const lista = dados.pautas.map(p => {
-    assert(typeof p.id === 'string' && /^[a-z0-9-]+$/.test(p.id) && !ids.has(p.id), 'ID inválido ou repetido em ' + p.id)
+    assert(typeof p.id === 'string' && /^[a-z0-9-]{1,128}$/.test(p.id) && !ids.has(p.id), 'ID inválido ou repetido em ' + p.id)
     ids.add(p.id)
     assert(['Short', 'YouTube'].includes(p.formato))
     for (const k of ['nome','area','gancho','alternativa','sinal','abertura','explicacao','cuidado','prazo'])
@@ -125,44 +129,145 @@ function dataValida(data) {
     new Date(data).toISOString().slice(0, 10) === data
 }
 
-export function ultimaEdicao(diretorio = dir) {
-  const datas = readdirSync(diretorio, {withFileTypes:true})
+function listarEdicoes(diretorio) {
+  return readdirSync(diretorio, {withFileTypes:true})
     .filter(item => item.isFile() && item.name.endsWith('.json'))
     .map(item => item.name.slice(0, -5))
     .filter(dataValida)
-  assert(datas.length, 'Nenhuma edição de pautas encontrada.')
-  return datas.sort().at(-1)
+    .sort().reverse()
 }
 
-function lerEdicao(data) {
+export function ultimaEdicao(diretorio = dir) {
+  const datas = listarEdicoes(diretorio)
+  assert(datas.length, 'Nenhuma edição de pautas encontrada.')
+  return datas[0]
+}
+
+function lerEdicao(data, diretorio = dir) {
   assert(dataValida(data), 'Use a data da pesquisa em AAAA-MM-DD.')
-  const dados = ordenar(JSON.parse(ler(join(dir, data + '.json'))))
+  const dados = ordenar(JSON.parse(ler(join(diretorio, data + '.json'))))
   assert.equal(dados.data, data)
   return dados
 }
 
-export function painelAtual() {
+export function resumoAtual(diretorio = dir) {
+  const {data,corte} = lerEdicao(ultimaEdicao(diretorio),diretorio)
+  return {data,corte}
+}
+
+export function catalogoPautas(diretorio = dir) {
+  const edicoes = new Set(listarEdicoes(diretorio))
+  const fichas = new Map()
+  function origem(data,id) {
+    if (!edicoes.has(data)) return
+    if (!fichas.has(data)) {
+      const {pautas} = lerEdicao(data,diretorio)
+      fichas.set(data,new Map(pautas.map(p=>[p.id,{...p,edicao:data,totalOrigem:pautas.length}])))
+    }
+    return fichas.get(data).get(id)
+  }
+  const videos = entregas(origem)
+  return {
+    resolver: (data,id) => {
+      const pronta = videos.find(p=>p.id===id)
+      if (pronta && pronta.edicao===data) return pronta
+      if (!edicoes.has(data)) return
+      return pronta && !pronta.edicao ? pronta : origem(data,id)
+    },
+    colecao: (registros=[]) => reunir(videos,registros)
+  }
+}
+
+export function historicoLocal() {
+  const arquivo=resolve(pasta,'../../estudio.sqlite')
+  const catalogo=catalogoPautas()
+  if (!existsSync(arquivo)) return catalogo.colecao()
+  const db=new DatabaseSync(arquivo,{readOnly:true})
+  try { return catalogo.colecao(lerPautas(db)) }
+  finally { db.close() }
+}
+
+export function painelAtual(data = null, registros = []) {
+  const edicoes = listarEdicoes(dir)
+  const selecionada = data ?? edicoes[0]
+  assert(edicoes.includes(selecionada), 'Edição indisponível.')
+  const dados = lerEdicao(selecionada)
   // Só o modelo e a folha de estilos escolhem os arquivos locais incorporados.
   const tipos = {svg: 'image/svg+xml', ttf: 'font/ttf', woff: 'font/woff'}
-  return pagina(lerEdicao(ultimaEdicao()), existsSync(marca), rel => {
+  const colecao=catalogoPautas().colecao(registros)
+  return pagina({...dados, edicoes, colecao}, existsSync(marca), rel => {
     const tipo = tipos[rel.split('.').at(-1)]
     assert(tipo, 'Tipo de recurso desconhecido.')
     return 'data:' + tipo + ';base64,' + lerRecurso(rel).toString('base64')
   })
 }
 
-export function montar(data, guia = false) {
-  const dados = lerEdicao(data)
+function gerarArquivos(dados, guia, diretorio, base) {
+  const {data} = dados
   const kit = existsSync(marca)
   if (kit) conferir(marca)
-  const html = pagina(dados, kit)
-  if (guia) publicarLocal(join(dir, data + '.md'), tabela(dados))
-  const base = join(pasta, 'pautas')
+  // O HTML de arquivo pode ser copiado. As estrelas e as marcações pessoais ficam no Studio.
+  const html = pagina({...dados,colecao:catalogoPautas().colecao()}, kit)
   mkdirSync(base, {recursive:true})
   const arquivo = join(base, data + '.html')
   publicarLocal(arquivo, html)
+  if (guia) publicarLocal(join(diretorio, data + '.md'), tabela(dados))
+  return arquivo
+}
+
+// O JSON é a entrada que o Studio lê. Só o tornamos visível após validar e gerar os derivados.
+export function atualizarPainel(entrada, diretorio = dir, base = join(pasta,'pautas'), historico) {
+  const fonte = JSON.parse(ler(entrada))
+  const {data} = fonte
+  assert(dataValida(data), 'Data da pesquisa inválida.')
+  const dados = ordenar(fonte)
+  const datas = listarEdicoes(diretorio)
+  const destino = join(diretorio, data + '.json')
+  assert(!datas.length || data >= datas[0], 'Para editar uma edição anterior, use a data e --guia.')
+  assert(!existsSync(destino) || datas.includes(data), 'Destino da pesquisa inválido.')
+  let candidatas = dados.pautas
+  if (datas.includes(data)) {
+    const antes = lerEdicao(data,diretorio)
+    const existentes = new Set(antes.pautas.map(p=>p.id))
+    candidatas = candidatas.filter(p=>!existentes.has(p.id))
+    if (!isDeepStrictEqual(antes,dados)) {
+      assert(Date.parse(dados.corte)>Date.parse(antes.corte), 'Informe o novo horário de corte da pesquisa.')
+      const formatos = new Map(dados.pautas.map(p=>[p.id,p.formato]))
+      assert(antes.pautas.every(p=>formatos.get(p.id)===p.formato),
+        'Ao complementar o dia, preserve as pautas existentes e os seus formatos.')
+    }
+  }
+  const colecao = historico ?? (diretorio===dir ? historicoLocal() : null)
+  if (colecao) {
+    const repetidas = compararProduzidos(colecao,candidatas)
+    assert(!repetidas.length,'Revise as pautas que coincidem com vídeos já produzidos. Correspondências de ID ou título em '+
+      repetidas.map(p=>p.id+' → '+p.produzido).join(', '))
+  }
+  const arquivo = gerarArquivos(dados,true,diretorio,base)
+  publicarLocal(destino, JSON.stringify(fonte,null,2)+'\n')
+  return {dados,arquivo}
+}
+
+function informar({dados,arquivo}) {
+  const kit = existsSync(marca)
   console.log(dados.pautas.length + ' pautas · ' + new Set(dados.pautas.flatMap(p => p.fontes.map(f => f.url))).size + ' links · ' + (kit ? 'Volt' : 'fontes de sistema'))
   console.log(arquivo)
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
-  montar(process.argv[2], process.argv.includes('--guia'))
+
+export function montar(data, guia = false) {
+  const dados = lerEdicao(data)
+  informar({dados,arquivo:gerarArquivos(dados,guia,dir,join(pasta,'pautas'))})
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv[2]==='--historico') {
+    const {arquivo,favoritas,produzidas} = historicoLocal()
+    console.log(JSON.stringify(arquivo.map(p=>({
+      id:p.id, nome:p.nome, pergunta:p.video?.titulo || p.gancho, explicacao:p.explicacao,
+      edicao:p.edicao, episodio:p.video?.episodio,
+      favorita:favoritas.includes(p.id), produzida:produzidas.includes(p.id)
+    })),null,2))
+  }
+  else if (process.argv[2]==='--atualizar') informar(atualizarPainel(process.argv[3]))
+  else montar(process.argv[2], process.argv.includes('--guia'))
+}

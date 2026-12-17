@@ -37,13 +37,88 @@ const indice = new Map(pautas.map(p=>[p.id,texto(p)]))
 const corresponde = (s, t) => t.length <= 2 ? s.split(/[^a-z0-9]+/).includes(t) : s.includes(t)
 const itens = (n, nome) => n + ' ' + nome + (n===1?'':'s')
 const fontes = lista => `<ul class="fontes">${lista.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(f.nome)}<em>${esc(f.origem==='Grok / X' ? 'Pista do Grok · post não conferido diretamente' : f.obs || new URL(f.url).hostname.replace(/^www\./,''))}</em></span>${ico('link')}</a></li>`).join('')}</ul>`
-let favoritas = new Set()
-let formato = 'todos', salvas = false, visiveis = pautas, ativa = pautas[0], aba = 'direcao', aproveitamento = 100
-let aviso
-try {
-  const ids = JSON.parse(localStorage.getItem(chave))
-  if (Array.isArray(ids)) favoritas = new Set(ids.filter(id => todas.has(id)))
-} catch { /* O navegador pode não oferecer armazenamento em file://. */ }
+const noStudio = Boolean(d.edicoes && d.colecao && /^https?:$/.test(location.protocol))
+const arquivo = new Map()
+let favoritas = new Set(), produzidas = new Set()
+let formato = 'todos', salvas = false, feitos = false, visiveis = pautas, ativa = pautas[0], aba = 'direcao', aproveitamento = 100
+let aviso, fila=Promise.resolve()
+const pendentes=new Set()
+const dataCurta = data => data.split('-').reverse().join('/')
+const videoDe = p => arquivo.get(p.id)?.video
+
+function receberColecao(estado) {
+  favoritas = new Set(estado.favoritas)
+  produzidas = new Set(estado.produzidas)
+  arquivo.clear()
+  todas.clear()
+  indice.clear()
+  for (const p of estado.arquivo) {
+    arquivo.set(p.id,p)
+    todas.set(p.id,p)
+    indice.set(p.id,texto(p)+' '+normal(p.video?.titulo||''))
+  }
+  for (const p of pautas) {
+    todas.set(p.id,p)
+    indice.set(p.id,texto(p)+' '+normal(videoDe(p)?.titulo||''))
+  }
+}
+
+function anteriores(data, sufixo='') {
+  try {
+    const valor = JSON.parse(localStorage.getItem('threedim:pautas:'+d.canal+':'+data+sufixo))
+    return Array.isArray(valor) ? valor.filter(id=>typeof id==='string' && /^[a-z0-9-]{1,128}$/.test(id)) : []
+  } catch { return [] }
+}
+
+function problema(msg) {
+  $('falha-salvar').hidden=!msg
+  $('falha-salvar').textContent=msg
+}
+
+async function consultar(mudanca) {
+  const resposta = await fetch('/api/pautas',{
+    cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6500),
+    ...(mudanca ? {
+      method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-ThreeDim':'studio'},
+      body:JSON.stringify(mudanca)
+    } : {})
+  })
+  if (!resposta.ok) throw Error('A gravação não foi confirmada pelo Studio.')
+  return resposta.json()
+}
+
+async function iniciarColecao() {
+  receberColecao(d.colecao || {favoritas:[],produzidas:[],arquivo:[]})
+  if (!noStudio) {
+    for (const id of anteriores(d.data)) if (todas.has(id)) favoritas.add(id)
+    for (const id of anteriores(d.data,':produzidas')) if (todas.has(id)) produzidas.add(id)
+    if (/^https?:$/.test(location.protocol))
+      problema('Esta versão do Studio salva só no navegador. Abra a versão atual com make painel para reunir suas pesquisas.')
+    return
+  }
+  // Somente as chaves datadas das pesquisas conhecidas. Os planos de cada semana ficam intactos.
+  try {
+    for (const [campo,sufixo] of [['favorita',''],['produzida',':produzidas']]) {
+      const importar=d.edicoes.flatMap(data=>anteriores(data,sufixo).map(id=>({data,id})))
+      for (let i=0;i<importar.length;i+=200)
+        receberColecao(await consultar({campo,importar:importar.slice(i,i+200)}))
+    }
+  } catch {
+    problema('Não foi possível trazer todas as marcações antigas. Elas permanecem no navegador. Reabra o painel para tentar de novo.')
+  }
+}
+
+async function sincronizarColecao() {
+  if (!noStudio || document.hidden || pendentes.size || $('editor') && $('info').open) return
+  const inicio=fila
+  try {
+    const estado=await consultar()
+    if (inicio!==fila || (JSON.stringify(estado.favoritas)===JSON.stringify([...favoritas]) &&
+        JSON.stringify(estado.produzidas)===JSON.stringify([...produzidas]))) return
+    receberColecao(estado)
+    preencher()
+  } catch { /* A última seleção confirmada segue visível enquanto o servidor estiver fora. */ }
+}
 
 function avisar(msg) {
   clearTimeout(aviso)
@@ -52,18 +127,55 @@ function avisar(msg) {
   aviso = setTimeout(() => $('aviso').hidden = true, 3000)
 }
 
-function favoritar(id) {
-  if (favoritas.has(id)) favoritas.delete(id)
-  else favoritas.add(id)
-  try { localStorage.setItem(chave,JSON.stringify([...favoritas])) }
-  catch { avisar('Favoritas só nesta sessão. Use Copiar seleção para guardar a lista.') }
-  if (salvas) return preencher()
-  $('quantidade').textContent = favoritas.size
-  document.querySelectorAll('[data-fav="'+id+'"]').forEach(btn => {
-    const tem = favoritas.has(id)
-    btn.setAttribute('aria-pressed',tem)
-    btn.title = tem?'Remover das favoritas':'Adicionar às favoritas'
+function marcar(id,campo) {
+  const p=todas.get(id)
+  const estrela=campo==='favorita'
+  const operacao=campo+':'+id
+  if (!p || pendentes.has(operacao) || (!estrela && videoDe(p))) return
+  const valor=!(estrela?favoritas:produzidas).has(id)
+  const controle=estrela?'data-fav':'data-feita'
+  const seletor='['+controle+'="'+id+'"]'
+  const foco=document.activeElement?.matches(seletor) ? document.activeElement : null
+  const origem=foco?.closest('.linha') ? '.linha ' : '.ficha '
+  pendentes.add(operacao)
+  for (const b of document.querySelectorAll(seletor)) b.disabled=true
+  // Cada resposta contém toda a coleção. Processar em ordem evita perder cliques em pautas diferentes.
+  fila=fila.then(()=>salvar(p,campo,valor,seletor)).finally(()=>{
+    pendentes.delete(operacao)
+    for (const b of document.querySelectorAll(seletor)) b.disabled=false
+    if (foco && document.activeElement===document.body)
+      document.querySelector(origem+seletor)?.focus({preventScroll:true})
   })
+}
+async function salvar(p,campo,valor,seletor) {
+  const id=p.id
+  const estrela=campo==='favorita'
+  try {
+    if (noStudio) {
+      receberColecao(await consultar({data:p.edicao||d.data,id,campo,valor}))
+      problema('')
+    } else {
+      const ids=new Set(estrela?favoritas:produzidas)
+      if (valor) ids.add(id)
+      else ids.delete(id)
+      localStorage.setItem(chave+(estrela?'':':produzidas'),JSON.stringify([...ids]))
+      if (estrela) favoritas=ids
+      else produzidas=ids
+      problema('Esta cópia guarda as marcações no navegador. Use o painel atualizado do Studio para reunir as edições.')
+    }
+    if (estrela && !salvas) {
+      $('quantidade').textContent=favoritas.size
+      for (const b of document.querySelectorAll(seletor)) {
+        b.setAttribute('aria-pressed',favoritas.has(id))
+        b.title=favoritas.has(id)?'Remover das favoritas':'Adicionar às favoritas'
+      }
+    } else {
+      preencher()
+    }
+  } catch {
+    problema('Não foi possível salvar a alteração. Confira o servidor do Studio e tente de novo.')
+    avisar('Alteração não salva')
+  }
 }
 function estrela(p) {
   const tem = favoritas.has(p.id)
@@ -71,43 +183,68 @@ function estrela(p) {
 }
 function linha(p) {
   const atual = p === ativa
+  const pronto=produzidas.has(p.id)
+  const video=videoDe(p)
+  const posicao=feitos ? '✓' : p.posicao ? dois(p.posicao) : '—'
+  const nota=feitos ? (video?'#'+video.episodio.split('-')[0]:'') : (p.nota ?? '')
+  const prazo=pronto?'Produzido':p.prazo
+  const data=(salvas || feitos) && p.edicao ? '<i></i>'+dataCurta(p.edicao) : ''
   return `<div class="linha${atual?' atual':''}">
   <button class="abrir" data-id="${p.id}" aria-current="${atual}">
-   <span class="codigo">${dois(p.posicao)}</span><span>${esc(p.nome)}<small><b>${p.tipo} · ${p.duracao}</b><i></i>${esc(p.area)}<i></i>${esc(p.prazo)}</small></span>
-   <span class="pontos" aria-label="${p.nota} pontos">${p.nota}</span>
+   <span class="codigo">${esc(posicao)}</span><span>${esc(p.nome)}<small><b>${p.tipo} · ${video?.tempo||p.duracao}</b><i></i>${esc(p.area)}${data}${feitos?'':'<i></i><span class="'+(pronto?'feito':'')+'">'+esc(prazo)+'</span>'}</small></span>
+   <span class="pontos">${esc(nota)}</span>
   </button>${estrela(p)}</div>`
 }
 function preencher() {
   const termos = normal($('busca').value).split(/\s+/).filter(Boolean)
   const area = $('area').value, faixa = $('faixa').value
-  visiveis = pautas.filter(p =>
-    (formato === 'todos' || p.formato === formato || (formato==='ambos' && p.outroFormato)) && (!area || p.area===area) &&
-    (!faixa || p.faixa===faixa) && (!salvas || favoritas.has(p.id)) &&
+  const grupo = salvas?favoritas:feitos?produzidas:null
+  const lista = grupo ? [...grupo].map(id=>arquivo.get(id)||todas.get(id)).filter(Boolean) : pautas
+  const areas=[...new Set(lista.map(p=>p.area))].sort((a,b)=>a.localeCompare(b,'pt-BR'))
+  $('area').replaceChildren(new Option('Todos os assuntos',''),...areas.map(a=>new Option(a,a)))
+  if (areas.includes(area)) $('area').value=area
+  visiveis = lista.filter(p =>
+    (formato === 'todos' || p.formato === formato || (formato==='ambos' && p.outroFormato)) &&
+    (!$('area').value || p.area===$('area').value) && (!faixa || p.faixa===faixa) &&
     termos.every(t => corresponde(indice.get(p.id),t)))
-  if (!visiveis.includes(ativa)) ativa = visiveis[0]
-  $('selecao').hidden = !salvas && formato==='todos' && !termos.length && !area && !faixa
-  $('resultado').textContent = itens(visiveis.length,'pauta') + (formato==='ambos'?' com duas versões':'')
-  $('copiar').hidden = !salvas || !visiveis.length
+  ativa = visiveis.find(p=>p.id===ativa?.id) || visiveis[0]
+  $('selecao').hidden = !grupo && formato==='todos' && !termos.length && !area && !faixa
+  $('resultado').textContent = itens(visiveis.length,'pauta') + (grupo?' · todas as edições':formato==='ambos'?' com duas versões':'')
+  $('copiar').hidden = !grupo || !visiveis.length
   $('quantidade').textContent = favoritas.size
+  $('total-feitos').textContent = produzidas.size
   $('salvas').setAttribute('aria-pressed',salvas)
-  document.querySelectorAll('[data-formato]').forEach(b => b.setAttribute('aria-pressed',b.dataset.formato===formato))
-  $('lista').innerHTML = visiveis.length ? Object.entries(classes).map(([tier,titulo]) => {
-    const grupo = visiveis.filter(p => p.faixa === tier)
-    if (!grupo.length) return ''
-    return `<section class="bloco" data-tier="${tier}"><div class="camada"><span class="selo">${tier}</span><h2>${titulo}</h2><span class="legenda">${itens(grupo.length,'pauta')}</span></div>${grupo.map(linha).join('')}</section>`
-  }).join('') : `<p class="vazio">${salvas && !favoritas.size?'Marque uma estrela na lista para guardar a pauta neste navegador.':'Nenhuma pauta combina com esses filtros. Tente outro termo ou limpe os filtros.'}</p>`
+  $('feitos').setAttribute('aria-pressed',feitos)
+  document.querySelectorAll('[data-formato]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.formato===formato))
+  if (!visiveis.length) {
+    const vazio = salvas && !favoritas.size ? 'Marque uma estrela para guardar a pauta entre pesquisas.' :
+      feitos && !produzidas.size ? 'Os episódios finalizados e as pautas marcadas como produzidas aparecem aqui.' :
+      'Nenhuma pauta combina com esses filtros. Tente outro termo ou limpe os filtros.'
+    $('lista').innerHTML=`<p class="vazio">${vazio}</p>`
+  } else if (grupo) {
+    $('lista').innerHTML=`<section class="bloco arquivo"><div class="camada"><span class="selo">${ico(salvas?'estrela':'concluido')}</span><h2>${salvas?'Favoritas':'Produzidos'}</h2><span class="legenda">${itens(visiveis.length,'pauta')}</span></div>${visiveis.map(linha).join('')}</section>`
+  } else {
+    $('lista').innerHTML = Object.entries(classes).map(([tier,titulo]) => {
+      const grupo = visiveis.filter(p => p.faixa === tier)
+      if (!grupo.length) return ''
+      return `<section class="bloco" data-tier="${tier}"><div class="camada"><span class="selo">${tier}</span><h2>${titulo}</h2><span class="legenda">${itens(grupo.length,'pauta')}</span></div>${grupo.map(linha).join('')}</section>`
+    }).join('')
+  }
   if (!ativa && $('celular').open) $('celular').close()
   ficha()
 }
-function limpar() {
-  salvas=false
+function limpar(secao) {
+  salvas=secao==='favoritas'
+  feitos=secao==='produzidos'
   formato='todos'
+  aba='direcao'
   for (const id of ['busca','area','faixa']) $(id).value=''
   preencher()
   $('lista').scrollTop=0
 }
 function escolher(id, navegar=false) {
-  ativa = todas.get(id)
+  ativa = visiveis.find(p=>p.id===id)
+  if (!ativa) return
   if (!navegar) aba = 'direcao'
   document.querySelectorAll('[data-id]').forEach(b => {
     const atual=b.dataset.id===id
@@ -125,6 +262,60 @@ function calcular() {
   $('tempo').textContent = Math.floor(minutos / 60) + 'h' + dois(minutos % 60)
   $('percentual').textContent = aproveitamento+'%'
   $('taxa').setAttribute('aria-valuetext',aproveitamento+' por cento do calor. Tempo estimado de '+$('tempo').textContent)
+}
+
+// Esquema em perspectiva. Os ângulos servem para visualizar as dobras,
+// sem presumir a cinemática ou as dimensões das articulações do Taijing-6.
+function desdobrar() {
+  const controle = $('dobras')
+  const fracao = controle.valueAsNumber / 100
+  const juntas = [[5,0]]
+  for (const [inicial,final] of [[86,4],[-84,12],[84,23]]) {
+    const a = (inicial + (final-inicial)*fracao) * Math.PI / 180
+    const [r,h] = juntas.at(-1)
+    juntas.push([r + 39*Math.cos(a), h + 39*Math.sin(a)])
+  }
+  const ponto = ([r,h],a) => (r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)*.43-h*.9).toFixed(2)
+  const anel = junta => 'M'+Array.from({length:48},(_,i)=>ponto(junta,Math.PI*i/24)).join('L')+'Z'
+  const raios = Array.from({length:16},(_,i)=>i*Math.PI/8)
+  $('membrana').setAttribute('d',anel(juntas.at(-1)))
+  $('varetas').setAttribute('d',raios.map(a=>'M'+juntas.map(p=>ponto(p,a)).join('L')).join(''))
+  const linhas = []
+  for (let i=1;i<juntas.length;i++) {
+    const [r,h] = juntas[i-1]
+    const [r1,h1] = juntas[i]
+    for (let j=1;j<=4;j++) linhas.push(anel([r+(r1-r)*j/4,h+(h1-h)*j/4]))
+  }
+  $('malha').setAttribute('d',linhas.join(''))
+  $('cabos').setAttribute('d',[-1,0,1].map(i=>'M0,-57L'+ponto(juntas[2],Math.PI/2+i*2*Math.PI/3)).join(''))
+  const fase = fracao===0 ? 'Recolhida' : fracao===1 ? 'Aberta' : 'Em abertura'
+  $('fase').textContent = fase
+  controle.setAttribute('aria-valuetext',fase+' · posição '+controle.value+' de 100')
+}
+
+function simularReserva() {
+  const controle = $('entrada')
+  const taxa = controle.valueAsNumber
+  const perda = 1 - taxa/20 // segundos de vídeo consumidos a mais por segundo de reprodução
+  const pausa = perda>0 ? 4/perda : Infinity
+  const tempo = Math.min(pausa,12)
+  const x = 32 + 17.5*tempo
+  const y = 70 + 10*perda*tempo
+  const linha = 'M32 70L'+x+' '+y
+  $('curva').setAttribute('d',linha)
+  $('saldo').setAttribute('d',linha+'V110H32Z')
+  $('fim-reserva').setAttribute('cx',x)
+  $('fim-reserva').setAttribute('cy',y)
+  $('velocidade').textContent = taxa+' Mb/s'
+  const pausaPrevista = Number.isFinite(pausa)
+  $('medida').textContent = pausaPrevista ? 'Até a pausa' : 'Reserva em 12 s'
+  const valor = pausaPrevista ? pausa : 4-perda*tempo
+  const segundos = valor.toLocaleString('pt-BR',{maximumFractionDigits:1})+' s'
+  $('pausa').textContent = segundos
+  $('estado-reserva').textContent = perda>0 ? 'Reserva em queda' : perda===0 ? 'Sem pausa · estável' : 'Sem pausa · em alta'
+  const situacao = pausaPrevista ? 'Pausa em '+segundos : 'Sem pausa. Reserva de '+segundos+' em 12 s'
+  controle.setAttribute('aria-valuetext',taxa+' megabits por segundo. '+situacao)
+  $('curva').ownerSVGElement.setAttribute('aria-label','Reserva inicial de quatro segundos. '+situacao)
 }
 
 function comparar(fundo) {
@@ -151,6 +342,10 @@ function guiaFormato(p) {
 
 function verAba() {
   const p=ativa
+  if (!p.notas) {
+    $('conteudo').innerHTML=`<h3>Sobre o vídeo</h3><p>${esc(p.explicacao || p.nome)}</p>`
+    return
+  }
   const valores=p.notas.map((v,i)=>v*d.pesos[i])
   const tabs = {
     direcao: `${guiaFormato(p)}<h3>Primeiro plano</h3><p>${esc(p.abertura)}</p>
@@ -167,6 +362,15 @@ function verAba() {
   $('conteudo').innerHTML = tabs[aba]
   document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===aba))
 }
+function situacao(p) {
+  const video=videoDe(p)
+  const marcada=produzidas.has(p.id)
+  const origem=p.edicao ? 'Pesquisa de '+dataCurta(p.edicao) : ''
+  const botao=video ? `<span class="confirmado">${ico('concluido')} Produzido · ${esc(video.episodio)}</span>` :
+    `<button class="estado" data-feita="${p.id}" aria-pressed="${marcada}">${ico('concluido')} ${marcada?'Produzido · Desfazer':'Marcar como produzido'}</button>`
+  const link=video?.disponivel && noStudio ? `<a href="/media/${esc(video.episodio)}/reel" target="_blank" rel="noopener">Assistir ao vídeo ↗</a>` : ''
+  return `<div class="situacao">${botao}${link || esc(origem)}</div>`
+}
 function ficha() {
   const p=ativa
   const host=estreita.matches?$('celular'):$('lateral')
@@ -175,9 +379,12 @@ function ficha() {
     return
   }
   const pos=visiveis.indexOf(p)
+  const video=videoDe(p)
+  const rank=p.notas ? `${p.faixa} · ${p.nota}` : 'HTIS'
+  const info=(feitos || salvas) && p.edicao ? dataCurta(p.edicao) : p.posicao ? `#${dois(p.posicao)} / ${p.totalOrigem||pautas.length}` : esc(video?.episodio||'')
   host.innerHTML=`<article class="ficha" aria-label="${esc(p.nome)}">
     <div class="topo">
-     <div class="por"><span class="rank">${p.faixa} · ${p.nota}</span><span class="tag">#${dois(p.posicao)} / ${pautas.length}</span></div>
+     <div class="por"><span class="rank">${rank}</span><span class="tag">${info}</span></div>
      <div class="navegar">
       ${estrela(p)}
       <button class="voltar" data-mover="-1" ${pos===0?'disabled':''} aria-label="Anterior">${ico('seta')}</button>
@@ -186,21 +393,33 @@ function ficha() {
      </div>
     </div>
     <div class="miolo" tabindex="0">
-     <div class="detalhes"><small>${p.tipo} · ${p.duracao}</small><span>${p.quadro}</span><span>${esc(p.voz)}</span><span>${esc(p.prazo)}</span></div>
-     <blockquote lang="en-US">${esc(p.gancho)}</blockquote>
-     <div class="abas" role="group" aria-label="Conteúdo da ficha">
+     <div class="detalhes"><small>${p.tipo} · ${video?.tempo||p.duracao}</small><span>${p.quadro}</span><span>${esc(p.voz)}</span><span>${produzidas.has(p.id)?'Produzido':esc(p.prazo)}</span></div>
+     <blockquote lang="en-US">${esc(video?.titulo||p.gancho)}</blockquote>
+     ${situacao(p)}
+     <div class="abas" role="group" aria-label="Conteúdo da ficha" ${p.notas?'':'hidden'}>
       <button data-aba="direcao">Direção</button><button data-aba="fontes">Fontes (${p.fontes.length})</button><button data-aba="nota">Nota</button>
      </div>
      <div class="painel" id="conteudo"></div>
     </div>
   </article>`
-  if (p.ensaio) host.querySelector('blockquote').after($(p.ensaio).content.cloneNode(true))
-  if (p.ensaio==='calor') {
+  // Quando a ilustração leva o id da pauta, não é necessário repetir o nome na ficha.
+  const ensaio = p.ensaio ?? p.id
+  const modelo = $(ensaio)
+  if (modelo instanceof HTMLTemplateElement) host.querySelector('blockquote').after(modelo.content.cloneNode(true))
+  if (ensaio==='calor') {
     $('taxa').value=aproveitamento
     $('taxa').addEventListener('input',calcular)
     calcular()
   }
-  if (p.ensaio==='padrao') comparar('preto')
+  if (ensaio==='padrao') comparar('preto')
+  if (ensaio==='antena') {
+    $('dobras').oninput=desdobrar
+    desdobrar()
+  }
+  if (ensaio==='buffer') {
+    $('entrada').oninput=simularReserva
+    simularReserva()
+  }
   verAba()
 }
 
@@ -261,14 +480,14 @@ function atualizarEditor() {
   })
   function opcoes(i,col,id) {
     const longo=col==='longo'
-    const disponiveis=pautas.filter(p=>elegivel(p) && p.formato===(longo?'YouTube':'Short'))
+    const disponiveis=pautas.filter(p=>elegivel(p) && (p.id===id || !produzidas.has(p.id)) && p.formato===(longo?'YouTube':'Short'))
     const rotulo=longo?'Longo':'Curto '+(col+1)
     return `<label class="slot ${longo?'longo':''}"><small>${rotulo}${id?' · '+todas.get(id).duracao:''}</small>
       <select aria-label="${semana.dias[i].legenda} · ${rotulo}" data-dia="${i}" data-col="${col}">
        <option value="">${longo?'Sem longo':'Em aberto'}</option>
        ${disponiveis.map(p=>{
          const uso=diaDe.has(p.id)&&p.id!==id?' · '+diaDe.get(p.id):''
-         return `<option value="${p.id}" ${id===p.id?'selected':''}>${favoritas.has(p.id)?'★ ':''}${esc(p.nomeBreve+uso)}</option>`
+         return `<option value="${p.id}" ${id===p.id?'selected':''}>${produzidas.has(p.id)?'✓ ':favoritas.has(p.id)?'★ ':''}${esc(p.nomeBreve+uso)}</option>`
        }).join('')}
       </select></label>`
   }
@@ -285,7 +504,7 @@ function chamadaDaSemana(id, rotulo) {
   const p=todas.get(id)
   if (!p) return '<span class="vaga">Em aberto</span>'
   return `<button data-agenda="${id}" class="escolha ${p.tipo.toLowerCase()}" title="${esc(p.nome)}" aria-label="${esc(rotulo+' · '+p.nome+' · '+p.duracao)}">
-    <span>${esc(p.nomeBreve)}</span><small>${p.tipo} · ${p.duracao}</small></button>`
+    <span>${esc(p.nomeBreve)}</span><small>${produzidas.has(p.id)?'✓ Produzido':p.tipo+' · '+p.duracao}</small></button>`
 }
 function verSemana() {
   const s=semana
@@ -313,7 +532,7 @@ function verSemana() {
   $('copiar-plano').onclick=()=>{
     const descrever=id=>{
       const p=todas.get(id)
-      return p ? p.tipo+' · '+p.duracao+' · '+p.nome : 'Curto em aberto'
+      return p ? (produzidas.has(id)?'✓ Produzido · ':'')+p.tipo+' · '+(videoDe(p)?.tempo||p.duracao)+' · '+p.nome : 'Curto em aberto'
     }
     const blocos=s.dias.map(dia=>[dia.legenda,...dia.curtos.map(descrever),...(dia.longo?[descrever(dia.longo)]:[])].join('\n'))
     if (s.reservas.length) blocos.push(['Reservas',...s.reservas.map(descrever)].join('\n'))
@@ -336,7 +555,8 @@ document.addEventListener('click', event => {
   if (!b) return
   const a=b.dataset
   if ('fechar' in a) b.closest('dialog').close()
-  if (a.fav) favoritar(a.fav)
+  if (a.fav) marcar(a.fav,'favorita')
+  if (a.feita) marcar(a.feita,'produzida')
   if (a.formato) {
     aba='direcao'
     formato=a.formato
@@ -372,10 +592,15 @@ for (const dlg of document.querySelectorAll('dialog')) {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close()
   }
 }
-$('salvas').onclick=()=>{salvas=!salvas; preencher(); $('lista').scrollTop=0}
-$('limpar').onclick=limpar
+function abrirLista(secao='') {
+  limpar(secao)
+  if (noStudio) history.replaceState(null,'',location.pathname+location.search+(secao?'#'+secao:''))
+}
+$('salvas').onclick=()=>abrirLista(salvas?'':'favoritas')
+$('feitos').onclick=()=>abrirLista(feitos?'':'produzidos')
+$('limpar').onclick=()=>abrirLista()
 $('copiar').onclick=()=>{
-  const escolha=visiveis.map(p=>`#${dois(p.posicao)} · ${p.nome} (${p.tipo} · ${p.duracao})`).join('\n')
+  const escolha=visiveis.map(p=>`${produzidas.has(p.id)?'✓ Produzido · ':''}${videoDe(p)?.episodio||dataCurta(p.edicao||d.data)} · ${p.nome} (${p.tipo} · ${videoDe(p)?.tempo||p.duracao})`).join('\n')
   copiar(escolha)
 }
 async function copiar(escolha,botao) {
@@ -403,7 +628,8 @@ estreita.onchange=()=>{
   $('lateral').replaceChildren()
   ficha()
 }
-for(const area of [...new Set(pautas.map(p=>p.area))].sort((a,b)=>a.localeCompare(b,'pt-BR'))) $('area').add(new Option(area,area))
+await iniciarColecao()
+window.addEventListener('focus',sincronizarColecao)
 for(const c of Object.keys(classes)) if (pautas.some(p=>p.faixa===c)) $('faixa').add(new Option(c,c))
 const dia=new Date(d.data+'T12:00:00Z')
 $('data').dateTime=d.corte
@@ -414,4 +640,77 @@ $('divisao').textContent=itens(curtos,'curto')+' · '+(pautas.length-curtos)+' l
 preencher()
 $('ritmo').textContent=meta.porDia+' curtos/dia · '+meta.metaLongos+' longos/semana'
 if (!semana) $('agenda').querySelector('span').textContent='Prioridades'
-if (location.hash==='#semana') verSemana()
+function abrirAtalho() {
+  if (location.hash==='#semana') return verSemana()
+  if (location.hash==='#favoritas' || location.hash==='#produzidos') return limpar(location.hash.slice(1))
+  const id=location.hash.match(/^#pauta-([a-z0-9-]+)$/)?.[1]
+  if (todas.has(id)) {
+    $('info').close()
+    if (!visiveis.some(p=>p.id===id)) limpar(pautas.some(p=>p.id===id)?'':produzidas.has(id)?'produzidos':'favoritas')
+    escolher(id)
+  }
+}
+window.addEventListener('hashchange',abrirAtalho)
+abrirAtalho()
+
+function acompanharPesquisas() {
+  // Um HTML local é uma cópia de uma edição. Apenas a página do Studio segue novas pesquisas.
+  if (!/^https?:$/.test(location.protocol)) return
+  if (d.edicoes?.length>1) {
+    const seletor=$('edicoes')
+    $('data').hidden=true
+    seletor.hidden=false
+    for (const data of d.edicoes) {
+      const rotulo=data.split('-').reverse().join('/')
+      seletor.add(new Option(rotulo,data,false,data===d.data))
+    }
+    seletor.onchange=()=>{
+      const busca=seletor.value===d.edicoes[0] ? '' : '?edicao='+seletor.value
+      location.assign(location.pathname+busca)
+    }
+  }
+  if (new URLSearchParams(location.search).has('edicao')) return
+
+  let consultando=false, nova=false
+  function atualizar() {
+    if (!nova || document.hidden || document.querySelector('dialog[open]')) return
+    // Não interromper uma seleção, uma ficha em leitura ou um plano que só existe na memória.
+    if (pendentes.size || planoTemporario || !$('selecao').hidden || ativa!==pautas[0] || aba!=='direcao' ||
+        document.activeElement?.matches('input, select, textarea') || document.querySelector('.miolo')?.scrollTop) {
+      $('novidade').hidden=false
+    } else {
+      location.reload()
+    }
+  }
+  async function conferirPesquisa() {
+    if (document.hidden || consultando) return
+    if (nova) return atualizar()
+    consultando=true
+    try {
+      const resposta=await fetch('/painel?resumo=1',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)})
+      if (!resposta.ok || resposta.headers.get('x-threedim')!=='studio') return
+      let resumo
+      if (resposta.headers.get('content-type')?.startsWith('application/json')) {
+        resumo=await resposta.json()
+      } else {
+        // Um Studio que já estava aberto pode servir o HTML completo até ser reiniciado.
+        const dados=(await resposta.text()).match(/<script id="dados" type="application\/json">([\s\S]*?)<\/script>/)
+        if (!dados) return
+        resumo=JSON.parse(dados[1])
+      }
+      nova=Date.parse(resumo.corte)>Date.parse(d.corte)
+    } catch {
+      // Se o Studio for fechado, a aba e os rascunhos continuam utilizáveis.
+    } finally {
+      consultando=false
+    }
+    atualizar()
+  }
+  $('novidade').onclick=()=>location.reload()
+  for (const dialogo of document.querySelectorAll('dialog')) dialogo.addEventListener('close',atualizar)
+  document.addEventListener('visibilitychange',conferirPesquisa)
+  window.addEventListener('focus',conferirPesquisa)
+  window.addEventListener('pageshow',evento=>{if (evento.persisted) conferirPesquisa()})
+  setInterval(conferirPesquisa,30000)
+}
+acompanharPesquisas()

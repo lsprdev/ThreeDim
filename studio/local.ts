@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite'
+import { guardarPautas } from './pautas.ts'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
@@ -232,6 +233,6 @@ export function localStore(folder = join(base, 'local')) {
       throw new Conflict('Há uma edição mais recente. Reabra a cena ou salve como cópia.')
     return { id, revision: revision + 1, updated, scene }
   }
-  return { catalog, list, add, asset, read, save, close: () => db.close() }
+  return { catalog, list, add, asset, read, save, pautas: guardarPautas(db), close: () => db.close() }
 }
 export type Store = ReturnType<typeof localStore>

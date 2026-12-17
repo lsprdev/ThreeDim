@@ -24,6 +24,10 @@ nav{height:66px;gap:22px;font-size:14px}
 .canal{border-left:1px solid #484c4f;padding-left:22px;font-weight:700}
 time,.resumo span,.codigo,.pontos,small,.tag,.legenda,.rank,.crit span,.fontes em,.indice{font:12px/1.4 var(--mono)}
 time{margin-left:auto;color:var(--steel);text-transform:uppercase;letter-spacing:.025em}
+#edicoes{margin-left:auto;color:var(--steel);font:12px var(--mono);height:36px;padding:0 4px;cursor:pointer}
+#edicoes:hover{color:var(--v)}
+#edicoes option{background:var(--g);color:var(--fg)}
+#novidade{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--v);color:#0c0e10;font-size:14px;padding:10px 16px;border-radius:5px;white-space:nowrap;z-index:3}
 nav button{height:40px}
 nav svg,.selecao button{color:var(--v)}
 .titulo{height:127px;gap:26px}
@@ -40,9 +44,23 @@ h1,.selo{font:400 62px/.98 var(--titulo);text-transform:uppercase}
 .formatos{gap:26px}
 .filtros button,.abas button{height:44px;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--steel)}
 .filtros [aria-pressed=true],.abas [aria-pressed=true]{border-color:var(--v);color:var(--v)}
-#salvas{margin-left:auto}
-#quantidade{font:12px var(--mono);background:#26292c;min-width:21px;line-height:21px;border-radius:4px;text-align:center}
+.colecoes{margin-left:auto;display:flex;gap:17px}
+.colecoes span{font:12px var(--mono);background:#26292c;min-width:21px;line-height:21px;border-radius:4px;text-align:center}
+#falha-salvar{font-size:13px;color:#efcca5;margin-bottom:12px}
+.colecoes button{gap:5px}
+.colecoes svg{height:16px;width:16px}
 [aria-pressed=true] svg{fill:currentColor;color:var(--v)}
+#feitos[aria-pressed=true] svg,.estado[aria-pressed=true] svg{fill:none}
+.situacao{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--steel);margin-top:16px}
+.estado,.situacao a,.confirmado{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.estado{border:1px solid #494d50;border-radius:5px;min-height:33px;padding:5px 10px}
+.estado[aria-pressed=true],.confirmado,.situacao a,.abrir small .feito{color:var(--v)}
+.confirmado svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.abrir small .feito{font-weight:700}
+.arquivo .selo{background:transparent;color:var(--v)}
+.arquivo .selo svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.arquivo .codigo{color:var(--v)}
+.arquivo .pontos{font-size:12px}
 .pesquisa{display:grid;grid-template-columns:minmax(0,1fr) 172px 76px;gap:10px;margin-bottom:20px}
 .pesquisa label,select{height:42px;background:var(--g);font-size:14px;border:1px solid #393d41;min-width:0;border-radius:5px}
 .pesquisa label{padding:0 12px;gap:10px;color:var(--steel)}
@@ -101,8 +119,21 @@ figure{background-color:#0c0e0f;background-image:radial-gradient(#272a2b .75px,t
 .tempo p{font-size:12px;color:#d7dada}
 .tempo b{white-space:nowrap;margin-left:5px}
 figure label{font-size:14px;justify-content:space-between;border-top:1px solid #303436;padding-top:10px;font-weight:700}
-#percentual{color:var(--v);font:14px var(--mono)}
-#taxa{width:100%;display:block;height:26px;cursor:pointer;accent-color:var(--v)}
+figure label output{color:var(--v);font:14px var(--mono)}
+figure input[type=range]{width:100%;display:block;height:26px;cursor:pointer;accent-color:var(--v)}
+.orbita svg{display:block;width:100%;max-height:194px;color:#c6cace;margin-bottom:4px}
+.rede,.orbita{container-type:inline-size}
+.rede .desenho{width:55%;max-height:148px}
+.rede .tempo output{font-size:clamp(26px,3.1vw,46px);white-space:nowrap}
+@container (max-width:395px){
+ .orbita text:first-child{font-size:16px}
+ .rede .termica{display:block}
+ .rede .desenho{width:100%;height:136px}
+ .rede .tempo{display:flex;align-items:center;gap:8px;margin-top:4px}
+ .rede .tempo small{max-width:8em;font-size:10px}
+ .rede .tempo p{margin-left:auto;max-width:6em;text-align:right}
+ .rede .tempo b{display:block;margin:0}
+}
 figcaption{color:var(--steel);font-size:12px;line-height:1.4;margin-top:2px}
 .tela{height:100px;background:black;display:grid;place-items:center;border:1px solid #454b50}
 .tela:before{content:"";width:36px;height:36px;background:white}
@@ -169,6 +200,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
  h1{font-size:35px}.resumo span{font-size:10px}.resumo{padding-left:12px}.titulo{gap:12px}.principal{font-size:13px;padding:0 12px}
 }
 @media(max-width:660px){
+ #edicoes{padding:0;font-size:11px;min-width:94px}
  nav{height:54px;gap:12px}#marca{height:21px}nav button{font-size:12px;gap:3px}nav svg{width:15px;height:15px}time{font-size:10px}
  .titulo{display:grid;grid-template-columns:1fr auto;height:auto;gap:13px;margin:25px 0 14px}
  .principal{grid-column:2;grid-row:1;font-size:13px;height:36px;padding:0 10px;gap:6px}
@@ -181,11 +213,13 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
  .abrir small{font-size:12px;gap:6px}.camada{height:31px}.camada h2{font-size:13px}.selo{font-size:19px}.legenda{margin-right:10px;font-size:11px}
  .ficha{--pad:17px}.ficha .topo{min-height:49px}.por{gap:8px}.ficha .tag{font-size:11px}.navegar{gap:0}
  figure{padding:11px 13px}.tempo small{font-size:9px}.tempo p{font-size:11px}.tempo b{margin:0}.tempo output{font-size:33px}
+ .orbita label,.rede label,.orbita label output,.rede label output{font-size:12px}
  .abas{gap:16px}.abas button{font-size:13px}.miolo{padding-top:16px}.detalhes{font-size:12px;gap:8px}.detalhes span::before{margin-right:8px}
  blockquote{font-size:26px;margin:12px 0 16px}.painel{font-size:15px}
  #info .topo,#texto{padding:16px 19px}#assunto{font-size:19px}#info .topo{padding-block:11px}
 }
 @media(max-width:375px){
+ nav{gap:8px}#marca{height:17px}nav button{font-size:11px}
  .titulo{gap:10px}.principal{padding:0 8px;font-size:12px}.formatos,.filtros{gap:10px}.filtros button{font-size:13px}
  .resumo{gap:8px}.resumo span{font-size:10px}.pesquisa label{padding:0 8px}.selecao{gap:10px}
  .ficha{--pad:13px}.navegar button{width:33px}.por .tag{font-size:10px}.rank{font-size:11px}
@@ -251,9 +285,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
  .escolha{min-height:48px}
 }
 @media(max-width:470px){
- #salvas .favoritas{display:none}
  .capitulos li{grid-template-columns:1fr;gap:5px}
  .abrir small{gap:2px 6px}
+}
+@media(max-width:1240px) and (min-width:941px), (max-width:680px){
+ .filtros{flex-wrap:wrap;gap:0 15px}
+ .colecoes{order:-1;width:100%;border-bottom:1px solid var(--line);gap:24px}
+ .formatos{gap:22px}
+ .filtros button{height:38px}
 }
 @media(max-width:370px){
  #info.plano #texto{padding:12px}.escolha{font-size:13px}.resumo-semana span{font-size:12px}

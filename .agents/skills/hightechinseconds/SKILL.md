@@ -13,7 +13,9 @@ Se a skill vier do perfil global, resolva o caminho físico do link simbólico a
 
 ## Direção
 
-Para descobrir temas atuais, pesquisar o X ou comparar novas ideias em uma tier list, use também a [skill de pautas](../pautas-tech/SKILL.md). Ao desenvolver um tema já escolhido, atualize os fatos e prazos da ficha sem refazer a busca geral.
+Para descobrir temas atuais, pesquisar o X ou comparar novas ideias em uma tier list, use também a [skill de pautas](../pautas-tech/SKILL.md). Ao concluir cada pesquisa de conteúdo do HTIS, incorpore a rodada ao painel local e confira a edição exibida, sem esperar outro pedido. Ao desenvolver um tema já escolhido, atualize os fatos e prazos da ficha sem refazer a busca geral.
+
+Antes de produzir, consulte `node channels/hightechinseconds/pautas/montar.mjs --historico` e compare a pergunta e a resposta com os episódios já produzidos. Evite refazer o mesmo vídeo sem um pedido explícito. Ao usar uma ficha, acrescente `"pauta":{"id":"id-da-ficha","data":"AAAA-MM-DD"}` a `episodes/<id>/projeto.json` com a data da pesquisa original. Fora da lista, use `pauta` com `id` estável, `nome`, `area` e `resumo` em português. Depois da montagem com a rotação do canal, confira o registro em **Produzidos**. Vídeo produzido não indica publicação. Preserve as favoritas do criador.
 
 - A meta do HTIS é **2 curtos por dia e 3 longos por semana no YouTube**. Num plano de sete dias, distribua 14 curtos e 3 longos. Um Short também usado como Reel ocupa uma vaga. Os dias dos longos são sugestão editorial. Veja o [plano semanal](../../../channels/hightechinseconds/README.md#semana).
 - Em cada pauta, indique o formato ideal, o tempo estimado e o motivo visual ou narrativo. Quando couberem os dois, indique o principal e reserve uma pergunta própria para o segundo. Uma pergunta tem que ser resolvida dentro de cada vídeo.

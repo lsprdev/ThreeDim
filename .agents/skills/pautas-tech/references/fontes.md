@@ -51,9 +51,17 @@ Para o HTIS, guarde cada rodada com o dia do corte UTC em `channels/hightechinse
 5. Em rodadas completas, use `semana.inicio` em AAAA-MM-DD e `semana.dias` com sete entradas. Em cada uma, `curtos` contém dois ids e `longo` é um id opcional. Consulte `publishingGoals` no perfil. Deixe `null` em uma vaga curta aberta. Distribua os três longos, apresente o `criterio` da ordem e a `contingencia` em caso de mudança. Em `reservas`, indique ids para `curto` e `longo` se houver. Use pautas distintas e com evidência suficiente. Volte às fontes se faltar material. Preserve vagas em aberto se a busca continuar inconclusiva. Confira a [primeira grade](../../../../channels/hightechinseconds/pautas/2026-12-16.md#semana).
 6. Em `agenda`, associe `pauta` ao id, indique `acao` e `texto`. Ela pode antecipar uma notícia com prazo. O cálculo das notas e a seleção das vozes ficam no [gerador](../../../../channels/hightechinseconds/pautas/montar.mjs). Gere o painel com a data da nova rodada e confira o resultado apresentado, inclusive fontes, prazos e filtros.
 
+No HTIS, consulte o histórico local com `node channels/hightechinseconds/pautas/montar.mjs --historico`. Ele reúne os episódios montados, os vídeos marcados como produzidos e as favoritas. As duas marcações são independentes. Não copie as preferências pessoais para a edição pública. Verifique também os projetos anteriores ao canal. Se a pergunta já foi respondida, troque a pauta. Um novo recorte sobre o mesmo objeto deve resolver outra dúvida. Use o mesmo `id` entre edições para o mesmo recorte e reserve identificadores novos para perguntas realmente distintas.
+
+Para cada pesquisa do HTIS, escreva o JSON editorial completo em uma pasta temporária. Em uma segunda busca no mesmo dia UTC, use como base a edição já existente. Acrescente as novas pautas, remova duplicatas por assunto, mantenha os identificadores e formatos das que já estavam lá e informe o novo corte. Preserve os espaços escolhidos na grade. Se a pesquisa for um complemento, registre o escopo de cada coleta nas notas para distinguir as métricas. Não use os resultados brutos do coletor como edição.
+
+Assim que concluir a curadoria, incorpore a pesquisa ao painel por conta própria. A variável `edicao` representa o caminho do JSON editorial temporário.
+
 ```sh
-node channels/hightechinseconds/pautas/montar.mjs 2026-12-16 --guia
+node channels/hightechinseconds/pautas/montar.mjs --atualizar "$edicao"
 make check-pautas
 ```
 
-O Markdown fica junto ao JSON. Para o HTIS, indique `make painel` para abrir a [tier list mais recente](http://127.0.0.1:4317/painel) no navegador do Mac. Confira a data da edição. Favoritas e ajustes do plano ficam separados por endereço, navegador e edição. Para rodadas anteriores, use o HTML de cada data em `local/channels/hightechinseconds/pautas/`. Em outro canal adapte o formato à audiência e guarde a lista na página correspondente.
+O comando valida os dados, gera o HTML em `local/channels/hightechinseconds/pautas/` e o guia Markdown e grava o JSON datado por último. Confira a [tier list](http://127.0.0.1:4317/painel) e o [plano semanal](http://127.0.0.1:4317/painel#semana) no Studio. Aproveite o servidor ativo ou use `make serve` quando necessário. Compare a data, o corte e os totais com a edição que acabou de montar. Entregue os atalhos ao criador. Ele também pode usar `make painel` para abrir a lista a qualquer momento.
+
+A pesquisa continua sob demanda. A atualização do painel não publica conteúdo nas redes. As favoritas e os vídeos produzidos são compartilhados pelas edições no banco local do Studio. A grade personalizada fica no navegador por endereço e edição. Para consultar uma data anterior, selecione a edição no cabeçalho ou abra o HTML local daquela data. Em outro canal adapte o formato à audiência e guarde a lista na página correspondente.

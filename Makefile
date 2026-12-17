@@ -41,7 +41,7 @@ setup $(DEPS):
 check-audio:
 	@python3 -B -m unittest engine.production.test_elevenlabs
 
-check-pautas:
+check-pautas: $(DEPS)
 	@python3 -B .agents/skills/pautas-tech/scripts/test_coletar.py
 	@node --test channels/hightechinseconds/pautas/montar.test.mjs
 

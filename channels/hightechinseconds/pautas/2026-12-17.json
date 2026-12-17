@@ -1,0 +1,1721 @@
+{
+  "canal": "hightechinseconds",
+  "data": "2026-12-17",
+  "corte": "2026-12-17T21:01:33+00:00",
+  "inicio": "2026-12-10T21:01:33+00:00",
+  "leitura": {
+    "lidos": 889,
+    "janela": 563,
+    "distintos": 521,
+    "turmas": 270,
+    "consultasGrok": 3,
+    "linksGrok": 16,
+    "notas": [
+      "Janela de 10 a 17/12/2026, com corte às 18h01min33 de Brasília (21h01min33 UTC). A seleção favorece os três dias finais. As datas de matérias, testes e discussões podem ser diferentes. Resultados anteriores aparecem como base para explicar o sinal recente.",
+      "Removemos títulos e links repetidos e reunimos as matérias sobre o mesmo fato. As fichas desta edição trazem perguntas novas em relação à rodada de 16/12 e aos vídeos produzidos. A antena viajou no lançamento do episódio 021. Aqui a história é o que aconteceu com a carga em órbita.",
+      "Das três consultas ao Grok, duas trouxeram ao todo 16 endereços distintos de posts no X e uma ficou sem lista utilizável. Entraram 6 nas fichas. A consulta usou a web indexada. A leitura direta no X ficou limitada. Os posts servem como pistas, sem métricas de alcance ou comprovação isolada.",
+      "Nos XML, a Fortune recusou o acesso direto (HTTP 403). Usamos o feed do Google Notícias restrito à publicação e validamos a história de robótica com a empresa e o artigo técnico. As chamadas da Ars e do WSJ servem de contexto. Alguns sites limitaram a checagem automatizada de links. As fichas indicam fontes primárias separadas.",
+      "Os 270 perfis da YC-OSS são um inventário de Winter 2027 e Fall 2026, contado à parte dos 13 lançamentos do feed. Conferimos SPITA Labs e Lucebox nas páginas da YC. Perfis de turma não representam 270 lançamentos nos últimos sete dias.",
+      "Pontos e comentários do HN e do Lobsters valem no corte. As estrelas novas são da janela informada pelo GitHub Trending. Notas editoriais, demonstrações e testes propostos não preveem audiência. Nos curtos, os tempos já incluem o encerramento do canal. Fotografias, vídeos e trilhas externos exigem conferência de licença antes da produção."
+    ]
+  },
+  "fontes": [
+    {
+      "id": "hn",
+      "nome": "HN · capa",
+      "url": "https://news.ycombinator.com/",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "hn2",
+      "nome": "HN · segunda página",
+      "url": "https://news.ycombinator.com/news?p=2",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "show",
+      "nome": "Show HN",
+      "url": "https://news.ycombinator.com/show",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "lob",
+      "nome": "Lobsters",
+      "url": "https://lobste.rs/hottest.json",
+      "lidos": 25,
+      "usados": 25
+    },
+    {
+      "id": "yc",
+      "nome": "YC · lançamentos",
+      "url": "https://www.ycombinator.com/launches",
+      "lidos": 20,
+      "usados": 13
+    },
+    {
+      "id": "gitday",
+      "nome": "GitHub · dia",
+      "url": "https://github.com/trending?since=daily",
+      "lidos": 11,
+      "usados": 11
+    },
+    {
+      "id": "gitweek",
+      "nome": "GitHub · semana",
+      "url": "https://github.com/trending?since=weekly",
+      "lidos": 15,
+      "usados": 15
+    },
+    {
+      "id": "gitgo",
+      "nome": "GitHub · Go",
+      "url": "https://github.com/trending/go?since=weekly",
+      "lidos": 21,
+      "usados": 21
+    },
+    {
+      "id": "gitrust",
+      "nome": "GitHub · Rust",
+      "url": "https://github.com/trending/rust?since=weekly",
+      "lidos": 11,
+      "usados": 11
+    },
+    {
+      "id": "ars",
+      "nome": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "arss",
+      "nome": "Ars · espaço",
+      "url": "https://arstechnica.com/space/feed/",
+      "lidos": 20,
+      "usados": 10
+    },
+    {
+      "id": "sci",
+      "nome": "Ars · ciência",
+      "url": "https://feeds.arstechnica.com/arstechnica/science",
+      "lidos": 20,
+      "usados": 9
+    },
+    {
+      "id": "wsj",
+      "nome": "WSJ · tecnologia",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+      "lidos": 40,
+      "usados": 37
+    },
+    {
+      "id": "wsj2",
+      "nome": "WSJ · empresas",
+      "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+      "lidos": 85,
+      "usados": 80
+    },
+    {
+      "id": "wsjm",
+      "nome": "WSJ · mercados",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "lidos": 61,
+      "usados": 54
+    },
+    {
+      "id": "wired",
+      "nome": "WIRED",
+      "url": "https://www.wired.com/feed/rss",
+      "lidos": 50,
+      "usados": 50
+    },
+    {
+      "id": "wiredsecurity",
+      "nome": "WIRED · segurança",
+      "url": "https://www.wired.com/feed/category/security/latest/rss",
+      "lidos": 20,
+      "usados": 7
+    },
+    {
+      "id": "verge",
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "lidos": 10,
+      "usados": 10
+    },
+    {
+      "id": "fortune",
+      "nome": "Fortune",
+      "url": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+      "lidos": 100,
+      "usados": 100,
+      "alternativa": "https://news.google.com/rss/search?q=site%3Afortune.com%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "falha_direta": "HTTP 403",
+      "indireto": true
+    },
+    {
+      "id": "yc-winter-2027",
+      "nome": "YC-OSS · Winter 2027",
+      "url": "https://yc-oss.github.io/api/batches/winter-2027.json",
+      "lidos": 31,
+      "usados": 31
+    },
+    {
+      "id": "yc-fall-2026",
+      "nome": "YC-OSS · Fall 2026",
+      "url": "https://yc-oss.github.io/api/batches/fall-2026.json",
+      "lidos": 239,
+      "usados": 239
+    }
+  ],
+  "agenda": [
+    {
+      "pauta": "antena",
+      "acao": "Produzir primeiro",
+      "texto": "A sala de 20 por 16 pés estabelece a escala antes da explicação. Comece pela peça que parece grande demais e entregue a abertura em órbita mesmo para quem nunca viu o lançamento."
+    },
+    {
+      "pauta": "arvore",
+      "acao": "Proteger a janela de Natal",
+      "texto": "Se a produção da antena atrasar, faça a árvore primeiro. Publique o recorte festivo até 24/12. Depois disso, guarde o tema para explicar os microscópios."
+    },
+    {
+      "pauta": "buffer",
+      "acao": "Abrir os longos",
+      "texto": "A conexão rápida e o vídeo parado criam uma contradição familiar. Confirme a conta no simulador da ficha e prepare uma gravação local controlada antes de usar números como medições."
+    },
+    {
+      "pauta": "rune",
+      "acao": "Condicionar ao teste",
+      "texto": "O interesse no HN é alto. Se as versões não puderem ser comparadas com o mesmo protocolo, use a restauração de backup para o terceiro longo."
+    },
+    {
+      "pauta": "preenchimento",
+      "acao": "Aguardar confirmação",
+      "texto": "As notas de versão documentam uma preferência nova. Falta a posição atual da empresa sobre o ponto residual alegado pelos pesquisadores. Não há base para anunciar roubo de cofres."
+    },
+    {
+      "pauta": "lucebox",
+      "acao": "Deixar fora da semana",
+      "texto": "A promessa de otimização automática aparece em fontes da própria empresa. Uma comparação antes e depois precisa separar o ganho do efeito de cache."
+    }
+  ],
+  "semana": {
+    "inicio": "2026-12-18",
+    "dias": [
+      {
+        "curtos": [
+          "antena",
+          "mistral"
+        ]
+      },
+      {
+        "curtos": [
+          "arvore",
+          "hz"
+        ],
+        "longo": "buffer"
+      },
+      {
+        "curtos": [
+          "fumaca",
+          "duplex"
+        ]
+      },
+      {
+        "curtos": [
+          "letras",
+          "foto"
+        ],
+        "longo": "roupa"
+      },
+      {
+        "curtos": [
+          "voyager",
+          "lidar"
+        ]
+      },
+      {
+        "curtos": [
+          "hidreto",
+          "d2"
+        ],
+        "longo": "rune"
+      },
+      {
+        "curtos": [
+          "piloto",
+          "blocos"
+        ]
+      }
+    ],
+    "reservas": {
+      "curto": "gesto",
+      "longo": "backup"
+    },
+    "criterio": "Proposta para 18 a 24/12, com lançamentos e Natal no começo. Os longos de sábado, segunda e quarta alternam uma experiência de rede, uma tarefa doméstica e uma comparação de software. O último dia usa dois temas sem data de validade. Os horários de produção e publicação ficam a escolher.",
+    "contingencia": "Se a árvore perder a janela ou algum lançamento mudar, use a demonstração das pinças da X Square, identificada como esquema. Se o teste do OpenCode ou a comparação de rede não for confiável, restaure duas versões de um arquivo de exemplo com o restic. Se faltarem duas histórias longas, a pauta do Linux já tem capítulos."
+  },
+  "pautas": [
+    {
+      "id": "antena",
+      "nome": "Como essa antena de mais de 30 m² coube no foguete?",
+      "nomeBreve": "A antena dobrável",
+      "area": "Espaço",
+      "formato": "Short",
+      "segundos": 72,
+      "porQueFormato": "A antena que não passa pela abertura vira um pacote que cabe. Um corte para o solo sob as nuvens mostra para que valeu o esforço.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      "gancho": "How did an antenna this big fit inside that rocket?",
+      "alternativa": "Why did China launch a giant umbrella into space?",
+      "sinal": "Em 16/12, a CAS Space lançou o Taijing‑6 do mar. A MinoSpace, fabricante do satélite, confirmou a abertura da antena em órbita. É a carga da missão do episódio do navio, agora vista por dentro. A WAM repercutiu o feito em 17/12.",
+      "abertura": "Uma antena aberta encosta na carenagem, a capa que protege a carga. Encoste ao lado dela a planta de uma sala de 20 por 16 pés. Mesmo a área dessa sala fica aquém da antena.",
+      "explicacao": "A MinoSpace constrói satélites para observar a Terra. Mostre as hastes quebrando o comprimento em trechos dobráveis, a carenagem se separando e o refletor se abrindo em órbita. O radar envia pulsos e recolhe ecos para mapear a superfície mesmo sob nuvens. Termine com uma inundação aparecendo no mapa e volte ao pacote que coube no foguete.",
+      "cuidado": "Mais de 30 m² equivalem a mais de 320 pés quadrados. A sala compara áreas, sem sugerir o formato real. A redução de cerca de 45% se refere à altura recolhida frente ao projeto de nervuras radiais citado pela fabricante. Identificar a animação como esquema. Conferir direitos antes de inserir fotos e evitar recorde mundial sem comparação independente.",
+      "fontes": [
+        {
+          "nome": "MinoSpace · antena, comparação e abertura em órbita",
+          "url": "https://www.minospace.cn/news_detail.html?id=265"
+        },
+        {
+          "nome": "CAS Space · manifesto e missão de 16/12",
+          "url": "https://www.cas-space.com/article/641.html"
+        },
+        {
+          "nome": "NASA · como os ecos de radar produzem imagens",
+          "url": "https://science.nasa.gov/mission/nisar/get-to-know-sar/"
+        },
+        {
+          "nome": "WAM · repercussão em 17/12",
+          "url": "https://www.wam.ae/en/article/17kvds3-china-launches-satellite-with-worlds-largest-space"
+        },
+        {
+          "nome": "X · @CGTNOfficial via Grok",
+          "url": "https://x.com/CGTNOfficial/status/2133447097454334389",
+          "origem": "Grok / X"
+        },
+        {
+          "nome": "NASA e ISRO · NISAR para o recorte longo",
+          "url": "https://science.nasa.gov/mission/nisar/about-the-satellite/"
+        }
+      ],
+      "motivo": "A primeira pergunta funciona no mudo. A peça é grande demais e o espectador quer ver a solução. A do guarda-chuva é divertida, mas exige que a forma seja reconhecida logo no primeiro quadro.",
+      "outroFormato": {
+        "segundos": 504,
+        "gancho": "Why do two radar satellites unfold their antennas in different ways?",
+        "recorte": "Compare o Taijing‑6 da MinoSpace e o NISAR da NASA e da ISRO. Dê a cada missão sua própria geometria, objetivo e sequência documentada. Feche mostrando o que cada sistema precisava levar dobrado."
+      }
+    },
+    {
+      "id": "arvore",
+      "nome": "O que é real nessa árvore de Natal com 39 átomos de carbono?",
+      "nomeBreve": "Natal de 39 carbonos",
+      "area": "Ciência",
+      "formato": "Short",
+      "segundos": 64,
+      "porQueFormato": "Apagar as cores resolve o mistério numa transformação. A contagem dos 39 átomos de carbono ajuda a ver a escala sem alongar a explicação.",
+      "prazo": "Antes do Natal",
+      "notas": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "gancho": "Which part of this Christmas tree is real?",
+      "alternativa": "How do you put Christmas lights on a single molecule?",
+      "sinal": "O Instituto Max Planck de Física de Microestruturas apresentou a Christmascene em 10/12, antes do corte inicial. A pauta reapareceu no feed da Ars Technica em 17/12, cerca de dez minutos antes do fechamento. A janela de Natal é curta.",
+      "abertura": "Uma árvore colorida pisca. Congele a imagem e ofereça três palpites na tela, em inglês. A árvore, as luzes ou as duas? Dê um instante para escolher antes de apagar as cores.",
+      "explicacao": "Uma equipe do INL, da Empa, da TU Dresden e do Max Planck montou uma molécula com cerca de um nanômetro de altura. Uma ponta muito fina mapeou forças e revelou a estrutura. Outro microscópio sondou os estados eletrônicos. Reconstrua os 39 carbonos e recoloque as cores. Na animação dos cientistas, o pisca-pisca vem de simulações de onde os elétrons podem estar em cada energia. A molécula existe.",
+      "cuidado": "Separar estrutura medida, mapas eletrônicos medidos e cores simuladas. A molécula não emite aquelas luzes. Criar esquema e áudio próprios. O artigo e o vídeo dos pesquisadores servem de referência até confirmar a autorização de uso das imagens e da trilha.",
+      "fontes": [
+        {
+          "nome": "Max Planck · o que foi medido e o que foi simulado",
+          "url": "https://www.mpi-halle.mpg.de/christmascene"
+        },
+        {
+          "nome": "Max Planck · demonstração original",
+          "url": "https://www.youtube.com/watch?v=wr_qevZ_Prs"
+        },
+        {
+          "nome": "The Guardian · contexto da pesquisa",
+          "url": "https://www.theguardian.com/science/2026/dec/12/worlds-tiniest-christmas-tree-created"
+        },
+        {
+          "nome": "Ars Technica · chamada de 17/12",
+          "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
+          "obs": "Metadados do feed XML · página com acesso limitado"
+        }
+      ],
+      "motivo": "A pergunta sobre o que é real convida a apostar e se resolve ao apagar as luzes. A segunda pode sugerir que a equipe instalou lâmpadas. Se a usarmos, a revelação precisa ser imediata.",
+      "outroFormato": {
+        "segundos": 492,
+        "gancho": "How can a microscope map a molecule without taking a photograph?",
+        "recorte": "Siga a ponta de dois microscópios sobre a mesma molécula. Troque a medida de força pela de corrente e, no fim, identifique o que foi medido e o que foi calculado nas imagens. Pode sair depois do Natal sem o gancho sazonal."
+      }
+    },
+    {
+      "id": "buffer",
+      "nome": "Por que o YouTube trava numa fibra de 2 Gb/s?",
+      "nomeBreve": "Fibra rápida, vídeo parado",
+      "area": "Redes",
+      "formato": "YouTube",
+      "segundos": 518,
+      "porQueFormato": "A barra dá uma resposta rápida, mas investigar o caminho até o vídeo pede três comparações. Dá para testar a taxa de chegada, trocar a qualidade e separar atraso da rede de falhas na exibição.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "gancho": "Why is YouTube buffering on two-gig fiber?",
+      "alternativa": "Your speed test says two gigabits. Why won’t this video play?",
+      "sinal": "Em 16/12, o autor de um relato de conexão cabeada de 2 Gb/s descreveu no Hacker News três fatores no próprio ambiente. Havia trechos de vídeo lentos, novas tentativas demoradas e configurações locais de rede. A conversa tinha 61 pontos e 23 comentários no corte.",
+      "abertura": "Deixe girar o ícone de espera em cima de um teste de velocidade a 2.000 Mb/s. Puxe a câmera para trás e mostre que o teste e o vídeo vão a servidores diferentes no desenho.",
+      "explicacao": "O YouTube guarda cópias de vídeos em servidores que podem ficar perto do espectador. O player baixa trechos e os consome enquanto exibe. Numa simulação de 20 Mb/s com quatro segundos guardados, se só entram 10 Mb/s, a reserva dura oito segundos. Refaça a conta com uma qualidade menor e mostre por que o teste de velocidade, sozinho, não mede o caminho de cada trecho.",
+      "cuidado": "A conexão de 2 Gb/s vem do relato do autor. O exemplo de 10 Mb/s e a reserva são inventados para a conta. Os 20 Mb/s são uma recomendação do YouTube para 4K, não uma taxa fixa de todo vídeo. Registrar as medições antes de alegar reprodução. Evitar culpar um provedor ou recomendar bloqueios.",
+      "fontes": [
+        {
+          "nome": "HN · explicação do próprio autor e discussão",
+          "url": "https://news.ycombinator.com/item?id=50925327",
+          "origem": "Hacker News"
+        },
+        {
+          "nome": "Cabrinha Engineering · relato original",
+          "url": "https://cabrinha.engineering/writing/why-is-youtube-buffering/"
+        },
+        {
+          "nome": "Google · para que serve o Google Global Cache",
+          "url": "https://support.google.com/interconnect/answer/9058809?hl=en"
+        },
+        {
+          "nome": "YouTube · conexão recomendada para 4K",
+          "url": "https://support.google.com/youtube/answer/78358?hl=en"
+        },
+        {
+          "nome": "MDN · intervalos de mídia disponíveis",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges"
+        }
+      ],
+      "motivo": "O primeiro gancho põe o problema e o número na mesma frase. O segundo dá um bom primeiro plano para quem reconhece o velocímetro. O teste deve responder a ambos mostrando a reserva chegar a zero.",
+      "planoLongo": {
+        "titulo": "Why YouTube Buffers on a 2 Gigabit Connection",
+        "capa": "2 GIGS. STILL STUCK?",
+        "capitulos": [
+          {
+            "segundos": 32,
+            "acao": "O teste indica 2 Gb/s enquanto o vídeo para. Apresente a experiência relatada e a pergunta que vamos testar."
+          },
+          {
+            "segundos": 74,
+            "acao": "Trace duas rotas, uma para o teste e outra para cada trecho do vídeo. Explique o que uma cópia próxima do usuário pode economizar."
+          },
+          {
+            "segundos": 94,
+            "acao": "Congele o player com quatro segundos na reserva. Diminua a entrada para 10 Mb/s. Deixe o público prever quando a reprodução de 20 Mb/s vai parar."
+          },
+          {
+            "segundos": 92,
+            "acao": "Mostre uma simulação controlada com a chegada em rajadas e a mesma média em duas ordens diferentes. Verifique quando aparece a primeira pausa."
+          },
+          {
+            "segundos": 86,
+            "acao": "Reconstitua o que o autor descreveu sobre a cópia lenta, as novas tentativas e o caminho escolhido pela rede local. Identifique cada observação como relato."
+          },
+          {
+            "segundos": 88,
+            "acao": "Compare dados disponíveis para tocar com quadros perdidos na exibição. Faça uma segunda rodada reduzindo só a qualidade solicitada."
+          },
+          {
+            "segundos": 52,
+            "acao": "Volte à cena inicial. Marque o instante em que a reserva zera, o que o exemplo explica e o que ainda exigiria dados da conexão original."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 55,
+        "gancho": "How long will four seconds of buffered video actually last?",
+        "recorte": "Use uma reserva de quatro segundos e uma entrada à metade da taxa consumida. Pare o relógio em oito segundos e mostre o saldo zerado. A conta é uma simulação."
+      }
+    },
+    {
+      "id": "letras",
+      "nome": "Uma fonte pode mudar quantas vezes você lê errado no carro?",
+      "nomeBreve": "Letras no painel",
+      "area": "Design",
+      "formato": "Short",
+      "segundos": 66,
+      "porQueFormato": "O próprio espectador tenta ler. O resultado do estudo cabe em duas barras e uma explicação sobre o que foi contado.",
+      "prazo": "Esta semana",
+      "notas": [
+        5,
+        5,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Can a font make you misread your dashboard?",
+      "alternativa": "Which of these two dashboard labels can you read faster?",
+      "sinal": "Em 16/12, o Readability Consortium divulgou um estudo de leitura da Universidade da Flórida Central com apoio da Monotype, empresa de tipografia. A Ars destacou a comparação em 17/12. Trinta adultos jovens leram em um simulador a 65 mph.",
+      "abertura": "Um painel aparece por um instante e some. Pergunte qual palavra estava ali. Repita com outro desenho de letra e revele as duas palavras lado a lado.",
+      "explicacao": "Quem projeta o painel escolhe como desenhar as letras. Mostre como os espaços internos e as aberturas mudam mesmo quando a altura do x é igual. No teste com três fontes, foram 11,0% de respostas erradas com Eurostile e 6,9% com Neue Frutiger. Amplie a distância entre as barras e conte a diferença de 4,1 pontos percentuais.",
+      "cuidado": "Os erros são de leitura em simulador. Nenhuma dessas porcentagens mede acidentes. A brincadeira visual em celular não replica o ensaio. Usar letras de licença compatível para ilustrar e reservar os nomes reais para o gráfico do estudo. Creditar o apoio da Monotype.",
+      "fontes": [
+        {
+          "nome": "Relatório técnico · figura 3 e taxas de erro",
+          "url": "https://thereadabilityconsortium.org/white-papers/type-drives-roadway-safety.pdf#page=5"
+        },
+        {
+          "nome": "The Readability Consortium · participantes e método",
+          "url": "https://thereadabilityconsortium.org/news/type-drives-roadway-safety/"
+        },
+        {
+          "nome": "Consórcio · participação e apoio da Monotype",
+          "url": "https://thereadabilityconsortium.org/white-papers/type-drives-roadway-safety/"
+        },
+        {
+          "nome": "Ars Technica · chamada da cobertura",
+          "url": "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
+          "obs": "Metadados do feed XML · página com acesso limitado"
+        }
+      ],
+      "motivo": "A versão com o painel promete uma conclusão que o estudo sustenta. A alternativa é ótima para jogar, desde que o espectador não tome a própria pontuação como resultado científico.",
+      "outroFormato": {
+        "segundos": 508,
+        "gancho": "Does a bigger screen actually make a dashboard easier to read?",
+        "recorte": "Compare os dois tamanhos e a composição das telas do estudo. Volte à fonte e à tarefa, mostre os limites do desenho experimental e diga por que a área disponível sozinha não responde à pergunta."
+      }
+    },
+    {
+      "id": "mistral",
+      "nome": "Como uma IA de 95 bilhões de parâmetros usa só 7 bilhões por vez?",
+      "nomeBreve": "95 bilhões ou 7?",
+      "area": "IA",
+      "formato": "Short",
+      "segundos": 78,
+      "porQueFormato": "Uma palavra atravessa o modelo por dois caminhos. A diferença entre o que existe e o que trabalha naquele instante se vê na mesma imagem.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        4,
+        5,
+        5,
+        4
+      ],
+      "gancho": "How can a 95-billion-parameter AI use just seven billion at a time?",
+      "alternativa": "Where do the other 88 billion parameters go?",
+      "sinal": "A Mistral AI apresentou o Mistral 5 Nano e o Flash em 17/12. A publicação alcançou 457 pontos e 167 comentários no HN até o corte. O número que vamos explicar é do Nano.",
+      "abertura": "Acenda um painel inteiro com 95 bilhões. Um pedacinho de texto entra, o contador de atividade para em 7 bilhões e a câmera procura o que aconteceu aos demais.",
+      "explicacao": "A Mistral desenvolve modelos que geram texto em pequenos pedaços chamados tokens. Em uma mistura de especialistas, um roteador escolhe quais grupos de pesos trabalham em certas camadas. Há também partes compartilhadas. Faça outro token seguir uma combinação diferente. O conjunto maior continua disponível mesmo quando só parte dele entra na conta.",
+      "cuidado": "95 bilhões totais e 7 bilhões ativos são cifras da Mistral. Mostrar o roteamento em esquema, sem inventar o número de blocos ou dar a cada um uma profissão. Ativação por token não é a memória necessária para carregar o modelo. Evitar promessas de desempenho por dólar.",
+      "fontes": [
+        {
+          "nome": "Mistral AI · ficha de lançamento do Nano",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "nome": "Hugging Face · roteamento em mistura de especialistas",
+          "url": "https://huggingface.co/blog/moe"
+        },
+        {
+          "nome": "HN · 457 pontos · 167 comentários",
+          "url": "https://news.ycombinator.com/item?id=50940325",
+          "origem": "Hacker News"
+        },
+        {
+          "nome": "WIRED · cobertura no feed de 17/12",
+          "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+        },
+        {
+          "nome": "X · @MistralAI via Grok",
+          "url": "https://x.com/MistralAI/status/2133629921138253860",
+          "origem": "Grok / X"
+        }
+      ],
+      "motivo": "A primeira pergunta traz os dois números que a animação vai reconciliar. A segunda funciona depois que o público já viu a conta na tela.",
+      "outroFormato": {
+        "segundos": 520,
+        "gancho": "Can you fit an AI model in memory by counting only its active parameters?",
+        "recorte": "Compare os pesos totais, a parte ativa e o custo da precisão numérica em um modelo hipotético. Feche com um orçamento de memória, distinguindo armazenamento e cálculo."
+      }
+    },
+    {
+      "id": "voyager",
+      "nome": "Como a NASA ouvia a Voyager 1 sem receber dados?",
+      "nomeBreve": "O sinal vazio da Voyager",
+      "area": "Espaço",
+      "formato": "Short",
+      "segundos": 77,
+      "porQueFormato": "Uma portadora continua no som enquanto os números desaparecem. O retorno da telemetria fecha a história de forma audível.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        5,
+        5,
+        5,
+        4
+      ],
+      "gancho": "How could NASA hear Voyager 1 but get no data?",
+      "alternativa": "What do you reboot when a spacecraft is a light-day away?",
+      "sinal": "A NASA informou em 10/12 que os dados de engenharia voltaram em 8/12, após a interrupção de 14/11. A cobertura da Ars de 11/12 entrou na janela. A sonda alcançou a distância de um dia-luz em novembro.",
+      "abertura": "Ouvimos um tom constante. A linha de rádio continua, mas a última leitura de temperatura fica parada. Deixe o espectador perceber o que falta.",
+      "explicacao": "A Voyager 1 é uma sonda da NASA que transmite por rádio. Faça uma onda carregar pequenas variações que representam dados. Em novembro, a onda ainda chegava, porém sem os dados. A equipe reiniciou o computador que organiza as mensagens e corrigiu suas configurações. Volte ao indicador do começo quando os dados sobre a saúde da sonda retornam.",
+      "cuidado": "Sonificação ilustrativa. A NASA descreveu uma ação no subsistema de dados de voo e em seus parâmetros. Não afirmar que toda a sonda reiniciou, que a causa original foi identificada ou que todos os instrumentos científicos voltaram. Um dia-luz é por trecho na data do marco.",
+      "fontes": [
+        {
+          "nome": "NASA · incidente, intervenção e retorno da telemetria",
+          "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+        },
+        {
+          "nome": "NASA · marco de um dia-luz",
+          "url": "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+        },
+        {
+          "nome": "Ars Technica · repercussão em 11/12",
+          "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
+          "obs": "Metadados do feed XML · página com acesso limitado"
+        }
+      ],
+      "motivo": "O som que continua depois do sumiço dos números faz o público sentir o problema. A versão do reinício cria curiosidade, mas já entrega metade da solução."
+    },
+    {
+      "id": "fumaca",
+      "nome": "Por que um programador pediu dez laptops idênticos para corrigir um bug?",
+      "nomeBreve": "Um bug, dez laptops",
+      "area": "Software",
+      "formato": "Short",
+      "segundos": 62,
+      "porQueFormato": "A pilha de computadores vira uma contagem regressiva. Guardar o último aparelho para validar a correção dá um desfecho de comédia sem precisar identificar a máquina.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        4,
+        5,
+        4,
+        4
+      ],
+      "gancho": "Why did one programmer need ten identical laptops to fix a bug?",
+      "alternativa": "What happens when testing your fix can kill the laptop?",
+      "sinal": "Em 15/12, Raymond Chen publicou no blog de engenharia da Microsoft uma lembrança de trabalho. A história voltou a circular no HN em 17/12, com 92 pontos e 51 comentários. A data do incidente não foi informada.",
+      "abertura": "Uma caixa de laptop chega. Outras nove caem na mesa. O chamado da equipe continua marcando um único bug. Coloque o décimo aparelho de lado.",
+      "explicacao": "Os cartões de rede PCMCIA encaixavam em laptops para dar acesso à rede. Segundo Chen, naquela combinação específica, o defeito podia queimar um chip soldado na placa-mãe. Cada falha podia custar a máquina de teste. Ainda era preciso recolocar todos os parafusos para ligar. A correção foi validada antes de a equipe perder o último computador.",
+      "cuidado": "Apresentar como relato histórico de Chen e encenação. Ninguém informou quantos laptops queimaram. Não numerar perdas, simular chamas reais ou ensinar a provocar a falha. A conversa do HN remete à mesma fonte.",
+      "fontes": [
+        {
+          "nome": "Microsoft · relato de Raymond Chen",
+          "url": "https://devblogs.microsoft.com/oldnewthing/20261215-00/?p=112952"
+        },
+        {
+          "nome": "HN · 92 pontos · 51 comentários",
+          "url": "https://news.ycombinator.com/item?id=50932698",
+          "origem": "Hacker News"
+        }
+      ],
+      "motivo": "A conta de dez máquinas para uma falha pede uma explicação. O segundo gancho adianta o estrago, por isso vale guardá-lo para o corte seguinte."
+    },
+    {
+      "id": "lidar",
+      "nome": "Como esse sensor USB enxerga sua mão no escuro?",
+      "nomeBreve": "Uma mão no escuro",
+      "area": "Eletrônica",
+      "formato": "Short",
+      "segundos": 63,
+      "porQueFormato": "O mesmo gesto vira uma nuvem de pontos. Congelar um único pulso de luz dá tempo de resolver a conta de ida e volta.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Can a USB sensor see your hand in the dark?",
+      "alternativa": "How far can light travel in 20 nanoseconds?",
+      "sinal": "Em 17/12, o projeto de uma placa USB com o sensor VL53L9 chegou a 150 pontos e 44 comentários no HN. A ficha da ST é anterior. O projeto tornou a peça interessante de novo.",
+      "abertura": "Apague a luz sobre uma mão aberta. O quadro escurece, mas uma grade de pontos ainda mostra os dedos. A câmera entra em um ponto.",
+      "explicacao": "A STMicroelectronics fabrica o sensor de distância que o projeto conecta por USB. Ele emite luz infravermelha e mede o tempo até a volta. Num exemplo ideal de 20 nanossegundos, a luz percorre cerca de seis metros no total. O alvo está a três. Volte às 54 por 42 zonas e pinte cada uma pela distância.",
+      "cuidado": "Mapa de profundidade simulado. As 2.268 zonas medem distâncias. Cor, nitidez dos dedos e alcance dependem da cena e do processamento. Para alegar um teste da placa, adquirir e medir o hardware. A conta é de física, separada do alcance nominal.",
+      "fontes": [
+        {
+          "nome": "RemiFM · projeto USB e desenho da placa",
+          "url": "https://github.com/RemiFM/USB-LiDAR-VL53L9"
+        },
+        {
+          "nome": "STMicroelectronics · matriz e medição direta de tempo de voo",
+          "url": "https://newsroom.st.com/media-center/press-item.html/p4783.html"
+        },
+        {
+          "nome": "HN · 150 pontos · 44 comentários",
+          "url": "https://news.ycombinator.com/item?id=50937027",
+          "origem": "Hacker News"
+        },
+        {
+          "nome": "NASA JPL · tempo da luz e distância",
+          "url": "https://lidar.jpl.nasa.gov/ndacc/instruments/general.php"
+        }
+      ]
+    },
+    {
+      "id": "hz",
+      "nome": "Uma tela de 185 Hz faz um jogo de 60 fps ganhar quadros?",
+      "nomeBreve": "185 Hz contra 60 fps",
+      "area": "Hardware",
+      "formato": "Short",
+      "segundos": 57,
+      "porQueFormato": "Um placar conta imagens novas e o outro conta atualizações. A bola parada enquanto o segundo placar avança resolve a confusão.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "Can a 185-hertz screen turn 60 frames per second into 185?",
+      "alternativa": "Why did the screen refresh three times without the ball moving?",
+      "sinal": "A OnePlus apresentou o Turbo 7 Pro na China em 17/12. Os 185 Hz apareceram no X e na cobertura chinesa. A nota 17 da própria página diferencia jogos compatíveis e uso diário.",
+      "abertura": "Coloque uma bola em movimento e dois contadores sobre o mesmo segundo ampliado. O visor de atualizações passa de 60 e a bola nem sempre muda de posição.",
+      "explicacao": "A OnePlus vende um celular para jogos com tela que pode chegar a 185 Hz em cenários compatíveis. Um jogo a 60 fps produz uma imagem a cada 16,7 ms. Em uma tela fixa a 185 Hz, a janela entre atualizações é de cerca de 5,4 ms. Sem gerar imagens intermediárias, a mesma imagem pode aparecer várias vezes. Termine com os dois contadores separados.",
+      "cuidado": "Exemplo didático em câmera lenta, sem dizer que o Short exibe 185 Hz. A OnePlus indica até 165 Hz no uso diário. O modo real depende do software. Evitar concluir que 60 fps fixam a tela em 185 Hz ou que nenhum jogo oferece interpolação.",
+      "fontes": [
+        {
+          "nome": "OnePlus China · tela e nota 17",
+          "url": "https://www.oneplus.com/cn/turbo-7-pro"
+        },
+        {
+          "nome": "IT Home · lançamento de 17/12",
+          "url": "https://www.ithome.com/1/043/720.htm"
+        },
+        {
+          "nome": "Android Developers · frequência da tela em jogos",
+          "url": "https://developer.android.com/games/optimize/display-refresh-rate-change?hl=en"
+        },
+        {
+          "nome": "X · @beebomco via Grok",
+          "url": "https://x.com/beebomco/status/2133560367838355467",
+          "origem": "Grok / X"
+        }
+      ],
+      "motivo": "O confronto de números é familiar para quem joga. A alternativa funciona com a bola já no quadro, quando a repetição é visível.",
+      "outroFormato": {
+        "segundos": 496,
+        "gancho": "What actually happens between a tap and the next frame?",
+        "recorte": "Siga um toque pela leitura de entrada, lógica do jogo, renderização e apresentação no painel. Exiba as fontes de espera em uma linha do tempo e indique o que só uma câmera rápida conseguiria medir."
+      }
+    },
+    {
+      "id": "roupa",
+      "nome": "Por que um robô que dobra uma camiseta pode falhar com um cesto inteiro?",
+      "nomeBreve": "A roupa e o robô",
+      "area": "Robótica",
+      "formato": "YouTube",
+      "segundos": 526,
+      "porQueFormato": "O vídeo acompanha uma camiseta da cesta à gaveta. Precisamos ver o percurso completo, o que acontece quando a peça escapa e o que significa recuperar o erro.",
+      "prazo": "Esta semana",
+      "notas": [
+        5,
+        5,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Why can a robot fold a shirt and still fail at laundry?",
+      "alternativa": "Could a robot put away your laundry in a room it’s never seen?",
+      "sinal": "A Physical Intelligence apresentou o modelo π1 em 16/12 e publicou tarefas, métodos e limites. A Fortune cobriu o lançamento. O exemplo de um novo quarto e roupas a guardar vem da própria empresa.",
+      "abertura": "Na nossa encenação, o robô dobra a última manga perfeitamente. A câmera abre e mostra uma gaveta fechada, um cesto cheio e uma meia presa na camiseta. A tarefa acabou?",
+      "explicacao": "A Physical Intelligence treina sistemas que ligam instruções e imagens aos movimentos de robôs. Separe entender a ordem, escolher a roupa, pegar, dobrar e guardar. Se cada uma de dez etapas tiver 95% de chance de sucesso dado que as anteriores deram certo, a chance de acertar todas de primeira é de cerca de 60%. Encerre com o braço percebendo que a peça escapou e tentando de novo.",
+      "cuidado": "A conta é um exemplo de probabilidades condicionais. Não é a taxa do π1. Diferenciar avaliação geral de tarefas para as quais o modelo recebeu treino adicional. Identificar a reconstituição e checar o uso de imagens externas. Não alegar um produto doméstico à venda.",
+      "fontes": [
+        {
+          "nome": "Physical Intelligence · tarefas, adaptação e avaliação",
+          "url": "https://www.pi.website/blog/pi1",
+          "obs": "Fonte primária consultada pela busca · acesso direto limitado"
+        },
+        {
+          "nome": "Relatório técnico do π1 · protocolo e resultados",
+          "url": "https://www.pi.website/download/pi1.pdf#page=1",
+          "obs": "Fonte primária consultada pela busca · acesso direto limitado"
+        },
+        {
+          "nome": "Fortune · título e trecho público via busca",
+          "url": "https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/",
+          "obs": "Cobertura via busca e XML indireto"
+        }
+      ],
+      "motivo": "A primeira versão deixa o impasse visível e permite uma conta que o público consegue conferir. A segunda exige mostrar o que o robô já conhecia do ambiente.",
+      "planoLongo": {
+        "titulo": "Why Laundry Is So Hard for Robots",
+        "capa": "ONE SHIRT LEFT",
+        "capitulos": [
+          {
+            "segundos": 35,
+            "acao": "A dobra ficou perfeita. Revele a peça presa, a gaveta e a tarefa inteira."
+          },
+          {
+            "segundos": 74,
+            "acao": "Apresente a Physical Intelligence, o que o π1 aprende e quais ordens a equipe avaliou em um quarto."
+          },
+          {
+            "segundos": 81,
+            "acao": "Separe olhar, escolher e agarrar. A mesma camiseta muda de forma conforme o ponto de contato."
+          },
+          {
+            "segundos": 85,
+            "acao": "Alinhe dez passos. Calcule a chance de completar a cadeia na primeira tentativa no modelo hipotético de 95% por etapa."
+          },
+          {
+            "segundos": 87,
+            "acao": "Encene a manga escapando. Compare seguir o plano sem olhar de novo com detectar o erro e voltar um passo."
+          },
+          {
+            "segundos": 109,
+            "acao": "Leia o protocolo da equipe e mostre quais tarefas receberam treino específico. Compare uma tentativa gravada com a informação fornecida por várias tentativas."
+          },
+          {
+            "segundos": 55,
+            "acao": "Abra a gaveta, confira cada condição do pedido e revele por que guardar o cesto é uma medida diferente de dobrar uma camiseta."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 51,
+        "gancho": "If a robot gets each step right 95% of the time, can you trust it with ten steps?",
+        "recorte": "Multiplique as chances condicionais de dez sucessos em sequência e revele cerca de 60%. Rotule a conta como exemplo, sem atribuir as chances à empresa."
+      }
+    },
+    {
+      "id": "rune",
+      "nome": "Por que um editor de código abre um navegador por dentro?",
+      "nomeBreve": "O navegador escondido",
+      "area": "Software",
+      "formato": "YouTube",
+      "segundos": 505,
+      "porQueFormato": "É preciso medir separadamente a abertura da janela, a primeira interação e o uso de memória. Duas janelas parecidas convidam a apostar em qual delas responde antes.",
+      "prazo": "Esta semana",
+      "notas": [
+        5,
+        4,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Why does a coding app have a whole browser inside it?",
+      "alternativa": "What actually gets faster when an app drops Electron?",
+      "sinal": "Em 17/12, o anúncio do OpenCode 2.6.0 somava 676 pontos e 373 comentários no HN. É um sinal forte de interesse técnico. A cifra de até 100 vezes é uma alegação do projeto.",
+      "abertura": "Duas janelas iguais iniciam juntas. Pare o relógio ao aparecer a primeira, depois peça para digitar. Deixe o segundo cronômetro correndo até aparecer o caractere.",
+      "explicacao": "O OpenCode é um assistente de programação. Antes, o aplicativo usava o Electron, que traz o motor de navegador Chromium para desenhar a interface. O projeto diz que a nova interface em Rust com Rune inicia sem Chromium. Compare as versões com o mesmo projeto vazio e sem esperar resposta de um modelo. Feche com o custo que mudou mais e o que o usuário percebeu.",
+      "cuidado": "Planejar um teste local com versões oficiais comparáveis, máquina, cache, dependências e método registrados. A mudança de versão inclui outras alterações. Evitar atribuir toda diferença a uma biblioteca. Se não houver teste confiável, limitar a explicação à arquitetura. A versão web continua existindo.",
+      "fontes": [
+        {
+          "nome": "OpenCode · notas da versão 2.6.0",
+          "url": "https://opencode.ai/changelog/v2.6.0"
+        },
+        {
+          "nome": "Electron · processos e Chromium",
+          "url": "https://www.electronjs.org/docs/latest/tutorial/process-model"
+        },
+        {
+          "nome": "HN · 676 pontos · 373 comentários",
+          "url": "https://news.ycombinator.com/item?id=50936753",
+          "origem": "Hacker News"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "What Really Changes When an App Drops Electron?",
+        "capa": "SAME APP. LESS RAM?",
+        "capitulos": [
+          {
+            "segundos": 34,
+            "acao": "Abra as duas versões. A janela surgiu, mas o editor já aceita um caractere?"
+          },
+          {
+            "segundos": 75,
+            "acao": "Apresente o OpenCode e mostre por que o Electron distribui um motor web com o programa."
+          },
+          {
+            "segundos": 82,
+            "acao": "Compare as funções do processo principal e do renderizador com o que o OpenCode descreve para o Rune. Explique a mudança para Rust."
+          },
+          {
+            "segundos": 78,
+            "acao": "Fixe máquina, projeto de teste, tela e versões oficiais. Defina início, primeira imagem e primeira interação antes de medir."
+          },
+          {
+            "segundos": 104,
+            "acao": "Repita a frio e a quente, mostre valores centrais e dispersão e compare conjuntos de processos. Separe memória compartilhada e consumo da GPU quando disponíveis."
+          },
+          {
+            "segundos": 78,
+            "acao": "Mostre o que o teste não isola, inclusive outras alterações da versão e o tempo gasto esperando uma resposta externa."
+          },
+          {
+            "segundos": 54,
+            "acao": "Volte à tecla pressionada. Diga em qual indicador houve diferença observável e se a manchete se aplica a ele."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 59,
+        "gancho": "Why does a single app show up so many times in Task Manager?",
+        "recorte": "Mapeie os processos de uma versão do Electron com uma janela e depois duas. Ligue cada linha a uma função e confira o total real antes da narração."
+      }
+    },
+    {
+      "id": "duplex",
+      "nome": "Como uma IA escuta você enquanto ainda está falando?",
+      "nomeBreve": "Interrompendo a IA",
+      "area": "IA",
+      "formato": "Short",
+      "segundos": 61,
+      "porQueFormato": "Duas ondas de voz se sobrepõem. O número final no cronômetro resolve a cena sem precisar de uma conversa longa.",
+      "prazo": "Agora",
+      "notas": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gancho": "How can an AI hear you while it’s still talking?",
+      "alternativa": "What happens if you change your mind halfway through an AI’s answer?",
+      "sinal": "O Google apresentou o Gemini Live Duplex 1 em 16/12. O anúncio tinha 356 pontos e 140 comentários no HN. A empresa separa essa prévia do Gemini Live 1.",
+      "abertura": "Alguém pede um cronômetro regressivo de dez minutos. A resposta começa e a pessoa corrige para dois. Congele as duas ondas bem onde as vozes se cruzam.",
+      "explicacao": "O Google cria modelos para conversas por voz. Num sistema que espera a sua vez, a fala nova pode chegar tarde. No modo duplex, entrada e saída funcionam ao mesmo tempo. Mostre onde a correção entra, como a resposta poderia mudar e qual tempo deveria aparecer. Repita a cena com a interrupção em outro ponto.",
+      "cuidado": "Usar duas vozes distintas e indicar que é uma dramatização até gravar um teste autorizado. A capacidade de ouvir em paralelo não garante entender toda correção, executar comandos ou cancelar uma ação. Confirmar acesso e versão antes de citar o aplicativo do celular.",
+      "fontes": [
+        {
+          "nome": "Google · os dois modelos e acesso à prévia",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "nome": "HN · 356 pontos · 140 comentários",
+          "url": "https://news.ycombinator.com/item?id=50925298",
+          "origem": "Hacker News"
+        },
+        {
+          "nome": "X · @JulianSlzr via Grok",
+          "url": "https://x.com/JulianSlzr/status/2133307279512658335",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "piloto",
+      "nome": "Quem acende a luz vermelha da pista antes do aviso pelo rádio?",
+      "nomeBreve": "Luzes da pista",
+      "area": "Aviônica",
+      "formato": "Short",
+      "segundos": 69,
+      "porQueFormato": "Do alto dá para seguir dois veículos em uma interseção. Apagar a luz no final faz uma segunda pergunta que a plateia consegue responder.",
+      "prazo": "Duradoura",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Who turns these runway lights red?",
+      "alternativa": "If the red lights go out, is the runway yours?",
+      "sinal": "O feed do WSJ de 17/12 trouxe a segurança aérea americana de volta à pauta. O sistema de luzes descrito pela FAA já existia. O interesse editorial vem do mecanismo pouco visível para passageiros.",
+      "abertura": "Um avião se aproxima da pista e outro está na entrada. Antes de qualquer voz, uma fila de luzes vermelhas acende no chão. Pare a cena e procure o interruptor.",
+      "explicacao": "A FAA, autoridade de aviação civil dos EUA, descreve um sistema automático conectado aos dados de vigilância do aeroporto. Ele acompanha aeronaves e veículos e acende as luzes quando detecta risco na entrada ou na decolagem. Faça a aeronave passar. A luz se apaga, mas a autorização do controle continua sendo uma informação separada.",
+      "cuidado": "Usar aeroporto fictício visto de cima e seguir a referência da FAA para cores e posição. Uma luz apagada não concede autorização. Não vincular o equipamento a um acidente específico, à notícia legislativa ou a todos os aeroportos. Conteúdo explicativo para passageiros.",
+      "fontes": [
+        {
+          "nome": "FAA · funcionamento das Runway Status Lights",
+          "url": "https://www.faa.gov/air_traffic/technology/rwsl/description"
+        },
+        {
+          "nome": "FAA · diferença entre aviso e autorização",
+          "url": "https://www.faa.gov/air_traffic/technology/rwsl/pet/index.cfm"
+        },
+        {
+          "nome": "WSJ · contexto de aviação no XML de 17/12",
+          "url": "https://www.wsj.com/politics/policy/congress-approves-new-air-safety-mandates-after-deadly-d-c-midair-crash-b3ea523e",
+          "obs": "Metadados do feed XML · página com acesso limitado"
+        }
+      ]
+    },
+    {
+      "id": "hidreto",
+      "nome": "Se o material conduz sem resistência, por que está entre dois diamantes?",
+      "nomeBreve": "Dois diamantes e um fio",
+      "area": "Ciência",
+      "formato": "Short",
+      "segundos": 83,
+      "porQueFormato": "A câmera começa no termômetro e recua até mostrar a prensa. Duas marcas na curva explicam por que o número do título sozinho é insuficiente.",
+      "prazo": "Esta semana",
+      "notas": [
+        5,
+        4,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Why is this superconductor squeezed between two diamonds?",
+      "alternativa": "If it works near freezing, why can’t we put it in a power line?",
+      "sinal": "Em 16/12, a Nature publicou trabalhos sobre hidretos de lantânio e escândio. O texto do Max Planck virou discussão no HN com 52 pontos e 54 comentários. Vamos seguir os dados de uma única equipe.",
+      "abertura": "Mostre um fio sobre gelo e pergunte se isso basta. Abra a cena. O suposto fio se torna uma amostra minúscula comprimida entre duas pontas de diamante.",
+      "explicacao": "O grupo do Max Planck estudou um composto rico em hidrogênio sob pressões de 240 a 260 gigapascais. Na curva, a transição começou entre 258 e 267 K. O maior valor relatado para resistência zero foi 243 K, cerca de −30 °C. Afaste as pontas no desenho e indique o que falta demonstrar para usar esse material num cabo comum.",
+      "cuidado": "Usar as faixas do artigo com DOI terminado em 11367-w. Os outros trabalhos têm amostras e números diferentes. A frase sobre quase 0 °C descreve o começo da transição de forma aproximada. Evitar alegar resistência zero nessa temperatura, estabilidade à pressão ambiente ou viabilidade industrial.",
+      "fontes": [
+        {
+          "nome": "Nature · amostras, pressão e duas temperaturas de transição",
+          "url": "https://www.nature.com/articles/s41586-026-11367-w"
+        },
+        {
+          "nome": "Max Planck · processo e reprodutibilidade",
+          "url": "https://www.mpic.de/6132695/superconductivity-in-high-pressure-hydrides"
+        },
+        {
+          "nome": "Nature · outra equipe e condições distintas",
+          "url": "https://www.nature.com/articles/s41586-026-11437-z"
+        },
+        {
+          "nome": "HN · 52 pontos · 54 comentários",
+          "url": "https://news.ycombinator.com/item?id=50927911",
+          "origem": "Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "linux-loader",
+      "nome": "O que o Linux faz antes da primeira linha do seu programa?",
+      "nomeBreve": "Antes de main",
+      "area": "Linux",
+      "formato": "YouTube",
+      "segundos": 493,
+      "porQueFormato": "Um traço de execução pode ser rebobinado e separado em fases. O segundo teste precisa ir além da abertura para ver onde foi parar o trabalho adiado.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why can a Linux program take 104 milliseconds to do nothing?",
+      "alternativa": "What’s running before your program even reaches main?",
+      "sinal": "Preprint publicado em 15/12 e discutido no Lobsters em 16/12, com 24 pontos e oito comentários no corte. Os autores compararam o carregamento de 12 programas.",
+      "abertura": "Um cronômetro marca 104 ms antes de acender a primeira linha de main no exemplo do FFmpeg. Rebobine até a chamada que pediu para abrir o programa.",
+      "explicacao": "Explique que o FFmpeg processa mídia e usa bibliotecas compartilhadas. Mesmo com arquivos em memória, o sistema precisa preparar referências entre as partes. O protótipo registra informações antes e adia ajustes para quando certas páginas forem tocadas. No exemplo publicado, chegar a main levou 20 ms. Depois acompanhe uma tarefa real para explicar o que a métrica deixa de fora.",
+      "cuidado": "Resultado do protótipo, não de uma atualização geral do Linux. O trabalho muda o ligador, o carregador e o kernel. Não alegar que a codificação de vídeo ficou cinco vezes mais rápida. Conferir a revisão do preprint e separar qualquer teste nosso.",
+      "fontes": [
+        {
+          "nome": "Ueyama e Shinagawa · preprint Faster Program Loading on Linux",
+          "url": "https://arxiv.org/abs/2612.23814"
+        },
+        {
+          "nome": "Artigo completo · gráficos e método",
+          "url": "https://arxiv.org/pdf/2612.23814"
+        },
+        {
+          "nome": "Lobsters · 24 pontos · 8 comentários",
+          "url": "https://lobste.rs/s/csoobw/faster_program_loading_on_linux",
+          "origem": "Lobsters"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "What Linux Does Before Your Code Even Starts",
+        "capa": "104 ms BEFORE MAIN",
+        "capitulos": [
+          {
+            "segundos": 39,
+            "acao": "Congele a primeira instrução de main. Mostre a medição publicada para o FFmpeg."
+          },
+          {
+            "segundos": 88,
+            "acao": "Separe o executável e suas bibliotecas. Explique por que saber onde está um arquivo não basta para chamar uma função."
+          },
+          {
+            "segundos": 91,
+            "acao": "Monte a visão inicial da memória e ligue chamadas aos endereços. Marque o que o programa ainda não usou."
+          },
+          {
+            "segundos": 92,
+            "acao": "Mostre como o protótipo reparte o trabalho entre ligador, carregador e kernel."
+          },
+          {
+            "segundos": 111,
+            "acao": "Compare os 12 programas do estudo e procure de onde veio a diferença de 104 para 20 ms. Explore o custo que pode reaparecer ao tocar novas páginas."
+          },
+          {
+            "segundos": 72,
+            "acao": "Retome o FFmpeg com um vídeo na fila. Delimite o tempo de início e o tempo de processamento."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 54,
+        "gancho": "Did FFmpeg get five times faster at making videos?",
+        "recorte": "Coloque o fim da medição do artigo exatamente na entrada de main. A barra de processamento de vídeo ainda estará intacta."
+      }
+    },
+    {
+      "id": "foto",
+      "nome": "Quantas fotos o celular tira quando você aperta uma vez?",
+      "nomeBreve": "Um toque, várias fotos",
+      "area": "Câmeras",
+      "formato": "Short",
+      "segundos": 60,
+      "porQueFormato": "Um leque de instantes se fecha em uma foto. O efeito se vê numa janela clara e num objeto escuro em movimento.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "How many photos did your phone take when you tapped once?",
+      "alternativa": "Can one photo contain more than one moment?",
+      "sinal": "O feed do The Verge de 17/12 destacou um ajuste de velocidade no aplicativo Halide. A ideia de usar uma captura única em seu modo Process Zero é anterior. A atualização traz de volta a pergunta sobre o que o aparelho faz entre o toque e a foto.",
+      "abertura": "Uma pessoa fotografa um gato preto junto à janela. Puxe a foto pelas bordas e encontre uma pilha de imagens com o rabo em posições diferentes.",
+      "explicacao": "O app de câmera Halide oferece o Process Zero, que parte de uma única captura e aplica tratamento mínimo. Compare com o HDR+ descrito pelo Google, que alinha e combina uma sequência para reduzir ruído e preservar detalhes. No fim, volte ao rabo em movimento para explicar por que combinar as fotos exige escolher o que deve coincidir.",
+      "cuidado": "Identificar as duas técnicas e o exemplo ilustrado. A quantidade de imagens depende do modo e do aparelho. Não prometer que todo telefone usa HDR+, atribuir uma falha ao iPhone, dizer que a captura única sai sem processamento ou comparar desempenho sem um teste controlado.",
+      "fontes": [
+        {
+          "nome": "Lux · funcionamento do Process Zero",
+          "url": "https://www.lux.camera/process-zero-manual/"
+        },
+        {
+          "nome": "Google Research · fusão de exposições no HDR+",
+          "url": "https://research.google/blog/hdr-low-light-and-high-dynamic-range-photography-in-the-google-camera-app/"
+        },
+        {
+          "nome": "Lux · compromissos da captura única",
+          "url": "https://www.lux.camera/introducing-process-zero-for-iphone/"
+        },
+        {
+          "nome": "The Verge · chamada do feed de 17/12",
+          "url": "https://www.theverge.com/tech/1058134/slug-halide-mark-iii-update-faster-process-zero-capture-prora"
+        }
+      ]
+    },
+    {
+      "id": "gesto",
+      "nome": "Como o robô imita um gesto se os braços dele são diferentes dos nossos?",
+      "nomeBreve": "Do pulso à garra",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 67,
+      "porQueFormato": "Duas trajetórias sobrepostas tornam visível a diferença entre copiar o gesto de uma pessoa e alcançar o mesmo objeto com o robô.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "gancho": "How do you teach a robot to move when its arms don’t match yours?",
+      "alternativa": "Why is this person picking up a box with two robot claws?",
+      "sinal": "A X Square divulgou o XRZero-G1 em 17/12. A TechNode cobriu o trabalho. O repositório descreve o que as pessoas usam para registrar demonstrações.",
+      "abertura": "Uma pessoa caminha até uma mesa com pinças nas mãos e pega uma caixa. Congele os pés e as duas pinças. Substitua a silhueta pela de um robô com braços de comprimento diferente.",
+      "explicacao": "A X Square trabalha com aprendizagem para robôs. Seu equipamento registra visões da cabeça e dos pulsos, deslocamentos e abertura das pinças. A trajetória coletada precisa ser adaptada ao corpo do robô para treinar a tarefa. Termine com a caixa no mesmo lugar e mostre como os cotovelos puderam seguir caminhos diferentes.",
+      "cuidado": "Ilustrar a transferência com uma caixa, sem vender a sequência como um teste da empresa. Sensores adicionais variam por configuração. Ver uma demonstração não equivale a aprender qualquer tarefa instantaneamente. Conferir direitos do vídeo antes de usar trechos.",
+      "fontes": [
+        {
+          "nome": "X Square · hardware e protocolo de coleta",
+          "url": "https://github.com/X-Square-Robot/XRZero-G1"
+        },
+        {
+          "nome": "TechNode · cobertura de 17/12",
+          "url": "https://technode.com/2026/12/17/x-square-unveils-xrzero-g1-to-train-robots-directly-from-human-movements/"
+        },
+        {
+          "nome": "X · @XSquareRobot via Grok",
+          "url": "https://x.com/XSquareRobot/status/2133397168186851384",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "astigmo",
+      "nome": "Dá para fazer as letras de uma fonte evoluírem?",
+      "nomeBreve": "Letras por seleção",
+      "area": "Design",
+      "formato": "Short",
+      "segundos": 61,
+      "porQueFormato": "O público pode tentar identificar cada letra e, em poucos cortes, ver as melhores variações sobreviverem ao teste.",
+      "prazo": "Duradoura",
+      "notas": [
+        3,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Can you evolve a font until these four characters look different?",
+      "alternativa": "Which one of these is a lowercase L?",
+      "sinal": "Andrew Healey publicou o relato sobre a Astigmo. A história entrou no HN em 16/12, com 118 pontos e 42 comentários. O interesse aqui é como ele programou a escolha dos desenhos.",
+      "abertura": "Exiba i, l, 1 e I na mesma linha de código. Esconda seus rótulos e deixe um cursor hesitar sobre o caractere errado.",
+      "explicacao": "Healey queria distinguir símbolos na própria tela. Criou uma aproximação da distorção que percebia e um programa que pontuava a separação dos desenhos. Gere variações de uma letra, descarte as que ficam mais parecidas e repita. Revele a linha inicial com o número, o L e o I identificados.",
+      "cuidado": "É o relato de uma pessoa e de sua métrica. A distorção é ilustrativa. Sem simular um diagnóstico ou prometer correção visual. Verificar licença dos glifos e espaçar esta ideia da pauta do painel do carro.",
+      "fontes": [
+        {
+          "nome": "Andrew Healey · modelo, variações e critérios",
+          "url": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism"
+        },
+        {
+          "nome": "HN · 118 pontos · 42 comentários",
+          "url": "https://news.ycombinator.com/item?id=50926093",
+          "origem": "Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "nome": "Por que inserir um byte não obriga o backup a copiar tudo outra vez?",
+      "nomeBreve": "O byte que mudou",
+      "area": "Segurança",
+      "formato": "YouTube",
+      "segundos": 503,
+      "porQueFormato": "A comparação começa com blocos de tamanho fixo, passa por cortes definidos pelo conteúdo e termina restaurando duas versões. Só a restauração confirma se a cópia serve.",
+      "prazo": "Duradoura",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Does adding one byte to a huge file ruin your backup?",
+      "alternativa": "How can two full backups take up almost the space of one?",
+      "sinal": "No levantamento semanal de Go no GitHub, o Backrest ganhou 98 estrelas. Ele organiza cópias feitas pelo restic, cuja documentação permite explicar o mecanismo sem depender de promessas de economia.",
+      "abertura": "Insira um único byte no começo de um arquivo fictício. Os limites de todos os blocos fixos ficam deslocados. Pergunte quanto a próxima cópia precisará gravar.",
+      "explicacao": "O Backrest oferece uma interface para o restic, ferramenta que guarda versões de arquivos. Com cortes escolhidos pelo conteúdo, os limites podem voltar a coincidir após a inserção. Blocos conhecidos são reaproveitados. Faça duas cópias de dados sintéticos, restaure em pastas vazias e confronte os arquivos recuperados com seus originais.",
+      "cuidado": "Teste em dados descartáveis e diretórios isolados. Separar tamanho lógico, dados novos, compressão, metadados e espaço em disco. Um byte de diferença pode exigir gravar um bloco inteiro ou mais. Reaproveitamento de conteúdo sozinho não garante recuperação.",
+      "fontes": [
+        {
+          "nome": "restic · como os trechos de dados são escolhidos",
+          "url": "https://restic.net/blog/2015-09-12/restic-foundation1-cdc/"
+        },
+        {
+          "nome": "Backrest · interface em Go e funções",
+          "url": "https://github.com/garethgeorge/backrest"
+        },
+        {
+          "nome": "restic · cópias e snapshots",
+          "url": "https://restic.readthedocs.io/en/stable/040_backup.html?highlight=attributes"
+        },
+        {
+          "nome": "restic · recuperação de uma versão",
+          "url": "https://restic.readthedocs.io/en/stable/050_restore.html"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "How a Backup Saves Two Versions Without Copying Everything",
+        "capa": "ONE BYTE CHANGED",
+        "capitulos": [
+          {
+            "segundos": 31,
+            "acao": "Mova um arquivo inteiro ao inserir um byte no começo. Peça uma aposta sobre o tamanho da próxima cópia."
+          },
+          {
+            "segundos": 74,
+            "acao": "Apresente o Backrest e o restic. Registre a primeira cópia em um conjunto de teste que possa ser descartado."
+          },
+          {
+            "segundos": 87,
+            "acao": "Compare blocos fixos antes e depois da inserção. Veja quais comparações passam a falhar."
+          },
+          {
+            "segundos": 92,
+            "acao": "Faça a fronteira depender do conteúdo. Encontre o primeiro trecho em que ela volta a coincidir."
+          },
+          {
+            "segundos": 82,
+            "acao": "Confronte os dados novos medidos, a compressão e as referências da nova versão. Mostre o caso em que a economia pode ser menor."
+          },
+          {
+            "segundos": 91,
+            "acao": "Restaure as duas versões em locais vazios e confira se cada uma corresponde ao seu original."
+          },
+          {
+            "segundos": 46,
+            "acao": "Responda à aposta com o resultado medido e delimite o que esse teste comprova sobre a recuperação."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 60,
+        "gancho": "How do you know a backup actually works?",
+        "recorte": "Mostre duas cópias de um arquivo de teste. Restaure a versão anterior para uma pasta vazia e compare o conteúdo com o original que foi guardado para o ensaio."
+      }
+    },
+    {
+      "id": "d2",
+      "nome": "Quem reorganiza o diagrama quando entra mais uma caixa?",
+      "nomeBreve": "Diagramas por texto",
+      "area": "Go",
+      "formato": "Short",
+      "segundos": 53,
+      "porQueFormato": "A cena começa e termina com o mesmo arquivo de texto. Uma nova relação move as caixas sem que o cursor arraste nada.",
+      "prazo": "Duradoura",
+      "notas": [
+        3,
+        5,
+        3,
+        5,
+        5
+      ],
+      "gancho": "Can three lines of text draw a network diagram?",
+      "alternativa": "Who moves all the arrows when you add one more box?",
+      "sinal": "O projeto aberto D2 apareceu no recorte semanal de Go com 149 estrelas novas. A documentação mostra diferentes algoritmos para dispor um mesmo conjunto de relações.",
+      "abertura": "Um diagrama de loja virtual tem navegador, servidor e banco. O cursor precisa colocar um cache no caminho. Em vez de arrastar tudo, edita uma linha.",
+      "explicacao": "D2 é uma linguagem que descreve elementos e conexões em texto. O compilador monta um grafo e um algoritmo escolhe posições e caminhos das setas. Refaça o desenho com dois mecanismos disponíveis, compare a rota até o banco e mostre a alteração textual que ficou registrada.",
+      "cuidado": "Demonstrar com três linhas conferidas na versão escolhida. Identificar o algoritmo e a versão do D2. Não prometer que o desenho automático sempre evita cruzamentos ou que o exemplo descreve uma rede real.",
+      "fontes": [
+        {
+          "nome": "D2 · repositório da linguagem em Go",
+          "url": "https://github.com/d2lang/d2"
+        },
+        {
+          "nome": "D2 · documentação de layout",
+          "url": "https://d2lang.com/tour/layouts/"
+        },
+        {
+          "nome": "D2 · publicação sobre o TALA",
+          "url": "https://www.d2lang.com/blog/tala-is-open-source/"
+        }
+      ]
+    },
+    {
+      "id": "sparc",
+      "nome": "E se fosse possível trocar a fiação de um robô por software?",
+      "nomeBreve": "Fios programáveis",
+      "area": "Startups",
+      "formato": "Short",
+      "segundos": 65,
+      "porQueFormato": "Uma mudança de sensor faz duas trilhas trocarem de função no desenho. O espectador entende em uma cena o problema de quem prototipa.",
+      "prazo": "Acompanhar",
+      "notas": [
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "gancho": "What if you could rewire a robot without moving a single cable?",
+      "alternativa": "Why does swapping a sensor sometimes mean building a new board?",
+      "sinal": "A SPITA Labs consta na turma Winter 2027 da Y Combinator. O site da empresa anuncia SPARC e uma lista de espera para 1º de janeiro. O cadastro da turma não data um lançamento nesta semana.",
+      "abertura": "Troque um módulo no desenho de um robô de bancada. Destaque um conector em que as funções dos pinos não coincidem e mostre o tempo de esperar por uma placa revisada.",
+      "explicacao": "A SPITA propõe uma placa-base com módulos encaixáveis. O software define, dentro dos recursos físicos previstos, quais conexões levam energia ou dados. Faça a troca na maquete e termine com o esquema que a empresa diz exportar para produção.",
+      "cuidado": "Proposta da empresa em fase de divulgação. Aguardar especificações elétricas, disponibilidade e demonstração independente. Sem sugerir que se pode mudar a tensão de qualquer pino, ensinar ligações ou dar a placa por entregue.",
+      "fontes": [
+        {
+          "nome": "Y Combinator · perfil da SPITA Labs",
+          "url": "https://www.ycombinator.com/companies/spita-labs"
+        },
+        {
+          "nome": "SPITA Labs · SPARC e lista de espera",
+          "url": "https://www.spitalabs.com/"
+        }
+      ]
+    },
+    {
+      "id": "agility",
+      "nome": "Como um fabricante de robôs chegou à Nasdaq por meio de outra empresa?",
+      "nomeBreve": "O robô e a bolsa",
+      "area": "Empresas",
+      "formato": "YouTube",
+      "segundos": 504,
+      "porQueFormato": "É preciso apresentar o produto, o negócio e as datas de duas empresas. Duas linhas do tempo deixam claro o que passou a ser negociado.",
+      "prazo": "Antes da CES",
+      "notas": [
+        4,
+        3,
+        4,
+        5,
+        4
+      ],
+      "gancho": "How did a warehouse robot get a stock ticker?",
+      "alternativa": "Why did a robotics company merge with a company that had no robots?",
+      "sinal": "Em 15/12, a Agility anunciou que mostraria o Digit 5 presencialmente na CES de janeiro. O fechamento da combinação com a Churchill Capital Corp XI foi em 4/11. A negociação sob AGLT começou em 5/11. O anúncio da feira dá um motivo para explicar a operação agora.",
+      "abertura": "Um robô coloca uma caixa na esteira. A etiqueta vira AGLT. Volte um mês no calendário e procure aquele nome no histórico da companhia listada.",
+      "explicacao": "A Agility Robotics desenvolve robôs para movimentar mercadorias. Uma SPAC capta recursos em bolsa com o objetivo de fazer uma combinação futura com outra empresa. Acompanhe a Churchill e a Agility em paralelo até a fusão. Revele por que a estreia do código AGLT e a primeira oferta de ações da SPAC são acontecimentos distintos.",
+      "cuidado": "Separar anúncio de feira, demonstração realizada, encomendas e vendas. Conferir os documentos vigentes antes de gravar. Não apresentar a operação como IPO tradicional novo em dezembro, sugerir desempenho financeiro ou recomendar compra de ações.",
+      "fontes": [
+        {
+          "nome": "SEC · documento da Agility e data da operação",
+          "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026120842/ea0312344-s1a1_agility.htm",
+          "obs": "Página oficial consultada pela busca"
+        },
+        {
+          "nome": "Agility · início da negociação na Nasdaq",
+          "url": "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt"
+        },
+        {
+          "nome": "Agility · anúncio para a CES",
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027"
+        },
+        {
+          "nome": "SEC · guia do investidor sobre SPACs",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/spacs",
+          "obs": "Página oficial consultada pela busca"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "How a Warehouse Robot Company Got Its Nasdaq Ticker",
+        "capa": "WHERE DID AGLT COME FROM?",
+        "capitulos": [
+          {
+            "segundos": 38,
+            "acao": "A etiqueta de uma caixa vira o código AGLT. Pergunte por que há outra companhia nos documentos."
+          },
+          {
+            "segundos": 84,
+            "acao": "Explique quem desenvolve o Digit e que trabalho a Agility oferece aos armazéns."
+          },
+          {
+            "segundos": 88,
+            "acao": "Volte ao começo da Churchill Capital Corp XI e descreva a função de uma SPAC com o guia da SEC."
+          },
+          {
+            "segundos": 103,
+            "acao": "Percorra o anúncio da combinação, o fechamento e o início das negociações. Mostre de qual companhia cada data fala."
+          },
+          {
+            "segundos": 91,
+            "acao": "Compare com a linha do tempo de uma abertura de capital tradicional. Explique onde já havia títulos negociados."
+          },
+          {
+            "segundos": 60,
+            "acao": "Separe a demonstração futura na CES dos eventos societários e dos dados de operação realmente disponíveis."
+          },
+          {
+            "segundos": 40,
+            "acao": "Complete a etiqueta da caixa com empresa, código e data, sem projeções financeiras."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 62,
+        "gancho": "Was the day AGLT appeared on Nasdaq an IPO?",
+        "recorte": "Separe quando a SPAC já estava na bolsa do dia em que a companhia combinada começou a negociar sob outro código. A resposta está nas duas datas do documento societário."
+      }
+    },
+    {
+      "id": "ensaio-foguete",
+      "nome": "Por que abastecer um foguete sem intenção de lançar?",
+      "nomeBreve": "Contagem sem voo",
+      "area": "Espaço",
+      "formato": "Short",
+      "segundos": 68,
+      "porQueFormato": "A contagem regressiva promete decolagem. O alívio vem quando o relógio para onde deveria. Uma única linha do tempo compara ensaio e lançamento.",
+      "prazo": "Rechecar hoje",
+      "notas": [
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "gancho": "Why fill a rocket with fuel if it isn’t going anywhere?",
+      "alternativa": "Can a countdown that ends before liftoff be a success?",
+      "sinal": "A ida do Super Heavy 24 à plataforma 39A na Flórida apareceu na cobertura local em 17/12 e no X. A cobertura confirma o deslocamento. A etapa seguinte exige nova checagem.",
+      "abertura": "Na mesma tela, dois cronômetros vão rumo ao zero. O primeiro foguete sai do quadro. O segundo fica parado e recebe uma marca de sucesso.",
+      "explicacao": "A SpaceX prepara o Super Heavy, primeiro estágio do sistema Starship. Use a movimentação para apresentar a pergunta. Mude para o caso documentado do SLS da NASA, que ensaiou a contagem com os tanques carregados, parou antes da ignição e esvaziou os tanques. O que precisava funcionar naquele dia era a sequência no solo.",
+      "cuidado": "Datas e objetivos podem mudar. Separar explicitamente o exemplo da NASA do estágio da SpaceX. Não anunciar que o Booster 24 completou o mesmo ensaio ou que o voo está confirmado. Para o caso histórico, usar imagens identificadas por veículo e autorização ou desenho próprio.",
+      "fontes": [
+        {
+          "nome": "Spectrum News · deslocamento do Super Heavy à 39A",
+          "url": "https://ny1.com/nyc/all-boroughs/space/2026/12/16/spacex-starship-first-rollout"
+        },
+        {
+          "nome": "NASA · objetivos e sequência do ensaio do SLS",
+          "url": "https://www.nasa.gov/missions/artemis/nasa-readies-rocket-for-artemis-i-wet-dress-rehearsal/"
+        },
+        {
+          "nome": "NASA · janela simulada da Artemis II",
+          "url": "https://www.nasa.gov/blogs/missions/2026/01/31/countdown-begins-for-artemis-ii-wet-dress-rehearsal/"
+        },
+        {
+          "nome": "X · @SpaceX via Grok",
+          "url": "https://x.com/SpaceX/status/2133620207138586924",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "magnitude",
+      "nome": "Se o modelo não cabe na GPU, o SSD consegue ajudar?",
+      "nomeBreve": "A fila entre SSD e GPU",
+      "area": "Rust",
+      "formato": "YouTube",
+      "segundos": 522,
+      "porQueFormato": "O experimento pede duas rodadas e um gráfico de espera. O mesmo modelo pode caber e ainda ser lento para responder. A pergunta termina em uma medição, diferente da seleção de parâmetros do Mistral.",
+      "prazo": "Esta semana",
+      "notas": [
+        4,
+        3,
+        5,
+        3,
+        3
+      ],
+      "gancho": "Can an SSD help run an AI model that won’t fit on your GPU?",
+      "alternativa": "What makes a local AI pause between words?",
+      "sinal": "O Magnitude liderou o recorte semanal de Rust consultado, com 6.972 estrelas ganhas no período. A popularidade é observada. O desempenho divulgado ainda pede conferência.",
+      "abertura": "Uma peça do modelo não cabe na memória da placa de vídeo. Em vez de encerrar a conversa, a animação a estaciona no SSD. A palavra seguinte fica esperando.",
+      "explicacao": "O Magnitude é um motor aberto de inferência que distribui partes de modelos entre memória da GPU, RAM e SSD. Siga uma parte usada com frequência e outra que precisa ser buscada. Se houver equipamento compatível, compare latência até o primeiro token, pausas seguintes e leituras do disco, a frio e com dados já disponíveis.",
+      "cuidado": "Checar versão, equipamento, pesos permitidos e suporte da plataforma. Medir antes de prometer ganho. Acesso ao disco depende de cache e do modelo. A comparação exige o mesmo trabalho e um controle que consiga rodar. Não repetir a pauta anterior de ferramentas de IA local nem usar o Nano sem compatibilidade confirmada.",
+      "fontes": [
+        {
+          "nome": "Magnitude · projeto e estratégias de armazenamento",
+          "url": "https://github.com/magnitudedev/magnitude"
+        },
+        {
+          "nome": "Magnitude · especificações divulgadas",
+          "url": "https://magnitude.dev/"
+        },
+        {
+          "nome": "Hugging Face · memória em misturas de especialistas",
+          "url": "https://huggingface.co/blog/moe"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "Can an SSD Help Run an AI Model Too Big for Your GPU?",
+        "capa": "IT FITS. IS IT FAST?",
+        "capitulos": [
+          {
+            "segundos": 37,
+            "acao": "O modelo ultrapassa a memória da GPU. Antecipe a aposta sobre o tempo até a primeira palavra."
+          },
+          {
+            "segundos": 79,
+            "acao": "Apresente o Magnitude, identifique pesos e coloque memória da GPU, RAM e SSD na tela."
+          },
+          {
+            "segundos": 95,
+            "acao": "Faça dois tokens pedir conjuntos diferentes de pesos. Acompanhe uma leitura que precisa vir do disco e outra já atendida na memória."
+          },
+          {
+            "segundos": 85,
+            "acao": "Defina um teste reproduzível. Verifique equipamento, modelo, quantização, limites de memória e versão da ferramenta."
+          },
+          {
+            "segundos": 107,
+            "acao": "Meça a frio e a quente. Coloque atividade de disco, latência inicial e intervalos entre tokens no mesmo eixo de tempo."
+          },
+          {
+            "segundos": 71,
+            "acao": "Confira casos em que uma configuração não consegue iniciar e explique por que ela não serve para calcular velocidade relativa."
+          },
+          {
+            "segundos": 48,
+            "acao": "Responda separadamente se coube e se foi utilizável na máquina testada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amda",
+      "nome": "Como um programa escrito para GPUs da NVIDIA pode rodar em uma AMD?",
+      "nomeBreve": "A tradução da GPU",
+      "area": "Rust",
+      "formato": "YouTube",
+      "segundos": 497,
+      "porQueFormato": "São necessários um mapa de dependências, uma tarefa pequena com saída conhecida e um caso que a camada não suporte. Um placar de velocidade não explica se o resultado está correto.",
+      "prazo": "Acompanhar",
+      "notas": [
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "gancho": "Can an AMD GPU run a program built for NVIDIA?",
+      "alternativa": "Which part of a GPU program has to be translated?",
+      "sinal": "O AMDA apareceu no Show HN em 15/12. A discussão tinha 200 pontos e 59 comentários no corte. A compatibilidade ampla é uma alegação dos mantenedores.",
+      "abertura": "Dois computadores recebem o mesmo pedido de multiplicação de matrizes. Uma placa espera as instruções em outro formato. Uma camada aparece entre o programa e a segunda GPU.",
+      "explicacao": "CUDA é a plataforma da NVIDIA para usar a GPU em computação. O projeto em Rust descreve substitutos para interfaces e tradução de trabalho para hardware AMD. Separe a chamada do aplicativo, a biblioteca e o código que roda na GPU. Proponha comparar uma saída numérica com uma referência conhecida e anotar quais peças foram aceitas.",
+      "cuidado": "Falta reprodução independente na versão e nas placas do teste. Conferir procedência, termos de software e escopo antes de instalar. Não recomendar execução de binários, generalizar para todo programa ou transformar números dos autores em teste do canal.",
+      "fontes": [
+        {
+          "nome": "AMDA · abrangência declarada e equipamentos testados",
+          "url": "https://github.com/cleett/amda"
+        },
+        {
+          "nome": "Show HN · 200 pontos · 59 comentários",
+          "url": "https://news.ycombinator.com/item?id=50906026",
+          "origem": "Hacker News"
+        },
+        {
+          "nome": "NVIDIA · plataforma CUDA e modelos de execução",
+          "url": "https://docs.nvidia.com/cuda/archive/13.2.1/cuda-programming-guide/01-introduction/cuda-platform.html"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "Can a CUDA App Run on an AMD GPU?",
+        "capa": "SAME MATH?",
+        "capitulos": [
+          {
+            "segundos": 38,
+            "acao": "Preveja se o programa inicia e se a resposta final confere."
+          },
+          {
+            "segundos": 79,
+            "acao": "Mostre o papel de uma interface de computação em GPU, de uma biblioteca e do código da placa."
+          },
+          {
+            "segundos": 92,
+            "acao": "Desenhe o caminho que o AMDA afirma traduzir e localize o que ainda depende da arquitetura."
+          },
+          {
+            "segundos": 90,
+            "acao": "Defina uma matriz de compatibilidade com versões, modelos, tipos numéricos e um cálculo de referência."
+          },
+          {
+            "segundos": 98,
+            "acao": "Compare resultados autorizados para uma operação simples e uma dependência sem suporte, se disponível. Distinguir iniciar, calcular corretamente e ser rápido."
+          },
+          {
+            "segundos": 64,
+            "acao": "Confronte as limitações publicadas com a evidência independente disponível na data do vídeo."
+          },
+          {
+            "segundos": 36,
+            "acao": "Volte à conta inicial e marque exatamente o par de programa e placa a que a resposta se aplica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lucebox",
+      "nome": "Como saber se uma estação de IA ficou mais rápida sozinha?",
+      "nomeBreve": "A máquina que se ajusta",
+      "area": "Startups",
+      "formato": "Short",
+      "segundos": 72,
+      "porQueFormato": "A pergunta só merece um vídeo se houver uma comparação controlada. Quatro execuções ilustram o que se precisa medir.",
+      "prazo": "Aguardar",
+      "notas": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "gancho": "Did this AI computer get faster, or was the answer already cached?",
+      "alternativa": "How would you test a computer that claims to improve itself?",
+      "sinal": "A Y Combinator inclui a Lucebox em Winter 2027. A empresa apresenta um computador para inferência local e descreve otimizações automáticas. Ainda falta uma medição comparável que isole o efeito.",
+      "abertura": "Um mesmo comando recebe duas respostas com tempos diferentes. Volte ao segundo cronômetro e abra uma gaveta de dados que a máquina já tinha à mão.",
+      "explicacao": "A Lucebox propõe uma estação para executar modelos de IA no próprio computador. Compare uma tarefa inédita e outra repetida antes e depois de uma otimização, com o mesmo modelo, configuração e controle de cache. Só avance com medições que separem o tempo poupado pelo ajuste do tempo poupado por reaproveitar dados.",
+      "cuidado": "Perfil e página comercial vêm da mesma empresa. Não inferir aprendizado contínuo, privacidade absoluta ou ganho real. Aguardar protocolo e equipamento ou dados de terceiros.",
+      "fontes": [
+        {
+          "nome": "Y Combinator · perfil da Lucebox",
+          "url": "https://www.ycombinator.com/companies/lucebox"
+        },
+        {
+          "nome": "Lucebox · especificações comerciais",
+          "url": "https://www.lucebox.com/"
+        }
+      ]
+    },
+    {
+      "id": "preenchimento",
+      "nome": "O que muda quando você desliga as sugestões de e-mail do navegador?",
+      "nomeBreve": "Sugestões e privacidade",
+      "area": "Segurança",
+      "formato": "Short",
+      "segundos": 58,
+      "porQueFormato": "Dois estados do mesmo campo mostram uma decisão de privacidade em poucos segundos. O vídeo só deve sair com o alcance confirmado para a versão em questão.",
+      "prazo": "Aguardar",
+      "notas": [
+        4,
+        3,
+        4,
+        2,
+        4
+      ],
+      "gancho": "Is a password suggestion the same as filling in a form?",
+      "alternativa": "What does turning off email suggestions actually change?",
+      "sinal": "A Terra Security publicou um relato sobre a extensão do 1Password em 17/12. A discussão tinha 162 pontos e 82 comentários no HN. As notas oficiais de 15/12 documentam uma opção nova para sugestões de e-mail e nome de usuário.",
+      "abertura": "Uma ficha de acesso inventada surge ao lado de um campo em branco. Congele antes da escolha. O público aposta no que já foi colocado no formulário.",
+      "explicacao": "O 1Password guarda dados e oferece sugestões no navegador. Diferencie mostrar uma sugestão, preencher o campo e enviar o formulário. Compare duas telas fictícias com a opção ligada e desligada. Segundo os pesquisadores, houve correções para dados de cartão e nome e permaneceu uma preocupação com e-mails. A opção de desativar sugestões está documentada pelo fornecedor.",
+      "cuidado": "A Terra registra que a empresa via utilidade na busca por campos e depois mudou parte do comportamento. Falta confirmar de forma direta a posição atual do fornecedor sobre a exposição residual. Não afirmar roubo de senhas ou comprometimento de cofres. Sem reprodução técnica, dados reais, links de teste ou generalização para outras versões.",
+      "fontes": [
+        {
+          "nome": "1Password · versão 8.12.50 de 15/12",
+          "url": "https://releases.1password.com/b5x/stable/8.12.50/"
+        },
+        {
+          "nome": "1Password · segurança do preenchimento",
+          "url": "https://support.1password.com/browser-autofill-security/"
+        },
+        {
+          "nome": "Terra Security · relato e histórico de comunicação",
+          "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+        },
+        {
+          "nome": "HN · 162 pontos · 82 comentários",
+          "url": "https://news.ycombinator.com/item?id=50939439",
+          "origem": "Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "blocos",
+      "nome": "Por que uma foto muito comprimida se enche de quadradinhos?",
+      "nomeBreve": "O mistério dos blocos",
+      "area": "Imagem",
+      "formato": "Short",
+      "segundos": 63,
+      "porQueFormato": "Uma foto original do céu basta. A diferença aparece ao comprimir a imagem e ampliar uma fronteira de oito pixels.",
+      "prazo": "Duradoura",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Why do smooth skies turn into tiny squares?",
+      "alternativa": "Can you make a picture smaller without chopping it into little boxes?",
+      "sinal": "Em 17/12 surgiu no Show HN o VDWT, um codec experimental de vídeo que explora outra forma de organizar os dados. Apenas dois pontos e nenhum comentário no corte. A prioridade vem do fenômeno visual conhecido, que pode ser testado independentemente.",
+      "abertura": "Um céu azul liso fica quadriculado sob o controle de qualidade. Congele uma borda. Deslize uma grade com oito pixels de lado até coincidir com os quadrados.",
+      "explicacao": "No JPEG clássico, cada bloco de oito por oito amostras é descrito por padrões de variação. Reduzir a precisão dos números economiza espaço. Sob compressão forte, dois blocos vizinhos podem discordar nas bordas. Compare com uma decomposição em detalhes de diferentes escalas e revele a foto original.",
+      "cuidado": "Produzir um gradiente próprio e verificar o efeito no arquivo e no vídeo recomprimido. Separar blocos do JPEG, faixas de cor e codecs de vídeo. A comparação com wavelets é conceitual. Não executar binários do projeto nem endossar seus números de desempenho.",
+      "fontes": [
+        {
+          "nome": "Biblioteca do Congresso · blocos do JPEG básico",
+          "url": "https://loc.gov/preservation/digital/formats/fdd/fdd000149.shtml",
+          "obs": "Página oficial consultada pela busca"
+        },
+        {
+          "nome": "JPEG · a família JPEG 2000",
+          "url": "https://jpeg.org/jpeg2000/applications.html?li_fat_id=30768c24-c2ed-4dca-96dd-7e3d58957357"
+        },
+        {
+          "nome": "VDWT · descrição do projeto experimental",
+          "url": "https://github.com/niko3x/vdwt"
+        },
+        {
+          "nome": "Show HN · 2 pontos · 0 comentários",
+          "url": "https://news.ycombinator.com/item?id=50939828",
+          "origem": "Hacker News"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 509,
+        "gancho": "Why can two photos of the same size look so different?",
+        "recorte": "Use o mesmo gradiente e a mesma textura em duas famílias de compressão. Igualar tamanho de arquivo e comparar bordas, ruído e perda de detalhes, com todas as imagens feitas para o teste."
+      }
+    }
+  ]
+}
