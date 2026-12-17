@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulso · Cancelamento de ruído · HTIS</title>
+<link rel="icon" href="{{icone}}">
+<style>
+@font-face{font-family:Grotesk;src:url("{{texto}}")}
+@font-face{font-family:Grotesk;src:url("{{forte}}");font-weight:700}
+@font-face{font-family:Mono;src:url("{{mono}}")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--volt:#d6fb04;--steel:#adb3bb;--ice:#f5f6f2;--borda:#30343b;--fundo:#101214}
+body{margin:0;color:var(--ice);font:16px Grotesk,sans-serif;background:var(--fundo);min-height:100svh;display:grid;align-content:center}
+main{width:min(calc(100% - 42px),965px,max(728px,calc((100svh - 258px)*1.125 + 16px)));margin:auto;padding:20px 0}
+header,header div,.opcao,.controle,footer,.audicao,button,.nomes{display:flex;align-items:center}
+header{justify-content:space-between;margin-bottom:9px;padding-bottom:16px;border-bottom:1px solid var(--borda)}
+header div{gap:18px}
+.modos{display:flex;gap:5px}
+.modos button{font-size:14px;padding:7px 12px;border-radius:6px;border:1px solid #404449;color:var(--steel)}
+.modos button[aria-pressed=true]{color:var(--ice);background:#2a2e32;border-color:#8d9399}
+.modos button:hover{color:var(--volt)}
+img{width:87px;display:block}
+h1{font-weight:700;letter-spacing:-.8px;font-size:clamp(24px,2.35vw,33px);line-height:1.15;margin:0;border-left:1px solid #42464a;padding-left:19px}
+small,output,time,kbd,.indice{font:13px Mono,monospace}
+small,footer,time{color:var(--steel)}
+.pistas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+.opcao{height:48px;justify-content:space-between;grid-row:1;padding:0 2px}
+button,a{color:inherit;cursor:pointer}
+button{font:inherit;background:none;border:0;padding:0;justify-content:center;gap:9px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nomes{font-size:19px;font-weight:700;letter-spacing:-.35px;gap:10px;height:44px;justify-content:flex-start;flex:1}
+.indice{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#2a2e32;color:#ced1d4}
+.nomes[aria-pressed=true] .indice,#tocar{background:var(--volt);color:#0a0b0a}
+.nomes[aria-pressed=true] use{color:var(--volt)}
+.nomes .on,.nomes[aria-pressed=true] .off,.pausa,.rodando .play{display:none}
+.nomes[aria-pressed=true] .on,.rodando .pausa{display:inline}
+.nomes:not([aria-pressed=true]),.opcao a{color:var(--steel)}
+.nomes:hover,.opcao a:hover{color:var(--volt)}
+.opcao a{padding:8px 0 8px 8px;display:flex}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.tela{position:relative;display:block;border-radius:10px;background:#080808;overflow:hidden;isolation:isolate;grid-row:2;width:100%;aspect-ratio:9/16}
+.tela:after{content:'';position:absolute;inset:0;border:1px solid #f7f7f716;border-radius:inherit;pointer-events:none}
+.tela.ativa:after{border:2px solid var(--volt)}
+video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.controle{gap:15px;margin-top:17px}
+#tocar{width:46px;height:46px;border-radius:50%;flex-shrink:0}
+#tocar:hover{background:#e6ff5c}
+#tocar svg{fill:currentColor;stroke:none;width:23px;height:23px}
+#voltar{color:var(--ice);width:32px;height:44px;flex-shrink:0}
+#voltar:hover{color:var(--volt)}
+input[type=range]{flex:1;min-width:0;width:100%;cursor:pointer;margin:0;height:31px;appearance:none;-webkit-appearance:none;background:transparent;background-image:linear-gradient(to right,var(--volt) var(--p,0%),#42474b var(--p,0%));background-size:100% 5px;background-position:center;background-repeat:no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--volt)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:var(--volt)}
+time,output{font-size:14px;white-space:nowrap}
+footer{gap:12px;justify-content:space-between;margin-top:14px;font-size:14px}
+footer span{display:flex;gap:5px;align-items:center}
+kbd{display:inline-block;color:var(--ice);background:#24282b;border:1px solid #383d40;border-radius:4px;padding:2px 6px;font-size:12px}
+#estado{color:var(--volt)}
+#estado:empty{display:none}
+@media(max-width:795px){
+  body{align-content:start}
+  main{width:min(calc(100% - 24px),max(302px,calc((100svh - 202px)*.5625)));padding:14px 0}
+  header{padding-bottom:12px;margin-bottom:3px}header div{gap:11px} .modos,footer span:last-child{display:none}
+  h1{font-size:clamp(16px,4vw,21px);padding-left:11px;letter-spacing:-.4px}
+  img{width:58px}
+  .pistas{column-gap:3px;grid-template-columns:1.1fr 1fr .94fr}
+  .opcao{height:40px;margin-bottom:4px;justify-content:center;padding:0}
+  .nomes{gap:5px;font-size:14px;justify-content:center}
+  .indice{width:20px;height:20px}
+  .nomes svg{display:none}
+  .opcao a{display:none}
+  .tela{grid-column:1/4;opacity:0;pointer-events:none}
+  .tela.ativa{opacity:1;z-index:1;pointer-events:auto}
+  .tela.ativa:after{border:1px solid #ffffff18}
+  .controle{gap:9px;margin-top:11px}
+  #tocar{width:38px;height:38px}#voltar{width:25px}
+  time,output{font-size:12px}
+  footer{margin-top:9px;font-size:13px}
+  footer span:first-child{display:none}
+  #mobile{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--steel);font-size:14px}
+}
+@media(min-width:796px){
+  #mobile,main:not([data-foco=a]) [data-v=a],main:not([data-foco=b]) [data-v=b]{display:none}
+  .pistas{--largura:min(470px,max(212px,calc((100svh - 258px)*.5625)));grid-template-columns:repeat(2,minmax(0,var(--largura)));justify-content:center}
+  main[data-foco=d] .pistas{grid-template-columns:minmax(0,var(--largura))}
+  main[data-foco=d] .tela.ativa:after{border:1px solid #ffffff18}
+}
+@media(max-width:795px) and (max-height:725px){
+  main{width:min(calc(100% - 16px),max(270px,calc((100svh - 169px)*.5625)));padding:7px 0}
+  .tela{max-width:max(165px,calc((100svh - 163px)*.5625));justify-self:center}
+  .nomes{font-size:12px;gap:4px}.opcao{height:36px}header{padding-bottom:8px}
+  .controle,footer{margin-top:6px}h1{font-size:16px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+ <symbol id="som" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4.5q7 7.5 0 15"/></symbol>
+ <symbol id="mudo" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m-5 0 5-5"/></symbol>
+ <symbol id="abrir" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M11 13 20 4M13 4h7v7"/></symbol>
+</svg>
+<main data-foco="d">
+<header><div><img src="{{marca}}" alt="HTIS"><h1>Cancelamento de ruído</h1></div>
+<div class="modos" role="group" aria-label="Versões em tela">
+  <button data-modo="d" aria-pressed="true">Só D</button>
+  <button data-modo="a" aria-pressed="false">A + D</button>
+  <button data-modo="b" aria-pressed="false">B + D</button>
+</div></header>
+<section class="pistas" aria-label="Versões de motion">{{players}}</section>
+<div class="controle">
+  <button id="tocar" aria-label="Reproduzir"><svg viewBox="0 0 24 24"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pausa" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+  <button id="voltar" title="Voltar ao início" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6"/></svg></button>
+  <output id="atual">00:00.0</output>
+  <input type="range" min="0" max="18" step="0.001" value="0" aria-label="Posição nos três vídeos">
+  <time datetime="PT18S">00:18</time>
+</div>
+<footer><span id="ajuda">A versão D usa o áudio da B.</span><a id="mobile" target="_blank" rel="noopener"><svg><use href="#abrir"/></svg>Abrir vídeo</a><span><kbd>A</kbd><kbd>B</kbd><kbd>D</kbd> Selecionar &nbsp; <kbd>Espaço</kbd> Reproduzir ou pausar</span></footer>
+<p role="status" id="estado"></p>
+</main>
+<script>
+const todos = s => [...document.querySelectorAll(s)]
+const el = s => document.querySelector(s)
+const videos = todos('video'), abas = todos('.nomes'), telas = todos('.tela')
+const slider=el('input'), tocar=el('#tocar'), estado=el('#estado')
+const teclas=telas.map(t=>t.dataset.v)
+const principal=teclas.indexOf('d')
+let ativo=principal, rodando=false, arrastando=false, conta=0
+const estreito=matchMedia('(max-width:795px)')
+// B e D compartilham uma fonte. A troca entre elas não reinicia a batida.
+const ac=window.AudioContext?new AudioContext({sampleRate:48000}):null
+const canais=ac?[0,1].map(()=>{
+  const g=ac.createGain()
+  g.connect(ac.destination)
+  return g
+}):[]
+let fontes=[],origem=0,usaAAC=Boolean(ac)
+const pronto=ac?Promise.all({{audios}}.map(s=>
+  ac.decodeAudioData(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
+)).catch(()=>{usaAAC=false;selecionar(ativo)}):Promise.resolve()
+
+function pararFontes(){
+  for(const f of fontes){f.stop();f.disconnect()}
+  fontes=[]
+}
+function iniciarFontes(sons){
+  pararFontes()
+  origem=ac.currentTime-videos[ativo].currentTime
+  fontes=sons.map((som,i)=>{
+    const f=ac.createBufferSource()
+    f.buffer=som
+    f.connect(canais[i])
+    f.start(ac.currentTime,ac.currentTime-origem)
+    return f
+  })
+}
+function tempo(s){
+  const dec=Math.min(180,Math.max(0,Math.floor((s+.001)*10)))
+  el('#atual').textContent='00:'+String(Math.floor(dec/10)).padStart(2,'0')+'.'+dec%10
+  slider.value=s
+  slider.style.setProperty('--p',(100*s/18)+'%')
+}
+function modo(letra){
+  el('main').dataset.foco=letra
+  for(const b of todos('.modos button'))b.setAttribute('aria-pressed',b.dataset.modo===letra)
+  el('#ajuda').textContent=letra==='a'?'Clique no nome para alternar a trilha.':'A versão D usa o áudio da B.'
+}
+function selecionar(i){
+  ativo=i
+  if(i!==principal||estreito.matches)modo(teclas[i])
+  const faixa=i===principal?teclas.indexOf('b'):i
+  videos.forEach(v=>v.muted=true)
+  if(!usaAAC)videos[i].muted=false
+  canais.forEach((c,k)=>{
+    const a=c.gain
+    a.cancelScheduledValues(ac.currentTime)
+    if(!rodando){a.value=k===faixa?1:0;return}
+    a.setValueAtTime(a.value,ac.currentTime)
+    a.linearRampToValueAtTime(k===faixa?1:0,ac.currentTime+.015)
+  })
+  el('#mobile').href=videos[i].src
+  abas.forEach((aba,k)=>{
+    aba.setAttribute('aria-pressed',i===k)
+    telas[k].classList.toggle('ativa',i===k)
+    telas[k].tabIndex=estreito.matches&&i!==k?-1:0
+  })
+}
+function ir(t){
+  videos.forEach(v=>v.currentTime=t)
+  tempo(t)
+}
+function pausa(){
+  conta++
+  pararFontes()
+  rodando=false
+  videos.forEach(v=>v.pause())
+  tocar.classList.remove('rodando')
+  tocar.setAttribute('aria-label','Reproduzir')
+}
+function sync(chave){
+  // Um quadro agendado antes de arrastar a barra pertence à reprodução anterior.
+  if(chave!==conta||!rodando||arrastando)return
+  const relogio=videos[ativo]
+  const agora=usaAAC?Math.min(18,ac.currentTime-origem):relogio.currentTime
+  tempo(agora)
+  if(agora>=18||relogio.ended){pausa();tempo(18);return}
+  if(!relogio.seeking&&agora<17.93){
+    for(const v of videos){
+      if(v.seeking||v.ended||(!usaAAC&&v===relogio))continue
+      const dif=agora-v.currentTime
+      if(Math.abs(dif)>.095)v.currentTime=agora
+      else if(usaAAC)v.playbackRate=Math.abs(dif)<.012?1:1+dif*.85
+    }
+  }
+  requestAnimationFrame(()=>sync(chave))
+}
+async function play(){
+  if(rodando)return
+  if(videos[ativo].ended||Number(slider.value)>17.97)ir(0)
+  rodando=true
+  const chave=++conta
+  tocar.classList.add('rodando')
+  tocar.setAttribute('aria-label','Pausar')
+  try{
+    const [sons]=await Promise.all([pronto,ac?.resume(),...videos.map(v=>v.play())])
+    if(chave!==conta)return
+    if(usaAAC)iniciarFontes(sons)
+    sync(chave)
+  }catch(e){
+    if(chave!==conta)return
+    pausa()
+    estado.textContent='O navegador interrompeu a reprodução conjunta. Abra o MP4 pela seta ao lado do título.'
+  }
+}
+function alternar(){if(rodando)pausa();else play()}
+for(const botao of todos('.modos button'))botao.onclick=()=>{
+  modo(botao.dataset.modo)
+  selecionar(principal)
+}
+abas.forEach((a,i)=>{
+  a.onclick=()=>selecionar(i)
+  telas[i].onclick=()=>{
+    if(i===ativo)alternar()
+    else {selecionar(i);if(!rodando)play()}
+  }
+})
+tocar.onclick=alternar
+el('#voltar').onclick=()=>{
+  const seguir=rodando
+  pausa()
+  ir(0)
+  if(seguir)play()
+}
+let retomar=false
+slider.oninput=()=>{
+  if(!arrastando){retomar=rodando;pausa();arrastando=true}
+  ir(Number(slider.value))
+}
+slider.onchange=()=>{
+  arrastando=false
+  if(retomar)play()
+}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
+  const i=teclas.indexOf(e.key.toLowerCase())
+  if(i===principal)modo(teclas[i])
+  if(i>=0)selecionar(i)
+  if(e.code==='Space'){e.preventDefault();alternar()}
+})
+estreito.addEventListener('change',()=>selecionar(ativo))
+selecionar(principal)
+</script>
+</body>
+</html>

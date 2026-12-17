@@ -1,0 +1,40 @@
+{
+  "id": "018-htis-finais",
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "fps": 30,
+  "quadros": 66,
+  "estilo": "pulso",
+  "opcoes": [
+    {
+      "id": "curious",
+      "arquivo": "01-lente",
+      "nome": "Lente",
+      "tom": "Uma pergunta para quem ficou curioso.",
+      "voz": "efadd580400db4b7fefabe3275b57a2a7e5f3f5411f94f0749ba344392c0e09c",
+      "atraso": 0.055,
+      "legendagem": [[0, 32, "Still curious?"], [32, 66, "Follow along."]],
+      "marcas": {"abrir": 0, "foco": 10, "obturador": 30, "convite": 35, "assinar": 47}
+    },
+    {
+      "id": "click",
+      "arquivo": "02-clique",
+      "nome": "Clique",
+      "tom": "Um trocadilho com uma tecla de verdade.",
+      "voz": "b6fc0ce8cdebec157d72e0fad6899e327b2410102c823e4fccb081b5b80e8a85",
+      "atraso": 0.105,
+      "legendagem": [[0, 34, "If that clicked,"], [34, 66, "hit follow."]],
+      "marcas": {"abrir": 0, "clique": 29, "soltar": 34, "convite": 36, "assinar": 44}
+    },
+    {
+      "id": "seconds",
+      "arquivo": "03-segundos",
+      "nome": "Segundos",
+      "tom": "O que o canal entrega, em uma frase.",
+      "voz": "1f53d3394d01d0a925f0eff72899657b1e45bcef9f0d9848bd1275128625337d",
+      "atraso": 0.035,
+      "legendagem": [[0, 23, "Follow for more"], [23, 66, "tech in seconds."]],
+      "marcas": {"abrir": 0, "giro": 12, "chip": 25, "convite": 35, "assinar": 43, "parar": 59}
+    }
+  ]
+}

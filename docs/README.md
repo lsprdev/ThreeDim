@@ -11,6 +11,10 @@ A proposta é reduzir o trabalho repetido de animar e editar, mantendo a pesquis
 | Como estimar tempo, créditos e retorno? | [05 · Custos e produtividade](05-custos.md) |
 | Como preparar o próximo Reel de @observeacena? | [Pautas, elenco e direção da página](../channels/observeacena/README.md) |
 | Como criar para @HighTechInSeconds em inglês? | [Perfil, painel e identidade](../channels/hightechinseconds/README.md) · [Skill](../.agents/skills/hightechinseconds/SKILL.md) · [Primeiras pautas](../channels/hightechinseconds/plano.md) |
+| Quando usar motion 2D ou animação 3D no HTIS? | [Direções visuais](../channels/hightechinseconds/README.md#motion) · [Pulso e as duas referências de cancelamento de ruído](../episodes/017-anc/fontes.md) |
+| Como sortear e reutilizar os finais do HTIS? | [Três finais aprovados](../episodes/018-htis-finais/README.md) · [Rotação e montagem](../channels/hightechinseconds/README.md#finais) |
+| Como sincronizar um segundo de luz e som em um Short mais longo? | [A volta do Super Heavy](../episodes/019-starship/fontes.md) · [Conferência do vídeo](../episodes/019-starship/conferir.py) |
+| Como mostrar a diferença entre um protótipo e uma estimativa física? | [Duas GPUs e um chuveiro](../episodes/020-gpu/fontes.md) · [Cálculo dos dois tempos](../episodes/020-gpu/calor.mjs) |
 | Como descobrir histórias de tecnologia e escolher o que gravar agora? | [Skill de pesquisa](../.agents/skills/pautas-tech/SKILL.md) · [Fontes e critérios](../.agents/skills/pautas-tech/references/fontes.md) · [Tier list do HTIS](../channels/hightechinseconds/pautas/2026-12-16.md) |
 | Como escolher o formato e distribuir dois curtos por dia e três longos por semana? | [Metas e painel do HTIS](../channels/hightechinseconds/README.md#semana) · [Grade semanal e capítulos](../channels/hightechinseconds/pautas/2026-12-16.md#semana) |
 | Onde continuar a série de tecnologia e como pesquisar novos temas? | [Fila e especiais](../channels/observeacena/tecnologia/README.md) · [Fichas e referências](../channels/observeacena/tecnologia/pautas.md) · [Método de pesquisa](../channels/observeacena/tecnologia/pesquisa.md) |

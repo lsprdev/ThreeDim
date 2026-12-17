@@ -1,0 +1,10 @@
+Ever felt your room get warmer during a long gaming session? Imagine sending that heat to your shower instead. 🚿
+
+Superheat put two RTX 4090s on top of a water heater. Follow the blue drop and see if you can spot where it turns back.
+
+Our challenge is to get 50 US gallons from 82°F to 100°F with just the GPUs. Each one draws a steady 450 watts in this simulation. Even if all that heat reaches the water, the clock is still ticking after two hours.
+
+We modeled the heat transfer. The real I2C prototype also has a backup heater.
+
+@HighTechInSeconds
+#RTX4090 #GPU #LiquidCooling #Engineering

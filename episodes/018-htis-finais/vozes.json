@@ -1,0 +1,15 @@
+{
+  "plano": "creator",
+  "modelo": "eleven_v4",
+  "voz": "liam",
+  "dataLocal": "2026-12-16",
+  "intervaloSegundos": 2,
+  "medida": "total_usage",
+  "unidade": "credits",
+  "tomadas": [
+    {"id":"curious","utc":"2026-12-17T00:05:36Z","caracteres":28,"estimativa":28,"eventos":1,"consumo":12},
+    {"id":"click","utc":"2026-12-17T00:05:50Z","caracteres":28,"estimativa":28,"eventos":1,"consumo":12},
+    {"id":"seconds","utc":"2026-12-17T00:06:02Z","caracteres":32,"estimativa":32,"eventos":1,"consumo":14}
+  ],
+  "reprocessamentosPagos": 0
+}

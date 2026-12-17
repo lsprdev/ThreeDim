@@ -1,0 +1,9 @@
+Hear that hum? Listen for the moment a second sound makes it disappear.
+
+This demo adds a 240 Hz tone to an equal, inverted copy. The signals cancel in the mix. Real noise-canceling headphones reduce steady noise at your ear. Fit, timing and sudden changes in the sound all affect how much gets through.
+
+@HighTechInSeconds
+
+How it works
+https://openstax.org/books/college-physics/pages/17-5-sound-interference-and-resonance-standing-waves-in-air-columns
+https://www.bose.com/stories/how-do-noise-cancelling-headphones-work

@@ -1,0 +1,10 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {"id": "curious", "type": "speech", "text": "Still curious? Follow along."},
+    {"id": "click", "type": "speech", "text": "If that clicked, hit follow."},
+    {"id": "seconds", "type": "speech", "text": "Follow for more tech in seconds."}
+  ]
+}

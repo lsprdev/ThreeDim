@@ -1,0 +1,54 @@
+{
+  "id": "017-anc",
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "fps": 30,
+  "quadros": 540,
+  "finalizacao": {"corpo": "04-pulso", "quadros": 532, "limiteSegundos": 20},
+  "tomHz": 240,
+  "voz": [
+    {"corte": 0, "deslocamento": 0.4},
+    {"corte": 4.3, "deslocamento": 1},
+    {"corte": 8.15, "deslocamento": 1.2},
+    {"corte": 10.6, "deslocamento": 1.4},
+    {"corte": 13.37, "deslocamento": 2.1}
+  ],
+  "legendas": [
+    [0.20, 1.57, "Hear that hum?"],
+    [1.61, 3.16, "Let's make it\ndisappear..."],
+    [3.20, 4.52, "by adding\nmore sound."],
+    [5.42, 7.18, "In noise-canceling\nheadphones,"],
+    [7.20, 9.19, "a tiny mic\npicks up the hum."],
+    [9.42, 10.35, "The speaker plays"],
+    [10.36, 11.94, "an upside-down copy."],
+    [12.14, 13.13, "At your ear,"],
+    [13.16, 14.75, "every peak\nmeets a dip."],
+    [15.51, 17.76, "Both sounds\nare still playing."]
+  ],
+  "onda": [
+    [0, 1, 0], [3.79, 1, 0], [4.49, 1, 1],
+    [7.28, 1, 1], [7.73, 1, 0],
+    [9.92, 1, 0], [10.35, 0, 0], [10.51, 0, 0],
+    [11.05, 0, 1], [13.72, 0, 1], [14.56, 1, 1], [18, 1, 1]
+  ],
+  "planos": [
+    [0, "Zumbido"],
+    [1.63, "Pergunta"],
+    [3.2, "Soma"],
+    [4.49, "Primeira pausa"],
+    [5.38, "Fone"],
+    [7.18, "Microfone"],
+    [9.4, "Alto-falante"],
+    [10.51, "Inversão"],
+    [12.12, "Ouvido"],
+    [13.23, "Pico e vale"],
+    [14.56, "Segunda pausa"],
+    [15.51, "Duas fontes ativas"],
+    [17.75, "Volta ao início"]
+  ],
+  "versoes": {
+    "a": "01-esquema",
+    "b": "02-impacto",
+    "d": "04-pulso"
+  }
+}

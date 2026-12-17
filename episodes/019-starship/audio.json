@@ -1,0 +1,20 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Could one second save a rocket? Watch the flames. That's the difference between two SpaceX flight plans. Remember this catch on Flight Fifteen? Look at the nose. That's the ship. So where's the booster? Rewind. This is Super Heavy. It pushes Starship up and out over the Gulf. When the two separate, the ship keeps going. The booster flips around. But watch the arrow. Even after the flip, it's still moving away from home. To reverse course, it fires its engines again. That's the boostback burn. On Flight Fifteen, fuel ran low. That burn ended early. The booster automatically called off the catch and diverted out to sea. For Flight Sixteen, SpaceX plans to shut down most of the booster's engines a second earlier on the way up. Two minutes nineteen seconds becomes two eighteen. How much can a rocket burn in one second? At full thrust, those thirty-three engines use roughly twenty-five metric tons of propellant. The actual savings near cutoff depend on the throttle. That reserve matters twice. Once to reverse course. Then to slow down for the catch. One second on the way up could bring the other half home."
+    },
+    {
+      "id": "motor",
+      "type": "effect",
+      "seconds": 6,
+      "loop": true,
+      "influence": 0.48,
+      "text": "Sustained powerful heavy-lift rocket engine roar recorded from a launch viewing site, continuous layered low rolling thunder with a crisp tearing midrange crackle, realistic outdoor air pressure and turbine harmonics, consistent steady thrust for a seamless loop. Isolated sound effect. No people, music, countdown, speech, explosions or wind on the microphone."
+    }
+  ]
+}

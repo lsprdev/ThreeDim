@@ -1,4 +1,4 @@
 interface:
   display_name: "High Tech In Seconds"
   short_description: "Produza vídeos de tecnologia em inglês com a marca HTIS"
-  default_prompt: "Use $hightechinseconds para planejar em inglês um vídeo do @HighTechInSeconds com gancho visual, roteiro, direção 3D e som."
+  default_prompt: "Use $hightechinseconds para planejar em inglês um vídeo do @HighTechInSeconds com gancho visual, roteiro, motion 2D ou animação 3D e som."

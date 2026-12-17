@@ -11,7 +11,7 @@ Planeje **2 vídeos curtos por dia e 3 longos por semana no YouTube**. São 17 p
 
 | Formato ideal | O que a pauta pede | Duração de referência |
 |---|---|---|
-| Curto · Liam | Uma pergunta com uma ação que revela a resposta. No aquecedor, a câmera segue o calor e volta ao relógio. | 30–45 s |
+| Curto · Liam | Uma pergunta com uma ação que revela a resposta. No aquecedor, a câmera segue o calor e volta ao relógio. | 45 s a 3 min, incluindo o encerramento. O tema determina o ritmo. |
 | Longo · Chris | Experimento, contexto, comparação e limites em capítulos. Na IA local, compare a previsão de memória com o que realmente cabe e com a velocidade obtida. | Até 10 min. Mire 8–10 min quando cada etapa acrescentar uma descoberta. |
 | Ambos | Escolha um formato principal. Para a segunda versão, mude a pergunta, o enquadramento e o desfecho. A resposta do curto precisa ficar completa. | Estime cada montagem separadamente. |
 
@@ -34,6 +34,8 @@ Na [edição de 16/12/2026](pautas/2026-12-16.md), cada uma das 32 pautas tem fo
 
 As duas primeiras fichas incluem demonstrações. A conta do aquecedor usa 50 galões americanos, cerca de 1 kg/L, calor específico de 4.184 J/(kg·°C), variação de 10 °C e duas placas a 450 W cada. Divida a energia pelo calor transferido por segundo. O controle muda a fração da potência que chega à água. A 100%, a estimativa fica em 147 minutos. A segunda ficha ilustra a troca do fundo usado no teste da TV. Nenhuma das demonstrações mede um aparelho real.
 
+No [Short das GPUs](../../episodes/020-gpu/fontes.md), os 42 s da pauta viraram 70,9 s. Acompanhar uma gota até a volta ao chip permite ver o que atravessa o trocador. Depois, o cronômetro mostra o primeiro grau, o resultado após uma hora e a diferença entre dois níveis de aproveitamento.
+
 Para abrir uma edição específica em arquivo, rode `node channels/hightechinseconds/pautas/montar.mjs 2026-12-16` e abra `local/channels/hightechinseconds/pautas/2026-12-16.html`. Ao editar o JSON, acrescente `--guia` ao comando para atualizar também o Markdown. Valide com `make check-pautas` e confira o painel em um navegador. Para uma nova data, siga a [edição de uma rodada](../../.agents/skills/pautas-tech/references/fontes.md#edicao).
 
 ## Como começar
@@ -43,7 +45,7 @@ No Codex, peça “Use $hightechinseconds para planejar um Short sobre o atraso 
 | Decisão | YouTube Shorts e Instagram Reels | YouTube convencional |
 |---|---|---|
 | Tela inicial | 1080 × 1920, 30 fps | 1920 × 1080, 30 fps. Usar 4K quando o detalhe justificar |
-| Primeira hipótese | 30–45 s, uma pergunta | 8–10 min para um experimento com capítulos. Encurte quando a história se resolver antes. |
+| Duração | 45 s a 3 min, uma pergunta | 8–10 min para um experimento com capítulos. Encurte quando a história se resolver antes. |
 | Voz escolhida | Liam | Chris |
 | Abertura | Ação no primeiro quadro, conflito até cerca de 3 s | Capa e título prometem a mesma descoberta que o começo demonstra |
 | Composição | Um elemento decisivo no centro ou à esquerda, fácil de ver em tela pequena | Espaço para causa e consequência simultâneas, diagramas e relações de escala |
@@ -52,7 +54,9 @@ No Codex, peça “Use $hightechinseconds para planejar um Short sobre o atraso 
 
 **Bella** entra como segunda voz nos dois formatos. Use o mesmo papel e timbre ao retomar alguém. Os nomes, IDs do catálogo, parâmetros e estimativas ficam no [perfil](canal.json). As amostras oficiais para escolha de timbre ficam separadas das tomadas de produção. Para áudio novo, use o [adaptador de fala e som](../../docs/17-audio.md). A velocidade de partida é 1,0. Confira com a fala em contexto antes de fechar os cortes.
 
-Os tempos são pontos de partida. Confira a [regra atual de classificação de Shorts](https://support.google.com/youtube/answer/15424877?hl=en) e reivindicações musicais se o corte passar de 1 min. Em 16/12/2026 o YouTube descrevia Shorts verticais ou quadrados de até 3 min para novos envios normais. As entregas HTIS verticais usam 9:16. Respeite pedidos de outra duração.
+Desde 17/12/2026, os novos Shorts e Reels têm de **45 a 180 segundos** com o convite final. Escreva a pergunta, a demonstração e a resposta antes de estimar a duração. Deixe o público observar o detalhe decisivo e termine quando a ideia estiver clara. Evite repetir a pergunta ou alongar a locução para chegar a um minuto. Se o tema for curto demais, procure uma demonstração que mude a compreensão do assunto ou escolha outra pauta. Se for amplo demais, delimite a pergunta ou reserve a explicação completa para o horizontal. As estimativas da rodada de 16/12 são históricas. Reavalie cada uma ao entrar em produção.
+
+Confira a [regra de classificação de Shorts](https://support.google.com/youtube/answer/15424877?hl=en) e reivindicações musicais se o corte passar de 1 min. Em 16/12/2026 o YouTube descrevia Shorts verticais ou quadrados de até 3 min para novos envios normais. As entregas HTIS verticais usam 9:16. Respeite pedidos de outra duração.
 
 <a id="volt"></a>
 ## Identidade Volt 1.0
@@ -78,6 +82,39 @@ No painel, alterne a capa com a cena de seis segundos. Ative o alto-falante e d�
 | Perfil | Em `01-YouTube`, avatar quadrado de 4096 px com margem para o corte circular e banner JPG 4K ou 2560. Conferir recortes no Studio. Manter o grupo Hardware unido no banner editável e preservar os arquivos OFL das fontes de apoio. |
 
 Em projetos web, carregue as fontes locais com `@font-face` ou `FontFace` antes de medir o texto. No Blender, carregue os TTF da versão usada no episódio. O nome do perfil é sempre `@HighTechInSeconds`. Use-o com discrição na tela ou na assinatura final. No primeiro quadro confira título, logo e foco visual em tamanho de celular. Antes de publicar, confirme as áreas cobertas pelos controles reais de cada aplicativo.
+
+<a id="motion"></a>
+## Motion 2D e animação 3D
+
+Para a cadência diária de verticais, comece avaliando se a causa pode ser demonstrada em **motion 2D**. Para explicar sinais, dados e comparações, faça o próprio desenho se transformar em resposta. Use **3D** quando o interior, a distância, o encaixe ou o ponto de vista forem decisivos. O assunto e o pedido do criador determinam a linguagem em qualquer proporção.
+
+**D · Pulso é a direção aprovada para o motion do HTIS.** Nos próximos vídeos, parta da [montagem dos fones](../../episodes/017-anc/fontes.md). Ela combina o desenho técnico detalhado de A com a tipografia cinética, a criatividade e a batida de B. Mantenha o grafite como base, o traço claro com detalhes de construção e o verde Volt em pequenos acentos. Evite painéis inteiros em Volt, inclusive nas transições. A direção C com nuvens de partículas foi descartada. A e B ficam como referências de comparação.
+
+| Direção de motion | Como contar | Quando experimentar |
+|---|---|---|
+| [A · Esquema](../../episodes/017-anc/esquema.mjs) | Traço técnico claro sobre grafite pontilhado. O detalhe Volt conduz a câmera de uma peça para a seguinte. | Sinais, circuitos e funcionamento interno |
+| [B · Impacto](../../episodes/017-anc/impacto.mjs) | Tipografia cinética com HTIS Sprint, ilustração de alto contraste e cortes na batida. As palavras fazem o papel das legendas. | Perguntas curtas, números, comparações e inversões |
+| [D · Pulso](../../episodes/017-anc/pulso.mjs) | Una o detalhe de A ao ritmo de B. Faça a câmera seguir o sinal de uma peça para a outra e use o próprio movimento da palavra para explicar o que aconteceu. | Quando a transformação de um sinal ou de um objeto resolve a pergunta de abertura |
+
+Abra `exports/017-anc/comparar.html` junto dos três MP4. A página abre em **Só D**. Use **A + D** ou **B + D** no computador. Na tela estreita, toque no nome para trocar de versão. As três usam a mesma gravação de Liam. B e D compartilham também a trilha e os efeitos, o que permite avaliar só a mudança visual. A [montagem](../../episodes/017-anc/edicao.json) mantém separados os tempos da locução, a experiência acústica, os letreiros e os planos. Os 18 segundos são específicos deste teste.
+
+<a id="finais"></a>
+### Encerramentos em ordem aleatória
+
+O criador aprovou [Lente, Clique e Segundos](../../episodes/018-htis-finais/README.md). Reserve **2,2 s** logo após a resposta do vídeo. Cada trio de novos episódios usa os três finais em ordem aleatória, sem repetir o último na virada. O [perfil](canal.json) lista os IDs em `motion.endingSelection`. A [rotação](motion/rotacao.mjs) guarda o resultado por episódio no [histórico](motion/rotacao.json). Preserve a ordem das entradas. Revisões e postagens do mesmo vídeo em outras redes conservam o final. Reutilize as três gravações com Liam, sem nova síntese.
+
+Para entregar um vertical em 1080 × 1920 a 30 fps, use [a edição do 017](../../episodes/017-anc/edicao.json) como exemplo. Em `finalizacao.corpo` indique o nome do MP4 de origem sem a extensão, na pasta de exportação do episódio. Em `finalizacao.quadros` informe quantos quadros manter desde o início. O limite opcional `limiteSegundos` já inclui o final. As legendas do corpo estão em segundos. O [comando de montagem](motion/finalizar.mjs) junta a imagem sem recompressão, acerta o som e desloca as legendas do convite. Ele confere cada quadro antes de substituir `exports/<id>/reel.mp4` e grava `reel.srt` ao lado.
+
+```sh
+node channels/hightechinseconds/motion/finalizar.mjs 017-anc
+make check-finais
+```
+
+Para ouvir as variantes sem consumir um sorteio, abra `exports/018-htis-finais/comparar.html`. Se faltar uma delas, restaure o MP4 ou use o [procedimento local](../../episodes/018-htis-finais/README.md#reproduzir-localmente) com as tomadas existentes.
+
+Para uma produção com uma única entrega, siga o [episódio da Starship](../../episodes/019-starship/fontes.md#reprodução-local). Com `finalizacao.temporario` igual a `true`, a montagem lê o corpo em `.cache/threedim/<id>/`. O [render do episódio](../../episodes/019-starship/render.mjs) usa `maxKbps` para limitar a taxa de vídeo e extrai a capa e a prévia do MP4 final. Depois de validar a emenda e o som, remova os intermediários dessa execução e preserve `final.json`.
+
+Os [elementos de desenho](motion/pulso.mjs) e o [render local](motion/render.mjs) carregam o kit do canal. Os finais atuais usam 9:16. Para um vídeo horizontal, reposicione ilustração, texto e marca em 16:9. Preserve a assinatura sonora combinada com o criador.
 
 <a id="producao"></a>
 ## Escolha da produção 3D

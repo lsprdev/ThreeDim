@@ -1,0 +1,11 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Hear that hum? Let's make it disappear... by adding more sound. In noise-canceling headphones, a tiny mic picks up the hum. The speaker plays an upside-down copy. At your ear, every peak meets a dip. Both sounds are still playing."
+    }
+  ]
+}

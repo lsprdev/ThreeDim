@@ -1,0 +1,28 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Could two gaming GPUs heat your shower in an hour? We've got fifty gallons of water at eighty-two degrees Fahrenheit. The goal is a hundred, using just the graphics cards. Superheat's prototype has two RTX forty nineties right above the tank. As they run AI models, the chips get hot. In a gaming PC, fans blow that heat into your room. Here, follow this drop of coolant. A pump sends it through a metal block on the chip, where it picks up heat. Now watch closely. This drop never makes it to your shower. Inside the heat exchanger, the heat crosses a thin metal wall into the water. The drop goes right back to the chip. Let's run the numbers. Say each card draws four hundred fifty watts. That's nine hundred watts total. Even if all that heat reaches the water, it takes over eight minutes to warm the tank by just one degree. After an hour? We're only at eighty-nine degrees. To hit a hundred? About two hours and twenty-seven minutes. And if only eighty percent of the heat gets through? Now we're waiting over three hours. Good thing there's a backup heater."
+    },
+    {
+      "id": "chuveiro",
+      "type": "effect",
+      "seconds": 4.8,
+      "loop": false,
+      "influence": 0.45,
+      "text": "Close-up of a bathroom shower turning on. A crisp metal valve twist, a short sputter with a few distinct splashes, then a steady soft shower spray hitting ceramic tile, brief natural bathroom reflections. Clean isolated detailed sound, no music, no voices, no people."
+    },
+    {
+      "id": "bomba",
+      "type": "effect",
+      "seconds": 5,
+      "loop": true,
+      "influence": 0.43,
+      "text": "Inside a small liquid-cooled computer. Seamless steady close recording of a compact electric coolant pump, soft motor whir with subtle low fluid rush in a hose and occasional tiny liquid bubbles. Clean mechanical background without music, people, voices, alerts or clicks."
+    }
+  ]
+}

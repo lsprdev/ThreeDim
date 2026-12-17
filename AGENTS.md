@@ -17,7 +17,7 @@ Use **ThreeDim** para a plataforma. O painel é o **ThreeDim Studio**, o motor d
 
 Para pesquisar novos temas de tecnologia e classificá-los, use [`$pautas-tech`](.agents/skills/pautas-tech/SKILL.md). Confira as datas e a fonte de cada afirmação. Registre a prioridade editorial e os prazos que podem mudar a ordem de produção. Guarde a rodada no canal de destino.
 
-Quando o pedido, o contexto ou o roteiro identificar HighTechInSeconds, High Tech In Seconds, HTIS ou @HighTechInSeconds, use a [skill do canal](.agents/skills/hightechinseconds/SKILL.md) e o [perfil Volt](channels/hightechinseconds/README.md). Mantenha roteiro público, imagem, locução e material de publicação em inglês americano. Para esse canal, escolha Three.js, Blender ou uma combinação por plano. Um tema de tecnologia sozinho não define o canal.
+Quando o pedido, o contexto ou o roteiro identificar HighTechInSeconds, High Tech In Seconds, HTIS ou @HighTechInSeconds, use a [skill do canal](.agents/skills/hightechinseconds/SKILL.md) e o [perfil Volt](channels/hightechinseconds/README.md). Mantenha roteiro público, imagem, locução e material de publicação em inglês americano. Para esse canal, escolha entre [motion 2D e animação 3D](channels/hightechinseconds/README.md#motion). No 3D, use Three.js, Blender ou uma combinação por plano. Um tema de tecnologia sozinho não define o canal.
 
 Nos Reels de [@observeacena](channels/observeacena/README.md), abra com uma pergunta nos primeiros 3 s e planeje 30 a 40 s incluindo eventual patrocínio. Confira o elenco, o novo diálogo e os objetos em movimento antes da entrega.
 

@@ -1,0 +1,16 @@
+Could One Second Save Starship’s Booster?
+
+Watch the flames on the right. They fade a second sooner. What could that buy Super Heavy on the way home?
+
+On Flight 15, the tower caught the ship. The booster had to divert out to sea after low fuel cut its return burn short. For Flight 16, SpaceX plans to shut down most of the booster’s engines at 2:18 instead of 2:19. That’s one of several changes aimed at keeping more propellant in reserve for the return and landing.
+
+At full thrust, all 33 engines together use roughly 25 metric tons of propellant per second. The amount saved near cutoff depends on how hard the engines are running.
+
+Original animation and sound design by @HighTechInSeconds. The final catch illustrates the Flight 16 goal.
+
+Flight plans and reporting
+https://www.spacex.com/launches/starship-flight-15
+https://www.spacex.com/launches/starship-flight-16
+https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/
+
+#Starship #SpaceX #RocketScience

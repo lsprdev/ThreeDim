@@ -1,0 +1,45 @@
+1
+00:00:00,200 --> 00:00:01,570
+Hear that hum?
+
+2
+00:00:01,610 --> 00:00:03,160
+Let's make it
+disappear...
+
+3
+00:00:03,200 --> 00:00:04,520
+by adding
+more sound.
+
+4
+00:00:05,420 --> 00:00:07,180
+In noise-canceling
+headphones,
+
+5
+00:00:07,200 --> 00:00:09,190
+a tiny mic
+picks up the hum.
+
+6
+00:00:09,420 --> 00:00:10,350
+The speaker plays
+
+7
+00:00:10,360 --> 00:00:11,940
+an upside-down copy.
+
+8
+00:00:12,140 --> 00:00:13,130
+At your ear,
+
+9
+00:00:13,160 --> 00:00:14,750
+every peak
+meets a dip.
+
+10
+00:00:15,510 --> 00:00:17,760
+Both sounds
+are still playing.

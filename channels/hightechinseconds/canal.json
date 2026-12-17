@@ -6,6 +6,16 @@
   "format": "9:16",
   "fps": 30,
   "style": "volt-1",
+  "motion": {
+    "id": "pulso",
+    "reference": "017-anc",
+    "version": "d",
+    "endingProject": "018-htis-finais",
+    "endingSelection": {
+      "mode": "shuffle",
+      "ids": ["curious", "click", "seconds"]
+    }
+  },
   "palette": {
     "background": "#17191C",
     "primary": "#F5F6F2",
@@ -40,8 +50,8 @@
         "instagram-reels"
       ],
       "targetSeconds": [
-        30,
-        45
+        45,
+        180
       ],
       "maxBytesExclusive": 104857600
     },

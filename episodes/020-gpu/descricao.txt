@@ -1,0 +1,17 @@
+Can Two Gaming GPUs Heat Your Shower in an Hour?
+
+If your gaming PC can heat your room, could it heat your shower? Follow one drop of coolant from a GPU to a water tank. Watch what happens when it hits the heat exchanger.
+
+Superheat put two RTX 4090s above a 50-gallon tank in its I2C prototype. We animated the heat transfer and ran the numbers for the graphics cards alone.
+
+Our tank starts at 82°F. Both cards draw a steady 450 watts, the backup heater stays off, and nobody uses any water. If every watt reaches the water, the tank hits 89.4°F after one hour. Getting all 50 US gallons to 100°F takes about 2 hours and 27 minutes.
+
+What if only 80% of that heat makes it to the tank? The wait stretches to 3 hours and 3 minutes. Both times are estimates. The actual prototype has a backup heater, and the power drawn by the GPUs varies with the workload.
+
+Animation and sound design by @HighTechInSeconds
+
+The prototype and GPU specs
+https://www.superheat.xyz/i2c
+https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090.html
+
+#GPU #RTX4090 #HeatTransfer

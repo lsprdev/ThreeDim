@@ -1,0 +1,13 @@
+{
+  "dataUTC": "2026-12-17",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "total_usage",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {"id":"voz","modelo":"eleven_v4","voz":"liam","utc":"04:48:22Z","eventos":1,"estimativa":1065,"consumo":469,"sha256":"b583abceeaf3600e7d7655f71ea5441411ffbc10cef3fedb3e36a8e44f74f924"},
+    {"id":"chuveiro","modelo":"eleven_text_to_sound_v3","utc":"04:48:44Z","eventos":1,"estimativa":192,"consumo":53,"sha256":"a8e98d7b0dca01d3aa3ea1e2b9a51580f0fbc83824e1a7ef76b9a2f1da370914"},
+    {"id":"bomba","modelo":"eleven_text_to_sound_v3","utc":"04:49:02Z","eventos":1,"estimativa":200,"consumo":55,"sha256":"e3540a7c9a89118510548cd8d2d4661ec8ae0ac9126c163500023604a91595ac"}
+  ],
+  "reprocessamentosPagos": 0
+}

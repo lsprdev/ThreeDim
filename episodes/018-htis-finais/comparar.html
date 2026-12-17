@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encerramentos · HTIS</title>
+<link rel="icon" href="{{fav}}">
+<style>
+@font-face{font-family:Space;src:url("{{normal}}")}
+@font-face{font-family:Space;src:url("{{negrito}}");font-weight:700}
+@font-face{font-family:Mono;src:url("{{mono}}")}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--volt:#d6fb04;--steel:#b6bbc1;--g:#30353a;--ice:#f5f6f2}
+body{margin:0;min-height:100svh;background:#101214;color:var(--ice);display:grid;place-items:center;font:17px Space,sans-serif}
+button,a{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+button:hover,a:hover{color:var(--volt)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:minmax(246px,var(--w)) minmax(415px,505px);align-items:center;gap:clamp(36px,5.4vw,88px);width:min(92vw,1094px);justify-content:center;--w:min(455px,calc((100svh - 118px)*.5625));padding:24px 0}
+header,.barra,.linha,.opcao,.opcao b,.rodape,#tudo,.modo{display:flex;align-items:center}
+header,.rodape,.barra{justify-content:space-between}
+header img{display:block;width:105px}
+small,kbd,time,i{font:13px Mono,monospace;font-style:normal;font-weight:400;color:var(--steel)}
+h1{font-size:clamp(35px,3.5vw,53px);line-height:1.03;letter-spacing:-.057em;margin:26px 0 22px}
+.escola{grid-column:2;grid-row:1}
+.palco{grid-column:1;grid-row:1}
+.linha{border-bottom:1px solid var(--g);gap:4px;padding:12px 0}
+.linha:first-child{border-top:1px solid var(--g)}
+.opcao{text-align:left;gap:16px;flex:1}
+.opcao img{width:72px;height:72px;border-radius:9px;border:1px solid #363a3f}
+.opcao[aria-pressed=true] img{border-color:#9eb92e}
+.opcao b{gap:12px;font-size:21px;line-height:1.06;letter-spacing:-.03em}
+.opcao i{color:var(--steel)}
+.opcao svg{width:13px;height:13px;opacity:0}
+.opcao[aria-pressed=true] svg,.opcao:hover svg{opacity:1;color:var(--volt)}
+.opcao[aria-pressed=true] i{color:var(--volt)}
+.opcao span[lang]{display:block;color:var(--steel);font-size:16px;margin-top:7px}
+.linha a{display:grid;place-items:center;color:var(--steel);width:40px;height:44px}
+.linha a:hover{color:var(--volt)}
+.rodape{margin-top:26px;gap:12px}
+#tudo{gap:10px;padding:12px 20px;font-weight:700;background:var(--volt);color:#101214;border-radius:9px;white-space:nowrap}
+#tudo:hover{background:#e5ff59}
+#tudo svg{width:19px;height:19px}
+.modo{text-align:left;gap:10px;font-size:15px;color:var(--steel)}
+.modo span{display:block;width:36px;height:21px;border-radius:14px;background:#383c41;position:relative;flex-shrink:0}
+.modo span:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:12px;background:var(--ice)}
+.modo[aria-pressed=true] span:after{left:18px;background:var(--volt)}
+.modo[aria-pressed=true]{color:var(--ice)}
+.atalhos{display:flex;align-items:center;gap:7px;margin-top:22px;color:#a0a6ad;font-size:14px}
+kbd{background:#1c2023;border:1px solid var(--g);padding:3px 7px;border-radius:5px}
+kbd:nth-of-type(4){margin-left:11px}
+.tela{display:grid;position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;isolation:isolate;overflow:hidden;box-shadow:0 16px 50px #0003;background:#090a0b}
+.tela:after{content:'';inset:0;position:absolute;border:1px solid #ffffff22;border-radius:inherit}
+video{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+video.visivel{opacity:1}
+.barra{margin-top:12px;gap:14px}
+.barra button{width:36px;height:36px;display:grid;place-items:center}
+.barra svg{width:23px;height:23px}
+progress{accent-color:var(--volt);height:4px;border:0;background:#3a3e42;flex:1;width:30px}
+progress::-webkit-progress-bar{background:#3a3e42}
+progress::-webkit-progress-value{background:var(--volt)}
+#estado{white-space:nowrap;font:13px Mono,monospace;color:var(--steel)}
+#erro{font-size:14px;color:#ffd691}
+#erro:empty{display:none}
+@media(max-width:970px){
+ .opcao img{width:60px;height:60px}
+ .opcao span[lang]{font-size:15px}
+ #tudo{padding:11px 15px;font-size:15px}
+ .modo{font-size:14px}
+}
+@media(max-width:775px){
+ main{display:grid;grid-template-columns:1fr;gap:10px;width:min(94vw,440px);padding:10px 0}
+ .escola{display:contents}
+ header{grid-row:1}
+ .palco{grid-row:2;width:clamp(152px,calc((100svh - 386px)*.5625),330px);justify-self:center}
+ .tela{border-radius:9px}
+ .barra{margin-top:2px;gap:6px}
+ .barra button{width:29px;height:28px}
+ .barra svg{width:17px;height:17px}
+ #estado{font-size:10px}
+ .atalhos,h1{display:none}
+ small{font-size:11px}
+ header img{width:72px}
+ .linha{padding:5px 0}
+ .opcao{gap:10px}
+ .opcao img{width:46px;height:46px;border-radius:6px}
+ .opcao b{gap:7px;font-size:17px}
+ .opcao span[lang]{margin-top:3px;font-size:14px}
+ .linha a{width:32px}
+ .rodape{margin:0}
+ #tudo{padding:10px 14px}
+ .modo{font-size:13px;gap:7px}
+}
+@media(max-width:370px){
+ .opcao span[lang]{font-size:12px}
+ .opcao img{width:40px;height:40px}
+ .linha a{width:27px;height:38px}
+ #tudo{font-size:13px;padding:10px}
+ .modo{font-size:12px}
+ .rodape{gap:4px}
+}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4H9V20H6Z M15 4H18V20H15Z" fill="currentColor"/></symbol>
+ <symbol id="fila" viewBox="0 0 24 24"><path d="M3 5H21M3 11H12M3 17H9"/><path d="M15 13 22 17 15 21Z" fill="currentColor"/></symbol>
+ <symbol id="seta" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6H18V17"/></symbol>
+</svg>
+<main>
+  <section class="palco" aria-label="Vídeo selecionado">
+    <button class="tela" aria-label="Reproduzir ou pausar">
+      {{videos}}
+      <video id="contexto" lang="en" preload="metadata" playsinline src="../017-anc/04-pulso.mp4"></video>
+    </button>
+    <div class="barra">
+      <button id="ouvir" aria-label="Reproduzir"><svg><use href="#play"/></svg></button>
+      <progress max="1" value="0" aria-label="Progresso"></progress>
+      <span id="estado" role="status">01 / Lente</span>
+    </div>
+  </section>
+  <section class="escola" aria-label="Escolher encerramento">
+    <header><img src="{{v}}" alt="HTIS"><small>LIAM &nbsp; / &nbsp; 2,2 S &nbsp; / &nbsp; 9:16</small></header>
+    <h1>Encerramentos</h1>
+    <div class="lista">{{linhas}}</div>
+    <div class="rodape">
+      <button id="tudo"><svg><use href="#fila"/></svg><span>Ver os três</span></button>
+      <button class="modo" aria-pressed="false" title="Toca o último trecho da versão D antes de cada opção"><span></span>Com a última fala da D</button>
+    </div>
+    <div class="atalhos"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Reproduzir <kbd>Espaço</kbd> Pausar ou retomar</div>
+    <p id="erro" role="alert"></p>
+  </section>
+</main>
+<script>
+const el=s=>document.querySelector(s)
+const opcoes=[...document.querySelectorAll('.opcao')]
+const filmes=[...document.querySelectorAll('.fim')]
+const contexto=el('#contexto'),modo=el('.modo'),progresso=el('progress')
+const inicio=465/30, corte=532/30, duracao={{duracao}}
+let indice=0, fila=false, tocando=false, acabou=true, incluir=false, token=0
+let atual=filmes[0]
+function mostrar(){
+  for(const v of [...filmes,contexto])v.classList.toggle('visivel',v===atual)
+  opcoes.forEach((o,i)=>o.setAttribute('aria-pressed',i===indice))
+  el('#ouvir use').setAttribute('href',tocando?'#pause':'#play')
+  el('#ouvir').setAttribute('aria-label',tocando?'Pausar':'Reproduzir')
+  el('#estado').textContent=atual===contexto?'D / Final':opcoes[indice].querySelector('b').textContent.trim().replace(' ',' / ')
+  el('#tudo span').textContent=fila?(tocando?'Pausar':'Retomar'):'Ver os três'
+  el('#tudo use').setAttribute('href',fila&&tocando?'#pause':'#fila')
+}
+function pausar(){
+  token++
+  tocando=false
+  atual.pause()
+  mostrar()
+}
+function falha(){
+  pausar()
+  fila=false
+  acabou=true
+  el('#erro').textContent=atual===contexto?'A versão D está indisponível. Desative a última fala para assistir aos finais.':'Abra o MP4 pela seta ao lado do nome.'
+  mostrar()
+}
+function avancar(){
+  if(atual===contexto)executar(filmes[indice],0)
+  else if(fila&&indice+1<filmes.length)escolher(indice+1,true)
+  else{
+    pausar()
+    acabou=true
+    fila=false
+    progresso.value=1
+    mostrar()
+  }
+}
+function tick(chave){
+  if(!tocando||token!==chave)return
+  const previa=atual===contexto, extra=incluir?corte-inicio:0
+  if(atual.ended||(previa&&atual.currentTime>=corte)){avancar();return}
+  const pos=previa?atual.currentTime-inicio:extra+atual.currentTime
+  progresso.value=Math.min(1,Math.max(0,pos/(duracao+extra)))
+  requestAnimationFrame(()=>tick(chave))
+}
+async function executar(video,tempo){
+  const chave=++token
+  atual.pause()
+  atual=video
+  if(tempo!==null)atual.currentTime=tempo
+  tocando=true
+  acabou=false
+  mostrar()
+  try{
+    await atual.play()
+    tick(chave)
+  }catch{
+    if(chave===token)falha()
+  }
+}
+function escolher(i,todos=false){
+  el('#erro').textContent=''
+  indice=i
+  fila=todos
+  progresso.value=0
+  if(incluir)executar(contexto,inicio)
+  else executar(filmes[i],0)
+}
+function alternar(){
+  if(tocando)pausar()
+  else if(acabou)escolher(indice)
+  else executar(atual,null)
+}
+modo.onclick=()=>{
+  const estava=tocando
+  incluir=!incluir
+  modo.setAttribute('aria-pressed',incluir)
+  if(estava)escolher(indice,fila)
+  else{
+    pausar()
+    acabou=true
+    fila=false
+    atual=filmes[indice]
+    atual.currentTime=0
+    progresso.value=0
+    el('#erro').textContent=''
+    mostrar()
+  }
+}
+opcoes.forEach((o,i)=>o.onclick=()=>escolher(i))
+el('#tudo').onclick=()=>fila?alternar():escolher(0,true)
+el('#ouvir').onclick=alternar
+el('.tela').onclick=alternar
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||e.repeat)return
+  if(e.code==='Space'){e.preventDefault();alternar()}
+  if(['1','2','3'].includes(e.key))escolher(Number(e.key)-1)
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tocando)pausar()})
+mostrar()
+</script>
+</body>
+</html>
