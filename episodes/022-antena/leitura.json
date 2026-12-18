@@ -1,0 +1,84 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "How did an antenna this big fit inside that rocket?",
+      "imagem": "An open dish fills the frame. Pull back to compare it with the narrow nose of a rocket. Its sides light up where the dish sticks out.",
+      "tela": "HOW DID IT FIT?  ·  ILLUSTRATION"
+    },
+    {
+      "fala": "Open, it has more surface area than the floor of this twenty by sixteen foot room.",
+      "imagem": "Overhead plan of a room with a sofa, coffee table and dimensions. The floor tiles fill up to 320 square feet. The dish beside it takes the counter past that mark.",
+      "tela": "ROOM  20 ft × 16 ft = 320 ft²   /   ANTENNA  > 320 ft²  ·  > 30 m²"
+    },
+    {
+      "fala": "It's the radar dish on Tai Jing Six. Mino Space, a Chinese satellite builder, designed it to map Earth through clouds.",
+      "imagem": "An orbiting satellite turns to show the dish and its solar panels. Below it, a river winds past a farm.",
+      "tela": "TAIJING-6   /   BUILT BY MINOSPACE"
+    },
+    {
+      "fala": "See that field by the river? Keep an eye on it.",
+      "imagem": "A drawing of a river and fields. A marker singles out a freshly harvested field next to the bend. Clouds sweep over it.",
+      "tela": "ILLUSTRATION  ·  RIVER VALLEY"
+    },
+    {
+      "fala": "First, the packing problem. Close a regular umbrella.",
+      "imagem": "A hand umbrella opens beside a cutaway of the rocket nose. The umbrella closes, ribs moving together."
+    },
+    {
+      "fala": "It's narrower. But look how long those ribs still are.",
+      "imagem": "A single straight rib slides out of the closed umbrella. A measurement stays along its length.",
+      "tela": "RIB"
+    },
+    {
+      "fala": "Now watch the tip. Add a hinge halfway down, and the tip swings back toward the handle.",
+      "imagem": "Close-up of a hinge. A bright dot marks the tip as the outer half doubles back. The original position remains as a dotted outline.",
+      "tela": "SLOW MOTION  ·  FOLDING EXAMPLE"
+    },
+    {
+      "fala": "That's the trick. The antenna's ribs fold in sections, too.",
+      "imagem": "The marked rib becomes one of many around the dish. The ribs fold together into a short bundle on top of the satellite.",
+      "tela": "SIMPLIFIED DESIGN"
+    },
+    {
+      "fala": "Mino Space says the folded antenna stands about forty-five percent shorter than a conventional design.",
+      "imagem": "Illustrated side-by-side height comparison, both folded, same starting line, 100 units versus about 55. Only the antenna is measured.",
+      "tela": "FOLDED HEIGHT  ·  CONVENTIONAL RADIAL RIBS  /  TAIJING-6   ·   ≈45% SHORTER   /   MINOSPACE"
+    },
+    {
+      "fala": "That little bundle fit inside the nose of a Kinetica One rocket.",
+      "imagem": "The bundle and satellite fit under the protective shell. The shell closes, followed by the rocket lifting off.",
+      "tela": "KINETICA-1  ·  DEC 16, 2026  ·  ILLUSTRATION"
+    },
+    {
+      "fala": "Once in orbit, the dish opened up.",
+      "imagem": "The shell splits away during ascent. Cut to the released satellite. Its panels unfold. The glowing tip swings out as the reflector unfurls above Earth.",
+      "tela": "IN ORBIT  ·  DEPLOYMENT ILLUSTRATION"
+    },
+    {
+      "fala": "But why take such a big dish? Remember that field?",
+      "imagem": "Pull away from the dish to the same bend and its glowing marker, hidden by clouds.",
+      "tela": "EXAMPLE"
+    },
+    {
+      "fala": "Radar sends radio pulses through the clouds. A bigger dish catches more of the faint echoes coming back. That gives the radar a stronger signal to build a picture from.",
+      "imagem": "Angled pulses hit rough ground and spread out. Some echoes return through clouds. Two different dish sizes intercept different numbers of the same returning rays. Light points accumulate in a radar image of the bend as the echoes return.",
+      "tela": "RADAR PULSE  /  RETURNING ECHOES"
+    },
+    {
+      "fala": "Smooth water reflects most of the signal away, so it often looks dark on radar.",
+      "imagem": "An angled pulse bounces off smooth open water away from the satellite. The corresponding radar pixel fades to almost black.",
+      "tela": "WEAK RETURN"
+    },
+    {
+      "fala": "Now compare these two simulated radar images. See that dark patch where our field was?",
+      "imagem": "Before and after radar maps of the same landscape. A moving divider reveals a dark extension of the river into the marked field.",
+      "tela": "FLOOD SIMULATION  ·  BEFORE  /  AFTER"
+    },
+    {
+      "fala": "In this example, the river flooded the field. And radar could show us that while the clouds were still there.",
+      "imagem": "The same dark shape becomes blue water covering the bare field by the river. Pull back to show clouds still above the flooded ground and the open dish in orbit.",
+      "tela": "FLOOD SIMULATION"
+    }
+  ]
+}

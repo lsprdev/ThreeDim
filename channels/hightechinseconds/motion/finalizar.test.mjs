@@ -7,6 +7,7 @@ import { comEncerramento, escolher } from './rotacao.mjs'
 import { legendas } from './finalizar.mjs'
 import { aquecimento, duracao, legivel } from '../../../episodes/020-gpu/calor.mjs'
 import { fala, rota, validar } from '../../../episodes/021-mar/rota.mjs'
+import { articular, alturaRelativa, limiteFt2, nomes, pisoFt2 } from '../../../episodes/022-antena/antena.mjs'
 
 const raiz = resolve(import.meta.dirname, '../../..')
 const canal = 'channels/hightechinseconds'
@@ -184,5 +185,45 @@ test('o Short do navio preserva a narração e os três convites possíveis', ()
     assert(srt.includes('it goes up.\n\n45\n00:01:12,500 --> '))
     assert(srt.endsWith(' --> 00:01:14,700\n' + opcao.legendagem.at(-1)[2] + '\n'))
     assert.equal(srt.match(/ --> /g).length, 46)
+  }
+})
+
+test('a antena dobra nas juntas sem encolher as varetas', () => {
+  const { raio, braco, hastes } = ler('episodes/022-antena/modelos.json').parametros
+  assert.equal(hastes,36)
+  const distancia = (p,q) => Math.hypot(p[0]-q[0],p[1]-q[1])
+  const fechado = articular(raio, braco, 0)
+  const aberto = articular(raio, braco, 1)
+  assert(fechado.ponta[1] < fechado.junta[1] && aberto.ponta[1] > aberto.junta[1])
+  assert(aberto.ponta[0] > 6 * fechado.ponta[0])
+  for (let i = 0; i <= 100; i++) {
+    const { inicio, junta, ponta } = articular(raio, braco, i / 100)
+    assert(Math.abs(distancia(inicio,junta)-braco) < 1e-10)
+    assert(Math.abs(distancia(junta,ponta)-braco) < 1e-10)
+    assert(junta[0] > inicio[0] && ponta[0] > junta[0])
+  }
+})
+
+test('o Short da antena preserva a leitura, a simulação, as medidas e os três convites', () => {
+  const base = 'episodes/022-antena/'
+  const corpo = ler(base + 'edicao.json')
+  const voz = ler(base + 'audio.json')
+  const leitura = ler(base + 'leitura.json')
+  const texto = leitura.cenas.map(c => c.fala).join(' ')
+  assert.equal(voz.voice, 'liam')
+  assert.equal(texto, voz.items.find(item => item.id === 'voz').text)
+  assert.equal(corpo.legendas.map(([, , linha]) => nomes(linha)).join(' '), texto)
+  assert.equal(pisoFt2, 320)
+  assert(limiteFt2 > pisoFt2 && limiteFt2 < 323)
+  assert.equal(alturaRelativa, .55)
+  assert(leitura.cenas.some(c => c.fala.includes('simulated') && c.tela.includes('FLOOD SIMULATION')))
+  assert.equal(corpo.finalizacao.quadros, corpo.legendas.at(-1)[1] * corpo.fps)
+  assert.equal(corpo.quadros + finais.quadros, 2658)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    for (const palavra of ['Taijing-6', 'MinoSpace', 'Kinetica-1', '45%', 'simulated']) assert(srt.includes(palavra))
+    assert(srt.includes('were still there.\n\n55\n00:01:26,400 --> '))
+    assert(srt.endsWith(' --> 00:01:28,600\n' + opcao.legendagem.at(-1)[2] + '\n'))
+    assert.equal(srt.match(/ --> /g).length, 56)
   }
 })

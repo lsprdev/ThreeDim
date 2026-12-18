@@ -1,0 +1,18 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "How did an antenna this big fit inside that rocket? Open, it has more surface area than the floor of this twenty by sixteen foot room. It's the radar dish on Tai Jing Six. Mino Space, a Chinese satellite builder, designed it to map Earth through clouds. See that field by the river? Keep an eye on it. First, the packing problem. Close a regular umbrella. It's narrower. But look how long those ribs still are. Now watch the tip. Add a hinge halfway down, and the tip swings back toward the handle. That's the trick. The antenna's ribs fold in sections, too. Mino Space says the folded antenna stands about forty-five percent shorter than a conventional design. That little bundle fit inside the nose of a Kinetica One rocket. Once in orbit, the dish opened up. But why take such a big dish? Remember that field? Radar sends radio pulses through the clouds. A bigger dish catches more of the faint echoes coming back. That gives the radar a stronger signal to build a picture from. Smooth water reflects most of the signal away, so it often looks dark on radar. Now compare these two simulated radar images. See that dark patch where our field was? In this example, the river flooded the field. And radar could show us that while the clouds were still there."
+    },
+    {
+      "id": "abertura",
+      "type": "effect",
+      "seconds": 4.4,
+      "text": "Cinematic macro foley, a tightly folded metal mesh dish unfolding like a spring-loaded umbrella. Tiny latches release, many thin aluminum ribs fan out in a soft rippling metallic flutter, a tactile clack as the last hinge locks. Isolated clean studio sound, no voices, no music."
+    }
+  ]
+}

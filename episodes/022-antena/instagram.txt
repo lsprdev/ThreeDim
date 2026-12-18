@@ -1,0 +1,14 @@
+How do you fit an antenna bigger than a living room inside a rocket? 🛰️
+
+Close an umbrella and look at the ribs. They’re still long. Now imagine each rib folding back on itself.
+
+That’s the idea behind the radar dish on Taijing-6. MinoSpace, the Chinese company that built the satellite, says the antenna unfolds to more than 30 square meters. Folded up, it stands about 45% shorter than a conventional radial-rib design.
+
+Keep an eye on the field by the river. Even with clouds overhead, radar can show where the water spread.
+
+The launch and antenna are illustrated. The flood and radar images are simulated.
+
+Sources include MinoSpace, CAS Space and NASA’s guide to imaging radar.
+
+@HighTechInSeconds
+#SpaceTech #Satellites #Engineering #Radar

@@ -1,0 +1,46 @@
+{
+  "modelo": "antena.glb",
+  "versao": 1,
+  "origem": "Modelo didático original do ThreeDim. Sem escala. Ver fontes.md.",
+  "blender": "5.3.1",
+  "fonte": "modelar.py",
+  "sha256": "20b6f2bc4de5ffb87d725ab96e451b5d54331acf0b83e510b26df56aa6a4cb4f",
+  "grupos": [
+    "Modulo",
+    "Asa",
+    "Raiz",
+    "Ponta",
+    "Cabo",
+    "Pano",
+    "Concha"
+  ],
+  "materiais": [
+    "Branco",
+    "Dourado",
+    "Faixa",
+    "Ferro",
+    "Grafite",
+    "Inox",
+    "Isolante",
+    "Junta",
+    "Luz",
+    "Marfim",
+    "Metal",
+    "Prata",
+    "Raio",
+    "Sombra",
+    "Tecido",
+    "Tela"
+  ],
+  "parametros": {
+    "raio": 0.27,
+    "braco": 1.495,
+    "hastes": 36
+  },
+  "reuso": {
+    "arquivo": "../021-mar/plataforma.glb",
+    "grupo": "Kinetica",
+    "sha256": "e01b135d3b42665f615ac3e42c19dd2a55c2f117c317b700ef810c7b3bdeacd8",
+    "versao": 1
+  }
+}

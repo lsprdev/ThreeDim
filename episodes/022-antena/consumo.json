@@ -1,0 +1,34 @@
+{
+  "dataUTC": "2026-12-17",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "total_usage",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {
+      "id": "voz",
+      "modelo": "eleven_v4",
+      "utc": "22:33:44Z",
+      "estimativa": 1258,
+      "consumo": 554,
+      "sha256": "143c22ba700b36462bc1344cc9fad6e604f672ed6b0656ef583f2f2e306e0345",
+      "voz": "liam"
+    },
+    {
+      "id": "abertura",
+      "modelo": "eleven_text_to_sound_v3",
+      "utc": "22:34:04Z",
+      "estimativa": 176,
+      "consumo": 48,
+      "sha256": "5cd8fa422a4e9631699513b3f15d959698105b1f68c7a7297dc999f547bd998e"
+    }
+  ],
+  "reuso": [
+    {
+      "episodio": "019-starship",
+      "id": "motor",
+      "sha256": "753b866c50f1a43fae64365c7d9187b2e7c7ef34f39f5c95f1ef7ea8bcf7fc0a"
+    }
+  ],
+  "reprocessamentosPagos": 0
+}

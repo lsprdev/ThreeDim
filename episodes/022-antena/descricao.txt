@@ -1,0 +1,23 @@
+How Did an Antenna This Big Fit Inside That Rocket?
+
+Picture a 20-by-16-foot room. Now imagine trying to fit an antenna with more surface area than that floor into the nose of a rocket.
+
+MinoSpace, a Chinese satellite builder, gave the Taijing-6 radar satellite a reflector that folds in sections. The company says the folded antenna stands about 45% shorter than a conventional radial-rib design. On December 16, 2026, it rode into orbit on a Kinetica-1 rocket launched at sea near Rizhao, China.
+
+Watch the field inside the river bend. A larger dish can collect more of the faint radar echoes coming back through the clouds. Smooth water often reflects the signal away from the satellite, so a newly flooded field can show up as a dark patch.
+
+The launch and deployment are simplified animations. The valley and both radar images are simulated.
+
+How the antenna folds
+https://www.minospace.cn/news_detail.html?id=265
+
+The mission report from CAS Space
+https://www.cas-space.com/article/641.html
+
+How radar images reveal water
+https://science.nasa.gov/mission/nisar/get-to-know-sar/
+
+Animation, music and sound design by @HighTechInSeconds
+Narration and selected sound effects created with ElevenLabs
+
+#Satellites #SpaceEngineering #Radar
