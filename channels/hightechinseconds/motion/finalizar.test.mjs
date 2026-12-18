@@ -227,3 +227,55 @@ test('o Short da antena preserva a leitura, a simulação, as medidas e os três
     assert.equal(srt.match(/ --> /g).length, 56)
   }
 })
+
+test('a árvore usa a mesma molécula no cartão, nos dois anéis do tronco e nas duas energias', () => {
+  const base = 'episodes/023-arvore/'
+  const { c, ch, cc, aneis, estados } = ler(base + 'modelos.json').parametros
+  assert.deepEqual([c.length, ch.length, cc.length], [39, 17, 50])
+  const vizinhos = c.map(() => new Set())
+  for (const [i, j] of cc) {
+    vizinhos[i].add(j)
+    vizinhos[j].add(i)
+  }
+  for (const [i, adj] of vizinhos.entries()) {
+    assert.equal(adj.size + ch.filter(([id]) => i === id).length, 3)
+  }
+  assert.deepEqual(aneis.map(ids => ids.length), [...Array(10).fill(6), 5, 6])
+  for (const ids of aneis) ids.forEach((id, i) =>
+    assert(vizinhos[id].has(ids[(i + 1) % ids.length])))
+  assert.equal(aneis[10].filter(id => aneis[11].includes(id)).length, 2)
+  const topo = c.findIndex(([, y]) => y === Math.max(...c.map(p => p[1])))
+  assert.equal(topo, 0)
+  for (const estado of Object.values(estados)) {
+    assert.equal(estado.prob.length, 39)
+    assert(estado.prob.every(p => p >= 0 && p <= 1))
+    assert(Math.abs(estado.prob.reduce((a, b) => a + b) - 1) < 1e-7)
+  }
+  assert(estados.A.energia < estados.B.energia)
+  assert.equal(estados.A.prob[topo], Math.max(...estados.A.prob))
+  assert.equal(estados.B.prob[topo], 0)
+  assert(estados.B.prob[2] > estados.A.prob[2])
+  assert(estados.B.prob[4] > estados.A.prob[4])
+})
+
+test('o Short da árvore explica a simulação e mantém a locução e as legendas com os três finais', () => {
+  const base = 'episodes/023-arvore/'
+  const corpo = ler(base + 'edicao.json')
+  const voz = ler(base + 'audio.json')
+  const leitura = ler(base + 'leitura.json')
+  const fala = leitura.cenas.map(c => c.fala).join(' ')
+  assert.equal(voz.voice, 'liam')
+  assert.equal(fala, voz.items.find(item => item.id === 'voz').text)
+  const texto = corpo.legendas.map(([, , linha]) => linha.replaceAll('\n', ' ')).join(' ')
+  assert.equal(texto.replace('39', 'Thirty-nine').replace('17', 'Seventeen').replace('50,000', 'fifty thousand'), fala)
+  assert(fala.includes('in our animation') && fala.includes('our own simplified model'))
+  assert(fala.includes('chance of finding an electron there'))
+  assert.equal(corpo.finalizacao.quadros, corpo.legendas.at(-1)[1] * corpo.fps)
+  assert.equal(corpo.quadros + finais.quadros, 2706)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    assert(srt.includes('never lit up.\n\n62\n00:01:28,000 --> '))
+    assert(srt.endsWith(' --> 00:01:30,200\n' + opcao.legendagem.at(-1)[2] + '\n'))
+    assert.equal(srt.match(/ --> /g).length, 63)
+  }
+})

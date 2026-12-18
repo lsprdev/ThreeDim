@@ -1,0 +1,18 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Which part of this Christmas tree is real? The tree, the lights, or both? The tree. It's one molecule. So why does the star keep disappearing in our animation? It started as a Christmas card. Two scientists in Portugal who study tiny sheets of carbon drew a tree out of rings. Then their teammates in Germany and Switzerland helped them build it. They heated a specially designed molecule on gold, and it took the shape of the tree. Thirty-nine carbon atoms form the frame. Seventeen hydrogen atoms line the edges. You could fit about fifty thousand of these across a human hair. So how do you check if you got the trunk right? An atomic force microscope swept a sharp tip just above the molecule. Tiny pushes and pulls revealed the rings. There's the trunk, just like the drawing. Five sides, then six. A second microscope measured a tiny electric current between its tip and the molecule. Changing the voltage let them probe electrons at different energies. Each energy revealed a different pattern. For their light show, the scientists ran computer simulations of those electron patterns, then added color. Brighter spots show where you're more likely to find an electron. Watch the top in our own simplified model. At one energy, there's your star. Switch energies... and it's gone. The atom's still there. What changed was the chance of finding an electron there. The tree itself never lit up."
+    },
+    {
+      "id": "papel",
+      "type": "effect",
+      "seconds": 2.2,
+      "text": "Close-up of a single thick paper greeting card unfolding, from a crisp crease bending into a short staccato paper flutter and a gentle tap on wood. Intimate, detailed dry studio foley, no speech, no music."
+    }
+  ]
+}

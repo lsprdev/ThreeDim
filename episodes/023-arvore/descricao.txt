@@ -1,0 +1,23 @@
+Which Part of This Christmas Tree Is Real?
+
+A Christmas card in Portugal turned into a molecule smaller than a speck of dust. Look closely at the trunk. Can you spot a five-sided ring sitting on top of a six-sided one?
+
+Researchers at INL, TU Dresden, the Max Planck Institute of Microstructure Physics and Empa built Christmascene on gold. The molecule has 39 carbon atoms and 17 hydrogen atoms. About 50,000 trees would span the width of a human hair.
+
+One microscope traced the rings by sensing tiny forces. Another measured an electric current to explore the molecule’s electronic states. The researchers used computer simulations to turn those patterns into a holiday light show.
+
+Watch the top carbon when the energy changes. Our animation uses a simplified model to show how the odds of finding an electron at one spot can change. All the microscope views in this Short are reconstructions. You can see the team’s measurements in their original video.
+
+The researchers’ explanation
+https://www.mpi-halle.mpg.de/christmascene
+
+The team’s original demonstration
+https://www.youtube.com/watch?v=wr_qevZ_Prs
+
+How the Christmas card started it all
+https://www.theguardian.com/science/2026/dec/12/worlds-tiniest-christmas-tree-created
+
+Animation, music and sound design by @HighTechInSeconds
+Narration and paper sound effect created with ElevenLabs
+
+#Nanotechnology #QuantumPhysics #Christmas

@@ -18,5 +18,9 @@
   {
     "episodio": "022-antena",
     "final": "seconds"
+  },
+  {
+    "episodio": "023-arvore",
+    "final": "click"
   }
 ]

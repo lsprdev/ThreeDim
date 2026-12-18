@@ -1,0 +1,85 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "Which part of this Christmas tree is real? The tree, the lights, or both?",
+      "imagem": "The same illuminated molecule rotates. Tree, lights and both are selectable-looking labels that appear in time with the voice. A golden star glows over the top carbon.",
+      "tela": "TREE   /   LIGHTS   /   BOTH"
+    },
+    {
+      "fala": "The tree. It's one molecule. So why does the star keep disappearing in our animation?",
+      "imagem": "The colors fade. A check mark appears beside the answer. The camera zooms toward the top carbon and holds a target on it while the star goes dark.",
+      "tela": "THE TREE ✓   /   MOLECULAR MODEL   /   OUR ANIMATION   /   ?"
+    },
+    {
+      "fala": "It started as a Christmas card. Two scientists in Portugal who study tiny sheets of carbon drew a tree out of rings.",
+      "imagem": "A card with a red ribbon opens. Two illustrated researchers appear. A sheet of hexagons on the paper becomes a tree with ten rings in the crown and a five-sided and a six-sided ring in the trunk.",
+      "tela": "PORTUGAL   /   INL   /   2025   /   Carbon research   /   CHRISTMASCENE"
+    },
+    {
+      "fala": "Then their teammates in Germany and Switzerland helped them build it.",
+      "imagem": "The card gives way to a line from Portugal to a flask representing the German team and a microscope tip representing the Swiss team.",
+      "tela": "PORTUGAL   /   INL   ·   GERMANY   /   TU DRESDEN + MAX PLANCK   ·   SWITZERLAND   /   EMPA"
+    },
+    {
+      "fala": "They heated a specially designed molecule on gold, and it took the shape of the tree.",
+      "imagem": "A heat gauge rises. A soft patch marks the starting molecule on a gold surface. The patch gives way to the tree-shaped ball-and-stick model on the same surface.",
+      "tela": "HEATING   /   STARTING MOLECULE   /   GOLD SURFACE   /   MODEL   /   Christmascene"
+    },
+    {
+      "fala": "Thirty-nine carbon atoms form the frame. Seventeen hydrogen atoms line the edges.",
+      "imagem": "Highlights move over the green carbons, then over the smaller white hydrogens. A vertical ruler spans the height of the carbon frame.",
+      "tela": "39 CARBON   /   17 HYDROGEN   /   1.3 nm"
+    },
+    {
+      "fala": "You could fit about fifty thousand of these across a human hair.",
+      "imagem": "The model shrinks to a row of tiny tree symbols. Zoom out to a strand of hair. A dimension line spans its width. The symbols illustrate the direction, not a literal count.",
+      "tela": "ABOUT 50,000 MOLECULES   /   ONE HAIR   /   SCHEMATIC"
+    },
+    {
+      "fala": "So how do you check if you got the trunk right?",
+      "imagem": "Zoom into the rings at the bottom of the card. A question mark and brackets isolate the trunk.",
+      "tela": "THE TRUNK   /   ?"
+    },
+    {
+      "fala": "An atomic force microscope swept a sharp tip just above the molecule. Tiny pushes and pulls revealed the rings.",
+      "imagem": "A probe tip hovers over the molecule on gold. A force meter reacts. A grayscale reconstruction of the rings is drawn one scan line at a time.",
+      "tela": "ATOMIC FORCE MICROSCOPE   /   ILLUSTRATION   /   AFM   /   TIP   /   FORCE   /   ATOMIC FORCE MICROSCOPE   /   RECONSTRUCTION"
+    },
+    {
+      "fala": "There's the trunk, just like the drawing. Five sides, then six.",
+      "imagem": "Zoom in and place the trunk drawing and the reconstructed scan side by side. Trace the five-sided and six-sided rings on both at the same time.",
+      "tela": "DRAWING   /   SCAN MODEL   /   5   /   6"
+    },
+    {
+      "fala": "A second microscope measured a tiny electric current between its tip and the molecule.",
+      "imagem": "A probe on a second instrument hovers over one carbon. A meter and a dashed path illustrate a current across the gap.",
+      "tela": "SCANNING TUNNELING MICROSCOPE   /   ILLUSTRATION   /   STM   /   TIP   /   CURRENT   /   GAP"
+    },
+    {
+      "fala": "Changing the voltage let them probe electrons at different energies. Each energy revealed a different pattern.",
+      "imagem": "A voltage dial rotates. Two grayscale maps appear in sequence and then side by side, each with bright areas at different sites.",
+      "tela": "ELECTRON PATTERNS   /   ILLUSTRATION   /   V   /   VOLTAGE   /   ENERGY 1   /   ENERGY 2"
+    },
+    {
+      "fala": "For their light show, the scientists ran computer simulations of those electron patterns, then added color.",
+      "imagem": "A computer monitor displays three examples of calculated patterns. Push in through the display as one of those maps becomes a white glow over the model. Add color.",
+      "tela": "SIMULATION   /   COMPUTER MODEL"
+    },
+    {
+      "fala": "Brighter spots show where you're more likely to find an electron.",
+      "imagem": "Magnify a single branch and compare a dim and a bright site of the same simulated pattern. A sliding marker shows their relative brightness.",
+      "tela": "FINDING AN ELECTRON   /   LESS LIKELY   /   MORE LIKELY   /   DIM   /   BRIGHT"
+    },
+    {
+      "fala": "Watch the top in our own simplified model. At one energy, there's your star. Switch energies... and it's gone.",
+      "imagem": "Lock the camera on the top carbon in our animation. The golden star overlays that carbon at energy A. At energy B, the star disappears while two nearby sites light up.",
+      "tela": "OUR SIMPLIFIED MODEL   /   ENERGY A   /   ENERGY B"
+    },
+    {
+      "fala": "The atom's still there. What changed was the chance of finding an electron there. The tree itself never lit up.",
+      "imagem": "The target stays on the same green carbon. Both patterns appear side by side, linked at that atom. The unlit model becomes the sketch on the card. A short follow invitation follows the answer.",
+      "tela": "SAME ATOM   /   ENERGY A   /   ENERGY B   /   DIFFERENT PROBABILITIES   /   PORTUGAL   /   INL   /   2025   /   CHRISTMASCENE   /   REAL MOLECULE"
+    }
+  ]
+}
