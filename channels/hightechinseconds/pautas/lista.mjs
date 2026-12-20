@@ -295,6 +295,58 @@ function percorrerPainel() {
   controle.setAttribute('aria-valuetext',posicao+', '+estado)
 }
 
+// Quatro segundos a 60 amostras/s. O controle percorre o tempo simulado.
+// A leitura é a derivada do giro, independente da rapidez do arraste.
+function demonstrarGiro(){
+  const tempo=$('tempo-giro'), botao=$('repetir-giro')
+  const amostras=Array.from({length:241},(_,i)=>{
+    const volta=i>120
+    const u=Math.min(1,Math.max(0,(i-(volta?141:15))/90))
+    const arco=volta?-45:90
+    const angulo=(volta?90:0)+arco*u*u*(3-2*u)
+    const taxa=arco*6*u*(1-u)/1.5
+    return {angulo,taxa,x:185+i*260/240,a:75-angulo*.45,g:151-taxa*.32}
+  })
+  for(const [curva,k] of [['angulo','a'],['giro','g']]){
+    $('curva-'+curva).setAttribute('d',amostras.map(({x,[k]:y},i)=>(i?'L':'M')+x+' '+y).join(''))
+  }
+  function mostrar(){
+    const i=tempo.valueAsNumber, {angulo,taxa,x,a,g}=amostras[i]
+    const graus=Math.round(angulo)+'°', leitura=Math.round(taxa)+'°/s'
+    const instante=(i/60).toFixed(2).replace('.',',')+' s'
+    for(const id of ['corpo-giro','janela-giro']) $(id).setAttribute('transform','rotate('+(-angulo)+' 81 91)')
+    $('instante-giro').setAttribute('transform','translate('+x+' 0)')
+    $('ponto-angulo').setAttribute('transform','translate('+x+' '+a+')')
+    $('ponto-giro').setAttribute('transform','translate('+x+' '+g+')')
+    $('graus').textContent=graus
+    $('taxa-giro').textContent=leitura
+    $('segundos-giro').textContent=instante
+    tempo.setAttribute('aria-valuetext',instante+', ângulo de '+graus+', giroscópio em '+leitura)
+  }
+  let quadro=0, origem=0
+  function pausar(retomar=false){
+    cancelAnimationFrame(quadro)
+    quadro=0
+    origem=retomar&&tempo.valueAsNumber<240?tempo.valueAsNumber:0
+    botao.textContent=origem?'Continuar':'Reproduzir'
+  }
+  tempo.oninput=()=>{pausar(true);mostrar()}
+  botao.onclick=()=>{
+    if(quadro)return pausar(true)
+    const inicio=performance.now()-origem/.06
+    botao.textContent='Pausar'
+    const atualizar=agora=>{
+      if(!tempo.isConnected)return
+      tempo.value=Math.min(240,Math.max(0,Math.round((agora-inicio)*.06)))
+      mostrar()
+      if(tempo.valueAsNumber>=240)pausar()
+      else quadro=requestAnimationFrame(atualizar)
+    }
+    quadro=requestAnimationFrame(atualizar)
+  }
+  mostrar()
+}
+
 // Medidas do ensaio de 20/12. O arquivo inclui uma borda além dos 21 × 16
 // da união geométrica das duas posições após a conversão de RGB24 para BGR8.
 function mostrarRecorte() {
@@ -462,6 +514,7 @@ function ficha() {
     calcular()
   }
   if (ensaio==='padrao') comparar('preto')
+  if (ensaio==='giro') demonstrarGiro()
   if (ensaio==='fliptrack') {
     $('coluna').oninput=percorrerPainel
     percorrerPainel()

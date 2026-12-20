@@ -76,6 +76,29 @@ test('O painel de pautas é uma página local de leitura, independente do HTML g
   assert.equal((await fetch(url + 'painel', { method: 'POST' })).status, 403)
 })
 
+test('A prévia do giroscópio distingue ângulo, sentido e repouso em uma tela estreita', async t => {
+  const { server, url } = await start(0, ':memory:')
+  t.after(() => { server.close() })
+  const navegador = await openBrowser()
+  t.after(() => navegador.close())
+  const pagina = await navegador.newPage({viewport:{width:360,height:780}})
+  pagina.setDefaultTimeout(5000)
+  await pagina.goto(url + 'painel?edicao=2026-12-20#pauta-giro')
+  const controle = pagina.locator('#tempo-giro')
+  assert.equal(await controle.inputValue(), '120')
+  for (const [valor, angulo, taxa] of [['60','45°','90°/s'],['120','90°','0°/s'],['186','68°','-45°/s'],['240','45°','0°/s']]) {
+    await controle.fill(valor)
+    assert.equal(await pagina.textContent('#graus'),angulo)
+    assert.equal(await pagina.textContent('#taxa-giro'),taxa)
+    assert((await controle.getAttribute('aria-valuetext'))?.includes(taxa))
+  }
+  assert(await pagina.locator('.teste-giro').evaluate(el=>el.scrollWidth<=el.clientWidth))
+  await pagina.click('#repetir-giro')
+  await pagina.waitForFunction(()=>document.querySelector<HTMLInputElement>('#tempo-giro')!.valueAsNumber < 240)
+  await pagina.click('#repetir-giro')
+  assert.equal(await pagina.textContent('#repetir-giro'),'Continuar')
+})
+
 test('O painel acompanha a pesquisa mais recente, preserva o ajuste aberto e dá acesso ao histórico', async t => {
   const { server, url } = await start(0, ':memory:')
   t.after(() => { server.close() })

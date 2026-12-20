@@ -364,3 +364,21 @@ test('o Short do painel situa a reconstrução e preserva a resposta nos três f
     assert.equal(srt.match(/ --> /g).length, 51)
   }
 })
+
+test('a pergunta do giroscópio é resolvida a 45 graus antes das três opções de convite', () => {
+  const ep = 'episodes/026-giroscopio/'
+  const corpo = ler(ep+'edicao.json'), voz = ler(ep+'audio.json')
+  const {cenas} = ler(ep+'leitura.json')
+  assert.equal(voz.voice,'liam')
+  assert.equal(voz.items[0].text,cenas.map(c=>c.fala).join(' '))
+  assert(cenas[0].tela.includes('SIMULATION') && cenas[0].tela.includes('90°'))
+  assert(cenas.at(-1).tela.includes('REAL READINGS CAN VARY NEAR ZERO'))
+  assert.deepEqual(corpo.legendas.slice(-2).map(l=>l[2]),['45°.','0°/s.'])
+  assert.equal(corpo.finalizacao.quadros,corpo.legendas.at(-1)[1]*corpo.fps)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo,finais,opcao)
+    assert(srt.includes('0°/s.\n\n45\n00:01:01,000 --> '))
+    assert(srt.endsWith(' --> 00:01:03,200\n'+opcao.legendagem.at(-1)[2]+'\n'))
+    assert.equal(srt.match(/ --> /g).length,46)
+  }
+})

@@ -1,0 +1,12 @@
+Your phone is tilted 45°. What should its gyroscope read?
+
+Hold it still and the answer is about 0° per second. The gyro measures how fast you're turning. Turn back the other way and the sign flips.
+
+Watch the orange block on each rightward pass. Those tiny changes in the gaps between the teeth tell the chip how fast the phone is turning.
+
+One-axis simulation with slowed, exaggerated motion. Real readings can vary near zero.
+
+Sources include Android Developers and Analog Devices.
+Original animation, music and sound design by @HighTechInSeconds. AI narration with ElevenLabs.
+
+#Gyroscope #HowItWorks #Physics

@@ -61,7 +61,7 @@ test('A inclusão atualiza guia, painel e histórico somente depois de validar a
 test('A rotação fornece o histórico real, sem contar testes de estilo ou o encerramento separado', () => {
   const canal=catalogoPautas()
   const historico=canal.colecao()
-  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore',ipo:'024-ipo',fliptrack:'025-fliptrack'}
+  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore',ipo:'024-ipo',fliptrack:'025-fliptrack',giro:'026-giroscopio'}
   const videos = new Map(historico.arquivo.map(p=>[p.id,p.video.episodio]))
   for (const [id,episodio] of Object.entries(esperados)) {
     assert(historico.produzidas.includes(id))
@@ -75,6 +75,7 @@ test('A rotação fornece o histórico real, sem contar testes de estilo ou o en
   assert.equal(canal.resolver('2026-12-17','arvore').video.tempo,'1 min 30 s')
   assert.equal(canal.resolver('2026-12-16','ipo').video.tempo,'1 min 17 s')
   assert.equal(canal.resolver('2026-12-20','fliptrack').video.tempo,'1 min 6 s')
+  assert.equal(canal.resolver('2026-12-20','giro').video.tempo,'1 min 3 s')
   assert.deepEqual(compararProduzidos({...historico,produzidas:Object.keys(esperados)},[
     {id:'banho',nome:'Novo título'},
     {id:'mesma-pergunta',gancho:'WHY would you put a launchpad on a ship!'},
@@ -286,7 +287,7 @@ test('Rodada de 17/12 traz novos temas, recortes do canal e uma grade completa c
   assert.equal(tabela(d),ler('2026-12-17.md'),'Recrie o guia da edição com --guia.')
 })
 
-test('A pesquisa de 20/12 preserva o histórico e entrega a semana de Natal com duas prévias', () => {
+test('A pesquisa de 20/12 preserva o histórico e entrega a semana de Natal com três prévias', () => {
   const anteriores = [dados(), JSON.parse(ler('2026-12-17.json'))].flatMap(d=>d.pautas)
   const d = ordenar(JSON.parse(ler('2026-12-20.json')))
   const {pautas,semana} = d
@@ -303,7 +304,7 @@ test('A pesquisa de 20/12 preserva o histórico e entrega a semana de Natal com 
   assert.deepEqual([semana.inicio,semana.dias.at(-1).data],['2026-12-21','2026-12-27'])
   assert.deepEqual([semana.curtos,semana.longos,semana.reservas.length],[14,3,2])
   const html = pagina(d,false)
-  for (const id of ['fliptrack','gif-retangulo']) {
+  for (const id of ['fliptrack','gif-retangulo','giro']) {
     assert(pautas.some(p=>p.id===id))
     assert(html.includes('<template id="'+id+'">'))
   }

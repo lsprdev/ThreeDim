@@ -1,0 +1,65 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "This phone is still tilted. Why did the gyro reading drop back to zero?",
+      "imagem": "A phone turns counterclockwise in front of a sunset. A white angle trace climbs to ninety degrees and stays there. A green gyro trace peaks during the turn, then falls to zero. The phone stays sideways.",
+      "tela": "SIMULATION   /   ONE AXIS   /   ANGLE   /   90°   /   GYRO   /   0°/s"
+    },
+    {
+      "fala": "You turned it ninety degrees to fit the whole bridge in the shot. That's how far you turned.",
+      "imagem": "Replay the turn. Portrait mode cuts off the towers of a suspension bridge. Both towers come into view as the phone goes sideways. A quarter-circle marks the angle.",
+      "tela": "REPLAY   /   90°   /   ANGLE"
+    },
+    {
+      "fala": "The gyroscope measures how fast you turn. How can a chip feel that?",
+      "imagem": "A dot retraces the hump on the gyro graph. The glass lifts off the phone. One chip on its circuit board lights up.",
+      "tela": "GYRO   /   °/s   /   GYROSCOPE"
+    },
+    {
+      "fala": "Picture a puck on a frictionless spinning disk. From above, it glides straight.",
+      "imagem": "A copper puck glides from the center toward the rim. From a fixed overhead camera, its trail is straight as the disk spins underneath.",
+      "tela": "NO FRICTION   /   FIXED CAMERA"
+    },
+    {
+      "fala": "Now ride along with the disk. Same shot. See how the path curves? That's the Coriolis effect.",
+      "imagem": "Replay that same launch with the camera turning with the disk. A mark on the disk stays put, the world rotates behind it, and the puck veers below its original line. Both trails appear together for comparison.",
+      "tela": "ROTATING CAMERA   /   SAME SHOT   /   CORIOLIS EFFECT"
+    },
+    {
+      "fala": "In this gyro, a tiny silicon block acts like the puck. It vibrates back and forth.",
+      "imagem": "The copper puck matches a highlight on a block inside the opened chip. On springs, the perforated silicon block slides left and right within a frame. A miniature phone beside it is still. A horizontal arrow follows the block.",
+      "tela": "3D MODEL   /   SLOWED DOWN   /   SILICON"
+    },
+    {
+      "fala": "Turn the phone. The chip turns with it, like our camera. It senses the block shift sideways. Down as it moves right. Up as it moves left.",
+      "imagem": "The camera locks onto the chip while the miniature phone turns counterclockwise. A curved trail echoes the puck. The suspended frame and block move down on every rightward pass, up going left. Arrows track both motions.",
+      "tela": "MOTION EXAGGERATED   /   RIGHT   /   LEFT"
+    },
+    {
+      "fala": "See these teeth? One gap shrinks. The other grows. That changes how much electric charge each pair can hold.",
+      "imagem": "Zoom in on a moving tooth between two fixed teeth. At the same voltage the narrower gap gets a larger charge bar. The two bars trade places as the tooth oscillates.",
+      "tela": "SAME VOLTAGE   /   CHARGE   /   A   /   B"
+    },
+    {
+      "fala": "The chip compares the two. The faster you turn, the bigger the wiggle.",
+      "imagem": "Two rightward passes at the same point in the vibration show a small deflection and then a larger one. The gap difference and charge difference grow with turn speed.",
+      "tela": "RIGHTWARD PASS   /   SLOW TURN   /   FAST TURN"
+    },
+    {
+      "fala": "Turn back, and the wiggle flips. So does the reading.",
+      "imagem": "For the same rightward pass, the deflection reverses as the phone starts turning clockwise. Back at the bridge, the green curve dips below zero.",
+      "tela": "RIGHTWARD PASS   /   ANGLE   /   GYRO   /   SIMULATION"
+    },
+    {
+      "fala": "Stop halfway. The vibration keeps going. The sideways wiggle stops.",
+      "imagem": "The phone holds at a diagonal. An inset shows the mass still moving horizontally. The frame is centered again and the green curve has returned to zero.",
+      "tela": "45°   /   0°/s"
+    },
+    {
+      "fala": "Forty-five degrees. Zero degrees per second.",
+      "imagem": "The inset gives way to the two readings next to the stationary phone. A note below the idealized values flags real sensor noise and offset.",
+      "tela": "SIMULATION   /   ANGLE   /   45°   /   GYRO   /   0°/s   /   REAL READINGS CAN VARY NEAR ZERO"
+    }
+  ]
+}

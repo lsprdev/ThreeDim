@@ -1285,7 +1285,7 @@
       "area": "Sensores",
       "formato": "Short",
       "segundos": 61,
-      "porQueFormato": "Dois quadros paralelos separam posição e velocidade. O interior do sensor pode ser mostrado em corte 3D simplificado.",
+      "porQueFormato": "O visor enquadra duas torres de uma ponte. Curvas paralelas separam ângulo e velocidade. Uma repetição vista de duas câmeras prepara o corte 3D do sensor.",
       "prazo": "Reserva sem vencimento",
       "notas": [
         2,
@@ -1297,8 +1297,8 @@
       "gancho": "This phone is still tilted. Why did the gyro reading drop back to zero?",
       "alternativa": "What spins inside your phone when you turn it sideways?",
       "sinal": "Um post indexado em 18/12 chamou atenção para giroscópios de silício. A documentação do Android define a medida. A Analog Devices ilustra um projeto vibratório concreto.",
-      "abertura": "Girar o telefone e mantê-lo imóvel de lado. O gráfico sobe durante o giro e volta para perto de zero, embora a tela continue inclinada.",
-      "explicacao": "Num giroscópio vibratório, uma pequena massa oscila. Ao girar o conjunto, o efeito de Coriolis produz um desvio transversal mensurável. A intensidade e o sentido ajudam a estimar a velocidade angular. Repetir a rotação ao contrário e inverter o sinal no gráfico.",
+      "abertura": "Girar o celular de frente para a câmera até enquadrar a ponte inteira. O ângulo permanece em 90° e a velocidade volta a zero no modelo ideal.",
+      "explicacao": "O giroscópio mede a velocidade angular. Na arquitetura ilustrada, um bloco de silício vibra. Ao girar o conjunto, o efeito de Coriolis produz um pequeno deslocamento transversal da moldura. Duas folgas mudam em sentidos opostos e alteram as capacitâncias. Comparar passagens para a direita revela a intensidade e o sentido do giro. Na volta, o gráfico fica negativo e retorna a zero ao parar a 45°.",
       "cuidado": "Usar um eixo e um sensor exemplificativo. Ruído e desvio de zero são possíveis. A orientação exibida pelo sistema pode combinar dados de vários sensores. O exemplo da Analog Devices não identifica o chip de um telefone específico.",
       "motivo": "O primeiro gancho permite prever o resultado do gráfico. O segundo conduz à construção mecânica e serve para uma abertura por dentro do aparelho.",
       "fontes": [
@@ -1309,6 +1309,18 @@
         {
           "nome": "Analog Devices · exemplo de giroscópio vibratório",
           "url": "https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html"
+        },
+        {
+          "nome": "Android · convenção de sinal e eixos locais",
+          "url": "https://developer.android.com/reference/android/hardware/SensorEvent"
+        },
+        {
+          "nome": "Universidade da Colúmbia Britânica · câmera presa à mesa giratória",
+          "url": "https://phys420.phas.ubc.ca/p420_12/tony/Coriolis_Force/Rotating_Table.html"
+        },
+        {
+          "nome": "OpenStax · distância, capacitância e carga",
+          "url": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance"
         },
         {
           "nome": "@CosmosEuropa · sinal indexado de 18/12",

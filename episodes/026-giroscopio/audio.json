@@ -1,0 +1,12 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "This phone is still tilted. Why did the gyro reading drop back to zero? You turned it ninety degrees to fit the whole bridge in the shot. That's how far you turned. The gyroscope measures how fast you turn. How can a chip feel that? Picture a puck on a frictionless spinning disk. From above, it glides straight. Now ride along with the disk. Same shot. See how the path curves? That's the Coriolis effect. In this gyro, a tiny silicon block acts like the puck. It vibrates back and forth. Turn the phone. The chip turns with it, like our camera. It senses the block shift sideways. Down as it moves right. Up as it moves left. See these teeth? One gap shrinks. The other grows. That changes how much electric charge each pair can hold. The chip compares the two. The faster you turn, the bigger the wiggle. Turn back, and the wiggle flips. So does the reading. Stop halfway. The vibration keeps going. The sideways wiggle stops. Forty-five degrees. Zero degrees per second."
+    }
+  ]
+}

@@ -89,6 +89,44 @@
   <figcaption><strong id="acionados"></strong> Arraste até o fim. Os mesmos nove pinos passam por 450 peças. Esquema de uma passagem partindo do painel escuro.</figcaption>
  </figure>
 </template>
+<template id="giro">
+ <figure class="teste-giro">
+  <svg viewBox="0 0 453 182" role="img" aria-label="Simulação de um celular girando 90 graus e voltando até 45. A linha branca mostra o ângulo e a amarela mostra a velocidade angular.">
+   <defs>
+    <clipPath id="janela-giro"><rect x="50" y="24" width="62" height="134" rx="8"/></clipPath>
+    <linearGradient id="ceu-giro" x2="0" y2="1"><stop stop-color="#545198"/><stop offset=".55" stop-color="#ff9864"/><stop offset="1" stop-color="#29426d"/></linearGradient>
+   </defs>
+   <circle cx="81" cy="91" r="79" stroke="#444b51" fill="none" stroke-dasharray="2 7"/>
+   <path d="M81 10V171M0 91H162" stroke="#41484b"/>
+   <rect id="corpo-giro" x="47" y="21" width="68" height="140" rx="11" fill="#101214" stroke="#f4f5f1" stroke-width="2"/>
+   <g clip-path="url(#janela-giro)">
+    <path fill="url(#ceu-giro)" d="M0 16h162v150H0z"/>
+    <circle cx="99" cy="77" r="12" fill="#ffefb2"/>
+    <path fill="#2d4059" d="M0 108h162v62H0z"/>
+    <path d="M0 97H162M0 90L45 66Q81 116 117 66L162 90" stroke="#281f32" stroke-width="2" fill="none"/>
+    <path d="M45 61V110M117 61V110" stroke="#923531" stroke-width="5"/>
+    <path d="M91 114h16m-13 5h8" stroke="#ffba67" stroke-width="2"/>
+   </g>
+   <g fill="#f4f5f1">
+    <text x="184" y="20">Ângulo</text><text id="graus" x="450" y="20" text-anchor="end"/>
+    <text x="184" y="110">Giroscópio</text><text id="taxa-giro" x="450" y="110" text-anchor="end" fill="var(--v)"/>
+   </g>
+   <g fill="none">
+    <path d="M185 75H445M185 151H445" stroke="#4e5458" stroke-dasharray="4 4"/>
+    <path id="curva-angulo" stroke="white" stroke-width="3"/>
+    <path id="curva-giro" stroke="var(--v)" stroke-width="3"/>
+    <path id="instante-giro" d="M0 30V81M0 118V175" stroke="#a0a5a9" stroke-width="1.5"/>
+   </g>
+   <circle id="ponto-angulo" r="5" fill="white" stroke="#101214"/>
+   <circle id="ponto-giro" r="5" fill="var(--v)" stroke="#101214"/>
+  </svg>
+  <label for="tempo-giro">Instante do giro <output id="segundos-giro" for="tempo-giro"></output></label>
+  <input id="tempo-giro" type="range" min="0" max="240" value="120">
+  <figcaption><button type="button" id="repetir-giro">Reproduzir</button>
+   Arraste para comparar as paradas a 90° e 45°. O sinal se inverte na volta. Simulação ideal de um eixo.
+  </figcaption>
+ </figure>
+</template>
 <template id="gif-retangulo">
  <figure class="recorte-gif">
   <div class="termica">

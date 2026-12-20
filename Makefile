@@ -49,7 +49,7 @@ check-roteiro-htis: $(DEPS)
 	@node --test channels/hightechinseconds/revisar.test.mjs
 
 check-finais: $(DEPS)
-	@node --test channels/hightechinseconds/motion/finalizar.test.mjs
+	@node --test channels/hightechinseconds/motion/finalizar.test.mjs episodes/026-giroscopio/giro.test.mjs
 
 check: $(DEPS) check-audio check-pautas check-roteiro-htis check-finais
 	@pnpm typecheck

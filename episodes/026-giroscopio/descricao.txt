@@ -1,0 +1,21 @@
+How Does Your Phone’s Gyroscope Work?
+
+Turn your phone sideways to fit the whole bridge in a photo. The angle hits 90°, but the gyro reading drops back to zero. What if you turn back and stop halfway?
+
+Watch the same puck glide across a spinning disk from two cameras. The one riding on the disk sees a curve. Inside a vibrating gyroscope, the chip turns with the phone. It can sense a tiny sideways motion as gaps between its electrodes change.
+
+This one-axis simulation uses degrees per second. We slowed down the vibration and exaggerated the sideways motion. The cutaway illustrates one possible design. Real readings can fluctuate near zero, and phones can combine several sensors to estimate orientation.
+
+Android motion sensors
+https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+
+How a vibrating silicon gyro works
+https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html
+
+The rotating camera experiment
+https://phys420.phas.ubc.ca/p420_12/tony/Coriolis_Force/Rotating_Table.html
+
+Original animation, music and sound design by @HighTechInSeconds
+AI narration with ElevenLabs
+
+#Gyroscope #HowItWorks #Physics
