@@ -26,5 +26,9 @@
   {
     "episodio": "024-ipo",
     "final": "seconds"
+  },
+  {
+    "episodio": "025-fliptrack",
+    "final": "click"
   }
 ]

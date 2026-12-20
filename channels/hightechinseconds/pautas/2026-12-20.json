@@ -1,0 +1,1516 @@
+{
+  "canal": "hightechinseconds",
+  "data": "2026-12-20",
+  "inicio": "2026-12-13T16:52:50+00:00",
+  "corte": "2026-12-20T16:52:50+00:00",
+  "fontes": [
+    {
+      "id": "hn",
+      "nome": "HN · capa",
+      "url": "https://news.ycombinator.com/",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "hn2",
+      "nome": "HN · segunda página",
+      "url": "https://news.ycombinator.com/news?p=2",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "show",
+      "nome": "Show HN",
+      "url": "https://news.ycombinator.com/show",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "lob",
+      "nome": "Lobsters",
+      "url": "https://lobste.rs/hottest.json",
+      "lidos": 25,
+      "usados": 25
+    },
+    {
+      "id": "yc",
+      "nome": "YC · lançamentos",
+      "url": "https://www.ycombinator.com/launches",
+      "lidos": 20,
+      "usados": 14
+    },
+    {
+      "id": "gitday",
+      "nome": "GitHub · dia",
+      "url": "https://github.com/trending?since=daily",
+      "lidos": 14,
+      "usados": 14
+    },
+    {
+      "id": "gitweek",
+      "nome": "GitHub · semana",
+      "url": "https://github.com/trending?since=weekly",
+      "lidos": 15,
+      "usados": 15
+    },
+    {
+      "id": "gitgo",
+      "nome": "GitHub · Go",
+      "url": "https://github.com/trending/go?since=weekly",
+      "lidos": 21,
+      "usados": 21
+    },
+    {
+      "id": "gitrust",
+      "nome": "GitHub · Rust",
+      "url": "https://github.com/trending/rust?since=weekly",
+      "lidos": 13,
+      "usados": 13
+    },
+    {
+      "id": "ars",
+      "nome": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "arss",
+      "nome": "Ars · espaço",
+      "url": "https://arstechnica.com/space/feed/",
+      "lidos": 20,
+      "usados": 8
+    },
+    {
+      "id": "sci",
+      "nome": "Ars · ciência",
+      "url": "https://feeds.arstechnica.com/arstechnica/science",
+      "lidos": 20,
+      "usados": 11
+    },
+    {
+      "id": "wsj",
+      "nome": "WSJ · tecnologia",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+      "lidos": 40,
+      "usados": 35
+    },
+    {
+      "id": "wsj2",
+      "nome": "WSJ · empresas",
+      "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+      "lidos": 85,
+      "usados": 81
+    },
+    {
+      "id": "wsjm",
+      "nome": "WSJ · mercados",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "lidos": 61,
+      "usados": 56
+    },
+    {
+      "id": "wired",
+      "nome": "WIRED",
+      "url": "https://www.wired.com/feed/rss",
+      "lidos": 50,
+      "usados": 50
+    },
+    {
+      "id": "wiredsecurity",
+      "nome": "WIRED · segurança",
+      "url": "https://www.wired.com/feed/category/security/latest/rss",
+      "lidos": 20,
+      "usados": 7
+    },
+    {
+      "id": "verge",
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "lidos": 10,
+      "usados": 10
+    },
+    {
+      "id": "fortune",
+      "nome": "Fortune",
+      "url": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+      "lidos": 100,
+      "usados": 100,
+      "indireto": true,
+      "alternativa": "https://news.google.com/rss/search?q=site%3Afortune.com%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "falha_direta": "HTTP 403"
+    },
+    {
+      "id": "yc-winter-2027",
+      "nome": "YC-OSS · Winter 2027",
+      "url": "https://yc-oss.github.io/api/batches/winter-2027.json",
+      "lidos": 34,
+      "usados": 34
+    },
+    {
+      "id": "yc-fall-2026",
+      "nome": "YC-OSS · Fall 2026",
+      "url": "https://yc-oss.github.io/api/batches/fall-2026.json",
+      "lidos": 239,
+      "usados": 239
+    }
+  ],
+  "leitura": {
+    "lidos": 897,
+    "janela": 570,
+    "distintos": 523,
+    "turmas": 273,
+    "consultasGrok": 2,
+    "linksGrok": 26,
+    "notas": [
+      "Janela de 13 a 20/12/2026, das 13h52 às 13h52 de Brasília. Fontes consultadas em 20/12, com atenção especial aos dias 18 a 20. A seleção inclui 20 curtos e cinco longos. Nove fichas trazem um segundo recorte. As durações incluem o encerramento.",
+      "As 897 entradas brutas incluem 273 perfis de turmas da YC. Entre as outras fontes, 570 registros passaram pelo filtro de data ou período e 523 chaves eram distintas. A triagem ainda reuniu links sobre o mesmo fato. Pontos e estrelas medem atividade na origem até o corte. As notas expressam prioridade editorial.",
+      "A primeira tentativa com Grok ficou sem resultados utilizáveis. Duas consultas concluídas pesquisaram páginas públicas do X pelo índice da web. Vieram 26 links distintos, incluindo o endereço de uma conversa citada só por contexto. Sete sinais entraram nas fichas. A leitura direta dos posts ficou indisponível. Os fatos das fichas têm fontes externas ao X.",
+      "O XML direto da Fortune respondeu com HTTP 403. Os 100 registros da publicação vieram do Google Notícias. Títulos fechados do WSJ serviram apenas para descoberta. As listas do GitHub têm períodos próprios. As turmas Winter 2027 e Fall 2026 da YC serviram de catálogo, sem inferir uma rodada de capital ou data de estreia.",
+      "Consultamos as duas rodadas anteriores e o histórico de produção do canal. A conexão do C919 acompanha uma mensagem, a janela de Natal explica uma troca de escala e a pauta da Nasdaq compara negociação e índice. Cada uma pede uma resposta diferente de episódios anteriores.",
+      "Ficaram de fora um possível calendário de IPO da OpenAI sem data confirmada, a economia prometida pela Pave sem medição independente e uma nova previsão de pouso de foguete dependente de janela. Para a pauta espacial, preferimos reconstruir a sequência de um pouso já documentado pela NASA.",
+      "Experimento da rodada em 20/12 com FFmpeg e ffprobe 9.1. Nas duas cenas de teste, conferimos os 24 quadros decodificados e os tempos de apresentação em cada opção. Os projetos de terceiros foram lidos sem instalar ou executar seu código. Os demais testes e as imagens descritas nas fichas são propostas de produção."
+    ]
+  },
+  "agenda": [
+    {
+      "pauta": "fliptrack",
+      "acao": "Produzir primeiro",
+      "texto": "Faça a peça que vira com um único toque. Esconda o carro nos primeiros segundos, depois mostre os mesmos nove pinos atendendo 50 colunas. A relação entre o número de pinos e o tamanho do painel aparece até com o som desligado."
+    },
+    {
+      "pauta": "solsticio",
+      "acao": "Passar à frente em 21/12",
+      "texto": "Se houver tempo para um só vídeo na segunda, use o solstício. Fixe a cidade, a fonte e as datas no quadro. Depois de 21/12, retire a referência a hoje e use a comparação das duas manhãs."
+    },
+    {
+      "pauta": "orelhao",
+      "acao": "Fechar até 24/12",
+      "texto": "A moeda e a saudação gravada dão duas pistas antes da resposta da IA. Sem demonstração de voz autorizada, simule a troca em texto. Se o vídeo perder a janela de Natal, troque pela privacidade das fotos."
+    },
+    {
+      "pauta": "gif-retangulo",
+      "acao": "Preparar a demonstração do longo",
+      "texto": "Dois arquivos com os mesmos pixels e tamanhos muito diferentes dão uma aposta verificável. Deixe a troca do fundo para o final. Ela apaga toda a economia do recorte e encerra o teste com um resultado inesperado."
+    },
+    {
+      "pauta": "duas-datas",
+      "acao": "Rever antes de usar como notícia",
+      "texto": "A entrada no índice estava prevista para antes da abertura de 21/12. Verifique a composição na Nasdaq antes de dizer que já ocorreu. A comparação entre as duas datas continua válida como explicação depois da confirmação."
+    }
+  ],
+  "semana": {
+    "inicio": "2026-12-21",
+    "dias": [
+      {
+        "curtos": [
+          "solsticio",
+          "fliptrack"
+        ]
+      },
+      {
+        "curtos": [
+          "wifi-c919",
+          "pontos-viagem"
+        ],
+        "longo": "recuo"
+      },
+      {
+        "curtos": [
+          "asfalto",
+          "orelhao"
+        ]
+      },
+      {
+        "curtos": [
+          "janela-natal",
+          "await"
+        ],
+        "longo": "gif-retangulo"
+      },
+      {
+        "curtos": [
+          "starliner-airbags",
+          "caverna"
+        ]
+      },
+      {
+        "curtos": [
+          "infravermelho",
+          "fotons"
+        ],
+        "longo": "busca-foto"
+      },
+      {
+        "curtos": [
+          "sorriso",
+          "tunel-gelo"
+        ]
+      }
+    ],
+    "reservas": {
+      "curto": "foto-local",
+      "longo": "ram-compartilhada"
+    },
+    "criterio": "Proposta de 21 a 27/12. O solstício vence primeiro. A terça reúne duas perguntas de passageiros e o desafio de ouvir o código. O telefone da ilha Norfolk e a maquete chegam antes do Natal. O longo do GIF usa o teste local e o de sábado parte das fotos que o público acabou de tirar. A grade estima duração em tela. A capacidade de gravar e editar ainda precisa ser confirmada.",
+    "contingencia": "Se faltar a janela de 21/12, começar pelo FlipTrack e usar a privacidade das fotos. Se a chamada de Natal ou a maquete atrasar, usar o giro do celular. Se faltarem uma demonstração acessível do NVDA ou um álbum licenciado para a busca, entrar com o mapa da RAM. Para uma segunda troca longa, há capítulos sobre o processador Venice."
+  },
+  "pautas": [
+    {
+      "id": "fliptrack",
+      "nome": "Como nove solenoides viram 450 pixels de verdade?",
+      "nomeBreve": "450 pixels, nove pinos",
+      "area": "Mecânica",
+      "formato": "Short",
+      "segundos": 66,
+      "porQueFormato": "Um único movimento de câmera por trás do painel revela o mecanismo inteiro. Usar 3D para o contato e um contador 2D para a varredura.",
+      "prazo": "Abrir a semana, 21 ou 22/12",
+      "notas": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "gancho": "Nine pins. Four hundred and fifty pixels. How do you flip just this one?",
+      "alternativa": "Watch these nine pins draw a letter across 50 columns.",
+      "sinal": "Em 18/12, griffotron publicou o projeto e o Hackaday descreveu a montagem. A discussão de 19/12 no Hacker News somava 60 pontos e seis comentários no corte.",
+      "abertura": "Virar uma peça em primeiro plano com um estalo. Abrir o quadro até mostrar as 450, depois girar o painel. Há uma única fileira vertical de pinos.",
+      "explicacao": "Na fonte de 3 × 5 do episódio, basta uma peça para transformar o portão 16 no 18. Um motor de passo move o carro por trás do painel. Cada um dos nove solenoides governa uma linha. O pino aciona uma alavanca que agarra o entalhe da peça. A passagem do carro faz a peça girar. Mostrar o erro na coluna 36 e repetir o disparo na linha 4, coluna 35. A mola recolhe a ponta antes da vizinha.",
+      "cuidado": "Na gravação, aos 9 segundos, e na descrição, griffotron diz 441. O título diz 450 e o Hackaday descreve 50 × 9. Os 450 pixels pertencem à nossa reconstrução de 50 colunas. A escrita vai da esquerda para a direita e a limpeza volta no sentido oposto. Contar o motor à parte. CAD e firmware sob MIT, placa sob CERN-OHL-P v2. O vídeo tem direitos próprios.",
+      "motivo": "O primeiro gancho desafia o público a acertar uma peça específica. O segundo já entrega a pista do movimento. Escolher o primeiro com a frente em tela e o segundo se a abertura mostrar o verso.",
+      "fontes": [
+        {
+          "nome": "griffotron · projeto, componentes e licenças",
+          "url": "https://github.com/griffotron/FlipTrack"
+        },
+        {
+          "nome": "griffotron · montagem e movimento",
+          "url": "https://www.youtube.com/watch?v=t78lDbjub_c"
+        },
+        {
+          "nome": "Hackaday · carro, motor e sincronismo",
+          "url": "https://hackaday.com/2026/12/18/flippin-awesome-50x9-display-only-needs-9-solenoids-and-a-motor/"
+        },
+        {
+          "nome": "Hacker News · discussão de 19/12",
+          "url": "https://news.ycombinator.com/item?id=50965179"
+        },
+        {
+          "nome": "@FabSceneJp · sinal indexado de 19/12",
+          "url": "https://x.com/FabSceneJp/status/2134078192986251459",
+          "origem": "Grok / X"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 495,
+        "gancho": "What sets the speed limit on a mechanical screen?",
+        "recorte": "Comparar dois percursos com a mesma distância entre colunas. Aumentar a velocidade encurta a janela disponível para acertar cada peça. Cronometrar a demonstração antes de atribuir um limite ao protótipo."
+      }
+    },
+    {
+      "id": "solsticio",
+      "nome": "Como o dia mais curto pode ter um pôr do sol mais tarde?",
+      "nomeBreve": "O pôr do sol atrasou",
+      "area": "Ciência",
+      "formato": "Short",
+      "segundos": 55,
+      "porQueFormato": "Bastam duas faixas de luz no mostrador do celular. Em 2D, mover as pontas separadamente torna o paradoxo legível sem equações.",
+      "prazo": "21/12 em Washington, D.C.",
+      "notas": [
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Why is the sun setting later on the shortest day of the year?",
+      "alternativa": "In D.C., sunset got three minutes later. How did the day get shorter?",
+      "sinal": "O solstício de dezembro cai em 21/12/2026 em Washington, D.C. O almanaque do Observatório Naval dos EUA permite comparar 6 e 21/12 no horário local.",
+      "abertura": "Abrir o calendário de Washington. O pôr do sol passa de 4:46 PM para 4:49 PM. Pedir uma previsão sobre a duração do dia antes de revelar a manhã.",
+      "explicacao": "Nos dados do USNO, o nascer do sol passa de 7:12 AM para 7:23 AM. De manhã perdem-se cerca de onze minutos e à tarde ganham-se três. O meio-dia solar também desliza de 11:59 AM para 12:06 PM. O relógio marca dias uniformes, enquanto a inclinação do eixo e a órbita da Terra fazem o Sol atravessar o meridiano em horários variáveis. A faixa de luz encolhe e se desloca ao mesmo tempo.",
+      "cuidado": "Usar exclusivamente o par do USNO, com latitude 38,9072 N, longitude 77,0369 O e UTC−5. Os horários têm resolução de minuto. O Time and Date mostra 4:45 PM em 6/12 para sua referência na cidade. Não misturar as tabelas nem extrapolar para o hemisfério sul.",
+      "motivo": "O primeiro funciona fora dos EUA. O segundo torna a conta verificável em uma cidade. Com espaço para mostrar as duas datas, usar o segundo. Se só um curto couber em 21/12, este passa à frente do painel.",
+      "fontes": [
+        {
+          "nome": "USNO · 6 de dezembro em Washington",
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-06&coords=38.9072,-77.0369&tz=-5"
+        },
+        {
+          "nome": "USNO · 21 de dezembro no mesmo ponto",
+          "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-21&coords=38.9072,-77.0369&tz=-5"
+        },
+        {
+          "nome": "USNO · hora solar e hora civil",
+          "url": "https://aa.usno.navy.mil/faq/rs_solstices"
+        },
+        {
+          "nome": "Time and Date · data do solstício e tabela de controle",
+          "url": "https://www.timeanddate.com/sun/usa/washington-dc?month=12&year=2026"
+        }
+      ]
+    },
+    {
+      "id": "pontos-viagem",
+      "nome": "Por que aparecem pontos nas bordas do celular quando o carro faz uma curva?",
+      "nomeBreve": "As bolinhas do celular",
+      "area": "Celular",
+      "formato": "Short",
+      "segundos": 52,
+      "porQueFormato": "Em 2D a tela cabe inteira no vídeo. A curva e a freada dão duas oportunidades para o espectador prever a próxima mudança.",
+      "prazo": "21 a 24/12, antes das viagens",
+      "notas": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "gancho": "Why do these dots move when the car turns, even if you never touch the screen?",
+      "alternativa": "Your phone can show a turn without opening a map. Watch the edges.",
+      "sinal": "A WIRED comparou Vehicle Motion Cues e Motion Assist em 19/12. A Apple apresentou o recurso em 2024 e o Google anunciou o seu em setembro de 2026.",
+      "abertura": "No banco do passageiro, manter uma palavra presa no centro da tela. O carro entra numa curva e só os pontos das margens se deslocam.",
+      "explicacao": "Mostrar o veículo por cima e a tela ao lado. Sensores do telefone detectam mudanças de movimento. O sistema as representa na periferia do campo de visão enquanto o texto fica estável. Repetir com uma freada e esconder o carro para o público adivinhar o momento em que ela começa.",
+      "cuidado": "É uma pista visual para passageiros. A resposta varia entre pessoas. Evitar promessas de cura, uso ao volante e equivalência entre modelos. Validar o sentido da animação na versão mostrada ou identificar o desenho como esquema.",
+      "motivo": "O primeiro gancho mostra a causa e esconde o mecanismo. O segundo pode sugerir navegação por GPS. Usar o primeiro com o texto imóvel desde o começo.",
+      "fontes": [
+        {
+          "nome": "Apple · comportamento e uso pelo passageiro",
+          "url": "https://support.apple.com/guide/iphone/iphone-comfortably-riding-a-vehicle-iph55564cb22/ios"
+        },
+        {
+          "nome": "Apple · sensores e anúncio original",
+          "url": "https://www.apple.com/newsroom/2024/05/apple-announces-new-accessibility-features-including-eye-tracking/"
+        },
+        {
+          "nome": "Google · Motion Assist no Android",
+          "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-september-2026/"
+        },
+        {
+          "nome": "WIRED · experiência de 19/12",
+          "url": "https://www.wired.com/story/your-phone-now-comes-with-a-feature-to-cure-your-motion-sickness/"
+        },
+        {
+          "nome": "@OwenGregorian · sinal indexado de 20/12",
+          "url": "https://x.com/OwenGregorian/status/2134639747972665563",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "wifi-c919",
+      "nome": "Se o Wi-Fi está dentro do avião, como uma mensagem sai da cabine?",
+      "nomeBreve": "O Wi-Fi do C919",
+      "area": "Aviação",
+      "formato": "Short",
+      "segundos": 74,
+      "porQueFormato": "Um único ponto de cor atravessa o avião em corte 3D. A mensagem resolve a pergunta antes que seja preciso explicar toda a rede.",
+      "prazo": "21 a 23/12, após a estreia da rota",
+      "notas": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Your phone is connected to the plane. What is the plane connected to?",
+      "alternativa": "How does one text get from this airplane seat to the ground?",
+      "sinal": "A China Eastern informou em 16/12 que recebeu o B-65CS em 11/12. A Xinhua confirmou o voo de estreia da rota Xangai–Macau em 19/12. O sistema por satélite aparece na cobertura técnica chinesa.",
+      "abertura": "Do solo, alguém envia “Landed yet?”. O passageiro responde “Still flying.” Congelar a resposta no teto da cabine e afastar a câmera para mostrar o que existe acima dele.",
+      "explicacao": "Seguir a resposta de quem viaja. O Wi-Fi liga o telefone à rede da cabine. No B-65CS, o tráfego externo usa comunicação por satélite com uma antena de elementos em fase. Ilustrar como pequenos ajustes de fase mudam a direção do feixe. Completar o caminho por uma estação em terra e entregar a mensagem.",
+      "cuidado": "Usar a primeira viagem da rota como contexto. A expressão chinesa para conexão ar-terra também aparece em serviços via satélite. Evitar inventar operador de cada trecho, órbita, velocidade, frequência, modelo de antena ou cobertura para toda a frota.",
+      "motivo": "O primeiro gancho separa duas conexões em duas frases. O segundo ajuda se a cena começar pelo destinatário. A pergunta aqui é sobre o caminho da mensagem, diferente da abertura mecânica do refletor no episódio 022.",
+      "fontes": [
+        {
+          "nome": "China Eastern · matrícula e antena do avião",
+          "url": "https://www.ceairgroup.com/ceairgroup/xwzx_158/dhxw_159/202612/t20261216_31037.html"
+        },
+        {
+          "nome": "Xinhua · rota e voo de 19/12",
+          "url": "https://www.xinhuanet.com/20261219/098dd143f2014edc89812a90e7d6aea5/c.html"
+        },
+        {
+          "nome": "IT之家 · comunicação por satélite",
+          "url": "https://www.ithome.com/1/044/488.htm"
+        },
+        {
+          "nome": "Panasonic Avionics · desenho de uma conexão em voo",
+          "url": "https://www.panasonic.aero/blog/blog-post/connectivity-101"
+        },
+        {
+          "nome": "Analog Devices · princípio de direcionamento",
+          "url": "https://www.analog.com/en/resources/analog-dialogue/articles/phased-array-antenna-patterns-part1.html"
+        },
+        {
+          "nome": "@PDChinese · sinal indexado de 20/12",
+          "url": "https://x.com/PDChinese/status/2134523956958765545",
+          "origem": "Grok / X"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 514,
+        "gancho": "How can an antenna follow a satellite without turning like a dish?",
+        "recorte": "Usar uma fileira de emissores em três poses do avião. Prever onde os sinais se somam e confrontar a previsão com os diagramas de uma antena genérica. Mostrar o limite do modelo quando o ângulo aumenta."
+      }
+    },
+    {
+      "id": "gif-retangulo",
+      "nome": "Como o mesmo GIF pode ocupar só um quinto do espaço sem mudar uma imagem?",
+      "nomeBreve": "O quadrado do GIF",
+      "area": "Compressão",
+      "formato": "YouTube",
+      "segundos": 526,
+      "porQueFormato": "Para explicar a economia é preciso comparar o quadro exibido com a área gravada, verificar os pixels e testar quando a vantagem desaparece. O formato horizontal permite enxergar os três casos ao mesmo tempo.",
+      "prazo": "Longo de 24/12, teste local concluído",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "One of these GIFs takes over five times the space. Can you spot a single different pixel?",
+      "alternativa": "What if a GIF only had to remember the part that moved?",
+      "sinal": "O Supergif apareceu no Show HN em 18/12 e somava 129 pontos e 33 comentários. O projeto é escrito em Rust e tinha atividade em 20/12. Para isolar uma técnica do formato, fizemos uma experiência própria no FFmpeg 9.1, sem executar o projeto.",
+      "abertura": "Repetir em sincronia dois quadrados brancos sobre tabuleiros iguais. Mostrar os arquivos de 21.723 e 4.200 bytes e oferecer uma pausa para procurar diferenças.",
+      "explicacao": "No teste local de dois segundos, o FFmpeg codificou 24 quadros inteiros ou apenas retângulos de atualização após o primeiro. O retângulo cobre a posição antiga e a nova do quadrado. Os 24 quadros decodificados em RGB24 coincidiram byte por byte nas duas versões. Com transparência adicional, o arquivo ficou em 4.566 bytes. No controle com todas as casas do fundo invertendo a cor a cada quadro, as duas primeiras opções empataram em 21.723 bytes e a terceira chegou a 22.132. Os tempos e pixels coincidiram entre as três versões de cada cena.",
+      "cuidado": "É uma comparação controlada de opções do FFmpeg, sem medição do Supergif ou promessa de redução típica. Não confundir igualdade entre as três saídas com fidelidade a qualquer original. A avaliação de paletas do Supergif é do autor. Não foi localizada licença explícita no repositório no corte.",
+      "motivo": "O primeiro gancho cria um teste com resposta comprovada. O segundo antecipa o recorte. Abrir pelo tamanho e guardar o contorno amarelo para a revelação.",
+      "fontes": [
+        {
+          "nome": "FFmpeg · opções offsetting e transdiff",
+          "url": "https://ffmpeg.org/ffmpeg-codecs.html#GIF"
+        },
+        {
+          "nome": "GIF89a · posição e dimensões da imagem",
+          "url": "https://www.w3.org/Graphics/GIF/spec-gif89a.txt"
+        },
+        {
+          "nome": "Supergif · abordagem do autor e condições dos testes",
+          "url": "https://github.com/jordanful/supergif"
+        },
+        {
+          "nome": "Show HN · discussão da comparação",
+          "url": "https://news.ycombinator.com/item?id=50950997"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 59,
+        "gancho": "Why does a GIF need to redraw the spot a moving square just left?",
+        "recorte": "Mover o quadrado cinco pixels e desenhar só a nova posição. Mostrar o rastro, restaurar a faixa anterior e fechar no menor retângulo que resolve o exemplo."
+      },
+      "planoLongo": {
+        "titulo": "Same Pixels. Why Is One GIF Five Times Bigger?",
+        "capa": "21,723 vs 4,200 BYTES",
+        "capitulos": [
+          {
+            "segundos": 30,
+            "acao": "Colocar as animações lado a lado, esconder os nomes e recolher a previsão de qual perdeu qualidade."
+          },
+          {
+            "segundos": 74,
+            "acao": "Reconstruir o exemplo RGB24 de 160 × 96 a 12 fps. Alternar casas de oito pixels em preto e azul RGB 0, 0, 170. Mover um quadrado branco de 16 × 16 desde x = 8, y = 40, cinco pixels à direita por quadro."
+          },
+          {
+            "segundos": 87,
+            "acao": "Sobrepor as duas posições do quadrado. A união mede 21 × 16 pixels. Conferir o arquivo depois da conversão de RGB24 para BGR8. Há diferenças em pixels vizinhos e os 23 retângulos seguintes medem 22 × 17."
+          },
+          {
+            "segundos": 93,
+            "acao": "Repetir os 24 quadros com o codificador GIF do FFmpeg 9.1. Comparar os valores de gifflags -offsetting-transdiff, +offsetting-transdiff e +offsetting+transdiff, mantendo os demais parâmetros."
+          },
+          {
+            "segundos": 90,
+            "acao": "Decodificar em RGB24, comparar as três sequências e os tempos e revelar os três tamanhos. Investigar por que a opção extra não ajudou este desenho."
+          },
+          {
+            "segundos": 90,
+            "acao": "Trocar o fundo estático por um tabuleiro que muda inteiro a cada quadro. Revelar o empate em 21.723 bytes porque o retângulo volta a ocupar a tela inteira. Separar o recorte da escolha de paleta descrita pelo Supergif."
+          },
+          {
+            "segundos": 62,
+            "acao": "Rever a aposta inicial e sobrepor à imagem inteira os retângulos que o arquivo precisou guardar. Fechar com os limites do teste e a assinatura."
+          }
+        ]
+      }
+    },
+    {
+      "id": "await",
+      "nome": "Por que uma câmera digital conta rolos de 24 fotos?",
+      "nomeBreve": "O filme digital",
+      "area": "Design de produto",
+      "formato": "Short",
+      "segundos": 54,
+      "porQueFormato": "Um contador, um sensor e um envelope contam o caminho inteiro de uma foto. Usar 2D com a câmera em corte e o rolo como metáfora identificada.",
+      "prazo": "20 a 24/12, temporada de fotos",
+      "notas": [
+        4,
+        5,
+        5,
+        4,
+        5
+      ],
+      "gancho": "There’s no film in this camera. What happens after shot 24?",
+      "alternativa": "How do pictures get from this digital camera to your mailbox?",
+      "sinal": "A WIRED publicou a experiência com a Await em 20/12. A Rolling Square já havia apresentado a câmera na CES em janeiro de 2026.",
+      "abertura": "Fazer o contador chegar a 24 e abrir a câmera em corte. O lugar esperado da bobina contém componentes eletrônicos. A próxima foto ainda cabe.",
+      "explicacao": "A câmera grava imagens digitais em grupos de 24. Até três grupos cabem antes da sincronização. Mostrar o segundo contador começando, a passagem para o aplicativo e, no modo de impressão, o pedido enviado a um laboratório. Voltar ao primeiro clique quando a foto sai do envelope.",
+      "cuidado": "O aparelho tem um pequeno visor de contagem. A ausência é da prévia da foto. A WIRED relata acesso aos arquivos por cabo. Impressão, custo, países e modos dependem do serviço. Evitar sugerir que a câmera imprime sozinha ou que toda foto é enviada automaticamente.",
+      "motivo": "A primeira pergunta tem uma previsão testável na foto 25. A segunda desloca a curiosidade para o correio. Preferir a contagem.",
+      "fontes": [
+        {
+          "nome": "Rolling Square · capacidade e opções de impressão",
+          "url": "https://await-preorder.rollingsquare.com/"
+        },
+        {
+          "nome": "WIRED · teste prático, visor e transferência por cabo",
+          "url": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/"
+        }
+      ]
+    },
+    {
+      "id": "infravermelho",
+      "nome": "Por que a câmera consegue ver a luz invisível do controle remoto?",
+      "nomeBreve": "A luz do controle",
+      "area": "Eletrônica",
+      "formato": "Short",
+      "segundos": 49,
+      "porQueFormato": "A mesma pressão do botão vista por dois ângulos resolve a dúvida. Reservar uma câmera que realmente registre o infravermelho.",
+      "prazo": "Sem vencimento, reserva para 24/12",
+      "notas": [
+        3,
+        5,
+        5,
+        5,
+        5
+      ],
+      "gancho": "Can you see the light on this remote? Try looking through a camera.",
+      "alternativa": "This remote looks dead to me. My camera sees it flashing.",
+      "sinal": "Orazio Scicolone relatou em 14/12 que enxergou pelo celular o LED de um controle ao testar uma lâmpada. A conversa de 17/12 no Hacker News tinha 49 pontos e onze comentários.",
+      "abertura": "Colocar o controle entre dois quadros. De um lado, olho nu. Do outro, o visor de uma câmera compatível. Pressionar o mesmo botão uma vez.",
+      "explicacao": "O emissor envia pulsos no infravermelho, fora do visível humano. Certos sensores também respondem a essa luz. A tela traduz o sinal em brilho visível. Inserir um filtro no esquema e voltar à segunda câmera, que pode mostrar tudo escuro apesar do mesmo pulso.",
+      "cuidado": "Testar um controle infravermelho conhecido. Alguns botões usam Bluetooth e filtros variam entre câmeras. Uma tela escura sozinha não determina defeito. A cor no visor é uma representação.",
+      "motivo": "O primeiro gancho permite participar com o próprio controle. O segundo prepara a revelação do filtro e evita transformar a cena em diagnóstico.",
+      "fontes": [
+        {
+          "nome": "Sony · teste e ressalvas sobre filtros",
+          "url": "https://www.sony.com/electronics/support/accessories-remote-controls/articles/00025283"
+        },
+        {
+          "nome": "Orazio Scicolone · observação de 14/12",
+          "url": "https://orazioscicolone.it/posts/2026-12-14-sony-remote-refit/"
+        },
+        {
+          "nome": "Hacker News · conversa de 17/12",
+          "url": "https://news.ycombinator.com/item?id=50932803"
+        }
+      ]
+    },
+    {
+      "id": "recuo",
+      "nome": "Dá para ouvir onde começa e termina um bloco de código?",
+      "nomeBreve": "Ouvir o código",
+      "area": "Acessibilidade",
+      "formato": "YouTube",
+      "segundos": 508,
+      "porQueFormato": "O público pode ouvir, prever, conferir e repetir com outro trecho. A tela horizontal deixa espaço para código grande, indicação visual do recuo e legendas descritivas.",
+      "prazo": "Primeiro longo, 22/12",
+      "notas": [
+        5,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Can you hear which line of code moved without seeing the screen?",
+      "alternativa": "These lines say the same thing. One of them sounds higher. Why?",
+      "sinal": "Quin publicou o relato em 18/12. A conversa do Lobsters tinha 189 pontos e 42 comentários. A do Hacker News, de 19/12, tinha 465 e 59. São duas conversas sobre o mesmo relato.",
+      "abertura": "Mostrar cinco linhas de texto. Apagar o código, tocar uma sequência de tons originais e repetir com um recuo a mais em uma linha. Pedir ao espectador que guarde o número dela.",
+      "explicacao": "Quin usa o leitor de tela NVDA no Windows. Uma configuração permite que a altura do tom aumente conforme o recuo da linha. Construir um exemplo próprio e conferir o que a fala da pontuação acrescenta. Um comentário recuado também muda o tom. A pista representa o alinhamento do texto e sozinha não revela a lógica do programa.",
+      "cuidado": "Tratar como a configuração de uma pessoa. Evitar imitações de deficiência e áudios do autor sem licença. Validar o comportamento no NVDA da versão escolhida ou identificar a reconstituição. Legendar altura e mudança de recuo, descrever a cena e testar com leitor de tela quando possível.",
+      "motivo": "O primeiro gancho transforma a audição em um pequeno desafio e entrega a resposta ao revelar a linha. O segundo explica a pista cedo. Preferir o primeiro com a segunda sequência pronta para tocar.",
+      "fontes": [
+        {
+          "nome": "Quin · experiência e demonstração em áudio",
+          "url": "https://quin.fyi/posts/what-code-looks-like.html"
+        },
+        {
+          "nome": "NV Access · opções de anúncio da indentação",
+          "url": "https://download.nvaccess.org/releases/2026.2/documentation/userGuide.html"
+        },
+        {
+          "nome": "Hacker News · reações ao relato",
+          "url": "https://news.ycombinator.com/item?id=50965110"
+        },
+        {
+          "nome": "Lobsters · conversa original",
+          "url": "https://lobste.rs/s/tqjdmp/what_code_looks_like_when_you_re_blind"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 58,
+        "gancho": "Why does a screen reader play a higher note for this line?",
+        "recorte": "Mover uma única instrução quatro espaços para a direita e devolvê-la. Revelar a opção de tons do NVDA. A pergunta termina quando a linha volta e o tom desce."
+      },
+      "planoLongo": {
+        "titulo": "Can You Hear a Line of Code Move?",
+        "capa": "WHICH LINE MOVED?",
+        "capitulos": [
+          {
+            "segundos": 34,
+            "acao": "Tocar os dois exemplos curtos, com marcadores de altura e sem revelar a posição horizontal. Pedir uma previsão."
+          },
+          {
+            "segundos": 72,
+            "acao": "Apresentar Quin, a configuração descrita e o que a leitura em voz alta consegue comunicar sozinha."
+          },
+          {
+            "segundos": 90,
+            "acao": "Montar um trecho próprio com três profundidades. Mostrar a correspondência entre a coluna inicial e o tom em passos lentos."
+          },
+          {
+            "segundos": 96,
+            "acao": "Mover só uma instrução e comparar a navegação linha a linha, com fala, com tons e com os dois."
+          },
+          {
+            "segundos": 85,
+            "acao": "Usar uma chave de fechamento e um comentário para testar se o som indica sintaxe ou distância da margem."
+          },
+          {
+            "segundos": 81,
+            "acao": "Voltar ao desafio, alinhar as duas sequências no tempo e acender a linha que mudou. Repetir com um exemplo novo."
+          },
+          {
+            "segundos": 50,
+            "acao": "Fechar com as escolhas pessoais de pontuação e velocidade, a versão acessível da resposta e a assinatura do canal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "orelhao",
+      "nome": "Como um orelhão sem moeda liga para o Papai Noel e recebe uma resposta?",
+      "nomeBreve": "Natal no orelhão",
+      "area": "Telefonia",
+      "formato": "Short",
+      "segundos": 72,
+      "porQueFormato": "A chamada tem três momentos que cabem num único plano com o telefone e um diagrama simples. O áudio de exemplo pode ser criado para a cena.",
+      "prazo": "Até 24/12, ideal em 23/12",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "This pay phone calls Santa for free. Who’s on the other end?",
+      "alternativa": "The first voice on this pay phone is prerecorded. What happens when you talk back?",
+      "sinal": "O engenheiro do projeto descreveu a instalação na ilha Norfolk em 25/11. O texto voltou ao Lobsters em 19/12, com 21 pontos no corte. A data de Natal renova o interesse.",
+      "abertura": "Uma mão adulta vai colocar uma moeda, hesita e ergue o fone. Na tela, a saudação dispara enquanto uma segunda linha de áudio ainda está se preparando.",
+      "explicacao": "O telefone aceita aquele destino sem moeda e a central trata a ligação como gratuita. Um adaptador liga o aparelho à rede de voz. O serviço chamado Santa Bridge reproduz uma de quatro saudações locais enquanto prepara uma sessão de voz por IA. Uma pergunta inventada recebe uma resposta compatível e revela a troca.",
+      "cuidado": "Usar vozes próprias autorizadas ou balões de texto, com identificação de simulação. Evitar expor o número, incentivar ligações, reproduzir conversas de crianças ou afirmar que o serviço continua ativo. O código público documenta a arquitetura, sem licença identificada para reúso.",
+      "motivo": "O segundo gancho cria uma pergunta que o próprio áudio resolve. O primeiro dá mais espaço ao detalhe da moeda, mas a divisão entre gravação e voz gerada é o desfecho mais forte.",
+      "fontes": [
+        {
+          "nome": "Nick vs Networking · relato de quem instalou",
+          "url": "https://nickvsnetworking.com/deploying-a-payphone-on-a-tiny-pacific-island-for-fun-and-zero-profit/"
+        },
+        {
+          "nome": "Santa Bridge · percurso da chamada e da voz",
+          "url": "https://github.com/nickvsnetworking/santa-bridge"
+        },
+        {
+          "nome": "Lobsters · redescoberta de 19/12",
+          "url": "https://lobste.rs/s/0tsgpr/deploying_payphone_on_tiny_pacific"
+        }
+      ]
+    },
+    {
+      "id": "fotons",
+      "nome": "Como contar bilhões de pulsos de luz se cada sensor precisa de uma pausa?",
+      "nomeBreve": "O intervalo entre fótons",
+      "area": "Ciência",
+      "formato": "Short",
+      "segundos": 79,
+      "porQueFormato": "Reduzir a velocidade em um único pixel e depois ampliar para a matriz inteira mostra o ganho do paralelismo. Uma cartela final separa as duas condições do ensaio.",
+      "prazo": "Até 27/12 pelo estudo de Xangai",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "This detector needs a break after every hit. How does it count billions per second?",
+      "alternativa": "Two photons arrive almost together. What happens while this pixel resets?",
+      "sinal": "O instituto de microssistemas de Xangai divulgou o resultado em 17/12. A Academia Chinesa de Ciências repercutiu em 18/12 e a equipe de refrigeração publicou detalhes em 19/12. As três notas tratam do mesmo trabalho.",
+      "abertura": "Apagar um pixel por um instante depois de um pulso. Um segundo pulso chega cedo demais. Abrir o quadro e fazê-lo atingir um vizinho já pronto.",
+      "explicacao": "Após detectar um fóton, um nanofio precisa se recuperar. A matriz distribui a luz por muitos elementos independentes. O protótipo tinha 112 pixels, dos quais 106 funcionaram. A caracterização por pixel indicou 11,7 bilhões de contagens por segundo no agregado a 46,3% de eficiência. Reduzir a luz na animação e mostrar a condição em que a eficiência chegou a 83,5%.",
+      "cuidado": "Preservar a distinção entre taxa agregada estimada por caracterização individual e leitura simultânea. O pico de eficiência ocorreu sob iluminação fraca. Evitar converter contagens em taxa de transmissão ou apresentar o protótipo como equipamento comercial.",
+      "motivo": "O primeiro gancho vende a escala. O segundo facilita entender a pausa. Abrir com o segundo se a comparação das duas medições pedir mais tempo.",
+      "fontes": [
+        {
+          "nome": "SIMIT · caracterização, 106 de 112 pixels e eficiência",
+          "url": "https://english.sim.cas.cn/AA/202612/t20261217_1243898.html"
+        },
+        {
+          "nome": "Academia Chinesa de Ciências · divulgação em mandarim",
+          "url": "https://www.cas.cn/syky/202612/t20261217_5126638.shtml"
+        },
+        {
+          "nome": "SITP · condições de refrigeração",
+          "url": "https://sitp.cas.cn/xwzx/kydt/202612/t20261219_8327174.html"
+        },
+        {
+          "nome": "@yicaichina · sinal indexado de 17/12",
+          "url": "https://x.com/yicaichina/status/2133525518657995050",
+          "origem": "Grok / X"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 526,
+        "gancho": "Why can a dimmer beam give a photon detector a better score?",
+        "recorte": "Comparar ensaios simulados com fluxos de chegada diferentes. Contar os pulsos perdidos e os detectados, separar eficiência e vazão e só então confrontar as duas condições publicadas."
+      }
+    },
+    {
+      "id": "asfalto",
+      "nome": "Como um robô acompanha cada curva de uma rachadura no asfalto?",
+      "nomeBreve": "O robô do asfalto",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 64,
+      "porQueFormato": "A vista superior dá tempo ao espectador para prever a curva do bico. Um corte lateral final mostra para que serve o traço.",
+      "prazo": "Até 23/12 pela demonstração",
+      "notas": [
+        4,
+        5,
+        5,
+        4,
+        4
+      ],
+      "gancho": "How does this robot seal a crack that never goes straight?",
+      "alternativa": "Watch the tip of this road repair robot. It has to draw a line that already exists.",
+      "sinal": "A Pave Robotics, da turma Winter 2025, apresentou o Tracer 125 no Launch YC em 18/12/2026. A empresa descreve o uso em rodovia. O lançamento do produto e a entrada na turma são eventos distintos.",
+      "abertura": "Começar sobre um trecho de asfalto com uma rachadura em S. Marcar o bico amarelo e revelar a linha escura que ele deixa exatamente sobre a fissura.",
+      "explicacao": "Voltar ao trecho sem selante. Câmeras e lidar ajudam a localizar a rachadura. Um pórtico telescópico permite que o aplicador se desloque sobre a pista e deposite selante aquecido com o operador no caminhão. Encerrar em corte, com uma gota de chuva sobre o trecho vedado.",
+      "cuidado": "A demonstração e as alegações de produtividade são da fabricante. Não prometer economia, autonomia sem supervisão, reparo estrutural ou preenchimento de buracos. Desenhar o caminho do bico sem supor velocidade contínua do veículo.",
+      "motivo": "O primeiro gancho funciona no plano aberto da pista. O segundo dá uma tarefa ao espectador. Preferir o segundo com o bico em primeiro plano.",
+      "fontes": [
+        {
+          "nome": "Launch YC · anúncio do Tracer 125",
+          "url": "https://www.ycombinator.com/launches/aCD-pave-robotics-robots-that-fix-roads"
+        },
+        {
+          "nome": "Y Combinator · turma e descrição pelos fundadores",
+          "url": "https://www.ycombinator.com/companies/pave-robotics"
+        },
+        {
+          "nome": "Pave Robotics · demonstração da aplicação",
+          "url": "https://pave-robotics.com/"
+        },
+        {
+          "nome": "FHWA · vedação de trincas no asfalto",
+          "url": "https://infopave.fhwa.dot.gov/InfoPave_Repository/Reports/C30/C30_60/99147a.pdf#page=27"
+        },
+        {
+          "nome": "@vsr_ebuchi · sinal indexado de 19/12",
+          "url": "https://x.com/vsr_ebuchi/status/2134140529021776357",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "busca-foto",
+      "nome": "Como encontrar uma foto de chuva que nunca recebeu a palavra “rain”?",
+      "nomeBreve": "A busca sem legenda",
+      "area": "IA e software",
+      "formato": "YouTube",
+      "segundos": 535,
+      "porQueFormato": "Um álbum sintético permite comparar três buscas, trocar uma palavra e investigar erros. Em horizontal, o público vê a consulta e os resultados sem perder as miniaturas.",
+      "prazo": "Longo de 26/12, depois das fotos de Natal",
+      "notas": [
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "gancho": "None of these photos have captions. How did the search box find rain?",
+      "alternativa": "Can a photo app find a wet street if the file is just called IMG_0042?",
+      "sinal": "Em 20/12 o GitHub Trending mostrava 684 estrelas no dia para o Immich e 71 na semana na lista de Go para o Milvus. Os dois repositórios tinham atividade naquele dia. Cada um documenta uma forma de trabalhar com busca por similaridade.",
+      "abertura": "Colocar seis fotos de arquivo próprio, com nomes numéricos e sem legendas. Incluir uma placa com a palavra “RAIN”, uma janela com gotas e uma rua iluminada por reflexos.",
+      "explicacao": "Separar nome e descrição, texto lido por OCR e proximidade visual. Em modelos como o CLIP, a consulta e as imagens recebem representações numéricas comparáveis. A busca pode devolver uma rua molhada mesmo sem a palavra no arquivo. Usar o Immich como caso de produto e o tutorial do Milvus como exemplo separado de indexação.",
+      "cuidado": "O Immich documenta Postgres com VectorChord para essa busca. O exemplo do Milvus é independente. Immich sob AGPL-3.0 e Milvus sob Apache 2.0. Checar licença e idioma do modelo escolhido. A ordem dos resultados ainda requer medição local com fotos licenciadas e ambiente aprovado.",
+      "motivo": "A placa é o controle do experimento. Se aparecer primeiro, o episódio ainda funciona porque é preciso explicar qual busca a encontrou. O primeiro gancho abre o teste sem assegurar uma colocação.",
+      "fontes": [
+        {
+          "nome": "Immich · busca contextual, metadados e OCR",
+          "url": "https://docs.immich.app/features/searching/"
+        },
+        {
+          "nome": "Immich · código, versão e licença",
+          "url": "https://github.com/immich-app/immich"
+        },
+        {
+          "nome": "Milvus · experimento com texto e imagem",
+          "url": "https://milvus.io/docs/text_image_search.md"
+        },
+        {
+          "nome": "Milvus · repositório e licença",
+          "url": "https://github.com/milvus-io/milvus"
+        },
+        {
+          "nome": "CLIP · relação entre representações de imagem e texto",
+          "url": "https://openai.com/index/clip/"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 63,
+        "gancho": "Why did a search for rain find a sunny picture of a sign?",
+        "recorte": "Montar um par controlado com a palavra RAIN numa placa ao sol e uma janela molhada. Ativar apenas a leitura de texto. Revelar os caracteres que explicam a escolha da placa."
+      },
+      "planoLongo": {
+        "titulo": "How Photo Search Finds Things You Never Tagged",
+        "capa": "NO CAPTIONS. STILL FOUND.",
+        "capitulos": [
+          {
+            "segundos": 32,
+            "acao": "Mostrar o álbum e registrar qual foto o público espera ver primeiro."
+          },
+          {
+            "segundos": 75,
+            "acao": "Rever os arquivos, retirar descrições e localizações da cópia de teste e conferir o que resta nos nomes."
+          },
+          {
+            "segundos": 83,
+            "acao": "Procurar a palavra no nome, depois na placa por OCR. Acender cada letra lida e marcar as fotos que não têm escrita."
+          },
+          {
+            "segundos": 115,
+            "acao": "Posicionar as imagens e a consulta num mapa didático de proximidade. Explicar como o modelo aproxima representações. Identificar a redução visual para dois eixos."
+          },
+          {
+            "segundos": 92,
+            "acao": "Executar as consultas em inglês no ambiente aprovado. Trocar “rain” por “wet street” e registrar a ordem, inclusive os erros."
+          },
+          {
+            "segundos": 88,
+            "acao": "Comparar o resultado de uma rua molhada com o de uma rua apenas refletiva. Separar o papel do modelo do papel da base de busca."
+          },
+          {
+            "segundos": 50,
+            "acao": "Voltar à fotografia escolhida, revelar qual dado levou a cada resultado e encerrar com a assinatura."
+          }
+        ]
+      }
+    },
+    {
+      "id": "duas-datas",
+      "nome": "Como uma empresa pode estar na Nasdaq e ainda ficar fora do Nasdaq-100?",
+      "nomeBreve": "Uma ação, duas estreias",
+      "area": "Empresas",
+      "formato": "Short",
+      "segundos": 70,
+      "porQueFormato": "Dois calendários e o mesmo símbolo bastam para distinguir a negociação de uma ação da composição de um índice. Um desenho 2D evita que cotações distraiam.",
+      "prazo": "21/12 antes da abertura ou com confirmação posterior",
+      "notas": [
+        5,
+        4,
+        3,
+        5,
+        5
+      ],
+      "gancho": "Anthropic was already on Nasdaq. Why did it need a second date to join the Nasdaq-100?",
+      "alternativa": "This stock could trade for weeks before it joined the index. What was missing?",
+      "sinal": "A Anthropic informa que ANT começou a ser negociada em 19/11. A Nasdaq anunciou a entrada por Fast Entry em 03/12 e publicou a recomposição em 11/12, com vigência prevista antes da abertura de 21/12.",
+      "abertura": "Criar dois painéis. Na bolsa, a ficha ANT já está em circulação. Na lista do índice, o espaço correspondente ainda está vazio.",
+      "explicacao": "Mostrar a estreia na bolsa em novembro. Na segunda coluna, a metodologia da Nasdaq define quais empresas entram no índice e a data em que isso vale. Neste caso o processo acelerado coincidiu com a recomposição anual. Mover somente o cartão do índice no dia previsto.",
+      "cuidado": "No corte de 20/12, a vigência era futura. Usar o primeiro gancho e tempo futuro para o evento até confirmar a composição. O segundo exige verificar a inclusão efetiva. Não ligar o evento a uma previsão de preço nem usar a data do fechamento da oferta como estreia.",
+      "motivo": "A estreia da negociação e a entrada na cesta resolvem uma dúvida diferente do destino dos recursos no IPO da LIS. Serve como alternativa de 21/12 se o público estiver acompanhando a Anthropic.",
+      "fontes": [
+        {
+          "nome": "Anthropic · data inicial de negociação",
+          "url": "https://www.anthropic.com/news/ipo-close"
+        },
+        {
+          "nome": "SEC · prospecto da oferta",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+        },
+        {
+          "nome": "Nasdaq · anúncio e Fast Entry",
+          "url": "https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december"
+        },
+        {
+          "nome": "Nasdaq · recomposição e vigência",
+          "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+        },
+        {
+          "nome": "Nasdaq · metodologia do índice",
+          "url": "https://indexes.nasdaqomx.com/docs/Methodology_NDX.pdf"
+        }
+      ]
+    },
+    {
+      "id": "janela-natal",
+      "nome": "Como uma câmera pode entrar na mesma sala de Natal para sempre?",
+      "nomeBreve": "A janela sem fim",
+      "area": "Computação gráfica",
+      "formato": "Short",
+      "segundos": 60,
+      "porQueFormato": "Em 3D, atravessar a janela duas vezes e interromper a terceira passagem basta para revelar onde a mesma imagem reaparece.",
+      "prazo": "Até 24/12 com cenário de Natal",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Pick one window. How many rooms do you think are hiding inside it?",
+      "alternativa": "This camera keeps moving forward. Why does it end up where it started?",
+      "sinal": "Em 19/12, antoineMoPa mostrou o zoom no Show HN. Foram 17 pontos e dez comentários no corte. O código de 20/12 conserva a transformação entre as duas escalas.",
+      "abertura": "Pintar uma estrela de amarelo numa maquete original. Mergulhar pela janela da casinha. Outra estrela ocupa o mesmo canto do quadro.",
+      "explicacao": "Exibir lado a lado o quadro de saída e o de chegada. Uma cópia menor e girada da sala vive atrás da janela. A trajetória da câmera preserva o enquadramento relativo ao entrar na cópia. Quando os dois quadros coincidem, a viagem pode recomeçar. Sobrepor as duas estrelas para revelar o ponto de repetição.",
+      "cuidado": "O autor usa transições e limita o detalhe em janelas minúsculas. A ilusão é finita a cada quadro. A demonstração exige cenário e código próprios, pois não foi identificada licença de reúso. Conferir o encaixe sem a transição.",
+      "motivo": "A segunda frase testa a continuidade da câmera. A primeira depende de ver a janela com clareza. A árvore do episódio 023 tratava de ligações químicas. Aqui o objeto de estudo é a troca de escala.",
+      "fontes": [
+        {
+          "nome": "antoineMoPa · demonstração interativa",
+          "url": "https://antoinemopa.github.io/tree-2026/"
+        },
+        {
+          "nome": "Autor · correspondência geométrica entre níveis",
+          "url": "https://raw.githubusercontent.com/antoinemopa/tree-2026/5701b0e3283b0c5653537548e5ef13293d734560/src/infiniteZoom/selfSimilarMap.ts"
+        },
+        {
+          "nome": "Autor · câmera, recorte e transição",
+          "url": "https://raw.githubusercontent.com/antoinemopa/tree-2026/5701b0e3283b0c5653537548e5ef13293d734560/src/infiniteZoom/attachInfiniteZoom.ts"
+        },
+        {
+          "nome": "Show HN · dúvidas sobre a transição",
+          "url": "https://news.ycombinator.com/item?id=50970661"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 480,
+        "gancho": "Can you spot a loop if the camera never stops moving?",
+        "recorte": "Montar três versões autorais de uma passagem, com salto de enquadramento, mudança brusca de velocidade e continuidade. Convidar o público a localizar o corte e sobrepor os quadros para revelar os erros."
+      }
+    },
+    {
+      "id": "ram-compartilhada",
+      "nome": "Por que somar a memória de dois programas pode contar a mesma RAM duas vezes?",
+      "nomeBreve": "A soma da RAM",
+      "area": "Windows",
+      "formato": "YouTube",
+      "segundos": 494,
+      "porQueFormato": "O problema exige escolher uma coluna, fazer a soma, revelar a página compartilhada e voltar ao painel com outra métrica. O quadro horizontal mantém os dois processos visíveis.",
+      "prazo": "Reserva longa sem vencimento",
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Two apps use the same chunk of RAM. What happens if you add their numbers?",
+      "alternativa": "Can two apps each show 100 megabytes and use less than 200 together?",
+      "sinal": "Em 20/12, o Argus aparecia na lista semanal de Rust com 11.610 estrelas no período e também na lista geral da semana. É o mesmo repositório. O projeto usa Rust no Windows e tinha atividade naquele dia. A explicação vem do modelo de memória documentado pela Microsoft.",
+      "abertura": "Mostrar duas caixas de 100 MB e fazer a conta. Deslizar uma faixa de 30 MB de cada caixa sobre a outra. Um único bloco físico continua aceso.",
+      "explicacao": "No exemplo, cada conjunto residente total tem 70 MB exclusivos e 30 MB que mapeiam as mesmas páginas físicas compartilhadas. Somar os conjuntos dá 200 MB. Contar as páginas distintas dos dois conjuntos dá 170 MB. Comparar com uma coluna privada e indicar o que ela deixa fora.",
+      "cuidado": "Números ilustrativos. A conta só trata das páginas dos dois conjuntos definidos. Não equivale à memória total do sistema nem se aplica à coluna privada. Não atribuir o erro a um aplicativo. O Argus é um sinal editorial, sob AGPL-3.0 para Windows 10 22H2 ou posterior. Nenhum executável foi instalado.",
+      "motivo": "O segundo gancho permite um palpite antes de explicar a palavra compartilhada. O primeiro é útil em uma versão mais técnica. É a reserva mais previsível porque o exemplo independe de acesso a uma máquina específica.",
+      "fontes": [
+        {
+          "nome": "Microsoft · dados privados e compartilhados",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/process-working-set"
+        },
+        {
+          "nome": "Microsoft · páginas presentes na memória física",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/memory/working-set"
+        },
+        {
+          "nome": "Argus · projeto, compatibilidade e licença",
+          "url": "https://github.com/Ray-lea/Argus"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 51,
+        "gancho": "If I close one app, do I get all its RAM back?",
+        "recorte": "Desligar a aplicação A e manter B lendo uma página em comum. A página pode continuar em uso. Separar o desenho da política real de recuperação de memória."
+      },
+      "planoLongo": {
+        "titulo": "Why Adding Up App Memory Can Count RAM Twice",
+        "capa": "100 + 100 = 170?",
+        "capitulos": [
+          {
+            "segundos": 34,
+            "acao": "Somar os dois cartões de 100 MB. Pedir uma previsão antes de apresentar o mapa."
+          },
+          {
+            "segundos": 75,
+            "acao": "Desenhar arquivos, espaço virtual e páginas físicas. Fixar uma cor para o que está residente."
+          },
+          {
+            "segundos": 92,
+            "acao": "Carregar uma biblioteca compartilhada no primeiro processo e mapear as mesmas páginas de leitura no segundo."
+          },
+          {
+            "segundos": 95,
+            "acao": "Sobrepor as faixas de 30 MB. Contar uma vez por processo e depois uma vez por página física distinta."
+          },
+          {
+            "segundos": 86,
+            "acao": "Alternar conjunto total e privado. Mostrar por que o segundo omite a faixa compartilhada em vez de dividi-la."
+          },
+          {
+            "segundos": 68,
+            "acao": "Fechar uma aplicação simulada e conferir quais dados a outra ainda usa. Apontar os limites de qualquer comparação com o total da máquina."
+          },
+          {
+            "segundos": 44,
+            "acao": "Voltar ao cálculo inicial com os rótulos das colunas à vista. Entregar a resposta e assinar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "foto-local",
+      "nome": "Por que só uma destas fotos idênticas revela o local onde foi tirada?",
+      "nomeBreve": "A foto e o endereço",
+      "area": "Privacidade",
+      "formato": "Short",
+      "segundos": 58,
+      "porQueFormato": "Abrir a mesma imagem duas vezes e ampliar os detalhes do arquivo é uma demonstração curta de privacidade. Usar só material sintético em 2D.",
+      "prazo": "Reserva para o período de festas",
+      "notas": [
+        2,
+        5,
+        5,
+        5,
+        5
+      ],
+      "gancho": "These photos look identical. Only one tells you where it was taken.",
+      "alternativa": "What disappears when you share this photo with Location turned off?",
+      "sinal": "O contexto são as fotos das festas de dezembro. A documentação de Apple e Google já descrevia as opções de localização. O recorte é de serviço, sem alegação de lançamento ou de alta de buscas.",
+      "abertura": "Dois arquivos mostram a mesma caixa de presente sobre fundo liso. Abrir as informações de cada cópia. Apenas uma traz coordenadas.",
+      "explicacao": "Comparar os pixels e os metadados. A câmera pode salvar as coordenadas junto ao arquivo. No iPhone, o remetente pode omitir a localização ao compartilhar. Abrir a cópia recebida e verificar o campo. Mostrar depois uma fachada reconhecível que forneceria outra pista mesmo sem dados de GPS.",
+      "cuidado": "Conferir o aplicativo, o transporte e a versão em aparelhos de teste. Usar uma posição fictícia ou um local público sem dados pessoais. Serviços podem inferir uma posição por outras pistas. Não prometer anonimato nem que os pixels sempre sobreviverão sem recompressão.",
+      "motivo": "Usar o primeiro gancho com duas cópias controladas. O segundo serve a um tutorial de versão específica. É uma opção com consequência imediata para quem fotografa em casa.",
+      "fontes": [
+        {
+          "nome": "Apple · localização incluída nas fotos",
+          "url": "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web"
+        },
+        {
+          "nome": "Apple · opções ao compartilhar",
+          "url": "https://support.apple.com/guide/iphone/share-photos-and-videos-iphf28f17237/ios"
+        },
+        {
+          "nome": "Google Fotos · localização gravada e estimada",
+          "url": "https://support.google.com/photos/answer/6153599?hl=en"
+        }
+      ]
+    },
+    {
+      "id": "starliner-airbags",
+      "nome": "Por que a Starliner precisa de airbags se já tem paraquedas?",
+      "nomeBreve": "Airbags da Starliner",
+      "area": "Espaço civil",
+      "formato": "Short",
+      "segundos": 63,
+      "porQueFormato": "O curto resolve duas etapas da mesma desaceleração. Mostrar em 3D o último metro de queda antes de voltar aos paraquedas.",
+      "prazo": "Esta semana ou na próxima revisão da NASA",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Three parachutes are already open. Why does this spacecraft still need airbags?",
+      "alternativa": "Watch the bottom of this capsule just before it lands.",
+      "sinal": "A NASA atualizou a revisão de prontidão em 17/12. Segundo o comunicado, a missão de avaliação Starliner-1, sem tripulação, tinha previsão para 19/01/2027 ou depois. Há registro da sequência de pouso de setembro de 2024.",
+      "abertura": "Congelar a cápsula já debaixo dos três paraquedas e aproximar a parte inferior. Antes de tocar o solo, bolsas aparecem sob a base.",
+      "explicacao": "As velas reduzem a velocidade no ar. Ainda resta movimento quando a cápsula chega ao solo. Marcar um ponto na base e acompanhar o trecho em que as bolsas cedem durante o contato. Esse curso distribui a parada por mais tempo e ajuda a absorver o impacto.",
+      "cuidado": "Identificar o pouso de referência como o de 2024 e a animação como reconstrução. Rever o comunicado da NASA se a data futura entrar no texto. Evitar afirmar que o voo de 2027 ocorreu ou atribuir força exata ao desenho.",
+      "motivo": "A primeira versão deixa os paraquedas visíveis desde o início. A segunda preserva a surpresa sobre as bolsas e funciona melhor se a câmera começar por baixo.",
+      "fontes": [
+        {
+          "nome": "NASA · revisão de prontidão de 17/12",
+          "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/17/nasa-boeing-programs-evaluate-starliner-readiness-during-review-for-starliner-1/"
+        },
+        {
+          "nome": "NASA · acionamento dos paraquedas",
+          "url": "https://www.nasa.gov/blogs/commercialcrew/2024/09/06/starliner-deploys-drogue-main-parachutes/"
+        },
+        {
+          "nome": "NASA · bolsas infladas no retorno de 2024",
+          "url": "https://www.nasa.gov/blogs/boeing-crew-flight-test/2024/09/07/starliner-spacecraft-airbags-inflate-for-landing/"
+        },
+        {
+          "nome": "NASA · sequência e função das bolsas",
+          "url": "https://www.nasa.gov/commercial-crew-program-press-kit/"
+        }
+      ]
+    },
+    {
+      "id": "caverna",
+      "nome": "Como uma tecla faz uma estalactite tocar uma nota?",
+      "nomeBreve": "Teclas de pedra",
+      "area": "Som",
+      "formato": "Short",
+      "segundos": 56,
+      "porQueFormato": "Um som e uma linha que percorre a caverna explicam o instrumento. O relevo da pedra pede 3D e a ligação elétrica pode ser um traço.",
+      "prazo": "Sem vencimento",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Press this key. The note comes from the ceiling of a cave.",
+      "alternativa": "Where are the pipes in an organ made out of a cave?",
+      "sinal": "O Great Stalacpipe Organ de Luray voltou ao Hacker News em 18/12 com 66 pontos e 16 comentários. A atração existe há décadas.",
+      "abertura": "Uma tecla abaixa. Cortar para uma formação de pedra que vibra. Voltar à tecla e seguir o cabo até o teto.",
+      "explicacao": "A tecla aciona um mecanismo elétrico. Uma pequena ponta de borracha bate numa estalactite selecionada para aquela nota. A rocha vibra e o som se propaga pela caverna. Trocar de tecla e revelar que o segundo golpe aconteceu em outro lugar.",
+      "cuidado": "Não reproduzir gravações da atração sem licença nem sugerir que visitantes toquem nas formações. Uma demonstração sonora própria deve vir identificada. Exagerar a vibração somente com indicação de escala.",
+      "motivo": "A primeira versão localiza a surpresa mesmo para quem nunca viu um órgão. Na segunda, a palavra “pipes” depende do repertório musical.",
+      "fontes": [
+        {
+          "nome": "Luray Caverns · ligação das teclas às rochas",
+          "url": "https://luraycaverns.com/news/the-great-stalacpipe-organ-2/"
+        },
+        {
+          "nome": "Linda Hall Library · história do instrumento",
+          "url": "https://www.lindahall.org/about/news/scientist-of-the-day/leland-w-sprinkle/"
+        },
+        {
+          "nome": "Hacker News · discussão de 18/12",
+          "url": "https://news.ycombinator.com/item?id=50950128"
+        }
+      ]
+    },
+    {
+      "id": "tunel-gelo",
+      "nome": "Como a NASA faz gelo crescer numa asa sem tirar o avião do chão?",
+      "nomeBreve": "Uma nuvem no túnel",
+      "area": "Aviação",
+      "formato": "Short",
+      "segundos": 67,
+      "porQueFormato": "Uma gota em câmera lenta dá escala ao experimento e permite voltar do túnel para a asa real sem reproduzir um acidente.",
+      "prazo": "Inverno no hemisfério norte",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why would NASA spray liquid water on a wing below freezing?",
+      "alternativa": "This wing is growing ice inside a building. Where did the cloud come from?",
+      "sinal": "Um texto histórico sobre os ensaios de gelo da NACA, atualizado em julho de 2026, voltou ao Hacker News em 17/12 com 23 pontos. A NASA descreve a instalação de pesquisa em Glenn.",
+      "abertura": "Seguir uma gota líquida numa corrente de ar abaixo de 32 °F. Ela encontra a borda dianteira da asa e ali começa a se formar gelo.",
+      "explicacao": "Mostrar os bicos que criam a nuvem de gotículas super-resfriadas e o ar que as conduz até a peça. A água líquida pode permanecer abaixo do ponto de congelamento. No impacto, uma fração pode congelar e se acumular. Repetir a tomada mudando uma variável controlada e comparar os contornos.",
+      "cuidado": "O esquema não é instrução de voo ou previsão de segurança. Não generalizar que toda gota congela de imediato. Para comparar formatos reais, obter registros de dois ensaios com condições conhecidas.",
+      "motivo": "O primeiro gancho contém a contradição física. O segundo favorece uma tomada ampla da instalação e depende menos do termômetro.",
+      "fontes": [
+        {
+          "nome": "NASA Glenn · túnel e geração da nuvem",
+          "url": "https://www.nasa.gov/centers-and-facilities/glenn/icing-research-tunnel/"
+        },
+        {
+          "nome": "NASA · física de gotas super-resfriadas",
+          "url": "https://aircrafticing.grc.nasa.gov/1_1_2_2.html"
+        },
+        {
+          "nome": "Arquivo histórico · pesquisa da NACA",
+          "url": "https://icinganalysis.github.io/the-icing-problem.html"
+        },
+        {
+          "nome": "Hacker News · data da discussão",
+          "url": "https://news.ycombinator.com/item?id=50938455"
+        }
+      ]
+    },
+    {
+      "id": "sorriso",
+      "nome": "Como transferir um sorriso em 3D sem trocar o rosto?",
+      "nomeBreve": "Um sorriso em dois rostos",
+      "area": "IA e animação",
+      "formato": "Short",
+      "segundos": 69,
+      "porQueFormato": "Três controles sobre rostos fictícios em 3D permitem congelar duas variáveis por vez. O resultado aparece no movimento da boca.",
+      "prazo": "Até 27/12 pelo interesse no modelo",
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        3
+      ],
+      "gancho": "Can you move a smile from one face to another without swapping faces?",
+      "alternativa": "Watch the mouth. I’m changing the expression, but whose face is it?",
+      "sinal": "Em 20/12, google/GNM liderava o GitHub Trending diário com 1.241 estrelas no período. Havia atividade em 19/12. O Google documenta a separação de identidade, expressão e pose no GNM Head.",
+      "abertura": "Dois bustos originais lado a lado. Separar as bocas por um traço amarelo. Um único controle faz os dois sorrirem.",
+      "explicacao": "Travar a câmera e a pose. Mudar a forma neutra e marcar o contorno do nariz. Fixar a identidade, variar a expressão e depois girar a cabeça. Aplicar os mesmos valores de expressão aos dois modelos. As bocas se movem e cada silhueta preserva características próprias.",
+      "cuidado": "Usar personagens fictícios sem semelhança intencional com pessoas reais. O GNM documenta controles paramétricos. A qualidade da reconstrução de um vídeo é outra questão. Código e modelo sob Apache 2.0 conforme o projeto. Conferir a licença do arquivo escolhido antes de importar no Blender.",
+      "motivo": "O primeiro permite que o público confira o nariz dos dois rostos durante o sorriso. O segundo requer conhecer o rosto inicial.",
+      "fontes": [
+        {
+          "nome": "Google · controles e decomposição da malha",
+          "url": "https://google.github.io/GNM/head/index.html"
+        },
+        {
+          "nome": "Google · requisitos, código e licença",
+          "url": "https://github.com/google/GNM"
+        },
+        {
+          "nome": "Google · etapa separada de estimação",
+          "url": "https://google.github.io/GNM/prediction/index.html"
+        },
+        {
+          "nome": "@HuggingPapers · sinal indexado de 17/12",
+          "url": "https://x.com/HuggingPapers/status/2133548781274649061",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "giro",
+      "nome": "Como o celular mede uma rotação sem uma roda girando lá dentro?",
+      "nomeBreve": "A peça que sente o giro",
+      "area": "Sensores",
+      "formato": "Short",
+      "segundos": 61,
+      "porQueFormato": "Dois quadros paralelos separam posição e velocidade. O interior do sensor pode ser mostrado em corte 3D simplificado.",
+      "prazo": "Reserva sem vencimento",
+      "notas": [
+        2,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "This phone is still tilted. Why did the gyro reading drop back to zero?",
+      "alternativa": "What spins inside your phone when you turn it sideways?",
+      "sinal": "Um post indexado em 18/12 chamou atenção para giroscópios de silício. A documentação do Android define a medida. A Analog Devices ilustra um projeto vibratório concreto.",
+      "abertura": "Girar o telefone e mantê-lo imóvel de lado. O gráfico sobe durante o giro e volta para perto de zero, embora a tela continue inclinada.",
+      "explicacao": "Num giroscópio vibratório, uma pequena massa oscila. Ao girar o conjunto, o efeito de Coriolis produz um desvio transversal mensurável. A intensidade e o sentido ajudam a estimar a velocidade angular. Repetir a rotação ao contrário e inverter o sinal no gráfico.",
+      "cuidado": "Usar um eixo e um sensor exemplificativo. Ruído e desvio de zero são possíveis. A orientação exibida pelo sistema pode combinar dados de vários sensores. O exemplo da Analog Devices não identifica o chip de um telefone específico.",
+      "motivo": "O primeiro gancho permite prever o resultado do gráfico. O segundo conduz à construção mecânica e serve para uma abertura por dentro do aparelho.",
+      "fontes": [
+        {
+          "nome": "Android · velocidade angular por eixo",
+          "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion"
+        },
+        {
+          "nome": "Analog Devices · exemplo de giroscópio vibratório",
+          "url": "https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html"
+        },
+        {
+          "nome": "@CosmosEuropa · sinal indexado de 18/12",
+          "url": "https://x.com/CosmosEuropa/status/2134043103887872190",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "nome": "Como dois acessos à memória podem levar tempos diferentes dentro do mesmo processador?",
+      "nomeBreve": "Os dois caminhos da RAM",
+      "area": "Hardware",
+      "formato": "YouTube",
+      "segundos": 515,
+      "porQueFormato": "Um mapa com dois caminhos permite alternar localidade, distribuição e medição. O longo comporta a comparação de latência e vazão sem tratá-las como sinônimos.",
+      "prazo": "Aproveitar a análise de 20/12",
+      "notas": [
+        4,
+        4,
+        3,
+        5,
+        3
+      ],
+      "gancho": "Same processor. Same memory. Why can the second trip take longer?",
+      "alternativa": "If both memory channels are fast, why does it matter where the data lands?",
+      "sinal": "O Chips and Cheese publicou a análise do AMD EPYC Venice em 20/12. A conversa no Hacker News tinha 91 pontos e 27 comentários. A AMD documenta a divisão dos canais nas opções NPS.",
+      "abertura": "Colocar duas solicitações iguais no mesmo núcleo de um desenho do processador. Uma chega ao controlador próximo. A outra cruza o enlace interno antes de sair para a memória.",
+      "explicacao": "Alguns modelos Venice usam dois blocos de entrada e saída. A posição dos dados em relação ao núcleo influencia o caminho. Comparar um domínio NPS1 com a divisão NPS2, que dá ao sistema operacional uma forma de considerar a localidade. Discutir os resultados do laboratório e o custo de atravessar o enlace.",
+      "cuidado": "O gráfico de terceiros compara configurações e cargas específicas. Não converter a diferença média em custo exato de um salto ou recomendação de BIOS. Conferir processador, canais ativos e modo em cada figura antes de animar.",
+      "motivo": "A vantagem visual é seguir um pedido por vez. O segundo gancho pode levar a uma comparação entre módulos físicos. Preferir o primeiro e fixar a configuração do caso no início.",
+      "fontes": [
+        {
+          "nome": "Chips and Cheese · ensaios e gráficos de latência",
+          "url": "https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data"
+        },
+        {
+          "nome": "AMD · arquitetura dos EPYC 9006",
+          "url": "https://docs.amd.com/api/khub/documents/erxSLln6OQx26yZNNjGVzw/content#page=4"
+        },
+        {
+          "nome": "AMD · canais de memória e modos NPS",
+          "url": "https://docs.amd.com/api/khub/documents/Gwr0bQlpqFtfT_XfmDaImA/content#page=6"
+        },
+        {
+          "nome": "Hacker News · discussão de 20/12",
+          "url": "https://news.ycombinator.com/item?id=50973175"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 62,
+        "gancho": "What’s the extra stop on this memory request?",
+        "recorte": "Fixar o núcleo e marcar dois controladores. Mover uma página no esquema e revelar o enlace adicional sem atribuir um número de nanossegundos à animação."
+      },
+      "planoLongo": {
+        "titulo": "Why One CPU Can Have Two Routes to RAM",
+        "capa": "SAME CHIP. LONGER TRIP.",
+        "capitulos": [
+          {
+            "segundos": 32,
+            "acao": "Lançar duas solicitações e congelar a mais lenta antes de revelar a rota."
+          },
+          {
+            "segundos": 83,
+            "acao": "Desenhar um único soquete Venice com os dois blocos de entrada e saída e os respectivos canais de memória."
+          },
+          {
+            "segundos": 90,
+            "acao": "Refazer o mesmo pedido com uma página próxima e outra associada ao segundo controlador. Destacar o salto interno."
+          },
+          {
+            "segundos": 99,
+            "acao": "Comparar a visão do sistema em NPS1 e NPS2, representando cores para os domínios de memória."
+          },
+          {
+            "segundos": 91,
+            "acao": "Recriar com crédito a comparação publicada e separar o efeito medido da interpretação da rota. Conferir os eixos e unidades."
+          },
+          {
+            "segundos": 76,
+            "acao": "Sobrepor uma fila de pedidos. Comparar a duração de um acesso com a quantidade total transferida em um intervalo."
+          },
+          {
+            "segundos": 44,
+            "acao": "Retomar a solicitação congelada e mostrar a condição que muda a previsão do início. Fechar com a assinatura."
+          }
+        ]
+      }
+    },
+    {
+      "id": "desvio",
+      "nome": "Como uma cadeira motorizada muda de direção com o controle apontado para a frente?",
+      "nomeBreve": "A cadeira e a porta",
+      "area": "Mobilidade",
+      "formato": "Short",
+      "segundos": 68,
+      "porQueFormato": "Um desenho visto de cima separa o comando da pessoa do trajeto das rodas. Usar uma porta e uma caixa de espuma em cenário virtual.",
+      "prazo": "Até 27/12, após a experiência da WIRED",
+      "notas": [
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "gancho": "The joystick points straight ahead. Why are the wheels turning?",
+      "alternativa": "Who steers when a powered wheelchair goes around a box?",
+      "sinal": "A WIRED publicou em 19/12 um relato de meses com a Strutt EV1. A marca documenta a assistência do evSense e suas limitações. O autor relata falhas e melhora depois de atualizações.",
+      "abertura": "Manter uma seta sobre o joystick apontando para cima. Uma segunda seta sobre as rodas desvia ao se aproximar de uma caixa.",
+      "explicacao": "No modo Co-Pilot+, os sensores ajudam a perceber o espaço e o sistema pode ajustar a trajetória na direção desejada. Sobrepor o caminho solicitado e o caminho desviado. Encerrar com o contorno de um objeto baixo que poderia passar despercebido.",
+      "cuidado": "Identificar a cena como simulação. A marca alerta para obstáculos baixos ou altos e condições inadequadas. O teste da WIRED relata contato com obstáculos e melhora após atualizações. Não generalizar para outras cadeiras nem fazer testes perto de pessoas, bordas ou escadas.",
+      "motivo": "A seta do joystick resolve a autoria do comando. O trajeto deixa claro onde há assistência e por que sua presença não assegura a passagem.",
+      "fontes": [
+        {
+          "nome": "Strutt · recursos e limites dos sensores",
+          "url": "https://strutt.inc/blogs/updates/driving-smart-your-guide-to-the-evsense-system-and-co-pilot"
+        },
+        {
+          "nome": "WIRED · uso prolongado e falhas observadas",
+          "url": "https://www.wired.com/story/i-spent-months-in-strutts-smart-wheelchair-heres-what-its-actually-like/"
+        }
+      ]
+    },
+    {
+      "id": "tecido",
+      "nome": "Como reconhecer os contatos de um chip numa tapeçaria Diné?",
+      "nomeBreve": "O desenho do chip",
+      "area": "Arte e hardware",
+      "formato": "Short",
+      "segundos": 73,
+      "porQueFormato": "Uma sobreposição e uma linha contínua explicam a passagem do chip para um pino. A arte precisa ficar visível por tempo suficiente para receber crédito e leitura.",
+      "prazo": "Após confirmação dos direitos da imagem",
+      "notas": [
+        4,
+        4,
+        4,
+        4,
+        1
+      ],
+      "gancho": "Can you find the eight chip contacts hidden in this weaving?",
+      "alternativa": "Trace one thread across this tapestry. Where would it go inside a chip?",
+      "sinal": "Em 19/12, a leitura de Ken Shirriff sobre a obra de Marilou Schultz chegou a 180 pontos e 21 comentários no Hacker News. A obra representa o regulador LM100, dos anos 1960.",
+      "abertura": "Dar o crédito a Marilou Schultz na primeira imagem. Procurar com o público os oito quadrados periféricos e alinhar um deles ao desenho do chip.",
+      "explicacao": "Seguir o ponto de contato da pastilha até o fio fino que o conecta a um pino do encapsulamento. Em seguida, contar os outros sete quadrados. A tecelagem representa a geometria de um circuito que em uso ficaria escondido dentro de uma cápsula.",
+      "cuidado": "Conseguir autorização para a obra e a fotografia. Não reproduzir o padrão sem licença. Distinguir o LM100 representado do LM300 fotografado por Shirriff como exemplo de encapsulamento. Não descrever o tecido como um circuito funcional.",
+      "motivo": "A procura pelos oito pontos é concreta. O segundo gancho pode confundir fio têxtil com conexão elétrica. Sem imagem autorizada, tirar da grade e reservar um esquema genérico de encapsulamento para outra pauta.",
+      "fontes": [
+        {
+          "nome": "Jessica Silverman · artista e trabalhos",
+          "url": "https://jessicasilvermangallery.com/marilou-schultz/"
+        },
+        {
+          "nome": "Ken Shirriff · identificação da obra e dos contatos",
+          "url": "https://www.righto.com/2026/12/navajo-chip-weaving-lm100.html"
+        },
+        {
+          "nome": "Computer History Museum · contexto histórico",
+          "url": "https://computerhistory.org/blog/indigenous-circuits/"
+        },
+        {
+          "nome": "Hacker News · discussão de 19/12",
+          "url": "https://news.ycombinator.com/item?id=50967977"
+        }
+      ]
+    },
+    {
+      "id": "apps-lab",
+      "nome": "Como o Chrome de desktop foi parar ao lado dos aplicativos Android no Googlebook?",
+      "nomeBreve": "Dois navegadores iguais",
+      "area": "Linux",
+      "formato": "Short",
+      "segundos": 75,
+      "porQueFormato": "Duas janelas lado a lado mostram a diferença entre o aplicativo móvel e o de desktop. O diagrama por baixo das janelas cabe no mesmo curto.",
+      "prazo": "Até 27/12, rever antes de demonstrar",
+      "notas": [
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "gancho": "Two Chrome icons. One laptop. Why do only my desktop extensions show up over here?",
+      "alternativa": "How did a Linux browser end up next to an Android app?",
+      "sinal": "Em 18/12, a imprensa testou a prévia do Apps Lab. A equipe do Android já havia documentado em outubro o ambiente Linux em máquina virtual do Googlebook.",
+      "abertura": "Abrir duas janelas no mesmo desenho de notebook. Em uma aparece a barra de extensões vista no teste de desktop. Puxar as janelas para cima e revelar seus ambientes.",
+      "explicacao": "Um atalho do lançador pode representar um aplicativo Android ou um programa Linux de desktop disponibilizado pelo Apps Lab. Apontar para o pacote Linux do Chrome usado no teste da Verge. A aparência do ícone diz pouco sobre o ambiente que executa o programa.",
+      "cuidado": "Prévia experimental. A Verge obteve resultados diferentes com outros aplicativos. Revalidar versão do sistema, disponibilidade, suporte a extensões e arquitetura do aparelho. O guia do Terminal explica a máquina virtual, sem garantir que todo pacote funcione no Apps Lab.",
+      "motivo": "O primeiro gancho pede que se confirme a combinação de extensões nos dois aplicativos. Se não houver uma captura licenciada do aparelho, usar o segundo e um diagrama identificado.",
+      "fontes": [
+        {
+          "nome": "Android Developers · ambiente Linux no Googlebook",
+          "url": "https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm"
+        },
+        {
+          "nome": "Android Authority · anúncio e condições da prévia",
+          "url": "https://www.androidauthority.com/googlebooks-apps-lab-linux-3747898/"
+        },
+        {
+          "nome": "The Verge · Chrome de desktop e compatibilidade observada",
+          "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab"
+        }
+      ]
+    }
+  ]
+}

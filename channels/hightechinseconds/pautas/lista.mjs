@@ -264,6 +264,56 @@ function calcular() {
   $('taxa').setAttribute('aria-valuetext',aproveitamento+' por cento do calor. Tempo estimado de '+$('tempo').textContent)
 }
 
+// Cada caractere ocupa uma coluna. As margens completam a matriz de 50 × 9.
+const letreiro = [
+  '',
+  '#...# ##### .###. #...#   ##### ##### .#### #...#',
+  '#...# ..#.. #...# #...#   ..#.. #.... #.... #...#',
+  '#...# ..#.. #.... #...#   ..#.. #.... #.... #...#',
+  '##### ..#.. #.### #####   ..#.. ####. #.... #####',
+  '#...# ..#.. #...# #...#   ..#.. #.... #.... #...#',
+  '#...# ..#.. #...# #...#   ..#.. #.... #.... #...#',
+  '#...# ##### .###. #...#   ..#.. ##### .#### #...#',
+  ''
+]
+function percorrerPainel() {
+  const controle=$('coluna'), x=controle.valueAsNumber-1
+  let pecas='', ativos=0
+  const pinos=letreiro.map((linha,y)=>{
+    for(let i=0;i<x;i++) if(linha[i]==='#') pecas+='M'+(10*i+1)+' '+(10*y+1)+'h8v8h-8Z'
+    const aciona=linha[x]==='#'
+    if(aciona) ativos++
+    return '<circle cx="5" cy="'+(10*y+5)+'" r="3.4" fill="'+(aciona?'var(--v)':'none')+'"/>'
+  })
+  $('carro').setAttribute('transform','translate('+(10*x)+' 0)')
+  $('pinos').innerHTML=pinos.join('')
+  $('viradas').setAttribute('d',pecas)
+  const posicao='Coluna '+(x+1)+' de 50'
+  const estado=ativos===1?'1 pino ativo':ativos+' pinos ativos'
+  $('posicao-carro').textContent=posicao
+  $('acionados').textContent=estado+'.'
+  controle.setAttribute('aria-valuetext',posicao+', '+estado)
+}
+
+// Medidas do ensaio de 20/12. O arquivo inclui uma borda além dos 21 × 16
+// da união geométrica das duas posições após a conversão de RGB24 para BGR8.
+function mostrarRecorte() {
+  const controle=$('quadro-gif'), n=controle.valueAsNumber-1
+  const alternado=document.querySelector('[data-xadrez="alternado"]').getAttribute('aria-pressed')==='true'
+  const inteiro=alternado || n===0
+  const x=8+5*n
+  $('xadrez').setAttribute('x',alternado && n%2 ? 8 : 0)
+  $('quadrado-gif').setAttribute('x',x)
+  const area=inteiro ? [0,0,160,96] : [x-5,40,22,17]
+  const atributos=['x','y','width','height']
+  atributos.forEach((k,i)=>$('area-gif').setAttribute(k,area[i]))
+  const tamanho=area[2]+' × '+area[3]+' px'
+  $('medida-gif').textContent=(n+1)+'/24 · '+tamanho
+  const bytes=alternado?'21.723 bytes':'4.200 bytes'
+  if ($('bytes-gif').textContent!==bytes) $('bytes-gif').textContent=bytes
+  controle.setAttribute('aria-valuetext','Quadro '+(n+1)+' de 24, área de '+tamanho)
+}
+
 // Esquema em perspectiva. Os ângulos servem para visualizar as dobras,
 // sem presumir a cinemática ou as dimensões das articulações do Taijing-6.
 function desdobrar() {
@@ -412,6 +462,19 @@ function ficha() {
     calcular()
   }
   if (ensaio==='padrao') comparar('preto')
+  if (ensaio==='fliptrack') {
+    $('coluna').oninput=percorrerPainel
+    percorrerPainel()
+  }
+  if (ensaio==='gif-retangulo') {
+    const modos=host.querySelectorAll('[data-xadrez]')
+    for (const botao of modos) botao.onclick=()=>{
+      for (const opcao of modos) opcao.setAttribute('aria-pressed',opcao===botao)
+      mostrarRecorte()
+    }
+    $('quadro-gif').oninput=mostrarRecorte
+    mostrarRecorte()
+  }
   if (ensaio==='antena') {
     $('dobras').oninput=desdobrar
     desdobrar()

@@ -1,0 +1,65 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "Nine pins. Four hundred and fifty pixels. How do you flip just this one?",
+      "imagem": "A plastic square snaps from dark to yellow in extreme close-up. Pull back to a full mechanical sign, then punch in on that one square framed by four white corners. A nine-pin silhouette sits beside the count.",
+      "tela": "9 PINS   /   OUR 3D MODEL   /   50 × 9   /   450 PIXELS   /   GATE 18"
+    },
+    {
+      "fala": "Imagine your flight moves from gate sixteen to gate eighteen. Look at the six. It's one square away from an eight.",
+      "imagem": "An airplane icon banks above two gate numbers. Rewind the flip. The upper right of the six goes dark. A white outline marks the missing square and the eight appears beside it for comparison.",
+      "tela": "GATE CHANGE   /   16 → 18   /   GATE 16"
+    },
+    {
+      "fala": "Maker Griffotron built FlipTrack, a mechanical sign with 3D-printed tiles. We recreated it with fifty columns and nine rows.",
+      "imagem": "The front panel tilts. One printed tile slides out along with its axle and turns to show the two faces, then slides back in. Dimension lines count the columns and rows in the reconstruction.",
+      "tela": "FlipTrack   /   BY GRIFFOTRON   /   OUR 3D MODEL   /   50 × 9"
+    },
+    {
+      "fala": "Put an electromagnet behind each tile, and we'd have to wire up four hundred and fifty of them.",
+      "imagem": "Behind one tile, an illustrated coil sprouts two leads. The hypothetical coils multiply into a nine-by-fifty array. Their wires fill the frame.",
+      "tela": "WHAT IF?   /   1 PER TILE   /   450 ELECTROMAGNETS"
+    },
+    {
+      "fala": "Griffotron's trick? One motor slides a carriage behind the sign.",
+      "imagem": "The coils disappear as the camera swings behind the sign. A motor on the carriage runs along a belt. The carriage travels along a rail.",
+      "tela": "1 MOTOR   /   CARRIAGE"
+    },
+    {
+      "fala": "It carries nine tiny electromagnets called solenoids. Each moves one pin, one per row.",
+      "imagem": "Nine copper coils on the carriage separate slightly from their mounts. A metal pin slides in each coil in sequence. Nine horizontal guides project onto the rows.",
+      "tela": "9 SOLENOIDS   /   1 PIN PER ROW"
+    },
+    {
+      "fala": "Watch pin four. It can reach all fifty tiles in row four. When do we fire it?",
+      "imagem": "The fourth pin from the top glows. The camera follows it as the carriage moves across a row of dark tiles. A front cutaway lines the fourth row up with the gap in the six.",
+      "tela": "ROW 4   /   50 COLUMNS   /   GATE 16"
+    },
+    {
+      "fala": "One column too late, and there's a stray dot.",
+      "imagem": "In a trial labeled late, the carriage passes the gap. The tile just to its right flips yellow. A small orange cross marks the extra dot, then the trial rewinds.",
+      "tela": "TOO LATE   /   COLUMN 36   /   GATE 16"
+    },
+    {
+      "fala": "Try again. Row four. Column thirty-five. Now!",
+      "imagem": "The same three columns come into view. A horizontal line and a moving vertical line meet at the dark square. Only the fourth coil pulses.",
+      "tela": "ROW 4   /   COLUMN 35"
+    },
+    {
+      "fala": "The pin pushes a lever. The tip catches a notch behind the tile. As the carriage moves, the tile turns.",
+      "imagem": "Slow motion cutaway from above. The pin moves the short end of a pivoted lever. Its tip reaches into the rear notch. Sideways travel turns the tile on its wire axle until its yellow face points forward.",
+      "tela": "SLOW MOTION   /   PIN   /   LEVER   /   NOTCH"
+    },
+    {
+      "fala": "A spring pulls the lever clear. The next tile stays put.",
+      "imagem": "The lever springs back and passes the neighboring tile without touching it. The two tiles on either side of the yellow one stay dark.",
+      "tela": "SPRING   /   COLUMN 36"
+    },
+    {
+      "fala": "The pin picks the row. The timing picks the column. And your flight's at gate eighteen.",
+      "imagem": "The row and column guides cross again on the yellow square. The camera pulls out through the eight to show the full gate number beside the airplane. The same nine pins finish the sweep.",
+      "tela": "ROW 4   /   COLUMN 35   /   GATE 18"
+    }
+  ]
+}

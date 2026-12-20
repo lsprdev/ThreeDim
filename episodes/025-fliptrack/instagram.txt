@@ -1,0 +1,12 @@
+Can you turn a 6 into an 8 by moving just one square? ✈️
+
+Watch the gap in Gate 16. One column too late and the dot lands outside the number. Get the timing right and you’re boarding at Gate 18.
+
+Griffotron’s FlipTrack uses nine solenoids on a moving carriage. Each pin has a row. The instant it fires picks the column.
+
+We animated a 50 × 9 grid for this example. Griffotron says 441 pixels in the build video, which lists 450 in the title.
+
+FlipTrack CAD © 2026 GRIFFOTRON, adapted under the MIT license. Project and license at github.com/griffotron/FlipTrack
+Animation, music and sound design by @HighTechInSeconds. AI narration with ElevenLabs.
+
+#FlipTrack #HowItWorks #MechanicalDisplay

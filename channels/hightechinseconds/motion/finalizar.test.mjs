@@ -8,6 +8,7 @@ import { legendas } from './finalizar.mjs'
 import { aquecimento, duracao, legivel } from '../../../episodes/020-gpu/calor.mjs'
 import { fala, rota, validar } from '../../../episodes/021-mar/rota.mjs'
 import { articular, alturaRelativa, limiteFt2, nomes, pisoFt2 } from '../../../episodes/022-antena/antena.mjs'
+import { conjunto, fim, giro, inicio, pixel, X, Y } from '../../../episodes/025-fliptrack/mecanica.mjs'
 
 const raiz = resolve(import.meta.dirname, '../../..')
 const canal = 'channels/hightechinseconds'
@@ -315,5 +316,51 @@ test('o IPO distingue a revenda hipotética e preserva a resposta com os três e
     assert(srt.includes('it was me.\n\n52\n00:01:15,000 --> '))
     assert(srt.endsWith(' --> 00:01:17,200\n' + opcao.legendagem.at(-1)[2] + '\n'))
     assert.equal(srt.match(/ --> /g).length, 53)
+  }
+})
+
+test('no FlipTrack, atrasar uma coluna desloca só o ponto da linha quatro', () => {
+  const {painel} = ler('episodes/025-fliptrack/edicao.json')
+  const modelo = ler('episodes/025-fliptrack/modelos.json')
+  assert.equal(modelo.instancias, 450)
+  assert.equal(modelo.instancias, painel.linhas*painel.colunas)
+  assert.deepEqual([X(painel.coluna), Y(painel.linha)], [0, 0])
+  assert.equal(X(painel.coluna+painel.atraso), 17)
+  const alterados = digito => {
+    const posicoes = []
+    for (let r=1;r<=painel.linhas;r++) for (let c=1;c<=painel.colunas;c++) {
+      if (pixel(c,r,16)!==pixel(c,r,digito)) posicoes.push([r,c])
+    }
+    return posicoes
+  }
+  assert.deepEqual(alterados(18), [[4,35]])
+  assert.deepEqual(alterados(-1), [[4,36]])
+  const seis = [3,4,5,6,7].map(r => [33,34,35].map(c=>pixel(c,r)).join(''))
+  assert.deepEqual(seis, ['111','100','111','101','111'])
+  const pronto = conjunto(0,0), ativo = conjunto(0,1)
+  assert(pronto.gancho[2]<-8 && ativo.gancho[2]>-5)
+  assert(ativo.comprimento>0 && ativo.comprimento<pronto.comprimento)
+  assert.equal(giro(inicio), 0)
+  assert.equal(giro(fim), 1)
+  assert(fim < inicio+painel.passo)
+  for (let x=inicio;x<fim;x+=.05) assert(giro(x+.05)>=giro(x))
+})
+
+test('o Short do painel situa a reconstrução e preserva a resposta nos três finais', () => {
+  const base = 'episodes/025-fliptrack/'
+  const corpo = ler(base + 'edicao.json')
+  const voz = ler(base + 'audio.json')
+  const {cenas} = ler(base + 'leitura.json')
+  assert.equal(voz.voice, 'liam')
+  assert.equal(cenas.map(c=>c.fala).join(' '), voz.items[0].text)
+  assert(cenas[0].tela.includes('OUR 3D MODEL') && cenas[2].fala.includes('We recreated it'))
+  assert(cenas.at(-1).fala.includes('The timing picks the column.'))
+  assert.equal(corpo.finalizacao.quadros, corpo.legendas.at(-1)[1]*corpo.fps)
+  assert.equal(corpo.quadros + finais.quadros, 1980)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    assert(srt.includes('at gate 18.\n\n50\n00:01:03,800 --> '))
+    assert(srt.endsWith(' --> 00:01:06,000\n' + opcao.legendagem.at(-1)[2] + '\n'))
+    assert.equal(srt.match(/ --> /g).length, 51)
   }
 })

@@ -1,0 +1,22 @@
+{
+  "dataUTC": "2026-12-20",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "character-stats com metric=credits, agregado no intervalo da tomada",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {
+      "id": "voz",
+      "modelo": "eleven_v4",
+      "utc": "17:26:15Z",
+      "estimativa": 979,
+      "consumo": 431,
+      "sha256": "6921aad9302f1a428a83f7d0ba56de7199788407fe43329f104c9de71e74df7c",
+      "voz": "liam"
+    }
+  ],
+  "reuso": [
+    "Encerramento do canal com voz, trilha e efeitos do episódio 018"
+  ],
+  "reprocessamentosPagos": 0
+}

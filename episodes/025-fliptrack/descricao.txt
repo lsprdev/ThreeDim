@@ -1,0 +1,21 @@
+How Do 9 Pins Flip 450 Pixels?
+
+Your flight moves from Gate 16 to Gate 18. On this sign, one tiny plastic square makes the difference. Fire the fourth pin a column late and you get a stray dot instead of an eight.
+
+Griffotron built FlipTrack, a mechanical display with nine solenoids on a moving carriage. Each pin controls a row. The timing selects the column. Watch the tip of the lever catch the notch as the carriage passes.
+
+Our animation uses a 50-by-9 model. The build video's title says 450 pixels, while the narration at 0:09 and the description say 441. The airport example and the slow-motion cutaway are our illustrations.
+
+Watch Griffotron build FlipTrack
+https://www.youtube.com/watch?v=t78lDbjub_c
+
+Explore the design and firmware
+https://github.com/griffotron/FlipTrack
+
+Adapted CAD by GRIFFOTRON, © 2026, MIT license
+https://github.com/griffotron/FlipTrack/blob/eb88aec153be404bcad81d2a0473a204225bd37f/CAD/LICENSE
+
+Animation, music and sound design by @HighTechInSeconds
+AI narration with ElevenLabs
+
+#FlipTrack #MechanicalDisplay #HowItWorks

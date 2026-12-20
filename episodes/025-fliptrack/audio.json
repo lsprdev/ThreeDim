@@ -1,0 +1,12 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Nine pins. Four hundred and fifty pixels. How do you flip just this one? Imagine your flight moves from gate sixteen to gate eighteen. Look at the six. It's one square away from an eight. Maker Griffotron built FlipTrack, a mechanical sign with 3D-printed tiles. We recreated it with fifty columns and nine rows. Put an electromagnet behind each tile, and we'd have to wire up four hundred and fifty of them. Griffotron's trick? One motor slides a carriage behind the sign. It carries nine tiny electromagnets called solenoids. Each moves one pin, one per row. Watch pin four. It can reach all fifty tiles in row four. When do we fire it? One column too late, and there's a stray dot. Try again. Row four. Column thirty-five. Now! The pin pushes a lever. The tip catches a notch behind the tile. As the carriage moves, the tile turns. A spring pulls the lever clear. The next tile stays put. The pin picks the row. The timing picks the column. And your flight's at gate eighteen."
+    }
+  ]
+}

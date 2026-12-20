@@ -61,7 +61,7 @@ test('A inclusão atualiza guia, painel e histórico somente depois de validar a
 test('A rotação fornece o histórico real, sem contar testes de estilo ou o encerramento separado', () => {
   const canal=catalogoPautas()
   const historico=canal.colecao()
-  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore',ipo:'024-ipo'}
+  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore',ipo:'024-ipo',fliptrack:'025-fliptrack'}
   const videos = new Map(historico.arquivo.map(p=>[p.id,p.video.episodio]))
   for (const [id,episodio] of Object.entries(esperados)) {
     assert(historico.produzidas.includes(id))
@@ -74,14 +74,16 @@ test('A rotação fornece o histórico real, sem contar testes de estilo ou o en
   assert.equal(canal.resolver('2026-12-17','antena').video.tempo,'1 min 29 s')
   assert.equal(canal.resolver('2026-12-17','arvore').video.tempo,'1 min 30 s')
   assert.equal(canal.resolver('2026-12-16','ipo').video.tempo,'1 min 17 s')
+  assert.equal(canal.resolver('2026-12-20','fliptrack').video.tempo,'1 min 6 s')
   assert.deepEqual(compararProduzidos({...historico,produzidas:Object.keys(esperados)},[
     {id:'banho',nome:'Novo título'},
     {id:'mesma-pergunta',gancho:'WHY would you put a launchpad on a ship!'},
     {id:'outra-antena',gancho:'How did an antenna this big fit inside that rocket?'},
     {id:'natal',gancho:'Which part of this Christmas tree is real?'},
-    {id:'outra-oferta',gancho:'How can six-dollar shares add up to an $18.6 million IPO?'}
+    {id:'outra-oferta',gancho:'How can six-dollar shares add up to an $18.6 million IPO?'},
+    {id:'outro-painel',gancho:'How do 9 pins flip 450 pixels?'}
   ]),[{id:'banho',produzido:'banho'},{id:'mesma-pergunta',produzido:'mar'},{id:'outra-antena',produzido:'antena'},{id:'natal',produzido:'arvore'},
-      {id:'outra-oferta',produzido:'ipo'}])
+      {id:'outra-oferta',produzido:'ipo'},{id:'outro-painel',produzido:'fliptrack'}])
 })
 
 test('Sem a edição antiga, mantém os vídeos, as fontes da favorita e o acesso à nova edição', t => {
@@ -282,6 +284,30 @@ test('Rodada de 17/12 traz novos temas, recortes do canal e uma grade completa c
   const html=pagina(d,false)
   for(const id of ['antena','buffer']) assert(html.includes('<template id="'+id+'">'))
   assert.equal(tabela(d),ler('2026-12-17.md'),'Recrie o guia da edição com --guia.')
+})
+
+test('A pesquisa de 20/12 preserva o histórico e entrega a semana de Natal com duas prévias', () => {
+  const anteriores = [dados(), JSON.parse(ler('2026-12-17.json'))].flatMap(d=>d.pautas)
+  const d = ordenar(JSON.parse(ler('2026-12-20.json')))
+  const {pautas,semana} = d
+  const ganchos = p => [p.gancho,p.alternativa,p.outroFormato?.gancho].filter(Boolean)
+  const vistos = new Set(anteriores.flatMap(ganchos))
+  for (const p of pautas) {
+    assert(!anteriores.some(a=>a.id===p.id || a.nome===p.nome),p.id)
+    for (const gancho of ganchos(p)) {
+      assert(!vistos.has(gancho),gancho)
+      vistos.add(gancho)
+    }
+    if (p.formato==='YouTube') assert(p.planoLongo?.capitulos.length>=2,p.id)
+  }
+  assert.deepEqual([semana.inicio,semana.dias.at(-1).data],['2026-12-21','2026-12-27'])
+  assert.deepEqual([semana.curtos,semana.longos,semana.reservas.length],[14,3,2])
+  const html = pagina(d,false)
+  for (const id of ['fliptrack','gif-retangulo']) {
+    assert(pautas.some(p=>p.id===id))
+    assert(html.includes('<template id="'+id+'">'))
+  }
+  assert.equal(tabela(d),ler('2026-12-20.md'),'Recrie o guia da edição com --guia.')
 })
 
 test('Rejeita links inseguros, fontes repetidas e contagens inconsistentes', () => {

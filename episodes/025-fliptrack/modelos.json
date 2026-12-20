@@ -1,0 +1,58 @@
+{
+  "modelo": "fliptrack.glb",
+  "versao": 1,
+  "blender": "5.3.1",
+  "fonte": "modelar.py",
+  "sha256": "7b92d78c4ad3a676fe3336578ecd7cb07544073d5c6557939c56470942ad060d",
+  "origem": "ThreeDim e GRIFFOTRON. Adaptação dos STL do FlipTrack, tampas, interior didático e chassi para o episódio 025.",
+  "revisao": "eb88aec153be404bcad81d2a0473a204225bd37f",
+  "licenca": "LICENCA-FlipTrack.txt",
+  "originais": {
+    "Pixel-NonSwappable": "219341f32529c09f309d8aef1db0e88a5df766528c9d9477a1f4a951cf0cafbe",
+    "FlipperHead": "c829d5bb5425af791899c49ad33235450ac2d38f404ba84b786781fa64ccb5a7",
+    "Solenoid": "83b4b6b78f47f429f595f23a26e39ee2d5a5b442666af3dc92a729ff84b4aed1"
+  },
+  "grupos": [
+    "Pixel",
+    "Distante",
+    "Eixo",
+    "Braco",
+    "Pivo",
+    "Pino",
+    "Bobina",
+    "Mola",
+    "Suporte",
+    "Carro",
+    "Polia",
+    "Chassi",
+    "Trilho",
+    "Patrocinio"
+  ],
+  "materiais": [
+    "Aco",
+    "Aluminio",
+    "Carvao",
+    "Cobre",
+    "Cromo",
+    "Cunha",
+    "Fibra",
+    "Grafite",
+    "Impulso",
+    "Mola",
+    "Neutro",
+    "Noite",
+    "Ouro",
+    "Pastilha",
+    "Polar",
+    "Ponta",
+    "Sinal",
+    "Verde",
+    "Verniz",
+    "Volt"
+  ],
+  "instancias": 450,
+  "passoMm": [
+    17,
+    16.7
+  ]
+}

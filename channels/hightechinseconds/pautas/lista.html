@@ -66,6 +66,57 @@
  <div class="topo"><h2 id="assunto"></h2><button data-fechar aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
  <div id="texto"></div>
 </dialog>
+<template id="fliptrack">
+ <figure class="varredura">
+  <svg viewBox="-5 -14 510 118" role="img" aria-label="Painel de 50 colunas e nove linhas. O carro escreve HIGH TECH da esquerda para a direita.">
+   <defs>
+    <pattern id="celulas-fliptrack" width="10" height="10" patternUnits="userSpaceOnUse">
+     <rect x="1" y="1" width="8" height="8" rx="1.6" fill="#33393d"/>
+     <path d="M1 5h8" stroke="#181b1d"/>
+    </pattern>
+   </defs>
+   <rect width="500" height="90" fill="url(#celulas-fliptrack)"/>
+   <path id="viradas" fill="var(--v)"/>
+   <g id="carro">
+    <path d="M5 -13v116" stroke="#fff" stroke-width="13" opacity=".25"/>
+    <rect x="-.5" y="-2" width="11" height="94" rx="2" stroke="white" stroke-width="1.7" fill="#101214"/>
+    <path d="M-1 -12H11L5 -5Z M-1 102H11L5 95Z" fill="white"/>
+    <g id="pinos" stroke="white" stroke-width="1.1"></g>
+   </g>
+  </svg>
+  <label for="coluna">Mover o carro <output id="posicao-carro" for="coluna"></output></label>
+  <input id="coluna" type="range" min="1" max="50" value="35">
+  <figcaption><strong id="acionados"></strong> Arraste até o fim. Os mesmos nove pinos passam por 450 peças. Esquema de uma passagem partindo do painel escuro.</figcaption>
+ </figure>
+</template>
+<template id="gif-retangulo">
+ <figure class="recorte-gif">
+  <div class="termica">
+   <svg viewBox="-2 -2 164 100" role="img" aria-label="Tabuleiro de 160 por 96 pixels. O contorno amarelo delimita o retângulo gravado no GIF com recorte.">
+    <defs>
+     <pattern id="xadrez" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="black"/>
+      <path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#0000aa"/>
+     </pattern>
+    </defs>
+    <rect width="160" height="96" fill="url(#xadrez)"/>
+    <rect id="quadrado-gif" y="40" width="16" height="16" fill="white"/>
+    <rect id="area-gif" fill="none" stroke="var(--v)" stroke-width="1.5"/>
+   </svg>
+   <div class="medidas-gif">
+    <small>Quadros inteiros</small><b>21.723 bytes</b>
+    <small>Com recorte</small><b id="bytes-gif" aria-live="polite"></b>
+   </div>
+  </div>
+  <label for="quadro-gif">Quadro <output id="medida-gif" for="quadro-gif"></output></label>
+  <input id="quadro-gif" type="range" min="1" max="24" value="12">
+  <div class="fundos" role="group" aria-label="Fundo do GIF">
+   <button data-xadrez="fixo" aria-pressed="true">Fixo</button>
+   <button data-xadrez="alternado" aria-pressed="false">Alternado</button>
+  </div>
+  <figcaption>O contorno mostra a área gravada em cada quadro. Os tamanhos são dos arquivos completos medidos com FFmpeg 9.1. Alterne o fundo para comparar.</figcaption>
+ </figure>
+</template>
 <template id="antena">
  <figure class="orbita">
   <svg viewBox="0 0 472 178" role="img" aria-label="Esquema do Taijing-6 dobrado dentro da carenagem e com a antena em órbita">
