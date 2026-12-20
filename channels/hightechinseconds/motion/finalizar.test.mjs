@@ -382,3 +382,34 @@ test('a pergunta do giroscópio é resolvida a 45 graus antes das três opções
     assert.equal(srt.match(/ --> /g).length,46)
   }
 })
+
+test('o filme horizontal reutiliza a abertura e mantém os nove capítulos em sincronia com as cinco tomadas', async () => {
+  const {abertura,filme,roteiro,trilha,cfg}=await import('../../../episodes/027-quantum/cronologia.mjs')
+  const voz=ler('episodes/027-quantum/audio.json')
+  assert.equal(cfg.format,'16:9')
+  assert.equal(voz.voice,'chris')
+  assert.equal(voz.items.length,5)
+  assert.equal(voz.items.map(i=>i.text).join(' '),roteiro.map(c=>c.fala).join(' '))
+  assert.equal(roteiro.length,37)
+  assert.equal(filme.capitulos.length,9)
+  assert.equal(filme.planos.length+abertura.planos.length,166)
+  assert(filme.inicio<abertura.quadros&&filme.inicio>abertura.planos.at(-1)[0])
+  let q=filme.inicio
+  for(const t of Object.values(trilha.tomadas)){
+    assert.equal(t.inicio,q)
+    assert(t.fim>q)
+    q=t.fim
+  }
+  assert.equal(q,cfg.finalizacao.quadros)
+  assert.equal(filme.total,q+finais.quadros)
+  assert.equal(filme.total,16480)
+  assert.equal(filme.capitulos[4][0],trilha.tomadas.interferencia.inicio)
+  assert.equal(filme.capitulos[7][0],trilha.tomadas.privacidade.inicio)
+  assert(filme.cenas.every((c,j)=>c.fim>c.inicio&&c.inicio===(j?filme.cenas[j-1].fim:0)))
+  const aposta=filme.cenas[16]
+  const fimDaPergunta=aposta.inicio+aposta.pontos.find(([s])=>s===11.45)[1]
+  assert(filme.cenas[17].inicio-fimDaPergunta>=3*cfg.fps)
+  const ultimo=filme.planos.at(-1)
+  assert.equal(ultimo.nome,'bloquear')
+  assert.equal(ultimo.fim,q)
+})

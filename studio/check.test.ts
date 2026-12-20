@@ -76,6 +76,29 @@ test('O painel de pautas é uma página local de leitura, independente do HTML g
   assert.equal((await fetch(url + 'painel', { method: 'POST' })).status, 403)
 })
 
+test('O exemplo da Pasqal troca os rótulos sem mudar os bits nem a posição dos pontos', async t => {
+  const { server, url } = await start(0, ':memory:')
+  t.after(() => { server.close() })
+  const navegador = await openBrowser()
+  t.after(() => navegador.close())
+  const pagina = await navegador.newPage({viewport:{width:360,height:780}})
+  pagina.setDefaultTimeout(5000)
+  await pagina.goto(url + 'painel?edicao=2026-12-20#pauta-agentes-quanticos')
+  const botao = pagina.getByRole('button', {name:'Trocar as etiquetas B e C'})
+  const linha = (classe: string) => pagina.locator(`#mapa-rotulos text.${classe}`).evaluateAll(nos =>
+    nos.sort((a,b)=>Number(a.getAttribute('x'))-Number(b.getAttribute('x'))).map(n=>n.textContent).join(''))
+  for (const ordem of ['ABCD','ACBD','ABCD']) {
+    const correto = ordem==='ACBD'
+    assert.equal(await botao.getAttribute('aria-pressed'),String(correto))
+    assert.equal(await linha('ponto'),'ABCD')
+    assert.equal(await linha('etiqueta'),ordem)
+    assert.equal(await linha('bit'),'1100')
+    assert.equal(await pagina.textContent('#resultado-rotulos'),correto?'A e C ficam separados.':'A e B são vizinhos.')
+    assert(await pagina.locator('.teste-rotulos').evaluate(el=>el.scrollWidth<=el.clientWidth))
+    await botao.click()
+  }
+})
+
 test('A prévia do giroscópio distingue ângulo, sentido e repouso em uma tela estreita', async t => {
   const { server, url } = await start(0, ':memory:')
   t.after(() => { server.close() })

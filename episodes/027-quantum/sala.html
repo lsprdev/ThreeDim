@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@@ETAPA@@ · @@TITULO@@</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Grotesk;src:url('@@GROTESK@@');font-weight:700}
+@font-face{font-family:Grotesk;src:url('@@REGULAR@@');font-weight:400}
+@font-face{font-family:Mono;src:url('@@MONO@@')}
+:root{--v:#d6fb04;--linha:#333638;--muted:#abb1b5;--claro:#f5f6f2}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1770px;padding:0 clamp(20px,4vw,80px) 36px;font-family:Grotesk,sans-serif;color:var(--claro);background:#101214}
+header,nav,footer,.assinatura,.acoes,.indicador,.meta{display:flex;align-items:center}
+header{padding:24px 0;border-bottom:1px solid var(--linha);justify-content:space-between}
+.assinatura{gap:24px}
+.assinatura img{width:100px;height:32px;object-fit:contain;object-position:left center}
+.assinatura span{border-left:1px solid #46494c;padding-left:24px}
+.meta,.assinatura span,.indicador,time,.nomes,.tempo{font:14px Mono,monospace;color:var(--muted)}
+.meta{gap:13px}
+.meta b{font-weight:400;color:var(--v)}
+h1{margin:clamp(24px,3vw,42px) 0 26px;max-width:1260px;line-height:1.07;font-size:clamp(31px,3.24vw,55px);letter-spacing:-.055em;text-wrap:balance}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,23.7vw,394px);gap:clamp(25px,2.7vw,45px);align-items:start}
+.pelicula{min-width:0}
+.tela{position:relative;isolation:isolate;aspect-ratio:16/9;background:#070809;overflow:hidden;border-radius:5px}
+video{display:block;width:100%;height:100%;object-fit:contain}
+video::cue{font-family:Grotesk,sans-serif;font-weight:700;color:#fff;background:#0b0e10e6}
+button,a{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.iniciar{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#07141c00 33%,#0a11155c);width:100%}
+.iniciar span{border-radius:50%;height:clamp(60px,6vw,90px);aspect-ratio:1;display:grid;place-items:center;background:var(--v);box-shadow:0 5px 32px #0003;transition:transform .18s ease}
+.iniciar:hover span{transform:scale(1.07)}
+.iniciar svg{width:42%;margin-left:5%;fill:#111517}
+[hidden]{display:none!important}
+aside{min-width:0}
+.indicador{letter-spacing:.08em;justify-content:space-between;color:#dcdfdc;padding:4px 0 18px;border-bottom:1px solid var(--linha)}
+.indicador span{color:var(--muted)}
+nav{flex-direction:column}
+nav button{position:relative;text-align:left;display:grid;align-items:baseline;grid-template-columns:55px minmax(0,1fr);gap:13px;width:100%;padding:clamp(12px,1.27vw,21px) 3px;border-bottom:1px solid var(--linha);font-size:clamp(16px,1.19vw,21px);line-height:1.22;letter-spacing:-.028em}
+nav button:hover{background:#202425}
+nav button[aria-current=true]{color:var(--v);font-weight:700}
+nav button[aria-current=true] time{color:var(--v)}
+nav button[aria-current=true]:before{position:absolute;top:26%;bottom:26%;left:-12px;content:"";width:3px;background:var(--v)}
+footer{gap:18px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--linha);padding:16px 0 19px}
+.tempo{white-space:nowrap;display:flex;align-items:center;gap:9px}
+.tempo b{font-weight:400;color:var(--claro)}
+.acoes{gap:clamp(14px,1.6vw,26px);color:#d2d4d5;font-size:15px}
+.acoes button,.acoes a{display:flex;align-items:center;gap:8px}
+.acoes button:hover,.acoes button[aria-pressed=true],.acoes a:hover{color:var(--v)}
+.acoes button i{font:700 12px Grotesk,sans-serif;border:1.5px solid currentColor;padding:0 3px;border-radius:3px}
+.acoes svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nomes{display:flex;justify-content:space-between;font-size:13px;margin:16px 0 0;line-height:1.5}
+@media(max-width:1080px){main{display:block}nav{display:grid;grid-template-columns:1fr 1fr;column-gap:31px}aside{margin-top:27px}.nomes{font-size:12px}h1{max-width:820px}}
+@media(max-width:670px){
+  header{padding:19px 0}.assinatura{gap:13px}.assinatura img{width:73px;height:24px}.assinatura span{font-size:12px;padding-left:12px}
+  .meta span{display:none}.meta{font-size:12px}
+  h1{font-size:clamp(27px,6.7vw,36px);margin:24px 0 21px}.tempo{font-size:12px}.acoes{font-size:14px}.nomes span:last-child{display:none}
+  aside{margin-top:30px}.indicador{font-size:13px}nav{display:block}nav button{padding:15px 1px}
+}
+@media(max-width:440px){footer{gap:10px}.acoes{gap:14px}.acoes a{font-size:13px}.tempo{font-size:11px;gap:3px}.acoes button{gap:4px}.acoes button span{display:none}.acoes svg{width:14px}}
+@media(prefers-reduced-motion:reduce){.iniciar span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="assinatura"><img src="@@LOGO@@" alt="High Tech In Seconds"><span>EP. 027</span></div>
+  <div class="meta"><b>@@ETAPA@@</b><span> / </span><span>YOUTUBE</span><span> / </span><span>16:9</span></div>
+</header>
+<h1 lang="en-US">@@TITULO@@</h1>
+<main>
+  <section class="pelicula" aria-label="Vídeo de revisão">
+    <div class="tela">
+      <video id="filme" playsinline controls preload="metadata" src="@@VIDEO@@.mp4" poster="@@POSTER@@" aria-label="Vídeo em inglês americano"></video>
+      <button class="iniciar" aria-label="Reproduzir vídeo"><span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 4Q7 2 10 3L33 17Q35 18 33 20L10 33Q7 35 7 31Z"/></svg></span></button>
+    </div>
+    <footer>
+      <div class="tempo"><b id="atual">0:00</b> / @@DURACAO@@</div>
+      <div class="acoes">
+        <button id="cc" aria-pressed="false" aria-label="Legendas em inglês" title="Legendas em inglês (C)"><i>CC</i><span>Inglês</span></button>
+        <a download="HTIS-027.en.srt" href="@@VIDEO@@.srt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>SRT</a>
+        <a download="HTIS-027-@@VIDEO@@.mp4" href="@@VIDEO@@.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>MP4</a>
+      </div>
+    </footer>
+    <div class="nomes"><span>Chris · Inglês americano</span><span>1920 × 1080 · 30 fps</span></div>
+    <p role="alert" id="erro" hidden>Não foi possível abrir o vídeo. Use o link do MP4.</p>
+  </section>
+  <aside>
+    <div class="indicador">@@INDICE@@ <span id="cap">01 / @@TOTAL@@</span></div>
+    <nav id="sumario" aria-label="Índice do vídeo"></nav>
+  </aside>
+</main>
+<script>
+const {cc,marcacoes,capitulos}=@@DADOS@@
+const v=document.querySelector('video'),abrir=document.querySelector('.iniciar'),botao=document.querySelector('#cc')
+const indice=document.querySelector('#sumario'),cap=document.querySelector('#cap'),atual=document.querySelector('#atual')
+const relogio=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')
+const trilha=v.addTextTrack('captions','English','en-US')
+trilha.mode='hidden'
+for(const [a,b,txt] of cc){
+  const cue=new VTTCue(a,b,txt.replace('example\nthe numbers ','example the numbers\n'))
+  cue.align='center';cue.size=88
+  // Deixa à vista as letras, as contagens, o título do gráfico e o eixo de energia.
+  const topo=(y,x=50)=>{
+    cue.snapToLines=false;cue.line=y;cue.position=x;cue.size=Math.min(88,2*Math.min(x,100-x))
+  }
+  if(a>=20.8&&a<24)topo(1,36)
+  else if(a>=63.3&&a<73.55)topo(16)
+  else if(a>=81.2&&a<83.64)topo(4,34)
+  else if(a>=136&&a<146)topo(4,txt.includes('\n')?36:50)
+  else if(a>=146){
+    const meio=(a+b)/2
+    // Deixa livre a identificação da reconstrução, a chave e as letras do retorno à bancada.
+    if(meio>=408&&meio<411||meio>=506&&meio<509.45){topo(1);cue.size=100}
+    else if(meio>=422&&meio<427){topo(68);cue.size=100}
+    else if(meio<208||meio>=220.2&&meio<239.5||meio>=280&&meio<285.7||meio>=307&&meio<316||
+       meio>=324&&meio<337.9||meio>=349&&meio<357||meio>=365.6&&meio<388.8||meio>=398.7&&meio<427.6||
+       meio>=447.6&&meio<478.4||meio>=503&&meio<515.6||meio>=524.5&&meio<546.6)topo(1)
+  }
+  else if((a>=12.5&&a<34.6)||(a>=73.55&&a<77.9)||(a>=83.64&&a<90.8)||(a>94&&a<107)||(a>124.8&&a<132))topo(4)
+  trilha.addCue(cue)
+}
+trilha.mode='disabled'
+botao.onclick=()=>{trilha.mode=trilha.mode==='showing'?'disabled':'showing';botao.setAttribute('aria-pressed',String(trilha.mode==='showing'))}
+v.textTracks.onchange=()=>botao.setAttribute('aria-pressed',String(trilha.mode==='showing'))
+v.controls=false
+async function play(){
+  abrir.hidden=true;v.controls=true
+  try{await v.play()}catch(e){if(e.name!=='AbortError')abrir.hidden=false}
+}
+v.onplay=()=>{abrir.hidden=true;v.controls=true}
+v.onended=()=>{abrir.hidden=false;v.controls=false}
+v.onerror=()=>document.querySelector('#erro').hidden=false
+abrir.onclick=play
+function atualizar(){
+  const t=v.currentTime
+  atual.textContent=relogio(t)
+  const i=Math.max(0,marcacoes.findLastIndex(([p])=>p<=t+.001))
+  const num=capitulos.filter(s=>s<=t+.001).length
+  cap.textContent=String(num).padStart(2,'0')+' / '+String(capitulos.length).padStart(2,'0')
+  for(let j=0;j<indice.children.length;j++)indice.children[j].setAttribute('aria-current',String(j===i))
+}
+for(const [t,nome] of marcacoes){
+  const b=document.createElement('button'),tempo=document.createElement('time')
+  tempo.textContent=relogio(t);b.append(tempo,document.createTextNode(nome))
+  b.onclick=()=>{v.currentTime=t;play();if(innerWidth<1081)v.scrollIntoView({block:'center'})}
+  indice.append(b)
+}
+v.ontimeupdate=atualizar;v.onseeked=atualizar;atualizar()
+function pular(){
+  const p=new URLSearchParams(location.hash.slice(1))
+  const s=Number(p.get('t'))
+  if(p.has('t')&&s>=0&&s<v.duration)v.currentTime=s
+}
+v.onloadedmetadata=pular;window.onhashchange=pular
+if(v.readyState>=1)pular()
+document.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('a,button,video'))return
+  if(e.key===' '){e.preventDefault();v.paused?play():v.pause()}
+  if(e.key.toLowerCase()==='c')botao.click()
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();v.currentTime=Math.min(v.duration||0,Math.max(0,v.currentTime+(e.key==='ArrowLeft'?-5:5)))}
+}
+</script>
+</body>
+</html>

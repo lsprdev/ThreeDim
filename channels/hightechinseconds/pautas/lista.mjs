@@ -296,6 +296,30 @@ function percorrerPainel() {
 }
 
 // Quatro segundos a 60 amostras/s. O controle percorre o tempo simulado.
+// Miniatura didática do erro de associação. A posição física e os bits nunca mudam.
+function demonstrarRotulos() {
+  const botao=$('trocar-rotulos'), pontos='ABCD', bits='1100'
+  const x=i=>50+100*i
+  function mostrar(correto) {
+    const ordem=correto?'ACBD':pontos
+    const acesos=[...ordem].filter((_,i)=>bits[i]==='1')
+    botao.setAttribute('aria-pressed',String(correto))
+    $('mapa-rotulos').innerHTML=[...ordem].map((letra,i)=>{
+      const centro=x(i), destino=x(pontos.indexOf(letra)), ativo=bits[i]==='1'
+      const cor=ativo?'var(--v)':'#697178'
+      return `<path d="M${centro} 116C${centro} 83 ${destino} 92 ${destino} 51" stroke="${cor}" fill="none" stroke-width="2.5" ${ativo?'':'stroke-dasharray="5 5"'}/>
+        <rect x="${centro-26}" y="117" width="52" height="38" rx="5" fill="#191d1e" stroke="${cor}"/>
+        <text class="bit" x="${centro}" y="144" fill="${ativo?'var(--v)':'white'}">${bits[i]}</text>
+        <text class="etiqueta" x="${centro}" y="108" fill="white" stroke="#0c0e0f" stroke-width="6" paint-order="stroke">${letra}</text>
+        <circle cx="${destino}" cy="31" r="20" fill="${ativo?'var(--v)':'#191d1e'}" stroke="${cor}" stroke-width="2"/>
+        <text class="ponto" x="${destino}" y="39" fill="${ativo?'#0c0e0f':'white'}">${letra}</text>`
+    }).join('')
+    $('resultado-rotulos').textContent=acesos.join(' e ')+(correto?' ficam separados.':' são vizinhos.')
+  }
+  botao.onclick=()=>mostrar(botao.getAttribute('aria-pressed')!=='true')
+  mostrar(false)
+}
+
 // A leitura é a derivada do giro, independente da rapidez do arraste.
 function demonstrarGiro(){
   const tempo=$('tempo-giro'), botao=$('repetir-giro')
@@ -514,6 +538,7 @@ function ficha() {
     calcular()
   }
   if (ensaio==='padrao') comparar('preto')
+  if (ensaio==='agentes-quanticos') demonstrarRotulos()
   if (ensaio==='giro') demonstrarGiro()
   if (ensaio==='fliptrack') {
     $('coluna').oninput=percorrerPainel

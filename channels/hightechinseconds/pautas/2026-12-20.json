@@ -2,7 +2,7 @@
   "canal": "hightechinseconds",
   "data": "2026-12-20",
   "inicio": "2026-12-13T16:52:50+00:00",
-  "corte": "2026-12-20T16:52:50+00:00",
+  "corte": "2026-12-20T20:00:30+00:00",
   "fontes": [
     {
       "id": "hn",
@@ -160,16 +160,18 @@
     "janela": 570,
     "distintos": 523,
     "turmas": 273,
-    "consultasGrok": 2,
-    "linksGrok": 26,
+    "consultasGrok": 3,
+    "linksGrok": 27,
     "notas": [
-      "Janela de 13 a 20/12/2026, das 13h52 às 13h52 de Brasília. Fontes consultadas em 20/12, com atenção especial aos dias 18 a 20. A seleção inclui 20 curtos e cinco longos. Nove fichas trazem um segundo recorte. As durações incluem o encerramento.",
+      "A varredura geral foi de 13 a 20/12/2026, das 13h52 às 13h52 de Brasília, com atenção aos dias 18 a 20. O complemento sobre computação quântica tem corte às 17h00 de 20/12. A seleção reunida inclui 20 curtos e seis longos. Nove fichas têm outro recorte. As durações incluem o encerramento.",
       "As 897 entradas brutas incluem 273 perfis de turmas da YC. Entre as outras fontes, 570 registros passaram pelo filtro de data ou período e 523 chaves eram distintas. A triagem ainda reuniu links sobre o mesmo fato. Pontos e estrelas medem atividade na origem até o corte. As notas expressam prioridade editorial.",
-      "A primeira tentativa com Grok ficou sem resultados utilizáveis. Duas consultas concluídas pesquisaram páginas públicas do X pelo índice da web. Vieram 26 links distintos, incluindo o endereço de uma conversa citada só por contexto. Sete sinais entraram nas fichas. A leitura direta dos posts ficou indisponível. Os fatos das fichas têm fontes externas ao X.",
+      "Na varredura geral, a primeira tentativa com Grok ficou sem resultados utilizáveis. Duas consultas concluídas pesquisaram páginas públicas do X pelo índice da web. Vieram 26 links distintos, incluindo o endereço de uma conversa citada só por contexto. Sete sinais entraram nas fichas. A leitura direta dos posts ficou indisponível. Os fatos das fichas têm fontes externas ao X.",
       "O XML direto da Fortune respondeu com HTTP 403. Os 100 registros da publicação vieram do Google Notícias. Títulos fechados do WSJ serviram apenas para descoberta. As listas do GitHub têm períodos próprios. As turmas Winter 2027 e Fall 2026 da YC serviram de catálogo, sem inferir uma rodada de capital ou data de estreia.",
       "Consultamos as duas rodadas anteriores e o histórico de produção do canal. A conexão do C919 acompanha uma mensagem, a janela de Natal explica uma troca de escala e a pauta da Nasdaq compara negociação e índice. Cada uma pede uma resposta diferente de episódios anteriores.",
       "Ficaram de fora um possível calendário de IPO da OpenAI sem data confirmada, a economia prometida pela Pave sem medição independente e uma nova previsão de pouso de foguete dependente de janela. Para a pauta espacial, preferimos reconstruir a sequência de um pouso já documentado pela NASA.",
-      "Experimento da rodada em 20/12 com FFmpeg e ffprobe 9.1. Nas duas cenas de teste, conferimos os 24 quadros decodificados e os tempos de apresentação em cada opção. Os projetos de terceiros foram lidos sem instalar ou executar seu código. Os demais testes e as imagens descritas nas fichas são propostas de produção."
+      "Experimento da rodada em 20/12 com FFmpeg e ffprobe 9.1. Nas duas cenas de teste, conferimos os 24 quadros decodificados e os tempos de apresentação em cada opção. Os projetos de terceiros foram lidos sem instalar ou executar seu código. Os demais testes e as imagens descritas nas fichas são propostas de produção.",
+      "O complemento de 20/12 foi uma busca dirigida para o vídeo longo escolhido pelo criador e preservou as vagas da semana. O Grok trouxe uma consulta utilizável ao índice público, com mais um endereço do X e pistas para o estudo da Pasqal. Uma tentativa anterior ficou sem retorno editorial. O acesso direto ao post não foi confirmado. Nenhum post novo entrou na ficha.",
+      "O Claude Opus 5.5 pesquisou os componentes da máquina e os limites de comparações de desempenho. Conferimos as fontes originais e separamos o tutorial da AWS, a pré-publicação da Pasqal e o artigo da Science. Os 42 links da ficha não alteram os totais do coletor geral. As ilustrações de quatro pontos e um qubit são didáticas. Não houve execução em hardware quântico."
     ]
   },
   "agenda": [
@@ -1521,6 +1523,242 @@
         {
           "nome": "The Verge · Chrome de desktop e compatibilidade observada",
           "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab"
+        }
+      ]
+    },
+    {
+      "id": "agentes-quanticos",
+      "nome": "O que muda quando um agente de IA usa um computador quântico?",
+      "nomeBreve": "Agentes e qubits",
+      "area": "Computação quântica",
+      "formato": "YouTube",
+      "segundos": 549,
+      "porQueFormato": "Na horizontal, a leitura de quatro bits pode ficar ao lado dos átomos. A mesma tela depois comporta três experimentos com um qubit e duas notificações que pedem proteções diferentes. Cada comparação tem uma previsão e uma resposta.",
+      "prazo": "Escolha do criador · filme em revisão",
+      "notas": [
+        3,
+        5,
+        5,
+        4,
+        3
+      ],
+      "gancho": "An AI agent can already use a quantum computer. Can it read this message? Access alone won't do it. Watch what one agent missed.",
+      "alternativa": "This whole chandelier keeps one little chip cold. Why does a computer need a refrigerator like that?",
+      "sinal": "Em julho de 2026, pesquisadores da Pasqal relataram experimentos com agentes e dois processadores de átomos neutros. Em um deles, o agente errou a causa de uma leitura estranha. A AWS publicou em 9/12 um guia de acesso pelo Braket. São relatos diferentes. A dúvida sobre mensagens privadas veio do criador. Não medimos a opinião pública.",
+      "abertura": "Uma mensagem de laboratório aparece num celular. Na experiência em miniatura, dois vizinhos acendem juntos. Corrigir a ordem das etiquetas B e C conserva os quatro bits e separa os pontos acesos.",
+      "explicacao": "O agente prepara o programa e pode enviá-lo a uma máquina autorizada. Nos sistemas supercondutores, o frio permite controlar qubits cujo comportamento muda com o calor. Duas operações iguais revelam interferência. Uma molécula mostra o valor de combinar medições quânticas e cálculo comum. No fim, voltamos ao sigilo do laudo e à assinatura de uma atualização. A migração pós-quântica já começou em aparelhos comuns.",
+      "cuidado": "O erro de rótulos foi descrito em uma pré-publicação. A sequência 1100 ilustra o problema. As mil repetições na AWS são de simulação. O estudo de química não mede superioridade geral. Acesso ao processador não implica capacidade de ler mensagens. Rever as recomendações oficiais antes da publicação e evitar datas especulativas.",
+      "motivo": "Abrir com a mensagem dá uma razão para entender o hardware. A entrada pelo refrigerador antecipa a melhor imagem, mas adia a pergunta sobre IA. O episódio 027 segue fora da grade de Natal. A abertura com a mensagem foi aprovada na prévia.",
+      "planoLongo": {
+        "titulo": "AI Agents Can Already Use Quantum Computers. Now What?",
+        "capa": "CAN IT READ THIS?",
+        "capitulos": [
+          {
+            "segundos": 49,
+            "acao": "Mostrar a mensagem do laboratório e resolver o erro de quatro pontos. Trocar os rótulos B e C sem alterar um só bit. Separar o acesso do agente daquilo que o processador consegue fazer."
+          },
+          {
+            "segundos": 40,
+            "acao": "Separar a execução do agente, a simulação local do guia da AWS e a submissão autorizada a um processador. Usar as duas barras do guia apenas até sair do simulador."
+          },
+          {
+            "segundos": 56,
+            "acao": "Usar os pontos para localizar átomos presos por laser. Cortar para outra tecnologia, partir de uma lâmina de silício da IBM e ampliar um circuito até a junção de Josephson."
+          },
+          {
+            "segundos": 62,
+            "acao": "Seguir um único cabo da sala até a base. Cada estágio intercepta calor. Abrir a câmara de mistura e voltar pela linha de leitura até os números na tela."
+          },
+          {
+            "segundos": 79,
+            "acao": "Comparar uma operação, duas seguidas e duas com uma medição no meio. Deixar o público prever o final. Somar as setas antes de mostrar as probabilidades ideais."
+          },
+          {
+            "segundos": 65,
+            "acao": "Conectar o estado conjunto de vários qubits à proposta de Feynman. Distinguir a molécula feita com uma ponta de microscópio, a medição e o cálculo híbrido do padrão eletrônico."
+          },
+          {
+            "segundos": 37,
+            "acao": "Voltar à hipótese do agente. Separar uma leitura mal rotulada de um erro físico. Mostrar o teste de memória do Google e a diferença entre qubit físico e lógico."
+          },
+          {
+            "segundos": 74,
+            "acao": "Trazer de volta o exame e acrescentar uma atualização assinada. Explicar o acordo de segredo, a verificação de origem e integridade e por que o prazo de sigilo importa hoje."
+          },
+          {
+            "segundos": 87,
+            "acao": "Separar os padrões do NIST por tarefa. Mostrar a cronologia real do iMessage e encerrar na mensagem inicial. Reservar os últimos 2,2 s para a rotação do canal."
+          }
+        ]
+      },
+      "fontes": [
+        {
+          "nome": "Dalyac et al. · Agente e processadores da Pasqal",
+          "url": "https://arxiv.org/html/2607.25834v1"
+        },
+        {
+          "nome": "Pasqal · Disponibilização do fluxo de experimentos",
+          "url": "https://investors.pasqal.com/news-releases/news-release-details/pasqal-launches-ai-assisted-workflow-accelerate-cloud-qpu"
+        },
+        {
+          "nome": "Pasqal · Neutral-Atom Agentic Toolkit",
+          "url": "https://www.pasqal.com/neutral-atom-agentic-toolkit/"
+        },
+        {
+          "nome": "AWS · Using AI agents with Amazon Braket",
+          "url": "https://aws.amazon.com/blogs/quantum-computing/using-ai-agents-with-amazon-braket/"
+        },
+        {
+          "nome": "Pasqal · Átomos neutros e pinças ópticas",
+          "url": "https://www.pasqal.com/technology/"
+        },
+        {
+          "nome": "Pasqal · The Power of Neutral Atom Quantum Processors",
+          "url": "https://www.pasqal.com/wp-content/uploads/2025/12/2025.12-Pasqal-Quantum-Computer-Brochure.pdf"
+        },
+        {
+          "nome": "NIST · Quantum Computing Explained",
+          "url": "https://www.nist.gov/quantum-information-science/quantum-computing-explained"
+        },
+        {
+          "nome": "IBM · Da lâmina de silício aos circuitos",
+          "url": "https://www.ibm.com/quantum/blog/300mm-fab"
+        },
+        {
+          "nome": "IBM Quantum Learning · Running quantum circuits",
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits"
+        },
+        {
+          "nome": "Krantz et al. · A Quantum Engineer’s Guide to Superconducting Qubits",
+          "url": "https://arxiv.org/pdf/1904.06560"
+        },
+        {
+          "nome": "Google Quantum AI · Por dentro do laboratório",
+          "url": "https://blog.google/technology/research/behind-the-scenes-google-quantum-ai-lab/"
+        },
+        {
+          "nome": "Departamento de Energia dos EUA · Supercondutividade",
+          "url": "https://www.energy.gov/science/doe-explainssuperconductivity"
+        },
+        {
+          "nome": "IBM · Refrigeradores de diluição e criostatos",
+          "url": "https://www.ibm.com/quantum/blog/modular-cryogenics"
+        },
+        {
+          "nome": "Bluefors · O percurso do sinal e do calor",
+          "url": "https://bluefors.com/stories/cryogenic-measurement-infrastructure-for-quantum-computing/"
+        },
+        {
+          "nome": "Bluefors · Ancoragem dos cabos em cada estágio",
+          "url": "https://bluefors.com/products/quantum-io/coaxial-wiring/"
+        },
+        {
+          "nome": "Bluefors · Como funciona a refrigeração por diluição",
+          "url": "https://bluefors.com/stories/how-does-a-dilution-refrigerator-work/"
+        },
+        {
+          "nome": "Bluefors · Blindagem, vácuo e estágios",
+          "url": "https://bluefors.com/stories/components-of-the-dilution-refrigerator-measurement-system/"
+        },
+        {
+          "nome": "IBM Quantum Learning · Noise and errors",
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/noise-and-errors"
+        },
+        {
+          "nome": "Popular Science · Visita fotográfica ao laboratório da IBM",
+          "url": "https://www.popsci.com/technology/in-photos-journey-to-the-center-of-a-quantum-computer/"
+        },
+        {
+          "nome": "IBM Quantum Learning · Superposition with Qiskit",
+          "url": "https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/superposition-with-qiskit"
+        },
+        {
+          "nome": "IBM Quantum Learning · Medição de um sistema",
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information"
+        },
+        {
+          "nome": "IBM Quantum Learning · Estado de vários sistemas",
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information"
+        },
+        {
+          "nome": "Richard P. Feynman · Simulating physics with computers",
+          "url": "https://link.springer.com/article/10.1007/BF02650179"
+        },
+        {
+          "nome": "Rončević et al. · A molecule with half-Möbius topology",
+          "url": "https://www.science.org/doi/10.1126/science.aea3321"
+        },
+        {
+          "nome": "IBM Research · Microscopia e simulação da molécula",
+          "url": "https://research.ibm.com/blog/half-mobius-molecule"
+        },
+        {
+          "nome": "Equipe de cálculo · Simulação da estrutura eletrônica",
+          "url": "https://arxiv.org/abs/2603.08696"
+        },
+        {
+          "nome": "Ars Technica · Análise independente do caso da molécula",
+          "url": "https://arstechnica.com/science/2026/03/quantum-computing-meets-the-mobius-molecule/"
+        },
+        {
+          "nome": "Google Research · Making quantum error correction work",
+          "url": "https://research.google/blog/making-quantum-error-correction-work/"
+        },
+        {
+          "nome": "Acharya et al. · Quantum error correction below the surface code threshold",
+          "url": "https://arxiv.org/abs/2408.13687"
+        },
+        {
+          "nome": "NIST · What Is Post-Quantum Cryptography?",
+          "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography"
+        },
+        {
+          "nome": "NCSC britânico · Preparing for Quantum-Safe Cryptography",
+          "url": "https://www.ncsc.gov.uk/paper/preparing-for-quantum-safe-cryptography"
+        },
+        {
+          "nome": "Centro Canadense de Segurança Cibernética · ITSAP.00.017",
+          "url": "https://www.cyber.gc.ca/en/guidance/preparing-your-organization-quantum-threat-cryptography-itsap00017"
+        },
+        {
+          "nome": "NIST · Chave pública",
+          "url": "https://csrc.nist.gov/glossary/term/public_key"
+        },
+        {
+          "nome": "NIST · Chave privada",
+          "url": "https://csrc.nist.gov/glossary/term/private_key"
+        },
+        {
+          "nome": "NIST · Security Considerations for Code Signing",
+          "url": "https://csrc.nist.gov/pubs/cswp/5/security-considerations-for-code-signing/final"
+        },
+        {
+          "nome": "NIST · Anúncio dos três primeiros padrões finais",
+          "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+        },
+        {
+          "nome": "NIST · FIPS 203, ML-KEM",
+          "url": "https://csrc.nist.gov/pubs/fips/203/final"
+        },
+        {
+          "nome": "NIST · FIPS 204, ML-DSA",
+          "url": "https://csrc.nist.gov/pubs/fips/204/final"
+        },
+        {
+          "nome": "NIST · FIPS 205, SLH-DSA",
+          "url": "https://csrc.nist.gov/pubs/fips/205/final"
+        },
+        {
+          "nome": "Apple Security Research · PQ3 no iMessage",
+          "url": "https://security.apple.com/blog/imessage-pq3/"
+        },
+        {
+          "nome": "NIST · Transição para os padrões pós-quânticos",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+        },
+        {
+          "nome": "NIST · Posicionamento sobre a migração",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
         }
       ]
     }

@@ -1,0 +1,227 @@
+{
+  "format": "16:9",
+  "cenas": [
+    {
+      "fala": "An AI agent can already use a quantum computer. Can it read this message? Access alone won't do it. Watch what one agent missed.",
+      "imagem": "A phone displays a fictional message from a lab. A cursor at a separate workstation submits a job. Its result opens on four dots in a row.",
+      "tela": "LAB   /   Your test results are attached.   /   FICTIONAL EXAMPLE",
+      "segundos": 10
+    },
+    {
+      "fala": "Here's a tiny version of the puzzle. Light up two dots. They can't be neighbors. These two are. The agent blamed the hardware.",
+      "imagem": "A line connects four positions labeled A, B, C and D. The readout has four cells labeled A, B, C, D over the values 1, 1, 0, 0. A and B light up. A bracket flags the adjacent pair.",
+      "tela": "TOY EXAMPLE   /   NO LIT NEIGHBORS   /   A B C D   /   1 1 0 0",
+      "segundos": 11
+    },
+    {
+      "fala": "In our example the numbers came back in this order. A, C, B, D. Swap those two labels. Same numbers. Now A and C light up, with a gap between them.",
+      "imagem": "The register order A C B D appears above the old labels. Only the two middle labels swap over the stationary digits. Lines from each one now lead to A and C. B goes dark. The dots stay in alphabetical order.",
+      "tela": "TOY EXAMPLE   /   READOUT ORDER   /   A C B D   /   1 1 0 0   /   A + C",
+      "segundos": 14
+    },
+    {
+      "fala": "Researchers at Pasqal, a company that builds quantum computers, reported a mix-up like this in a preprint. A human caught it. The agent ran a real experiment and misread the answer. What exactly could it do?",
+      "imagem": "The four-dot sketch shrinks into a diagram of a user's computer, a cloud service and a separate processor. A researcher checks the mapping. The lab message remains closed in the corner.",
+      "tela": "PASQAL   /   RESEARCH PREPRINT   /   JULY 2026   /   ILLUSTRATION",
+      "segundos": 17
+    },
+    {
+      "fala": "Take a separate example from Amazon Web Services. Its cloud service, Braket, lets researchers use quantum processors. Here, an AI agent on a regular computer writes and runs code for you.",
+      "imagem": "A new screen draws a boundary around the agent and its program on the user's machine. Two destinations appear. One is inside that boundary and the other is on the far side of the cloud.",
+      "tela": "AMAZON BRAKET   /   AGENT   /   LOCAL SIMULATOR   /   QUANTUM PROCESSOR",
+      "segundos": 14
+    },
+    {
+      "fala": "Here are a thousand runs of a tiny program. You either get three zeros or three ones. How many of these runs used a quantum chip? Zero. Both bars came from a local simulator.",
+      "imagem": "Two near-equal bars rise under 000 and 111. Hold the question. Pull back to show the chart inside the local simulator. The hardware lane is still empty.",
+      "tela": "AWS TUTORIAL   /   1,000 RUNS   /   000 × 493   /   111 × 507   /   LOCAL SIMULATION",
+      "segundos": 15
+    },
+    {
+      "fala": "To use hardware in this walkthrough, you pick a device, check the price and approve the job. The agent sends instructions. What happens next depends on the machine you picked.",
+      "imagem": "The simulated chart stays on the laptop. An illustrated approval control opens a path for a program. Cut back to the dots from the Pasqal example, under a separate heading.",
+      "tela": "ILLUSTRATED WORKFLOW   /   REVIEW COST   /   APPROVE JOB   /   BACK TO PASQAL",
+      "segundos": 14
+    },
+    {
+      "fala": "Remember the dots? In the Pasqal experiment, each one stood for an atom. A tightly focused laser holds a neutral atom in place like a pair of tweezers. Two states of the atom represent zero and one.",
+      "imagem": "The four fixed positions dissolve into four focused beams inside a cutaway vacuum chamber. One neutral atom sits in each focus. Two energy levels appear beside one atom.",
+      "tela": "NEUTRAL ATOMS   /   OPTICAL TWEEZERS   /   0   1   /   SCHEMATIC",
+      "segundos": 16
+    },
+    {
+      "fala": "That's one way to build a quantum bit, or qubit. So what's inside that giant gold chandelier you've seen in photos? That's a different machine. IBM builds qubits out of electrical circuits.",
+      "imagem": "Hard cut from the vacuum chamber to a separate superconducting system. Circle the small chip package on its bottom stage. Match the circle to a silicon wafer in a fabrication plant.",
+      "tela": "A QUANTUM BIT = A QUBIT   /   A DIFFERENT DESIGN   /   IBM   /   SUPERCONDUCTING CIRCUITS",
+      "segundos": 15
+    },
+    {
+      "fala": "Like many chips, these start with a silicon wafer. Engineers deposit metal and etch patterns. Zoom in. Two metal layers overlap, separated by an extremely thin insulator. That's a Josephson junction.",
+      "imagem": "Repeated chip outlines cover a wafer. A magnified circuit shows two broad capacitor pads connected across a small junction. The camera tips to reveal a much enlarged three-layer cross section.",
+      "tela": "SILICON WAFER   /   CAPACITOR   /   JOSEPHSON JUNCTION   /   SUPERCONDUCTOR · INSULATOR · SUPERCONDUCTOR   /   NOT TO SCALE",
+      "segundos": 16
+    },
+    {
+      "fala": "That junction gives the circuit an uneven ladder of energy levels. Tune a microwave pulse to the gap between the bottom two, and you can control them without easily hitting the third. There's zero and one.",
+      "imagem": "Evenly spaced marks on a comparison scale give way to an uneven scale. Show a slightly smaller second gap. A microwave signal addresses only the bottom pair. A thin line from a control cabinet leads to the chip.",
+      "tela": "ENERGY   /   0   1   2   /   MICROWAVE CONTROL   /   SCHEMATIC",
+      "segundos": 16
+    },
+    {
+      "fala": "First, cool the metal until it becomes superconducting. It carries direct current without resistance. Now go even colder. Why? Heat can change the qubit's state just like a deliberate pulse can.",
+      "imagem": "A temperature scale drops past a superconducting transition, then farther. One carefully timed pulse moves the energy marker. Reset. A thermal excitation moves it again at the wrong time.",
+      "tela": "SUPERCONDUCTING   /   CONTROL PULSE   /   UNWANTED HEAT   /   SCHEMATIC",
+      "segundos": 14
+    },
+    {
+      "fala": "The electronics that make the pulses sit at room temperature. Follow one cable down. It carries the signal, but it can also conduct heat. At each of these plates, engineers give some of that heat a place to go.",
+      "imagem": "A cutaway reveals the vacuum enclosure and nested shields. Trace a single control cable from the warm rack. At several anchor points, short heat arrows flow into successively colder plates. A filter lies along the signal path.",
+      "tela": "CUTAWAY   /   ROOM TEMPERATURE   /   THERMAL ANCHOR   /   COLDER",
+      "segundos": 16
+    },
+    {
+      "fala": "Those tiers are part of a dilution refrigerator. Near the bottom, one form of helium mixes into a liquid rich in another form. That absorbs heat. In this IBM machine, the chip sits roughly a hundredth of a degree above absolute zero.",
+      "imagem": "Pull back to the full stack. In a separate magnified diagram, helium-3 crosses into a helium-4-rich liquid in a mixing chamber. Heat flows in. The chip package is attached to the cold plate, outside the liquid.",
+      "tela": "DILUTION REFRIGERATOR   /   HELIUM-3   /   HELIUM-4-RICH LIQUID   /   IBM EXAMPLE   /   ABOUT 0.01 K",
+      "segundos": 17
+    },
+    {
+      "fala": "Down goes a control pulse. Back comes a readout signal. Ordinary electronics turn it into a zero or a one. Hang on. My laptop does zeros and ones. What's different?",
+      "imagem": "A pulse descends a control line. A distinct readout path lights up through an amplifier. The digit 0 reaches a laptop and lines up beside a classical bit on its screen.",
+      "tela": "CONTROL   /   READOUT   /   0 OR 1",
+      "segundos": 14
+    },
+    {
+      "fala": "A regular bit works like a switch. You can leave it set to zero or one. Let's start a qubit at zero, apply one operation called a Hadamard gate, and measure it.",
+      "imagem": "A switch has two stable positions. On a separate track, a qubit starts at 0 and passes through a square marked H. A meter at the end gives one digit per run.",
+      "tela": "IDEAL MODEL   /   START AT 0   /   H = HADAMARD   /   MEASURE",
+      "segundos": 15
+    },
+    {
+      "fala": "Fifty-fifty. Sounds like flipping a coin. Now start over. Do the exact same operation twice, without measuring in between. Place your bet. Still fifty-fifty?",
+      "imagem": "Show probabilities, not counts, for the first circuit. A second row gains an identical H. Hold on two prediction buttons for three seconds before revealing the outcome.",
+      "tela": "IDEAL PROBABILITIES   /   ONE H   /   0 · 50%   1 · 50%   /   TWO H GATES   /   YOUR PREDICTION?",
+      "segundos": 14
+    },
+    {
+      "fala": "Zero. Every time, in this ideal experiment. After that first step, the qubit was in a superposition. Each possible result has something called an amplitude. Picture those amplitudes as arrows. Their directions matter.",
+      "imagem": "The zero bar fills. Rewind the same row to just after the first H. Two equal arrows point right, one on a lane labeled 0 and the other on a lane labeled 1. The arrows remain separate from the probabilities.",
+      "tela": "TWO H GATES   /   0 · 100%   1 · 0%   /   SUPERPOSITION   /   AMPLITUDES",
+      "segundos": 16
+    },
+    {
+      "fala": "The second Hadamard splits each arrow into two contributions. Watch the one going from one to one. The gate reverses it. Now the arrows heading to one cancel. The ones heading to zero add up. That's interference.",
+      "imagem": "Show four paths through H. From 0, send a right-pointing arrow to each output. From 1, send a right-pointing arrow to 0. Highlight the path from 1 to 1 and reverse just that arrow. All four contributions have equal length. For 1, sum opposing arrows tip to tail. For 0, sum matching arrows. Reveal the probabilities.",
+      "tela": "SECOND H   /   1 TO 1 · REVERSE   /   INTERFERENCE   /   1 · CANCEL   /   0 · ADD   /   IDEAL MODEL",
+      "segundos": 17
+    },
+    {
+      "fala": "Now measure halfway through. Even if you discard that reading, you've left the qubit in zero or one. From either state, another Hadamard gives you fifty-fifty. The trick is controlling which possibilities reinforce each other before you measure.",
+      "imagem": "Insert a meter between the H gates on a third row. Both branches lead to equal final probabilities. Keep the three results visible together. Fade in the four atoms from the opening.",
+      "tela": "MEASURE HALFWAY   /   ONE H · 50–50   /   TWO H · ALWAYS 0   /   H, MEASURE, H · 50–50   /   IDEAL MODEL",
+      "segundos": 18
+    },
+    {
+      "fala": "With multiple qubits you can also get entanglement. Describing each qubit separately no longer tells you everything about the group. Electrons in molecules can behave that way too. Modeling them together gets expensive fast.",
+      "imagem": "One shared diagram spans several qubits. Separate cards for the individual qubits omit the relationships between them. Match the shared diagram to a group of electrons in a molecule.",
+      "tela": "ENTANGLEMENT   /   SHARED QUANTUM STATE   /   CONCEPTUAL VIEW",
+      "segundos": 16
+    },
+    {
+      "fala": "Back in 1982, physicist Richard Feynman put an idea in print. Why not use a quantum system we control to simulate one we want to understand? Here's what that looks like today.",
+      "imagem": "A timeline begins in 1982 with a small array opposite a molecule. The two diagrams stay aligned as the timeline advances to March 2026.",
+      "tela": "RICHARD FEYNMAN   /   1982   /   SIMULATING PHYSICS WITH COMPUTERS   /   2026",
+      "segundos": 14
+    },
+    {
+      "fala": "An international team used a microscope tip to make this thirteen-carbon ring with two chlorine atoms attached. Follow the twist in its electronic structure. A quarter turn per lap. One. Two. Three. Four laps to get back where you started.",
+      "imagem": "The tip works over a surface. Outline thirteen carbon sites and two attached chlorine atoms. Beside the ring, an orientation marker turns a quarter turn per lap. The nuclei remain still. There is no orbiting electron.",
+      "tela": "C₁₃Cl₂   /   ORBITAL ORIENTATION   /   1   2   3   4 LAPS   /   SCHEMATIC",
+      "segundos": 17
+    },
+    {
+      "fala": "How do you check that picture? The team mapped the pattern with a microscope. They compared it with a simulation combining data from an IBM quantum processor with calculations on ordinary computers. Both pointed to the twist.",
+      "imagem": "Two clearly labeled illustrative maps appear side by side. One has a microscope above it. The other has two arrows entering it, from a conventional computer and a quantum processor. Align the lobes without claiming a perfect match.",
+      "tela": "SCIENCE   /   MARCH 2026   /   MICROSCOPE   /   SIMULATION   /   SCHEMATIC RECONSTRUCTION",
+      "segundos": 17
+    },
+    {
+      "fala": "That's evidence about one molecule. It doesn't make the chip faster at everything. And sometimes, unlike in our opening puzzle, the hardware really does slip. Noise can spoil that interference.",
+      "imagem": "The paired diagrams shrink. Flash back to the mislabeled dots, then cut to the two-H model. A stray disturbance disrupts the cancellation in a separate schematic example.",
+      "tela": "LABELING ERROR   /   PHYSICAL ERROR   /   ILLUSTRATION",
+      "segundos": 13
+    },
+    {
+      "fala": "So engineers spread one qubit's worth of information across many physical qubits. Others check for signs of trouble without reading out the answer. The protected unit is called a logical qubit.",
+      "imagem": "A set of data qubits and separate check qubits fill the screen. Only the check results appear. A bracket around the encoded information reads one logical qubit.",
+      "tela": "PHYSICAL QUBITS   /   ERROR CHECKS   /   ONE LOGICAL QUBIT   /   SCHEMATIC",
+      "segundos": 14
+    },
+    {
+      "fala": "On Google's Willow chip, larger groups made fewer errors in a memory test. Keeping information intact is one step toward longer calculations.",
+      "imagem": "Three successively larger square patches appear. A memory icon remains visible. Close the diagram and return to the phone.",
+      "tela": "GOOGLE WILLOW   /   QUANTUM MEMORY TEST   /   FEWER ERRORS PER CYCLE",
+      "segundos": 10
+    },
+    {
+      "fala": "Back to your phone. There's a private lab report and a software update anyone can download. Why would both need cryptography?",
+      "imagem": "The phone from the opening shows the same fictional lab message and a second card for a software update. Hold the question across both cards.",
+      "tela": "FICTIONAL EXAMPLE   /   LAB   /   Your test results are attached.   /   SOFTWARE UPDATE AVAILABLE",
+      "segundos": 11
+    },
+    {
+      "fala": "Your phone and the lab's server need a shared secret to set up an encrypted connection. But they've never met. How do they agree on one? One way is to use public-key cryptography.",
+      "imagem": "Show a phone and a lab server on a public network. Different icons for public and private keys appear at the endpoints. Matching secret indicators appear only at the ends.",
+      "tela": "PRIVATE REPORT   /   ESTABLISH A SHARED SECRET   /   SIMPLIFIED CONNECTION",
+      "segundos": 16
+    },
+    {
+      "fala": "It uses pairs of keys. One can be public. The owner keeps the other private. The software publisher signs the update with its private key. A trusted public key lets your phone check the signer and detect changes.",
+      "imagem": "A software publisher signs a package. A phone checks the signature with a trusted public key. The package contents remain visible throughout. Both checks light up.",
+      "tela": "PUBLIC KEY   /   PRIVATE KEY   /   DIGITAL SIGNATURE   /   EXPECTED SIGNER?   /   UNCHANGED?",
+      "segundos": 17
+    },
+    {
+      "fala": "Some public-key protections depend on certain calculations being impractical. Quantum computers change what's practical for a few specific problems. Security agencies warn that a powerful enough, reliable quantum computer could put some current methods for both jobs at risk.",
+      "imagem": "Two brackets isolate the shared-secret step and signature check. A dotted outline marks a hypothetical future machine. The current lab and the agent remain distinct from this illustration. No document opens.",
+      "tela": "FUTURE RISK   /   SOME PUBLIC-KEY SYSTEMS   /   KEY ESTABLISHMENT   /   DIGITAL SIGNATURES",
+      "segundos": 18
+    },
+    {
+      "fala": "Nobody knows when. Imagine someone saves an encrypted copy of today's transmission, hoping it'll be readable years from now. A future upgrade can't change that old copy. How long would you want your medical history to stay private?",
+      "imagem": "A hypothetical archive holds a sealed, unreadable copy of today's encrypted transmission. An upgrade marker appears later on the timeline. The old copy stays unchanged. A line indicating the desired period of privacy stretches farther. No predicted date appears.",
+      "tela": "HYPOTHETICAL   /   ENCRYPTED COPY   /   TODAY   /   UPGRADE   /   YEARS OF PRIVACY",
+      "segundos": 18
+    },
+    {
+      "fala": "Upgrading devices and services takes years. That's why post-quantum cryptography is going into products now. It runs on ordinary hardware, with protection designed for both conventional and future quantum computers.",
+      "imagem": "On the phone, a software layer changes while its ordinary processor stays in place. A row of different device types highlights the scope of a rollout.",
+      "tela": "POST-QUANTUM CRYPTOGRAPHY   /   RUNS ON CONVENTIONAL HARDWARE",
+      "segundos": 14
+    },
+    {
+      "fala": "In August 2024, the U.S. National Institute of Standards and Technology finalized its first three post-quantum standards. One helps two devices establish a shared secret. The other two are for digital signatures. Remember those two notifications?",
+      "imagem": "The report and update return in separate columns. One standard enters the left column and two enter the right. Keep all names visible after the narration.",
+      "tela": "NIST   /   AUG 2024   /   SHARED SECRET · ML-KEM   /   DIGITAL SIGNATURES · ML-DSA · SLH-DSA",
+      "segundos": 16
+    },
+    {
+      "fala": "Apple got an earlier start. In February 2024, it announced P Q three for iMessage. On supported devices, the protocol combines traditional and post-quantum methods when a chat starts and when it refreshes keys. All on an ordinary phone.",
+      "imagem": "Rewind the calendar from August to February 2024. Cut to a separate illustrated iMessage conversation between supported devices. Two strands meet at the start and at a later key refresh. Keep the standards list offscreen.",
+      "tela": "SEPARATE EXAMPLE   /   FEB 2024   /   Apple iMessage   /   PQ3   /   SUPPORTED DEVICES   /   START   /   KEY REFRESH",
+      "segundos": 19
+    },
+    {
+      "fala": "Back to those dots. An agent helped turn a research question into a real experiment. Now fix its mistake. Give it perfect judgment. Could it read our private report just by using that processor?",
+      "imagem": "A and B light up. The readout labels change to A C B D, and A and C light up. A check confirms the right interpretation. Keep the same processor in frame and bring the lab message back beside it.",
+      "tela": "CORRECTED LABELS   /   A + C   /   SAME PROCESSOR",
+      "segundos": 15
+    },
+    {
+      "fala": "No. That risk requires a far more capable, reliable quantum computer, whoever presses Run. We're upgrading protection today because some things you send in seconds need to stay private for a lifetime.",
+      "imagem": "The present lab processor stays where it is. A dotted outline of a hypothetical future machine appears farther along the timeline. The report remains sealed. An instant labeled Send expands into a lifetime of privacy. The owner locks the phone.",
+      "tela": "FUTURE RISK   /   SEND   /   A LIFETIME OF PRIVACY",
+      "segundos": 13.8
+    }
+  ]
+}

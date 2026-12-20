@@ -1,0 +1,61 @@
+{
+  "dataUTC": "2026-12-20",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "Total de créditos por intervalo de dois segundos da tomada, confirmado pela variação de uso do respectivo registro no histórico. Sem recibo de preço monetário.",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {
+      "id": "abertura",
+      "modelo": "eleven_v4",
+      "utc": "20:51:16Z",
+      "estimativa": 1945,
+      "consumo": 856,
+      "sha256": "5488c4beaa06b56c1469b6293375b88010dc2c05b9e154a746596581036ed86f",
+      "alinhamento": "8f480801c68b6665d04e1f9abc390b924a85543fba4a647ca5ce58f87ddeca0a",
+      "voz": "chris"
+    },
+    {
+      "id": "refrigerador",
+      "modelo": "eleven_v4",
+      "utc": "21:41:55Z",
+      "estimativa": 804,
+      "consumo": 354,
+      "sha256": "9248fda2c237d31be90189300718162d3902ffe8c108df32fb081c355facfe1f",
+      "alinhamento": "f0813bbd7c19ff11b5ef10a232a6058694da8ca32782033daaf212db9c72571b",
+      "voz": "chris"
+    },
+    {
+      "id": "interferencia",
+      "modelo": "eleven_v4",
+      "utc": "21:42:21Z",
+      "estimativa": 995,
+      "consumo": 438,
+      "sha256": "83eb318fc1128b9429e3e1b48ece25ad9568da04b8790938f63a7b5fb6821419",
+      "alinhamento": "1783eb3a36a549c8ba2a88f1e21e3151bcb0760ed00bafe478dd04806c3a4468",
+      "voz": "chris"
+    },
+    {
+      "id": "molecula",
+      "modelo": "eleven_v4",
+      "utc": "21:42:44Z",
+      "estimativa": 1396,
+      "consumo": 614,
+      "sha256": "b15f999b2e4c878fc220e7a4bda14e83c7715562a1d5a940067e20d88fd55cfe",
+      "alinhamento": "5eb992012a0af02130775edaf95cbf87aa989bf86f8e8f224a8f1b4d88af3f8e",
+      "voz": "chris"
+    },
+    {
+      "id": "privacidade",
+      "modelo": "eleven_v4",
+      "utc": "21:43:24Z",
+      "estimativa": 2122,
+      "consumo": 934,
+      "sha256": "df476e6d95e74c443e359ac15ab3a1311040a1b618550ee2349876b8484984f6",
+      "alinhamento": "e15a2a356b248f83ae473f5da381359899836552425cde33f7755f956fe8e781",
+      "voz": "chris"
+    }
+  ],
+  "reprocessamentosPagos": 0,
+  "totalCreditos": 3196
+}
