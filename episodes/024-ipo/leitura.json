@@ -1,0 +1,65 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "How do you raise eighteen point six million dollars, six bucks at a time?",
+      "imagem": "A printing press kicks out a single illustrated share with a vivid orange stripe. A mechanical counter above it flips from the offer price to the full amount with a question mark.",
+      "tela": "LIS   /   1 SHARE   /   $6   /   $18,600,000?"
+    },
+    {
+      "fala": "Watch the share with the orange stripe. It's about to change hands twice.",
+      "imagem": "The share spins past two buyer silhouettes. The camera locks onto the stripe. Two empty handoff markers wait above it.",
+      "tela": "LIS   /   1 SHARE   /   1   /   2"
+    },
+    {
+      "fala": "L I S Technologies is developing a way to use lasers to help make fuel for nuclear power plants.",
+      "imagem": "Push into the engraving on the share. A beam lights up an illustration of a power plant and then the power lines leading to a city.",
+      "tela": "LIS Technologies   /   LASER RESEARCH   /   NUCLEAR POWER"
+    },
+    {
+      "fala": "To help pay for that research, the company sold stock to the public for the first time. That's an initial public offering, or IPO.",
+      "imagem": "Pull out to the company. A press feeds new shares toward a group of investors. Money travels back toward the company. The initials lift out of the full name of the sale.",
+      "tela": "LIS   /   NEW SHARES   /   PUBLIC   /   INITIAL PUBLIC OFFERING   /   IPO"
+    },
+    {
+      "fala": "Say I bought this one for six bucks. I now own a tiny piece of the company.",
+      "imagem": "In an example of the first sale, the striped share goes from the company to the narrator and six dollars goes the other way before fees. Marker one lights up. A small segment of an ownership diagram glows beside the new owner.",
+      "tela": "EXAMPLE   /   1   /   2   /   LIS   /   ME   /   1 SHARE   /   $6   /   BEFORE COSTS   /   PART OWNER"
+    },
+    {
+      "fala": "Picture a stack of a hundred thousand shares. At six dollars each, that's six hundred thousand dollars.",
+      "imagem": "The single share becomes the top of an illustrated stack. Its paper band shows how many shares the stack represents. The price clicks into place and the counter lands on the subtotal.",
+      "tela": "100,000 SHARES   /   × $6   /   $600,000"
+    },
+    {
+      "fala": "Now zoom out. It takes thirty-one of those stacks to show all three point one million shares L I S sold.",
+      "imagem": "Pull back as the stacks fill three rows of ten and one more slides in. A running count stops at 31. The camera holds so the viewer can see the extra stack.",
+      "tela": "31 × 100,000   /   3,100,000 SHARES   /   LIS IPO   /   CLOSED DEC 17, 2026"
+    },
+    {
+      "fala": "Multiply by six, and there's your eighteen point six million dollars. That's before costs.",
+      "imagem": "All 31 stacks stay in view as the same counter from the opening solves the equation. The question mark becomes a stamp.",
+      "tela": "3,100,000 × $6   /   $18,600,000   /   GROSS   /   BEFORE COSTS"
+    },
+    {
+      "fala": "Out of every six bucks, the firms that handled the sale took thirty-nine cents.",
+      "imagem": "A single six-dollar strip emerges from the press. The blade cuts off a small piece in proportion to the fee. The two amounts separate.",
+      "tela": "PER SHARE   /   $6.00   /   39¢ FEE   /   $5.61   /   BEFORE OTHER COSTS"
+    },
+    {
+      "fala": "After that fee and other expenses, the company expected to keep about sixteen point four million dollars.",
+      "imagem": "The press prints a receipt for the whole deal. The gross amount and estimated total costs lead to the estimated net. The orange stripe peeks out behind the receipt.",
+      "tela": "LIS IPO   /   GROSS $18.6M   /   EST. TOTAL COSTS −$2.2M   /   EST. NET $16.4M"
+    },
+    {
+      "fala": "Remember that stripe? Imagine you pay me ten bucks for that same share. How much of your ten goes to L I S?",
+      "imagem": "The striped share returns to the narrator. In a hypothetical second sale it moves from the narrator toward the viewer. The viewer's ten dollars pauses between the narrator and the company. The example label stays visible.",
+      "tela": "RESALE EXAMPLE   /   1   /   2   /   ME   /   YOU   /   1 SHARE   /   $10   /   LIS   /   $?"
+    },
+    {
+      "fala": "Zero. You get the share. I get the ten. The first time, the company was selling. This time, it was me.",
+      "imagem": "The money lands with the narrator. The striped share lands with the viewer. The second handoff lights up. The company's counter reads zero. A two-step replay highlights each seller in turn and holds before the channel's follow invitation.",
+      "tela": "RESALE EXAMPLE   /   LIS $0   /   ME $10   /   YOU   /   1 SHARE   /   1   LIS → ME   /   2   ME → YOU   /   SELLER"
+    }
+  ]
+}

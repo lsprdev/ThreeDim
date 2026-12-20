@@ -61,7 +61,7 @@ test('A inclusão atualiza guia, painel e histórico somente depois de validar a
 test('A rotação fornece o histórico real, sem contar testes de estilo ou o encerramento separado', () => {
   const canal=catalogoPautas()
   const historico=canal.colecao()
-  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore'}
+  const esperados = {anc:'017-anc',starship:'019-starship',banho:'020-gpu',mar:'021-mar',antena:'022-antena',arvore:'023-arvore',ipo:'024-ipo'}
   const videos = new Map(historico.arquivo.map(p=>[p.id,p.video.episodio]))
   for (const [id,episodio] of Object.entries(esperados)) {
     assert(historico.produzidas.includes(id))
@@ -73,12 +73,15 @@ test('A rotação fornece o histórico real, sem contar testes de estilo ou o en
   assert.equal(canal.resolver('2026-12-16','mar').video.tempo,'1 min 15 s')
   assert.equal(canal.resolver('2026-12-17','antena').video.tempo,'1 min 29 s')
   assert.equal(canal.resolver('2026-12-17','arvore').video.tempo,'1 min 30 s')
+  assert.equal(canal.resolver('2026-12-16','ipo').video.tempo,'1 min 17 s')
   assert.deepEqual(compararProduzidos({...historico,produzidas:Object.keys(esperados)},[
     {id:'banho',nome:'Novo título'},
     {id:'mesma-pergunta',gancho:'WHY would you put a launchpad on a ship!'},
     {id:'outra-antena',gancho:'How did an antenna this big fit inside that rocket?'},
-    {id:'natal',gancho:'Which part of this Christmas tree is real?'}
-  ]),[{id:'banho',produzido:'banho'},{id:'mesma-pergunta',produzido:'mar'},{id:'outra-antena',produzido:'antena'},{id:'natal',produzido:'arvore'}])
+    {id:'natal',gancho:'Which part of this Christmas tree is real?'},
+    {id:'outra-oferta',gancho:'How can six-dollar shares add up to an $18.6 million IPO?'}
+  ]),[{id:'banho',produzido:'banho'},{id:'mesma-pergunta',produzido:'mar'},{id:'outra-antena',produzido:'antena'},{id:'natal',produzido:'arvore'},
+      {id:'outra-oferta',produzido:'ipo'}])
 })
 
 test('Sem a edição antiga, mantém os vídeos, as fontes da favorita e o acesso à nova edição', t => {

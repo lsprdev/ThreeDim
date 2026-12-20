@@ -1,0 +1,18 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "How do you raise eighteen point six million dollars, six bucks at a time? Watch the share with the orange stripe. It's about to change hands twice. L I S Technologies is developing a way to use lasers to help make fuel for nuclear power plants. To help pay for that research, the company sold stock to the public for the first time. That's an initial public offering, or IPO. Say I bought this one for six bucks. I now own a tiny piece of the company. Picture a stack of a hundred thousand shares. At six dollars each, that's six hundred thousand dollars. Now zoom out. It takes thirty-one of those stacks to show all three point one million shares L I S sold. Multiply by six, and there's your eighteen point six million dollars. That's before costs. Out of every six bucks, the firms that handled the sale took thirty-nine cents. After that fee and other expenses, the company expected to keep about sixteen point four million dollars. Remember that stripe? Imagine you pay me ten bucks for that same share. How much of your ten goes to L I S? Zero. You get the share. I get the ten. The first time, the company was selling. This time, it was me."
+    },
+    {
+      "id": "impressora",
+      "type": "effect",
+      "seconds": 2.4,
+      "text": "One fast thermal receipt printer cycle, close dry studio foley. Tactile stepper motor rapidly feeds a strip of paper in two short rattling bursts, then a sharp mechanical cutter snaps and the motor stops. No beeps, no voices, no music."
+    }
+  ]
+}

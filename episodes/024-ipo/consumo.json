@@ -1,0 +1,28 @@
+{
+  "dataUTC": "2026-12-18",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "padrão de character-stats",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {
+      "id": "voz",
+      "modelo": "eleven_v4",
+      "utc": "18:35:14Z",
+      "estimativa": 1148,
+      "consumo": 505,
+      "sha256": "13af204b4692fb2dc36b88dd2be882fdc918b54ca0c96aaaddb0a16bc6ab067c",
+      "voz": "liam"
+    },
+    {
+      "id": "impressora",
+      "modelo": "eleven_text_to_sound_v3",
+      "utc": "18:35:20Z",
+      "estimativa": 96,
+      "consumo": 26,
+      "sha256": "d7eb46324ca906f0cc576692b9061fb01f26af33d7352fcc8e18ee80d5764ea8"
+    }
+  ],
+  "reuso": [],
+  "reprocessamentosPagos": 0
+}

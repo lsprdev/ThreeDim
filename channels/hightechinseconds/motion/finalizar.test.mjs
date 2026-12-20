@@ -279,3 +279,41 @@ test('o Short da árvore explica a simulação e mantém a locução e as legend
     assert.equal(srt.match(/ --> /g).length, 63)
   }
 })
+
+test('maços, desconto por ação e líquido estimado do IPO fecham com o prospecto', () => {
+  const base = 'episodes/024-ipo/'
+  const { oferta } = ler(base + 'edicao.json')
+  const modelo = ler(base + 'modelos.json')
+  const porPilha = oferta.porPilha * oferta.precoCentavos / 100
+  assert.equal(modelo.instancias, 31)
+  assert.equal(modelo.instancias * oferta.porPilha, oferta.acoes)
+  assert.equal(oferta.acoes, 3_100_000)
+  assert.equal(porPilha, 600_000)
+  assert.equal(modelo.instancias * porPilha, oferta.bruto)
+  assert.equal(oferta.bruto, 18_600_000)
+  assert.equal(oferta.acoes * oferta.comissaoCentavos / 100, 1_209_000)
+  assert.equal(oferta.precoCentavos - oferta.comissaoCentavos, 561)
+  assert.equal(oferta.bruto - oferta.liquidoEstimado, 2_200_000)
+  assert.equal(oferta.liquidoEstimado, 16_400_000)
+})
+
+test('o IPO distingue a revenda hipotética e preserva a resposta com os três encerramentos', () => {
+  const base = 'episodes/024-ipo/'
+  const corpo = ler(base + 'edicao.json')
+  const voz = ler(base + 'audio.json')
+  const { cenas } = ler(base + 'leitura.json')
+  assert.equal(voz.voice, 'liam')
+  assert.equal(cenas.map(c => c.fala).join(' '), voz.items.find(i => i.id === 'voz').text)
+  assert(cenas.some(c => c.fala.includes('expected to keep about') && c.tela.includes('EST. NET')))
+  assert.equal(corpo.oferta.revendaHipotetica, 10)
+  assert(cenas.at(-2).fala.includes('Imagine') && cenas.at(-2).tela.includes('RESALE EXAMPLE'))
+  assert(cenas.at(-1).tela.includes('LIS $0') && cenas.at(-1).tela.includes('ME $10'))
+  assert.equal(corpo.finalizacao.quadros, corpo.legendas.at(-1)[1] * corpo.fps)
+  assert.equal(corpo.quadros + finais.quadros, 2316)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    assert(srt.includes('it was me.\n\n52\n00:01:15,000 --> '))
+    assert(srt.endsWith(' --> 00:01:17,200\n' + opcao.legendagem.at(-1)[2] + '\n'))
+    assert.equal(srt.match(/ --> /g).length, 53)
+  }
+})

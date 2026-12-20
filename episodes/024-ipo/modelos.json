@@ -1,0 +1,41 @@
+{
+  "modelo": "prensa.glb",
+  "versao": 1,
+  "origem": "Modelagem original do ThreeDim para o episódio 024. Proporções ilustrativas.",
+  "blender": "5.3.1",
+  "fonte": "modelar.py",
+  "sha256": "88bfa5f669585edb306493f3ab6ad6f8324e1fee03eb2963989b09d2c9f3f424",
+  "grupos": [
+    "Prensa",
+    "Rolo",
+    "Lamina",
+    "Acao",
+    "Pilha"
+  ],
+  "materiais": [
+    "Aresta",
+    "Aro",
+    "Aço",
+    "Borracha",
+    "Cinta",
+    "Esmalte",
+    "Ferro",
+    "Gravura",
+    "Latão",
+    "Papel",
+    "Prata",
+    "Risco",
+    "Sinal",
+    "Sombra",
+    "Tala",
+    "Tinta",
+    "Verso",
+    "Vincos",
+    "Visor"
+  ],
+  "folha": [
+    600,
+    300
+  ],
+  "instancias": 31
+}
