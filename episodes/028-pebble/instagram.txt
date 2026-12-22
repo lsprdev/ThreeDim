@@ -1,0 +1,9 @@
+Watch the 8. Can you tell when the backlight switches on?
+
+In daylight, the pale background of the Pebble Time 2’s display reflects more light than the digits. Cover the 8 and it fades. Try again with the backlight on and light comes through from behind.
+
+Same watch. Same time. Two ways to light up the pixels.
+
+Original 3D model, simulated lighting and music by @HighTechInSeconds. AI narration with ElevenLabs. Based on Pebble’s backlight guide and Newhaven Display’s LCD diagrams.
+
+#PebbleTime2 #Smartwatch #HowItWorks

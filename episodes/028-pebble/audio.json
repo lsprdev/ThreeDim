@@ -1,0 +1,12 @@
+{
+  "channel": "hightechinseconds",
+  "format": "9:16",
+  "voice": "liam",
+  "items": [
+    {
+      "id": "voz",
+      "type": "speech",
+      "text": "Why is this watch easier to read in the sun? The backlight's off. Keep your eye on the eight. See it fade under my hand? That's the clue. Pebble designed its Time Two smartwatch so you can check the time outdoors without turning on a light. Up close, that eight is a pattern of tiny squares. Each pixel in this liquid crystal display controls how much light you see. Sunlight goes in through the front and bounces back. The background sends a lot back to your eyes. The eight sends much less. Now, lights out. Where'd the eight go? The battery's still powering the watch. The pattern's still there. There's just no light to reflect. Switch on the backlight. Now light passes through those same pixels from behind. There's our eight. Pass a hand over it again. This time, you can still read it. That's a transflective screen. It can transmit light from behind, or reflect light from outside. In the sun, daylight does the lighting for you."
+    }
+  ]
+}

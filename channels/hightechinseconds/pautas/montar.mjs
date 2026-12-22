@@ -68,6 +68,11 @@ export function ordenar(dados) {
     return { ...tratarFormato(p,perfil), ...classificar(p.notas) }
   })
   for (const item of dados.agenda) assert(ids.has(item.pauta) && item.acao && item.texto)
+  if (resumo.acrescimos!==undefined) {
+    const novos=resumo.acrescimos
+    assert(Array.isArray(novos) && new Set(novos).size===novos.length && novos.every(id=>ids.has(id)),
+      'A ampliação deve listar apenas pautas desta edição, sem repetir identificadores.')
+  }
   lista.sort((a,b) => b.nota - a.nota || [0,1,3,2,4].reduce((d,i) => d || b.notas[i] - a.notas[i], 0))
   const plano = planejarSemana(dados.semana, lista, perfil.publishingGoals)
   return { ...dados, ...plano, pesos, pautas: lista.map((p,i) => ({ ...p, posicao: i+1 })) }
@@ -86,6 +91,10 @@ export function tabela(d) {
     '# Pautas do @HighTechInSeconds · ' + dia, '',
     '[Guia do canal](../README.md) · [Fichas e referências](' + d.data + '.json) · [Critérios de pesquisa](../../../.agents/skills/pautas-tech/references/fontes.md#prioridade)', '',
     'Use `make painel` para abrir a [tier list mais recente](http://127.0.0.1:4317/painel) no navegador, escolher favoritas e comparar os ganchos. Para consultar esta edição em arquivo, rode `node channels/hightechinseconds/pautas/montar.mjs ' + d.data + '` e abra `local/channels/hightechinseconds/pautas/' + d.data + '.html`.', '',
+    ...(l.acrescimos?.length ? [
+      '[Ver apenas as novidades no painel](http://127.0.0.1:4317/painel?edicao='+d.data+'#novas) · '+
+        l.acrescimos.length+' de '+d.pautas.length+' pautas. Use os filtros de formato para escolher o próximo vídeo.', ''
+    ] : []),
     ...guiaDaSemana(d),
     '## Prioridades da rodada', '',
     ...d.agenda.map(a => '- **' + a.acao + ' · ' + d.pautas.find(p => p.id === a.pauta).nome + '** — ' + a.texto),

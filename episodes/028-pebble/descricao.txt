@@ -1,0 +1,18 @@
+Why Is This Watch Easier to Read in the Sun?
+
+Keep your eye on the 8 in 10:08. A shadow sweeps over the face of a Pebble Time 2. The first time, the 8 almost disappears. The second time, you can still read it. What changed?
+
+The pale background reflects more daylight than the dark digits do. In the dark, switch on the backlight and light travels through the same pixels from behind. Both paths fit inside one transflective LCD.
+
+We built a 3D model and drew our own watch face to show how the light travels. The diagrams simplify the display layers. Brightness and shadow are illustrative.
+
+Pebble’s guide to the backlight
+https://help.repebble.com/en/articles/15277496-backlight
+
+How LCDs use light
+https://support.newhavendisplay.com/hc/en-us/articles/4415451319063-LCD-Types-and-Modes
+
+Original animation, music and sound design by @HighTechInSeconds
+AI narration with ElevenLabs
+
+#PebbleTime2 #LCD #HowItWorks

@@ -1,0 +1,55 @@
+{
+  "format": "9:16",
+  "cenas": [
+    {
+      "fala": "Why is this watch easier to read in the sun? The backlight's off.",
+      "tela": "OUR 3D MODEL / 10:08 / BACKLIGHT OFF",
+      "imagem": "A hand shadow slides off a silver watch in bright daylight. The pale face brightens and the black digits stand out. A crossed-out lamp stays beside the watch."
+    },
+    {
+      "fala": "Keep your eye on the eight. See it fade under my hand? That's the clue.",
+      "tela": "10:08 / BACKLIGHT OFF",
+      "imagem": "In a close-up the hand shadow covers just the right side of the face. The eight gets harder to see. The ten stays in the sun. The shadow lifts."
+    },
+    {
+      "fala": "Pebble designed its Time Two smartwatch so you can check the time outdoors without turning on a light.",
+      "tela": "PEBBLE TIME 2 / 10:08",
+      "imagem": "The watch turns to show its steel rim, side buttons and blue strap. Its face stays visible. The camera moves in on the edge of the eight."
+    },
+    {
+      "fala": "Up close, that eight is a pattern of tiny squares. Each pixel in this liquid crystal display controls how much light you see.",
+      "tela": "LIQUID CRYSTAL DISPLAY / LCD / PIXELS",
+      "imagem": "The edge of the eight fills the frame. A grid resolves into a dark pixel beside a pale one. The pair tips into a simplified side view."
+    },
+    {
+      "fala": "Sunlight goes in through the front and bounces back. The background sends a lot back to your eyes. The eight sends much less.",
+      "tela": "LIGHT PATHS / REFLECT / BACKLIGHT OFF",
+      "imagem": "In a diagram, rays from a sun pass into the front of the display, turn around inside it and travel out to an eye. The pale pixel returns a strong beam. The dark pixel returns a faint one. The lamp behind both stays off."
+    },
+    {
+      "fala": "Now, lights out. Where'd the eight go?",
+      "tela": "10:08 / BACKLIGHT OFF",
+      "imagem": "The whole watch comes back. Room light drops to black, taking the time with it. A fine outline marks the watch in the dark."
+    },
+    {
+      "fala": "The battery's still powering the watch. The pattern's still there. There's just no light to reflect.",
+      "tela": "WATCH ON / BACKLIGHT OFF / PIXEL MAP / 10:08",
+      "imagem": "Beside the dark watch a battery icon stays lit. A separate dotted outline labeled PIXEL MAP shows the same digits. The actual face stays black."
+    },
+    {
+      "fala": "Switch on the backlight. Now light passes through those same pixels from behind. There's our eight.",
+      "tela": "LIGHT PATHS / TRANSMIT / BACKLIGHT ON / 10:08",
+      "imagem": "In the same side view, a lamp glows behind the display. Light travels forward through the pixels toward the eye. The dark pixel lets less through. The watch reappears with the same time on a cool white face."
+    },
+    {
+      "fala": "Pass a hand over it again. This time, you can still read it.",
+      "tela": "10:08 / BACKLIGHT ON",
+      "imagem": "In dim light the hand shadow sweeps across the blue strap, steel rim and face along the same path. The lit eight remains clear."
+    },
+    {
+      "fala": "That's a transflective screen. It can transmit light from behind, or reflect light from outside. In the sun, daylight does the lighting for you.",
+      "tela": "TRANSFLECTIVE / TRANSMIT / REFLECT / 10:08 / BACKLIGHT OFF",
+      "imagem": "Two small diagrams show the two paths side by side under TRANSFLECTIVE. Back on the watch, daylight returns. The backlight switches off and the eight stays sharp in the sun."
+    }
+  ]
+}

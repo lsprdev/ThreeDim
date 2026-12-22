@@ -1,10 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { comEncerramento, escolher } from './rotacao.mjs'
 import { legendas } from './finalizar.mjs'
+import { exportar } from './render.mjs'
 import { aquecimento, duracao, legivel } from '../../../episodes/020-gpu/calor.mjs'
 import { fala, rota, validar } from '../../../episodes/021-mar/rota.mjs'
 import { articular, alturaRelativa, limiteFt2, nomes, pisoFt2 } from '../../../episodes/022-antena/antena.mjs'
@@ -412,4 +414,43 @@ test('o filme horizontal reutiliza a abertura e mantém os nove capítulos em si
   const ultimo=filme.planos.at(-1)
   assert.equal(ultimo.nome,'bloquear')
   assert.equal(ultimo.fim,q)
+})
+
+test('o Pebble preserva as duas sombras, a fala aprovada e a resposta antes de cada convite', () => {
+  const ep = 'episodes/028-pebble/'
+  const corpo = ler(ep+'edicao.json'), audio = ler(ep+'audio.json')
+  const {cenas} = ler(ep+'leitura.json')
+  assert.equal(audio.voice, 'liam')
+  const fala = audio.items[0].text
+  assert.equal(cenas.map(c=>c.fala).join(' '), fala)
+  assert.equal(corpo.legendas.map(l=>l[2].replace('\n',' ')).join(' ').replace('Time 2','Time Two'), fala)
+  assert.equal(corpo.voz[0].sha256, ler(ep+'consumo.json').tomadas[0].sha256)
+  assert.equal(cenas[1].tela, '10:08 / BACKLIGHT OFF')
+  assert.equal(cenas[8].tela, '10:08 / BACKLIGHT ON')
+  assert.equal(corpo.cenas.length, 10)
+  assert(corpo.cenas.every((c,j)=>c.ini===(j?corpo.cenas[j-1].fim:0) && c.fim>c.ini))
+  assert.equal(corpo.cenas.at(-1).fim, corpo.finalizacao.quadros)
+  assert.equal(corpo.palavras.flat().length, fala.split(' ').length)
+  for (const opcao of finais.opcoes) {
+    const srt = legendas(corpo, finais, opcao)
+    assert(srt.includes('lighting for you.\n\n36\n00:00:55,767 --> '))
+    assert(srt.endsWith(' --> 00:00:57,967\n'+opcao.legendagem.at(-1)[2]+'\n'))
+    assert.equal(srt.match(/ --> /g).length, 37)
+  }
+})
+
+test('Pulso aceita um corte de duração periódica sem alterar a contagem de quadros', async t => {
+  const cache = mkdtempSync(join(tmpdir(), 'htis-corte-'))
+  t.after(() => rmSync(cache, { recursive: true, force: true }))
+  const width=90, height=160, fps=30, frames=5
+  const mix=join(cache,'mix.wav')
+  const gerar = (...args) => execFileSync('ffmpeg', ['-v','error','-nostdin','-f','lavfi','-i',...args])
+  gerar('anullsrc=r=48000:cl=stereo','-af','atrim=end_sample=8000',mix)
+  const png=gerar('color=c=blue:s=90x160','-frames:v','1','-c:v','png','-f','image2pipe','-')
+  await exportar({width,height,fps,quadro:async()=>png},
+    {cache,out:cache,chave:'teste',frames,mix,arquivo:'teste'})
+  const video = JSON.parse(execFileSync('ffprobe', ['-v','error','-select_streams','v:0',
+    '-show_entries','stream=nb_frames,duration','-of','json',join(cache,'teste.mp4')])).streams[0]
+  assert.equal(Number(video.nb_frames), frames)
+  assert.equal(Number(video.duration), 0.166667)
 })

@@ -320,6 +320,46 @@ test('A pesquisa de 20/12 preserva o histórico e entrega a semana de Natal com 
   assert.equal(tabela(d),ler('2026-12-20.md'),'Recrie o guia da edição com --guia.')
 })
 
+test('A ampliação de 22/12 mantém os 17 vídeos previstos e as comparações da pesquisa', () => {
+  const d=ordenar(JSON.parse(ler('2026-12-22.json')))
+  const {pautas,semana}=d
+  const anteriores=['16','17','20'].flatMap(dia=>JSON.parse(ler('2026-12-'+dia+'.json')).pautas)
+  const ganchos=p=>[p.gancho,p.alternativa,p.outroFormato?.gancho].filter(Boolean)
+  const usados=new Set(anteriores.flatMap(ganchos))
+  for (const p of pautas) {
+    assert(!anteriores.some(a=>a.id===p.id || a.nome===p.nome),p.id)
+    for (const gancho of ganchos(p)) {
+      assert(!usados.has(gancho),gancho)
+      usados.add(gancho)
+    }
+    if (p.formato==='YouTube') {
+      assert.equal(p.planoLongo.capitulos.reduce((s,c)=>s+c.segundos,0),p.segundos,p.id)
+    }
+  }
+  assert(pautas.filter(p=>p.formato==='Short').length>=31)
+  assert(pautas.filter(p=>p.formato==='YouTube').length>=6)
+  assert(pautas.filter(p=>p.outroFormato).length>=15)
+  assert(new Set(pautas.flatMap(p=>p.fontes.map(f=>f.url))).size>=135)
+  assert.deepEqual([semana.inicio,semana.dias.at(-1).data],['2026-12-23','2026-12-29'])
+  assert.deepEqual([semana.curtos,semana.longos,semana.total],[14,3,'40 min 33 s'])
+  assert.deepEqual(semana.dias.map(dia=>[...dia.curtos,dia.longo??null]),[
+    ['escape','ruby41',null],['rede50','arco','kimi-video'],['spindle','apollo-mix',null],
+    ['calor-local','mapa-denso',null],['escritorios','pesos-manuais','tampa'],
+    ['paraph','linux-mac',null],['nomes-mapa','zotero-abas','voz-minima']
+  ])
+  assert.deepEqual(semana.reservas,['perna-chips','fim-dos-fios'])
+  const grade=new Set(semana.dias.flatMap(dia=>[...dia.curtos,dia.longo]))
+  const novas=pautas.filter(p=>d.leitura.acrescimos.includes(p.id))
+  assert(novas.length>=20 && novas.every(p=>!grade.has(p.id)))
+  assert(novas.filter(p=>p.formato==='YouTube').length>=3)
+  const html=pagina(d,false)
+  for (const id of ['perna-chips','energia-usb','lote-rayson','escape','rede50','kimi-video']) {
+    assert(pautas.some(p=>(p.ensaio??p.id)===id))
+    assert(html.includes('<template id="'+id+'">'))
+  }
+  assert.equal(tabela(d),ler('2026-12-22.md'),'Recrie o guia da edição com --guia.')
+})
+
 test('Rejeita links inseguros, fontes repetidas e contagens inconsistentes', () => {
   for (const alterar of [
     d=>d.pautas[0].fontes[0].url='javascript:alert(1)',
@@ -328,6 +368,8 @@ test('Rejeita links inseguros, fontes repetidas e contagens inconsistentes', () 
     d=>d.pautas[0].fontes.push(d.pautas[0].fontes[0]),
     d=>d.pautas[1].id=d.pautas[0].id,
     d=>d.agenda[0].pauta='inexistente',
+    d=>d.leitura.acrescimos=['inexistente'],
+    d=>d.leitura.acrescimos=[d.pautas[0].id,d.pautas[0].id],
     d=>d.fontes[0].usados++,
     d=>d.leitura.lidos++,
     d=>d.pautas[1].ensaio='desconhecido',

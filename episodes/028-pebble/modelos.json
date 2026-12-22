@@ -1,0 +1,55 @@
+{
+  "modelo": "pebble.glb",
+  "versao": 1,
+  "blender": "5.3.1",
+  "fonte": "modelar.py",
+  "sha256": "5f89b0d89ddb26ce0202ddc79dd924f8266627d05b545605c2ce53e97173da5e",
+  "origem": "ThreeDim. Reconstrução original do exterior do Pebble Time 2 e gobo de mão, desenhados em Blender. Escala das fotos e limites em fontes.md.",
+  "licenca": "Produção interna. Sem importação de malhas, texturas, mostradores ou marcas gráficas do fabricante.",
+  "grupos": [
+    "Caixa",
+    "Lente",
+    "Visor",
+    "Voltar",
+    "Cima",
+    "Centro",
+    "Baixo",
+    "Inferior",
+    "TiraSuperior",
+    "TiraInferior",
+    "Patrocinio",
+    "SombraDaMao"
+  ],
+  "materiais": [
+    "Aco",
+    "Aluminio",
+    "Azul",
+    "Bisel",
+    "Contato",
+    "Cristal",
+    "Juncoes",
+    "LCD",
+    "Mascara",
+    "Neutro",
+    "Preto",
+    "Silicone",
+    "Sombra",
+    "Vidro"
+  ],
+  "unidade": "m",
+  "caixaMm": [
+    36,
+    43,
+    10.9
+  ],
+  "pulseiraMm": 22,
+  "visorPx": [
+    200,
+    228
+  ],
+  "visorMm": [
+    25.12,
+    28.6368
+  ],
+  "versaoMostrador": "amanhecer-1"
+}

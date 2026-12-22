@@ -116,7 +116,9 @@ export async function exportar(pintor,{cache,out,chave,frames,mix,arquivo,maxKbp
     }
   }finally{ff.stdin.end()}
   assert.equal((await fim)[0],0)
-  validateVideo(video,{width,height,fps,frames,seconds:frames/fps})
+  // FFprobe informa seis casas decimais, inclusive quando o corte cai em 1/30 s.
+  const seconds=Number((frames/fps).toFixed(6))
+  validateVideo(video,{width,height,fps,frames,seconds})
   assert(statSync(video).size<100*2**20)
   renameSync(video,join(out,arquivo+'.mp4'))
   rmdirSync(tmp)

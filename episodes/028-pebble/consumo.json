@@ -1,0 +1,22 @@
+{
+  "dataUTC": "2026-12-22",
+  "plano": "creator",
+  "unidade": "credits",
+  "metrica": "Consumo agregado do workspace no intervalo de 20h23min36s a 20h23min38s UTC. Um evento em usage-by-product-over-time. Conferido com character-stats e a variação do histórico.",
+  "intervaloSegundos": 2,
+  "tomadas": [
+    {
+      "id": "voz",
+      "modelo": "eleven_v4",
+      "utc": "20:23:36Z",
+      "estimativa": 938,
+      "consumo": 413,
+      "sha256": "f908452789ee04839e261f4ec9e78c6df32cc8471de3955b620b2f01be5bbd5d",
+      "voz": "liam"
+    }
+  ],
+  "reuso": [
+    "Encerramento do canal com voz, trilha e efeitos do episódio 018"
+  ],
+  "reprocessamentosPagos": 0
+}

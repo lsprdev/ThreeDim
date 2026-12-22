@@ -1,6 +1,7 @@
 const $ = id => document.getElementById(id)
 const d = JSON.parse($('dados').textContent)
 const { pautas, meta } = d
+const acrescimos = new Set(d.leitura.acrescimos)
 const todas = new Map(pautas.map(p => [p.id, p]))
 const classes = {S:'Prioridade máxima', A:'Prontas para desenvolver', B:'Boas alternativas', C:'Falta um recorte mais forte', D:'Aguardar evidência'}
 const criterios = ['Momento', 'Demonstração', 'Interesse', 'Evidência', 'Produção']
@@ -40,7 +41,7 @@ const fontes = lista => `<ul class="fontes">${lista.map(f => `<li><a href="${esc
 const noStudio = Boolean(d.edicoes && d.colecao && /^https?:$/.test(location.protocol))
 const arquivo = new Map()
 let favoritas = new Set(), produzidas = new Set()
-let formato = 'todos', salvas = false, feitos = false, visiveis = pautas, ativa = pautas[0], aba = 'direcao', aproveitamento = 100
+let formato = 'todos', salvas = false, feitos = false, soNovas = false, visiveis = pautas, ativa = pautas[0], aba = 'direcao', aproveitamento = 100
 let aviso, fila=Promise.resolve()
 const pendentes=new Set()
 const dataCurta = data => data.split('-').reverse().join('/')
@@ -199,7 +200,8 @@ function preencher() {
   const termos = normal($('busca').value).split(/\s+/).filter(Boolean)
   const area = $('area').value, faixa = $('faixa').value
   const grupo = salvas?favoritas:feitos?produzidas:null
-  const lista = grupo ? [...grupo].map(id=>arquivo.get(id)||todas.get(id)).filter(Boolean) : pautas
+  const rodada = soNovas ? pautas.filter(p=>acrescimos.has(p.id)) : pautas
+  const lista = grupo ? [...grupo].map(id=>arquivo.get(id)||todas.get(id)).filter(Boolean) : rodada
   const areas=[...new Set(lista.map(p=>p.area))].sort((a,b)=>a.localeCompare(b,'pt-BR'))
   $('area').replaceChildren(new Option('Todos os assuntos',''),...areas.map(a=>new Option(a,a)))
   if (areas.includes(area)) $('area').value=area
@@ -208,13 +210,14 @@ function preencher() {
     (!$('area').value || p.area===$('area').value) && (!faixa || p.faixa===faixa) &&
     termos.every(t => corresponde(indice.get(p.id),t)))
   ativa = visiveis.find(p=>p.id===ativa?.id) || visiveis[0]
-  $('selecao').hidden = !grupo && formato==='todos' && !termos.length && !area && !faixa
-  $('resultado').textContent = itens(visiveis.length,'pauta') + (grupo?' · todas as edições':formato==='ambos'?' com duas versões':'')
+  $('selecao').hidden = !grupo && !soNovas && formato==='todos' && !termos.length && !area && !faixa
+  $('resultado').textContent = itens(visiveis.length,'pauta') + (grupo?' · todas as edições':soNovas?' · ampliação':formato==='ambos'?' com duas versões':'')
   $('copiar').hidden = !grupo || !visiveis.length
   $('quantidade').textContent = favoritas.size
   $('total-feitos').textContent = produzidas.size
   $('salvas').setAttribute('aria-pressed',salvas)
   $('feitos').setAttribute('aria-pressed',feitos)
+  $('novas').setAttribute('aria-pressed',soNovas)
   document.querySelectorAll('[data-formato]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.formato===formato))
   if (!visiveis.length) {
     const vazio = salvas && !favoritas.size ? 'Marque uma estrela para guardar a pauta entre pesquisas.' :
@@ -236,6 +239,7 @@ function preencher() {
 function limpar(secao) {
   salvas=secao==='favoritas'
   feitos=secao==='produzidos'
+  soNovas=secao==='novas' && acrescimos.size>0
   formato='todos'
   aba='direcao'
   for (const id of ['busca','area','faixa']) $(id).value=''
@@ -497,6 +501,114 @@ function situacao(p) {
   const link=video?.disponivel && noStudio ? `<a href="/media/${esc(video.episodio)}/reel" target="_blank" rel="noopener">Assistir ao vídeo ↗</a>` : ''
   return `<div class="situacao">${botao}${link || esc(origem)}</div>`
 }
+function opcoesMedidas(figura, mostrar, inicial=0) {
+  const botoes=figura.querySelectorAll('button')
+  const selecionar=i=>{
+    botoes.forEach((botao,j)=>botao.setAttribute('aria-pressed',i===j))
+    mostrar(i,botoes[i].value)
+  }
+  botoes.forEach((botao,i)=>{botao.onclick=()=>selecionar(i)})
+  selecionar(inicial)
+}
+
+function compararMedidas(figura, id) {
+  const decimal=(n,casas)=>n.toLocaleString('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas})
+  function desenhar(linhas,limite,legenda) {
+    const barras=figura.querySelector('.barras')
+    barras.replaceChildren()
+    for (const [nome,valor,rotulo] of linhas) {
+      const linha=document.createElement('p')
+      const numero=document.createElement('b')
+      const barra=document.createElement('i')
+      barra.style.setProperty('--fracao',100*valor/limite+'%')
+      numero.textContent=rotulo
+      linha.append(nome,numero,barra)
+      barras.append(linha)
+    }
+    figura.querySelector('figcaption').textContent=legenda
+  }
+  opcoesMedidas(figura,segunda=>{
+    if (id==='perna-chips') {
+      // Figura 6E e seção 2.6.2 do artigo. Cada ensaio tem sua própria amostra.
+      const grupos=segunda ? [[7,10.7],[9,7.9]] : [[3,3],[5,0.8]]
+      const linhas=grupos.map(([n,valor],i)=>[
+        (i?'Com ajuste':'Sem ajuste')+' · '+n+' quedas',valor,decimal(valor,1)+(segunda?' N':' de 3')
+      ])
+      desenhar(linhas,segunda?12:3,segunda
+        ? 'Em outro ensaio, a força média de pico caiu 26% com o controle ativo.'
+        : 'Em uma das quedas, as três batatas ficaram intactas. As barras mostram a média de batatas quebradas por queda.')
+    } else if (id==='energia-usb') {
+      const saida=5.5*5
+      const linhas=segunda
+        ? [['Células · típica',37,'37 Wh'],['Saída · 5 V e 3 A',saida,decimal(saida,1)+' Wh']]
+        : [['Células · 3,7 V',10000,'10.000 mAh'],['Saída · 5 V e 3 A',5500,'5.500 mAh']]
+      desenhar(linhas,linhas[0][1],segunda
+        ? 'A 5 V, 5,5 Ah equivalem a 27,5 Wh. Isso dá cerca de 74% dos 37 Wh típicos do Xiaomi P16ZM.'
+        : 'As tensões são diferentes. Mesmo sem perdas, 37 Wh a 5 V dariam 7.400 mAh. Troque para Wh para comparar a energia.')
+    } else if (id==='lote-rayson') {
+      // RaySon, grupo A, p. 15. Cada contemplado destas duas linhas recebeu 50 ações.
+      const linhas=[[1,12566,36],[2,3421,20]].map(([lotes,pedidos,atendidos])=>{
+        const parte=segunda?atendidos*50:atendidos
+        const total=segunda?pedidos*lotes*50:pedidos
+        const taxa=100*parte/total
+        return [lotes+(lotes===1?' lote':' lotes')+' · '+decimal(parte,0)+' de '+decimal(total,0),taxa,decimal(taxa,2)+'%']
+      })
+      desenhar(linhas,0.6,segunda
+        ? 'Cada contemplado recebeu 50 ações. Na segunda linha pediram 100 por inscrição. As duas frações de ações arredondam para 0,29%.'
+        : 'Cada pedido conta uma vez, mesmo que tenha solicitado dois lotes. A tabela da bolsa usa a fração de ações distribuídas.')
+    }
+  })
+}
+
+function demonstrarEscala(figura, id) {
+  const controle=figura.querySelector('input')
+  const faixa=figura.querySelector('.batidas, .extremos, .amostras')
+  const marcas=Array.from({length:id==='rede50'?24:id==='escape'?6:30},()=>faixa.appendChild(document.createElement('i')))
+  if (id==='escape') {
+    marcas.forEach((m,i)=>{m.textContent=i%2?'←':'→'})
+    controle.oninput=()=>{
+      const n=controle.valueAsNumber
+      marcas.forEach((m,i)=>m.classList.toggle('ativo',i<n))
+      $('contagem').textContent=n+' de 6 · '+5*n+' quadros'
+      $('ciclos').textContent=(n/2).toLocaleString('pt-BR')+(n===2?' ciclo.':' ciclos.')
+    }
+  } else if (id==='rede50') {
+    // NESO, 25/12/2025 GMT. Extremos de cada hora em milésimos de Hz relativos a 50 Hz.
+    const horas=[[-134,122],[-54,108],[-136,123],[-136,119],[-65,122],[-66,133],[-78,122],[-119,118],
+      [-107,128],[-105,153],[-83,147],[-72,162],[-116,121],[-74,73],[-118,26],[-161,17],
+      [-160,69],[-112,106],[-116,117],[-140,133],[-66,116],[-154,126],[-111,139],[-79,152]]
+    horas.forEach(([min,max],i)=>{
+      marcas[i].style.top=(180-max)/360*100+'%'
+      marcas[i].style.height=(max-min)/360*100+'%'
+    })
+    controle.oninput=()=>{
+      const h=controle.valueAsNumber
+      marcas.forEach((m,i)=>m.classList.toggle('ativo',i===h))
+      $('hora-gmt').textContent=dois(h)+'h GMT'
+      $('faixa-hz').textContent=horas[h].map(v=>(50+v/1000).toFixed(3).replace('.',',')).join(' a ')+' Hz'
+    }
+  } else if (id==='kimi-video') {
+    opcoesMedidas(figura,(_,valor)=>{
+      const duracao=Number(valor)
+      controle.oninput=()=>{
+        const inicio=controle.valueAsNumber
+        const indices=[inicio,inicio+10,inicio+20]
+        const vermelho=i=>i>=7 && i<7+duracao
+        marcas.forEach((m,i)=>{
+          m.classList.toggle('vermelho',vermelho(i))
+          m.classList.toggle('ativo',indices.includes(i))
+        })
+        $('escolhidos').textContent=indices.map(dois).join(' · ')
+        const resultado=indices.some(vermelho)?'Sinal visível. ':duracao?'Sinal perdido. ':'Controle cinza. '
+        $('achado').textContent=resultado+'Inícios que captam vermelho · '+Math.min(10,duracao)+' de 10.'
+      }
+      controle.oninput()
+    },1)
+    return
+  }
+  controle.oninput()
+}
+
 function ficha() {
   const p=ativa
   const host=estreita.matches?$('celular'):$('lateral')
@@ -532,6 +644,11 @@ function ficha() {
   const ensaio = p.ensaio ?? p.id
   const modelo = $(ensaio)
   if (modelo instanceof HTMLTemplateElement) host.querySelector('blockquote').after(modelo.content.cloneNode(true))
+  const medidas=host.querySelector('figure.medidas')
+  if (medidas) {
+    if (medidas.querySelector('.barras')) compararMedidas(medidas,ensaio)
+    else demonstrarEscala(medidas,ensaio)
+  }
   if (ensaio==='calor') {
     $('taxa').value=aproveitamento
     $('taxa').addEventListener('input',calcular)
@@ -739,6 +856,13 @@ function abrirLista(secao='') {
 }
 $('salvas').onclick=()=>abrirLista(salvas?'':'favoritas')
 $('feitos').onclick=()=>abrirLista(feitos?'':'produzidos')
+if (acrescimos.size) {
+  const botao=$('novas')
+  botao.hidden=false
+  botao.textContent=acrescimos.size+(acrescimos.size===1?' nova':' novas')
+  botao.title='Filtrar pelas pautas acrescentadas nesta edição'
+  botao.onclick=()=>abrirLista(soNovas?'':'novas')
+}
 $('limpar').onclick=()=>abrirLista()
 $('copiar').onclick=()=>{
   const escolha=visiveis.map(p=>`${produzidas.has(p.id)?'✓ Produzido · ':''}${videoDe(p)?.episodio||dataCurta(p.edicao||d.data)} · ${p.nome} (${p.tipo} · ${videoDe(p)?.tempo||p.duracao})`).join('\n')
@@ -783,7 +907,7 @@ $('ritmo').textContent=meta.porDia+' curtos/dia · '+meta.metaLongos+' longos/se
 if (!semana) $('agenda').querySelector('span').textContent='Prioridades'
 function abrirAtalho() {
   if (location.hash==='#semana') return verSemana()
-  if (location.hash==='#favoritas' || location.hash==='#produzidos') return limpar(location.hash.slice(1))
+  if (['#favoritas','#produzidos','#novas'].includes(location.hash)) return limpar(location.hash.slice(1))
   const id=location.hash.match(/^#pauta-([a-z0-9-]+)$/)?.[1]
   if (todas.has(id)) {
     $('info').close()

@@ -91,7 +91,9 @@ export function finalizar(raiz, episodio) {
       const reuso = entrega.reuse(assinatura)
       if (!reuso) {
         juntar(entrega.work, a.arquivo, b.arquivo, corte, finais.quadros, fps)
-        entrega.finish(assinatura, ficha, mp4 => {
+        // O Studio lê estes campos também nos projetos verticais, sem abrir o vídeo.
+        const recibo = { ...ficha, episode: episodio, seconds, audio: true, format: { width, height, fps } }
+        entrega.finish(assinatura, recibo, mp4 => {
           validateVideo(mp4, { width, height, fps, frames, seconds })
           assert(statSync(mp4).size < (maxBytesExclusive ?? Infinity))
           const origem = [...pacotes(a.arquivo).slice(0, corte), ...pacotes(b.arquivo)]

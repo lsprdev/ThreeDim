@@ -1,0 +1,2250 @@
+{
+  "canal": "hightechinseconds",
+  "data": "2026-12-22",
+  "inicio": "2026-12-15T19:29:54+00:00",
+  "corte": "2026-12-22T19:29:54+00:00",
+  "fontes": [
+    {
+      "id": "hn",
+      "nome": "HN · capa",
+      "url": "https://news.ycombinator.com/",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "hn2",
+      "nome": "HN · segunda página",
+      "url": "https://news.ycombinator.com/news?p=2",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "show",
+      "nome": "Show HN",
+      "url": "https://news.ycombinator.com/show",
+      "lidos": 30,
+      "usados": 30
+    },
+    {
+      "id": "lob",
+      "nome": "Lobsters",
+      "url": "https://lobste.rs/hottest.json",
+      "lidos": 25,
+      "usados": 25
+    },
+    {
+      "id": "yc",
+      "nome": "YC · lançamentos",
+      "url": "https://www.ycombinator.com/launches",
+      "lidos": 20,
+      "usados": 8
+    },
+    {
+      "id": "gitday",
+      "nome": "GitHub · dia",
+      "url": "https://github.com/trending?since=daily",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "gitweek",
+      "nome": "GitHub · semana",
+      "url": "https://github.com/trending?since=weekly",
+      "lidos": 15,
+      "usados": 15
+    },
+    {
+      "id": "gitgo",
+      "nome": "GitHub · Go",
+      "url": "https://github.com/trending/go?since=weekly",
+      "lidos": 21,
+      "usados": 21
+    },
+    {
+      "id": "gitrust",
+      "nome": "GitHub · Rust",
+      "url": "https://github.com/trending/rust?since=weekly",
+      "lidos": 14,
+      "usados": 14
+    },
+    {
+      "id": "ars",
+      "nome": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "arss",
+      "nome": "Ars · espaço",
+      "url": "https://arstechnica.com/space/feed/",
+      "lidos": 20,
+      "usados": 7
+    },
+    {
+      "id": "sci",
+      "nome": "Ars · ciência",
+      "url": "https://feeds.arstechnica.com/arstechnica/science",
+      "lidos": 20,
+      "usados": 8
+    },
+    {
+      "id": "wsj",
+      "nome": "WSJ · tecnologia",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+      "lidos": 40,
+      "usados": 36
+    },
+    {
+      "id": "wsj2",
+      "nome": "WSJ · empresas",
+      "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+      "lidos": 85,
+      "usados": 77
+    },
+    {
+      "id": "wsjm",
+      "nome": "WSJ · mercados",
+      "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+      "lidos": 61,
+      "usados": 58
+    },
+    {
+      "id": "wired",
+      "nome": "WIRED",
+      "url": "https://www.wired.com/feed/rss",
+      "lidos": 50,
+      "usados": 50
+    },
+    {
+      "id": "wiredsecurity",
+      "nome": "WIRED · segurança",
+      "url": "https://www.wired.com/feed/category/security/latest/rss",
+      "lidos": 20,
+      "usados": 7
+    },
+    {
+      "id": "verge",
+      "nome": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "lidos": 10,
+      "usados": 10
+    },
+    {
+      "id": "fortune",
+      "nome": "Fortune",
+      "url": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+      "lidos": 100,
+      "usados": 100,
+      "indireto": true,
+      "alternativa": "https://news.google.com/rss/search?q=site%3Afortune.com%20when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
+      "falha_direta": "HTTP 403"
+    },
+    {
+      "id": "yc-winter-2027",
+      "nome": "YC-OSS · Winter 2027",
+      "url": "https://yc-oss.github.io/api/batches/winter-2027.json",
+      "lidos": 34,
+      "usados": 34
+    },
+    {
+      "id": "yc-fall-2026",
+      "nome": "YC-OSS · Fall 2026",
+      "url": "https://yc-oss.github.io/api/batches/fall-2026.json",
+      "lidos": 239,
+      "usados": 239
+    },
+    {
+      "id": "hackaday",
+      "nome": "Hackaday",
+      "url": "https://hackaday.com/feed/",
+      "lidos": 7,
+      "usados": 7
+    },
+    {
+      "id": "ieee",
+      "nome": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/feeds/feed.rss",
+      "lidos": 30,
+      "usados": 8
+    },
+    {
+      "id": "mit",
+      "nome": "MIT News",
+      "url": "https://news.mit.edu/rss/feed",
+      "lidos": 50,
+      "usados": 17
+    },
+    {
+      "id": "en",
+      "nome": "Engineering at Meta",
+      "url": "https://engineering.fb.com/feed/",
+      "lidos": 9,
+      "usados": 2
+    },
+    {
+      "id": "ph",
+      "nome": "Phoronix",
+      "url": "https://www.phoronix.com/rss.php",
+      "lidos": 32,
+      "usados": 32
+    },
+    {
+      "id": "sfn",
+      "nome": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/feed/",
+      "lidos": 10,
+      "usados": 6
+    },
+    {
+      "id": "spn",
+      "nome": "SpaceNews",
+      "url": "https://spacenews.com/feed/",
+      "lidos": 12,
+      "usados": 8
+    },
+    {
+      "id": "aut",
+      "nome": "Electrek",
+      "url": "https://electrek.co/feed/",
+      "lidos": 150,
+      "usados": 74
+    },
+    {
+      "id": "cd",
+      "nome": "CNX Software",
+      "url": "https://www.cnx-software.com/feed/",
+      "lidos": 32,
+      "usados": 19
+    },
+    {
+      "id": "cloud",
+      "nome": "Cloudflare",
+      "url": "https://blog.cloudflare.com/rss/",
+      "lidos": 20,
+      "usados": 7
+    },
+    {
+      "id": "lin",
+      "nome": "Linux Foundation",
+      "url": "https://www.linuxfoundation.org/blog/rss.xml",
+      "lidos": 10,
+      "usados": 2
+    },
+    {
+      "id": "tc",
+      "nome": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "google",
+      "nome": "Google Research",
+      "url": "https://research.google/blog/rss/",
+      "lidos": 100,
+      "usados": 6
+    },
+    {
+      "id": "golang",
+      "nome": "Go Blog",
+      "url": "https://go.dev/blog/feed.atom",
+      "lidos": 10,
+      "usados": 1
+    },
+    {
+      "id": "rust",
+      "nome": "Rust Blog",
+      "url": "https://blog.rust-lang.org/feed.xml",
+      "lidos": 10,
+      "usados": 2
+    },
+    {
+      "id": "science",
+      "nome": "ScienceDaily · tecnologia",
+      "url": "https://www.sciencedaily.com/rss/matter_energy/technology.xml",
+      "lidos": 60,
+      "usados": 3
+    },
+    {
+      "id": "chinatech",
+      "nome": "IT之家",
+      "url": "https://www.ithome.com/rss/",
+      "lidos": 60,
+      "usados": 60
+    },
+    {
+      "id": "scmp",
+      "nome": "South China Morning Post · tecnologia",
+      "url": "https://www.scmp.com/rss/36/feed",
+      "lidos": 50,
+      "usados": 49
+    },
+    {
+      "id": "toms",
+      "nome": "Tom’s Hardware",
+      "url": "https://www.tomshardware.com/feeds/all",
+      "lidos": 50,
+      "usados": 50
+    },
+    {
+      "id": "fast",
+      "nome": "Fast Company",
+      "url": "https://www.fastcompany.com/latest/rss",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "bbc",
+      "nome": "BBC · tecnologia",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "lidos": 21,
+      "usados": 15
+    },
+    {
+      "id": "ifix",
+      "nome": "iFixit",
+      "url": "https://www.ifixit.com/News/feed",
+      "lidos": 10,
+      "usados": 1
+    },
+    {
+      "id": "ada",
+      "nome": "Adafruit",
+      "url": "https://blog.adafruit.com/feed/",
+      "lidos": 50,
+      "usados": 50
+    },
+    {
+      "id": "eps",
+      "nome": "EE Times",
+      "url": "https://www.eetimes.com/feed/",
+      "lidos": 10,
+      "usados": 10
+    },
+    {
+      "id": "jp",
+      "nome": "Impress Watch",
+      "url": "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf",
+      "lidos": 20,
+      "usados": 20
+    },
+    {
+      "id": "ht",
+      "nome": "Heise",
+      "url": "https://www.heise.de/rss/heise-atom.xml",
+      "lidos": 153,
+      "usados": 153
+    },
+    {
+      "id": "tech",
+      "nome": "New Atlas",
+      "url": "https://newatlas.com/index.rss",
+      "lidos": 60,
+      "usados": 50
+    },
+    {
+      "id": "sem",
+      "nome": "SemiEngineering",
+      "url": "https://semiengineering.com/feed/",
+      "lidos": 10,
+      "usados": 10
+    },
+    {
+      "id": "sift",
+      "nome": "Sifted",
+      "url": "https://sifted.eu/feed",
+      "lidos": 24,
+      "usados": 24
+    },
+    {
+      "id": "osm",
+      "nome": "OpenStreetMap",
+      "url": "https://blog.openstreetmap.org/feed/",
+      "lidos": 10,
+      "usados": 1
+    }
+  ],
+  "leitura": {
+    "lidos": 2014,
+    "janela": 1293,
+    "distintos": 1240,
+    "turmas": 273,
+    "consultasGrok": 4,
+    "linksGrok": 125,
+    "acrescimos": [
+      "perna-chips",
+      "energia-usb",
+      "micado",
+      "pebble-luz",
+      "lote-rayson",
+      "lente-mole",
+      "peteca",
+      "hidrofolio",
+      "vento-mar",
+      "teia-tato",
+      "folga",
+      "musculo-cobre",
+      "magnetico",
+      "speaker-linux",
+      "cookie-rota",
+      "contador-global",
+      "som-rotativo",
+      "fim-dos-fios",
+      "haumea-luas",
+      "eclipse-web"
+    ],
+    "notas": [
+      "Sete dias até 22/12/2026 às 16h29min54s de Brasília (UTC−3), com início em 15/12 no mesmo horário. Fontes consultadas em 22/12. O foco foi o período de 20 a 22/12. A primeira versão do dia, às 16h12, tinha 17 pautas. A ampliação preserva formatos, identificadores e posições da grade e acrescenta 20 alternativas. Os tempos são estimativas de tela.",
+      "A nova coleta substitui os totais da anterior, sem somar duas vezes as páginas varridas. Na base de 21 origens foram lidas 904 entradas, incluindo 273 perfis da YC. Outros 30 feeds contribuíram com 1.110 entradas. No total, 1.293 passaram pelo filtro de listas e períodos, com 1.240 chaves distintas antes de reunir matérias sobre o mesmo fato. As consultas pontuais a documentos técnicos ficam fora desses totais.",
+      "Das 39 tentativas de feeds adicionais, oito falharam por endereço, formato ou acesso e uma não trouxe entradas da semana. Houve consulta direta às páginas da NASA e da ESA. A Fortune veio por RSS do Google Notícias após HTTP 403. Textos fechados serviram como pistas. A leitura direta foi parcial em debates do Hacker News. Na revisão automática, 11 páginas da NESO, Loro, USGS, Newhaven, Wiley e AES devolveram HTTP 403. Sete puderam ser consultadas pela busca na web. Para as outras quatro, verificamos a resposta do USGS no índice e os três artigos pelos resumos e registros dos editores. O CSV da NESO estava acessível. Pontos e comentários são o retrato das listas no corte.",
+      "Quatro tentativas com o Grok no dia, uma sem retorno aproveitável. A primeira pesquisa obteve 41 endereços e as duas novas, 87 ao todo. Três se repetiram entre as etapas. Os 125 endereços distintos incluem contexto fora da janela. A busca complementar no índice foi até 16h29 de Brasília. 7 sinais do X foram associados às fichas. O acesso direto aos posts continuou indisponível. Nenhuma conclusão depende de um post.",
+      "O programa Winter 2027 e a turma Fall 2026 foram consultados no índice YC-OSS. Conferimos a Phase na YC e no site do fabricante. Datas de índice não indicam captação. As tendências do GitHub têm períodos próprios. O código dos projetos citados foi apenas consultado.",
+      "A rede britânica teve 86.400 horários únicos em 25/12/2025 no CSV da NESO, sem lacunas ou repetições. Em milésimos de Hz, agrupar por hora GMT e guardar os extremos. Abaixo de 50 Hz foram 39.110 segundos, exatamente no nominal foram 135 e acima dele 47.155. Supported by National Energy SO Open Data.",
+      "No ensaio de vídeo com FFmpeg e ffprobe 9.1 no macOS 27.2.1, usamos em memória quatro blocos de 30 quadros a 30 fps e 160 × 90. Um quadrado vermelho de 16 × 16 sobre cinza começou no índice 7 de cada bloco e durou 0, 1, 3 ou 15 quadros. H.264 por libx264, CRF 20, yuv420p. A cor do centro e os tempos dos 120 quadros foram confirmados depois de decodificar. Mantendo índices com o mesmo resto por 5, 10 ou 30, verificamos todas as 45 fases. É um controle de amostragem sem uso de IA.",
+      "Checamos o manual do Seiko 7009A e a tabela de alocação da RaySon nos PDFs. O ffprobe identificou os formatos de duas gravações da NASA. As demais cenas e comparações são propostas. Não houve ensaios físicos, gravação de voz, compra ou envio de mídia a modelos.",
+      "Descartes e revisões. A hora de lançamento do MetOp no aviso de 21/12 foi superada. O desempenho anunciado da mão da Phase é meta. As repetições do artigo mostram que a perna também pode quebrar batatas. Ficaram de fora uma data especulativa de IPO, uma estimativa de autonomia só em mAh e o placar do primeiro game de badminton apresentado como se fosse o resultado final."
+    ]
+  },
+  "agenda": [
+    {
+      "pauta": "escape",
+      "acao": "Abrir a semana · 23/12",
+      "texto": "Manter o relógio. Começar pela roda que trava e usar o visor para ensaiar as seis batidas. A mola sozinha é a alternativa se o encaixe das paletas ainda precisar de revisão."
+    },
+    {
+      "pauta": "perna-chips",
+      "acao": "Primeira opção nova",
+      "texto": "Congelar a perna sobre as três batatas e pedir um palpite antes da queda. Comparar no fim as cinco quedas com controle e as três sem ele. Usar para substituir a Apollo se faltar autorização."
+    },
+    {
+      "pauta": "rede50",
+      "acao": "Prioridade até 24/12",
+      "texto": "Se houver atraso, passar a rede à frente do relógio antes do Natal. Convidar o público a prever a direção do ponteiro. A curva do Natal de 2025 mostra como a frequência variou e não identifica o que as pessoas ligaram."
+    },
+    {
+      "pauta": "kimi-video",
+      "acao": "Verificar no dia 23",
+      "texto": "Checar acesso pelo aplicativo, custo e permissões. A API ainda era uma promessa no anúncio. Se o teste não puder acontecer, trocar pelo longo sobre os trens. O ensaio local de quadros pode virar um curto independente."
+    },
+    {
+      "pauta": "energia-usb",
+      "acao": "Segunda opção nova",
+      "texto": "Aproveitar o anúncio do telefone com a embalagem do carregador. Usar os dois números da mesma ficha. A pergunta sobre perda de carga é mais arriscada se o vídeo ficar sem a explicação em Wh."
+    },
+    {
+      "pauta": "vento-mar",
+      "acao": "Acompanhar antes de gravar",
+      "texto": "O comunicado de 22/12 retirou a data do voo VA272. Sem anúncio posterior, usar apenas a explicação de como o vento muda o sinal do mar. Se surgir nova janela, confirmar resultado antes de narrar no passado."
+    }
+  ],
+  "semana": {
+    "inicio": "2026-12-23",
+    "dias": [
+      {
+        "curtos": [
+          "escape",
+          "ruby41"
+        ]
+      },
+      {
+        "curtos": [
+          "rede50",
+          "arco"
+        ],
+        "longo": "kimi-video"
+      },
+      {
+        "curtos": [
+          "spindle",
+          "apollo-mix"
+        ]
+      },
+      {
+        "curtos": [
+          "calor-local",
+          "mapa-denso"
+        ]
+      },
+      {
+        "curtos": [
+          "escritorios",
+          "pesos-manuais"
+        ],
+        "longo": "tampa"
+      },
+      {
+        "curtos": [
+          "paraph",
+          "linux-mac"
+        ]
+      },
+      {
+        "curtos": [
+          "nomes-mapa",
+          "zotero-abas"
+        ],
+        "longo": "voz-minima"
+      }
+    ],
+    "criterio": "A edição ampliada preserva as 17 posições originais de 23 a 29/12. O relógio abre a quarta. O tema da rede britânica aproveita a proximidade do Natal. As novas fichas são opções de troca. As reservas e os outros formatos não entram na soma da semana.",
+    "contingencia": "Se o áudio da Apollo não for liberado, usar a perna robótica. Se a entrada de vídeo do Kimi não estiver disponível, colocar os trens no dia 24. Se faltarem também as amostras de voz, escolher Haumea para o dia 29. Mudar a janela do MetOp só após confirmação da operadora. A produção e os direitos ainda dependem de revisão.",
+    "reservas": {
+      "curto": "perna-chips",
+      "longo": "fim-dos-fios"
+    }
+  },
+  "pautas": [
+    {
+      "id": "escape",
+      "nome": "Por que a roda de um relógio precisa travar seis vezes por segundo?",
+      "nomeBreve": "O tique do relógio",
+      "area": "Mecânica",
+      "formato": "Short",
+      "segundos": 74,
+      "notas": [
+        4,
+        5,
+        5,
+        5,
+        4
+      ],
+      "gancho": "Why does this watch stop a wheel six times a second?",
+      "alternativa": "What keeps this spring from unwinding all at once?",
+      "abertura": "Abra o 7009A no instante em que um dente para. Sem a âncora no esquema, a roda dispara. Recoloque a peça e conte seis batidas.",
+      "explicacao": "A mola principal fornece energia. A espiral faz o balanço oscilar e ele desloca a âncora. Uma paleta libera a roda de escape, que dá um impulso ao conjunto antes de a outra paleta travá-la. Na página 1 do manual, o Seiko 7009A faz 21.600 alternâncias por hora. Dividir por 3.600 dá seis meias oscilações por segundo, ou três idas e voltas. Em 30 fps são cinco quadros por batida na cadência nominal.",
+      "cuidado": "O número vale para este calibre. As seis batidas contam liberações, não seis dentes inteiros. A referência em CAD estima perfis por fotografia. A licença MIT cobre o código e a documentação originais. Manual, fotos e marcas têm direitos separados. Redesenhar e conferir os contatos antes de animar.",
+      "porQueFormato": "Um close em 3D mostra o bloqueio e o impulso no mesmo ciclo.",
+      "prazo": "23/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 7 pontos e 2 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Arkham · modelo do Seiko 7009A",
+          "url": "https://arkham.github.io/seiko-7009/"
+        },
+        {
+          "nome": "Arkham · CAD e licença MIT",
+          "url": "https://github.com/Arkham/seiko-7009"
+        },
+        {
+          "nome": "Bartosz Ciechanowski · escapamento",
+          "url": "https://ciechanow.ski/mechanical-watch/"
+        },
+        {
+          "nome": "Seiko · manual técnico do 7009A, p. 1",
+          "url": "https://myretrowatches.co.uk/wp-content/uploads/2021/11/SEIKO-7009A-SERVICE-MANUAL.pdf"
+        },
+        {
+          "nome": "17jewels · calibre e fotografias",
+          "url": "https://17jewels.info/movements/s/seiko/seiko-7009a/"
+        },
+        {
+          "nome": "Arkham · peças estimadas e direitos",
+          "url": "https://github.com/Arkham/seiko-7009/blob/main/CREDITS.md"
+        },
+        {
+          "nome": "Museu Seiko · sistema de corda automática",
+          "url": "https://museum.seiko.co.jp/en/knowledge/trivia04/"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51008047"
+        }
+      ],
+      "motivo": "A contagem dá ao público uma tarefa que ele resolve com o ouvido e com a imagem. Use o gancho da mola se a câmera ainda não mostrar a roda travada no primeiro quadro.",
+      "outroFormato": {
+        "segundos": 490,
+        "gancho": "How does a watch wind itself when your wrist keeps changing direction?",
+        "recorte": "Seguir o rotor nos dois sentidos, comparar o empurrão e a tração das pontas da Magic Lever e reencontrar a roda de transmissão girando no mesmo sentido. Terminar com a mola principal recebendo energia."
+      }
+    },
+    {
+      "id": "rede50",
+      "nome": "Por que ligar muitas chaleiras pode fazer os 50 Hz da rede caírem?",
+      "nomeBreve": "O ponteiro dos 50 Hz",
+      "area": "Energia",
+      "formato": "Short",
+      "segundos": 68,
+      "notas": [
+        5,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why would a million kettles slow down Britain’s power grid?",
+      "alternativa": "Which way will this needle move when everyone makes tea?",
+      "abertura": "Congele o mostrador em 50 Hz e ligue uma fileira de chaleiras em uma simulação. Peça a direção do movimento antes de mostrar qualquer número histórico.",
+      "explicacao": "Se a demanda cresce antes que a geração acompanhe, máquinas síncronas cedem energia de rotação e a frequência tende a cair. Mostre o ajuste de potência para recuperar os 50 Hz. Depois troque o exemplo pela curva britânica de 25/12/2025. Das 86.400 leituras, 135 marcaram exatamente 50,000 Hz na precisão publicada. A mínima foi 49,839 Hz e a máxima, 50,162 Hz.",
+      "cuidado": "Separar a aposta hipotética do registro britânico em GMT. A frequência sozinha não identifica o aparelho que causou uma variação. A faixa horária mostra os extremos de cada hora e não uma medição contínua. Dar o crédito “Supported by National Energy SO Open Data”.",
+      "porQueFormato": "Uma queda e uma recuperação no mostrador explicam a correção em motion 2D.",
+      "prazo": "Até 24/12",
+      "sinal": "O jogo propõe um turno de Natal. A série real vem de outra fonte, a operadora britânica NESO. Discussão de 22/12 no Hacker News com 4 pontos e 0 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Grid Wrangler · cenário de 25/12",
+          "url": "https://gridalert.co.uk/grid-wrangler/play/"
+        },
+        {
+          "nome": "NESO · frequência britânica",
+          "url": "https://www.neso.energy/energy-101/electricity-explained/how-do-we-balance-grid/what-frequency"
+        },
+        {
+          "nome": "NESO · série de dezembro de 2025",
+          "url": "https://www.neso.energy/data-portal/system-frequency-data/december_2025_-_historic_frequency_data"
+        },
+        {
+          "nome": "NESO · arquivo mensal em CSV, 74,7 MB",
+          "url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/5c408627-44a1-417d-9fc5-a26ad822c4e4/download/fnew-2025-12.csv",
+          "obs": "Dados a cada segundo em GMT"
+        },
+        {
+          "nome": "NESO · licença aberta e atribuição",
+          "url": "https://www.neso.energy/data-portal/neso-open-licence"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51005463"
+        }
+      ],
+      "motivo": "A aposta no ponteiro funciona com o som desligado. O milhão de chaleiras é um exemplo hipotético. Se o especial passar, use a pergunta sobre quantos segundos registraram exatamente 50 Hz.",
+      "outroFormato": {
+        "segundos": 480,
+        "gancho": "How often does a 50-hertz grid hit exactly 50?",
+        "recorte": "Pedir uma estimativa, comparar os contadores abaixo, acima e no valor nominal. Mudar a precisão do mostrador e explicar por que a quantidade de segundos em 50 muda sem alterar a rede."
+      }
+    },
+    {
+      "id": "arco",
+      "nome": "Como um arco virtual faz uma corda cantar?",
+      "nomeBreve": "O violino sem gravação",
+      "area": "Som",
+      "formato": "Short",
+      "segundos": 76,
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "How do you get a violin note without recording a violin?",
+      "alternativa": "Watch the string stick to the bow. Now listen.",
+      "abertura": "O arco puxa a corda para o lado. Congele no quadro em que ela escapa.",
+      "explicacao": "No modelo de Mark, o atrito faz a corda acompanhar o arco, deslizar e voltar a aderir. A repetição sustenta a vibração. Amplie um ciclo, acelere e sobreponha o som sintetizado ao movimento.",
+      "cuidado": "Texto de 09/12 retomado em 21/12. Gerar exemplo próprio ou liberar o áudio. O corpo também modifica o som.",
+      "porQueFormato": "O salto da câmera lenta para a nota une causa e efeito em um plano.",
+      "prazo": "24/12",
+      "sinal": "O modelo físico foi descrito em 09/12. Discussão de 21/12 no Hacker News com 201 pontos e 46 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "virtu.is · modelo físico",
+          "url": "https://www.virtu.is/p/simulated-violin"
+        },
+        {
+          "nome": "UNSW · aderência e deslizamento da corda",
+          "url": "https://www.phys.unsw.edu.au/jw/torsional.html"
+        },
+        {
+          "nome": "Hacker News · 21/12",
+          "url": "https://news.ycombinator.com/item?id=50988579"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 485,
+        "gancho": "Why does the same violin string squeak under a heavier bow?",
+        "recorte": "Comparar três pressões mantendo posição e velocidade do arco. Registrar ciclos regulares e irregulares. Voltar à nota que se manteve estável, sem prometer um limiar universal."
+      }
+    },
+    {
+      "id": "spindle",
+      "nome": "Como o disco gira sem recalcular a luz da sala inteira?",
+      "nomeBreve": "A sala que só gira o disco",
+      "area": "Design",
+      "formato": "Short",
+      "segundos": 70,
+      "notas": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "How much of this room changes when the record spins?",
+      "alternativa": "Freeze the room. Can you still make the record spin?",
+      "abertura": "Apague tudo que ficou igual entre dois quadros do toca-discos.",
+      "explicacao": "O Spindle guarda a cena estática, a iluminação da capa e a região onde ela entra. A cada quadro pode atualizar só a parte do disco. O braço usa oito posições pré-calculadas e combina as duas mais próximas.",
+      "cuidado": "O projeto em Rust para Mac declara licença MIT. Usar capa própria. O braço combina duas amostras entre oito posições do modelo. Só atribuir ganho de tempo ou bateria após medir na mesma máquina.",
+      "porQueFormato": "Uma máscara em Volt revela os poucos pixels que precisam mudar.",
+      "prazo": "25/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 6 pontos e 3 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Spindle · etapas de renderização",
+          "url": "https://github.com/svviitzerland/spindle"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51002312"
+        }
+      ]
+    },
+    {
+      "id": "calor-local",
+      "nome": "Como a bomba de calor envia dados quando a casa perde a internet?",
+      "nomeBreve": "A casa sem internet",
+      "area": "Casa conectada",
+      "formato": "Short",
+      "segundos": 65,
+      "notas": [
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "gancho": "Can your heat pump still talk to your laptop when the internet goes out?",
+      "alternativa": "I unplugged the internet. Why is this reading still changing?",
+      "abertura": "Desconecte apenas o acesso externo no desenho da casa. O painel local recebe uma nova leitura enquanto o telefone fora da casa espera.",
+      "explicacao": "O módulo Bosch K 40 RF ou MX400 troca dados com um dispositivo na mesma rede local. Depois do pareamento e da autorização, o painel pode pedir uma leitura diretamente ao módulo. O Wi-Fi continua ativo mesmo com a internet fora. Mostre uma leitura nova com horário e contraste com uma tela que só exibe a última leitura guardada.",
+      "cuidado": "O guia da Bosch exige equipamento compatível, módulo pareado e firmware 15.00.01 ou posterior. A demonstração cobre leitura. Não garantir comandos, funcionamento de todos os modelos ou configuração inicial sem internet. Sem aparelho, usar esquema identificado.",
+      "porQueFormato": "Cortar uma conexão no mapa e preservar a outra resolve a dúvida.",
+      "prazo": "23 a 26/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 377 pontos e 202 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Bosch · interfaces local e web",
+          "url": "https://developer.bosch-homecomfortgroup.com/"
+        },
+        {
+          "nome": "Bosch · leitura local",
+          "url": "https://developer.bosch-homecomfortgroup.com/developer/k40/open-local-api/"
+        },
+        {
+          "nome": "Bosch · escopo do K 40 RF e MX400",
+          "url": "https://developer.bosch-homecomfortgroup.com/developer/k40/open-local-api/reference/"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51005157"
+        }
+      ]
+    },
+    {
+      "id": "mapa-denso",
+      "nome": "Como 2.268 zonas viram um mapa de mais de um milhão de pixels?",
+      "nomeBreve": "Um milhão de profundidades",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 70,
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Did this camera really measure a million distances?",
+      "alternativa": "Zoom in. Which of these edges did the depth sensor actually see?",
+      "abertura": "Uma haste fina some na grade de distância e reaparece na imagem colorida.",
+      "explicacao": "Na Mighty Pro, a grade de 54 × 42 zonas fornece 2.268 distâncias. O computador combina essas zonas com uma imagem RGB e um modelo de profundidade relativa. A saída anunciada chega a 1.280 × 800, ou 1.024.000 posições. São cerca de 451,5 posições de saída por zona em média. Um contorno colorido pode orientar a reconstrução sem que cada pixel tenha recebido um pulso próprio.",
+      "cuidado": "A razão compara tamanhos de grades. Não há 451 leituras novas por zona. Processamento denso fora da placa, em etapa posterior. Pré-venda no corte. A haste é um exemplo hipotético até testar amostras brutas e processadas.",
+      "porQueFormato": "Duas grades sobrepostas separam medição e estimativa numa passagem.",
+      "prazo": "26/12",
+      "sinal": "Discussão de 17/12 no Hacker News com 232 pontos e 76 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Mighty Camera · especificação da Pro",
+          "url": "https://mightycamera.com/pro"
+        },
+        {
+          "nome": "Hacker News · 17/12",
+          "url": "https://news.ycombinator.com/item?id=50939404"
+        }
+      ]
+    },
+    {
+      "id": "escritorios",
+      "nome": "Como duas mesas ajudam a contar o crescimento da Apple?",
+      "nomeBreve": "Duas mesas na Apple",
+      "area": "História",
+      "formato": "Short",
+      "segundos": 64,
+      "notas": [
+        3,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "How did a simple turn between two Apple desks become a walk across the building?",
+      "alternativa": "Same two coworkers. A very different walk a year later.",
+      "abertura": "Trace o caminho entre as mesas de Jobs e Wozniak em duas plantas vistas de cima.",
+      "explicacao": "A reconstrução compara Stevens Creek em 1977 com Bandley 1 em 1978. No primeiro desenho bastava se virar. No segundo, o caminho atravessa o prédio. Revele os esboços que orientaram a reconstrução e por que têm precisões diferentes.",
+      "cuidado": "Johnson desenhou de memória. Espinosa desenhou dois dias após a mudança. Recriar o percurso em planta própria, sem pessoas nem metragem exata. O desenho de dois escritórios é uma comparação visual. Não medir produtividade pelas mesas.",
+      "porQueFormato": "Duas linhas desenhadas em sequência contam a mudança de escala.",
+      "prazo": "27/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 11 pontos e 0 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Design Shippers · plantas e incertezas",
+          "url": "https://www.designshippers.com/apple/"
+        },
+        {
+          "nome": "Bandley 1 · desenho de 1978",
+          "url": "https://www.iclarified.com/17844/hand-drawn-floor-plan-of-apples-headquarters-in-1978"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51010356"
+        }
+      ]
+    },
+    {
+      "id": "paraph",
+      "nome": "O que acontece quando duas pessoas escrevem no mesmo lugar?",
+      "nomeBreve": "Dois cursores",
+      "area": "Software",
+      "formato": "Short",
+      "segundos": 72,
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Whose word comes first when we both type in the same spot?",
+      "alternativa": "These two screens disagree. Can they fix it without deleting a word?",
+      "abertura": "Duas cópias de uma frase recebem palavras diferentes entre os mesmos caracteres.",
+      "explicacao": "O Paraph usa Loro para edição colaborativa. Represente cada inserção com identidade própria. Entregue as alterações em ordens opostas. Com as mesmas operações e regras de ordenação as cópias convergem, mesmo se a frase precisar de revisão humana.",
+      "cuidado": "Servidor em Rust, AGPL-3.0. Usar duas inserções identificadas e reproduzir sua ordem em uma cópia de teste antes de filmar. Convergência não garante que a frase esteja correta. O exemplo não presume suporte a edição offline.",
+      "porQueFormato": "Dois cursores e uma frase permitem ver a convergência sem explicar o protocolo inteiro.",
+      "prazo": "26/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 30 pontos e 4 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Paraph · arquitetura e licença",
+          "url": "https://github.com/mr-karan/paraph"
+        },
+        {
+          "nome": "Loro · diferença entre substituir e mesclar texto",
+          "url": "https://loro.dev/docs/concepts/choose_crdt_type"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51010129"
+        }
+      ]
+    },
+    {
+      "id": "ruby41",
+      "nome": "Por que 41 bytes ocupavam 80 na memória?",
+      "nomeBreve": "A caixa de 41 bytes",
+      "area": "Programação",
+      "formato": "Short",
+      "segundos": 61,
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "How does a 41-byte string take up 80 bytes?",
+      "alternativa": "Can you save 16 bytes without deleting a single letter?",
+      "abertura": "Coloque 41 quadrinhos numa caixa de 40. O último obriga a trocar a caixa.",
+      "explicacao": "No exemplo de Peter Zhu, “Hello, world!!!!” e seus metadados precisam de 41 bytes. O espaço de 40 é pequeno demais. No Ruby 4.0 a próxima caixa tem 80 bytes. Na prévia 4.1 a mesma string cabe em 64. A sobra passa de 39 para 23 bytes. A caixa inteira encolhe 20%, mantendo cada letra.",
+      "cuidado": "Esse objeto economizou 16 dos 80 bytes no relato. A redução não se aplica a todo o programa. Confirmar versão e arquitetura antes de reproduzir a leitura de ObjectSpace.",
+      "porQueFormato": "Uma única troca de caixa deixa a economia visível.",
+      "prazo": "Reconferir a versão em 23/12",
+      "sinal": "O artigo de Peter Zhu é de 19/12 e usa a prévia 4.1.0-preview2. Discussão de 20/12 no Hacker News com 147 pontos e 78 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Rails at Scale · exemplo com ObjectSpace",
+          "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/"
+        },
+        {
+          "nome": "Hacker News · 20/12",
+          "url": "https://news.ycombinator.com/item?id=50975459"
+        }
+      ]
+    },
+    {
+      "id": "linux-mac",
+      "nome": "Onde está o Linux quando você abre um contêiner no Mac?",
+      "nomeBreve": "O Linux dentro do Mac",
+      "area": "Sistemas",
+      "formato": "Short",
+      "segundos": 69,
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Where’s Linux hiding on this Mac?",
+      "alternativa": "Zoom out from this Linux process until you hit macOS.",
+      "abertura": "A câmera sai de um processo Linux e encontra um segundo kernel.",
+      "explicacao": "A ferramenta container da Apple roda contêineres Linux em máquinas virtuais leves. Desenhe o processo, o kernel Linux convidado e o macOS hospedeiro. Feche na fronteira que permite ao programa usar o ambiente Linux.",
+      "cuidado": "Projeto anterior à discussão, Apache 2.0, otimizado para Apple silicon e projetado para macOS 26 ou posterior. Não generalizar a todos os runtimes.",
+      "porQueFormato": "Um corte em camadas basta para localizar o sistema convidado.",
+      "prazo": "28/12",
+      "sinal": "O projeto da Apple é de 2025. A discussão voltou com o interesse em Linux para Macs. Discussão de 21/12 no Hacker News com 253 pontos e 68 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Apple · container",
+          "url": "https://github.com/apple/container"
+        },
+        {
+          "nome": "Apple · arquitetura da biblioteca Containerization",
+          "url": "https://github.com/apple/containerization"
+        },
+        {
+          "nome": "Hacker News · 21/12",
+          "url": "https://news.ycombinator.com/item?id=50999318"
+        }
+      ],
+      "outroFormato": {
+        "segundos": 515,
+        "gancho": "Do two Linux containers share a kernel on this Mac?",
+        "recorte": "Comparar o isolamento documentado pela Apple com dois processos em contêineres Linux nativos. Verificar identificadores de inicialização e custos em repouso no mesmo host compatível. Encerrar mostrando onde o kernel é compartilhado."
+      }
+    },
+    {
+      "id": "nomes-mapa",
+      "nome": "Como um mapa reconhece um lugar que mudou de nome?",
+      "nomeBreve": "A montanha mudou de nome",
+      "area": "Dados",
+      "formato": "Short",
+      "segundos": 64,
+      "notas": [
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "gancho": "How do you find a mountain after its name changes?",
+      "alternativa": "Erase the name. Can these two maps still agree?",
+      "abertura": "Troque a etiqueta de uma montanha sem deslocar o marcador.",
+      "explicacao": "Na análise do GNIS, o autor cruzou registros de nomes e decisões pelo identificador da feição. Mostre duas linhas com o mesmo código e nomes diferentes. Depois tente cruzar só pelo texto para revelar o registro perdido.",
+      "cuidado": "O artigo indica atualização em 07/12. Manter a base e o ano visíveis. Um nome alternativo pode ser variante ou nome histórico. Só tratar como mudança oficial se houver uma decisão correspondente.",
+      "porQueFormato": "O marcador imóvel e as etiquetas móveis resolvem a pergunta em 2D.",
+      "prazo": "29/12",
+      "sinal": "Discussão de 22/12 no Hacker News com 95 pontos e 115 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Beautiful Public Data · método de cruzamento",
+          "url": "https://www.beautifulpublicdata.com/places-renamed/"
+        },
+        {
+          "nome": "USGS · nomes geográficos",
+          "url": "https://www.usgs.gov/us-board-on-geographic-names/domestic-names"
+        },
+        {
+          "nome": "USGS · nomes históricos e variantes",
+          "url": "https://www.usgs.gov/faqs/does-geographic-names-information-system-database-contain-entries-obsolete-names-and"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51001011"
+        }
+      ]
+    },
+    {
+      "id": "apollo-mix",
+      "nome": "Que parte desta trilha veio da missão Apollo 11?",
+      "nomeBreve": "A rádio da Apollo",
+      "area": "Espaço",
+      "formato": "Short",
+      "segundos": 61,
+      "notas": [
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "gancho": "Which part of this soundtrack actually came from Apollo 11?",
+      "alternativa": "Mute the music. What year are you listening to now?",
+      "abertura": "Dois controles separam a voz de rádio de uma base musical moderna.",
+      "explicacao": "O Apollo Ambient combina vozes da missão com música gerada no navegador. Para uma reconstrução própria, use como referência o trecho de pouso catalogado pela NASA. A versão curta é MP3 mono a 16 kHz e a estendida tem dois canais a 44,1 kHz, conforme o ffprobe. Separe o registro de 1969 da base musical moderna e mostre cada faixa sozinha.",
+      "cuidado": "São características dos arquivos atuais. Não descrevem a transmissão original nem identificam a versão usada no player. Conferir voz, autoria, contexto e direitos do trecho antes de usar. Um arquivo com dois canais pode conter o mesmo som nos dois.",
+      "porQueFormato": "Um corte de áudio revela duas origens em poucos segundos.",
+      "prazo": "25/12 se o trecho for identificado",
+      "sinal": "Discussão de 22/12 no Hacker News com 48 pontos e 26 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Apollo Ambient · descrição do autor",
+          "url": "https://apollo.rokas.dev/"
+        },
+        {
+          "nome": "NASA · seção Apollo 11, gravações curta e estendida",
+          "url": "https://www.nasa.gov/historical-sounds/"
+        },
+        {
+          "nome": "NASA · áudio curto do pouso em MP3",
+          "url": "https://www.nasa.gov/wp-content/uploads/2015/01/569462main_eagle_has_landed.mp3"
+        },
+        {
+          "nome": "NASA · orientações de uso das mídias",
+          "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51006898"
+        }
+      ]
+    },
+    {
+      "id": "zotero-abas",
+      "nome": "Como arrastar uma referência para uma nota sem perder a busca?",
+      "nomeBreve": "A citação arrastada",
+      "area": "Produtividade",
+      "formato": "Short",
+      "segundos": 54,
+      "notas": [
+        3,
+        3,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Can you cite a paper without leaving your search results?",
+      "alternativa": "Watch what happens when I hold this paper over another tab.",
+      "abertura": "Com uma busca aberta, segure um artigo sobre a aba de uma nota até a aba vir para a frente. Mostre o cursor o tempo todo.",
+      "explicacao": "No Zotero 11, arrastar um item sobre uma aba traz aquela vista para a frente. Soltar na nota cria a citação. Volte à busca na aba anterior para mostrar o ponto preservado.",
+      "cuidado": "Anúncio de 21/12. Conferir o gesto na versão instalada com uma biblioteca de teste.",
+      "porQueFormato": "Um gesto contínuo demonstra a economia de navegação.",
+      "prazo": "29/12",
+      "sinal": "O anúncio saiu em 21/12. Discussão de 22/12 no Hacker News com 183 pontos e 21 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Zotero · anúncio da versão 11",
+          "url": "https://www.zotero.org/blog/zotero-11/"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51002970"
+        }
+      ]
+    },
+    {
+      "id": "pesos-manuais",
+      "nome": "Um modelo consegue somar sem treinar os próprios pesos?",
+      "nomeBreve": "O modelo feito à mão",
+      "area": "IA",
+      "formato": "Short",
+      "segundos": 80,
+      "notas": [
+        4,
+        4,
+        3,
+        5,
+        4
+      ],
+      "gancho": "Can a model add 120-digit numbers without training its weights?",
+      "alternativa": "What if you could set every weight but never run a training step?",
+      "abertura": "Dois números enormes aparecem ao lado de uma grade de pesos vazia.",
+      "explicacao": "No relato de 21/12 da Vals AI, agentes já treinados construíram os pesos de outro modelo sob restrições. Mostre uma regra simples programada à mão e contraste com ajustar números a partir de erros. Volte à soma de até 120 dígitos relatada pela equipe.",
+      "cuidado": "Agentes previamente treinados desenharam o modelo e puderam revisar erros. Distinguir as regras dos dois grupos do artigo. Uma soma longa relatada pelos autores não garante acerto universal nem mostra que toda a cadeia dispensou treinamento.",
+      "porQueFormato": "Uma conta delimita o que significa construir apenas o modelo final sem treino.",
+      "prazo": "27/12",
+      "sinal": "A Vals AI publicou a experiência em 21/12. Discussão de 22/12 no Hacker News com 87 pontos e 31 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Vals AI · condições e testes",
+          "url": "https://www.vals.ai/research/hand-built-language-model"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51005287"
+        }
+      ]
+    },
+    {
+      "id": "tampa",
+      "nome": "Girar a tampa do copo evita derramar café?",
+      "nomeBreve": "A tampa do café",
+      "area": "Física",
+      "formato": "YouTube",
+      "segundos": 510,
+      "notas": [
+        3,
+        5,
+        5,
+        5,
+        4
+      ],
+      "gancho": "Which way should the lid face when you walk with coffee?",
+      "alternativa": "Same cup. Same walk. Can a quarter turn save your shirt?",
+      "abertura": "Dois copos com água colorida fazem o mesmo percurso com as aberturas a 90 graus uma da outra.",
+      "explicacao": "No modelo Coffee Cup Navigation, a onda pode alcançar a abertura quando o copo acelera. A posição lateral derramou menos em 83 de 87 casos decididos abaixo de 1,2 m/s. A partir de 1,4 m/s, o alinhamento com a marcha venceu em 105 de 177 casos. O teste com água deve mostrar se isso se repete fora da simulação.",
+      "cuidado": "A simulação não foi validada pelos estudos de caminhada ou espuma. Com líquido frio, marque altura, velocidade e posição, seque a tampa entre rodadas, alterne a ordem e pese antes e depois. Registre também empates. Os mililitros do modelo são sensíveis ao passo numérico.",
+      "porQueFormato": "As repetições e a mudança de ritmo permitem descobrir quando a previsão falha.",
+      "prazo": "27/12 após ensaio",
+      "sinal": "Discussão de 18/12 no Hacker News com 85 pontos e 60 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Coffee Cup Navigation · hipóteses e limites",
+          "url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html"
+        },
+        {
+          "nome": "Mayer e Krechetnikov · líquido em movimento",
+          "url": "https://link.aps.org/doi/10.1103/PhysRevE.85.046117"
+        },
+        {
+          "nome": "Sauret e colegas · ensaio de amortecimento por espuma",
+          "url": "https://arxiv.org/abs/1411.6542"
+        },
+        {
+          "nome": "Hacker News · 18/12",
+          "url": "https://news.ycombinator.com/item?id=50952125"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "Can a Quarter Turn Keep Coffee in Your Cup?",
+        "capa": "TURN THE LID?",
+        "capitulos": [
+          {
+            "acao": "Apostar entre frente e lateral. Marcar a altura da água.",
+            "segundos": 40
+          },
+          {
+            "acao": "Mostrar a onda com uma vista em corte e congelar a passagem pelo furo.",
+            "segundos": 75
+          },
+          {
+            "acao": "Recriar a previsão do simulador e explicar quais casos entram nos 87.",
+            "segundos": 95
+          },
+          {
+            "acao": "Alternar as tampas no mesmo percurso e comparar as massas antes e depois em cinco pares.",
+            "segundos": 110
+          },
+          {
+            "acao": "Repetir com passo rápido e depois com mais espaço livre. Mostrar a dispersão.",
+            "segundos": 110
+          },
+          {
+            "acao": "Voltar à aposta com os resultados por condição e apontar o limite da balança.",
+            "segundos": 80
+          }
+        ]
+      },
+      "motivo": "Use a pergunta sobre o lado da abertura. É possível responder por condição mesmo que os copos empatem. A camiseta funciona como alternativa se houver uma diferença visível.",
+      "outroFormato": {
+        "segundos": 64,
+        "gancho": "Why does a foamy drink slosh less?",
+        "recorte": "Comparar copos idênticos com e sem espuma, sob o mesmo deslocamento. Contar quantos ciclos a superfície leva para aquietar. Separar a dissipação da onda do tamanho do furo na tampa."
+      }
+    },
+    {
+      "id": "kimi-video",
+      "nome": "A IA encontra o único quadro diferente de um vídeo?",
+      "nomeBreve": "Um detalhe no vídeo",
+      "area": "IA",
+      "formato": "YouTube",
+      "segundos": 480,
+      "notas": [
+        5,
+        4,
+        4,
+        4,
+        3
+      ],
+      "gancho": "Can AI spot the one frame I changed in this video?",
+      "alternativa": "You saw the red key. Did the AI see it too?",
+      "abertura": "Uma chave fica vermelha por um quadro. Depois mostre a sequência pausada. A pergunta é se o detalhe chegou a ser observado.",
+      "explicacao": "Antes de consultar a IA, separe a presença do sinal da capacidade de reconhecê-lo. No ensaio local, um marcador de um quadro sobreviveu à compressão H.264. Mantendo um quadro a cada dez, somente uma das dez posições iniciais possíveis capturou o marcador. Com três quadros, três posições o capturaram. Em quinze, todas. Compare depois o vídeo com o quadro isolado no Kimi K3.2 Flash.",
+      "cuidado": "Testamos um seletor periódico local. A estratégia interna do Kimi é desconhecida. Nenhum vídeo foi submetido ao modelo. Confirmar interface, permissão e custo antes de usar material próprio. O anúncio prevê a API para depois. Se faltar acesso, usar o longo reserva.",
+      "porQueFormato": "É preciso comparar durações, posições, falsos alarmes e imagens isoladas.",
+      "prazo": "Checar acesso em 23/12 para 24/12",
+      "sinal": "Em 22/12, a Moonshot anunciou entrada nativa de vídeo. A disponibilização da API ficou para as semanas seguintes. Discussão de 22/12 no Hacker News com 871 pontos e 171 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Moonshot · recursos anunciados e limites",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "nome": "FFmpeg · filtro select e número do quadro",
+          "url": "https://ffmpeg.org/ffmpeg-filters.html"
+        },
+        {
+          "nome": "FFprobe · verificação dos quadros e tempos",
+          "url": "https://ffmpeg.org/ffprobe.html"
+        },
+        {
+          "nome": "Moonshot · anúncio indexado de 22/12",
+          "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
+          "origem": "Grok / X"
+        },
+        {
+          "nome": "Hacker News · 22/12",
+          "url": "https://news.ycombinator.com/item?id=51000756"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "Can AI Catch a Single Frame in a Video?",
+        "capa": "DID IT SEE RED?",
+        "capitulos": [
+          {
+            "acao": "Exibir a chave e pedir uma previsão.",
+            "segundos": 40
+          },
+          {
+            "acao": "Criar o controle sem chave vermelha e marcar os quadros verdadeiros a 30 fps.",
+            "segundos": 75
+          },
+          {
+            "acao": "Revelar o controle local. Comparar janelas vermelhas de 1, 3 e 15 quadros com todas as fases possíveis de um seletor periódico.",
+            "segundos": 95
+          },
+          {
+            "acao": "No acesso autorizado ao modelo, variar início e duração sem mudar a pergunta. Pontuar cor, localização e falsos alarmes no controle cinza.",
+            "segundos": 110
+          },
+          {
+            "acao": "Enviar o quadro isolado nas mesmas condições autorizadas e comparar as respostas.",
+            "segundos": 110
+          },
+          {
+            "acao": "Rever o clipe original e separar o que observamos do que segue desconhecido.",
+            "segundos": 50
+          }
+        ]
+      },
+      "motivo": "A chave que muda de cor convida o espectador a participar. Mostre a cor e a posição em separado. Se o público precisar de pausa, inclua a reprise antes de revelar a resposta.",
+      "outroFormato": {
+        "segundos": 59,
+        "gancho": "How can you miss a red frame that’s still in the file?",
+        "recorte": "Mover a primeira amostra de 6 para 7 no exemplo de 30 quadros. A chave reaparece sem mudar o arquivo. Fechar no passo de dez quadros, sem atribuir a técnica a uma IA."
+      }
+    },
+    {
+      "id": "voz-minima",
+      "nome": "Quando uma voz encolhe, o que se perde primeiro?",
+      "nomeBreve": "Uma voz em 53 KB",
+      "area": "Som",
+      "formato": "YouTube",
+      "segundos": 495,
+      "notas": [
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gancho": "Can you still understand a voice that fits in 53 kilobytes?",
+      "alternativa": "Both voices said the same words. Which one sounds human?",
+      "abertura": "Repita a mesma frase com dois tamanhos de modelo, ocultando os rótulos.",
+      "explicacao": "A Ampixa avaliou 200 frases em inglês. De 110.143 para 26.435 parâmetros, o erro na transcrição automática passou de 3,89% a 4,23% e a naturalidade prevista caiu de 4,19 para 3,69. Em meia precisão, 26.435 pesos ocupam 52.870 bytes. A voz depende também do restante do sistema.",
+      "cuidado": "O estudo da Ampixa é de 15/12. Conferir direitos e igualar volumes antes de comparar amostras. O UTMOS prevê naturalidade e a transcrição é do Qwen3-ASR. Não são votos de ouvintes. 52.870 bytes correspondem aos pesos em meia precisão, sem incluir o aplicativo.",
+      "porQueFormato": "Separar escuta, leitura automática e teste de substituição exige três comparações.",
+      "prazo": "29/12 após liberação das amostras",
+      "sinal": "Discussão de 20/12 no Hacker News com 36 pontos e 9 comentários no corte.",
+      "fontes": [
+        {
+          "nome": "Ampixa Labs · estudo e amostras",
+          "url": "https://ampixa.com/blog/26-435-numbers-how-small-a-neural-voice-can-get/"
+        },
+        {
+          "nome": "Hacker News · 20/12",
+          "url": "https://news.ycombinator.com/item?id=50982754"
+        }
+      ],
+      "planoLongo": {
+        "titulo": "How Small Can a Voice Get?",
+        "capa": "JUST 53 KB?",
+        "capitulos": [
+          {
+            "acao": "Ouvir A e B em volume equivalente. Anotar palavras e preferência separadamente.",
+            "segundos": 40
+          },
+          {
+            "acao": "Contar os pesos e mostrar quais componentes ficaram de fora.",
+            "segundos": 75
+          },
+          {
+            "acao": "Abrir as 200 frases do protocolo e explicar o erro de transcrição com uma troca de palavra.",
+            "segundos": 95
+          },
+          {
+            "acao": "Comparar as duas curvas publicadas. Distinguir avaliação automática de preferência humana.",
+            "segundos": 110
+          },
+          {
+            "acao": "No modelo de 8.979 parâmetros, mostrar o teste do autor que substitui o envelope espectral preservando ritmo e altura.",
+            "segundos": 110
+          },
+          {
+            "acao": "Revelar A e B e comparar o voto com o que cada métrica mede.",
+            "segundos": 65
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 61,
+        "gancho": "How many bytes does one tiny voice need?",
+        "recorte": "Separar 26.435 pesos de 16 bits dos demais componentes do sintetizador. Converter para 52.870 bytes no visor e mostrar o que falta para ouvir uma palavra."
+      }
+    },
+    {
+      "id": "perna-chips",
+      "nome": "Como uma perna robótica pousa sobre três batatas chips sem quebrá-las?",
+      "nomeBreve": "A perna e as três batatas",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 79,
+      "porQueFormato": "O mesmo impacto aparece duas vezes em 3D. A revelação da pilha intacta e a média dos ensaios cabem em um único retorno à bancada.",
+      "prazo": "23 ou 24/12",
+      "notas": [
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      "gancho": "Can this robot land on three potato chips without breaking one?",
+      "alternativa": "Same leg. Same landing. Why did the chips survive this time?",
+      "sinal": "Artigo em 16/12, vídeo da equipe em 18/12 e repercussão na Heise em 21/12. A leitura completa muda a interpretação do trecho em que as três batatas sobrevivem.",
+      "abertura": "Aproxime o pé da pilha e corte no primeiro estalo. Repita em paralelo, com o estado do controle visível. Conte as batatas depois que o pé subir.",
+      "explicacao": "Na perna do Max Planck, um circuito muda a rigidez e o amortecimento de músculos artificiais. Ao detectar o impacto, o controle aumenta ambos. Na compressão máxima, volta ao ajuste baixo. No ensaio de força, o pico médio caiu de 10,7 para 7,9 N. No teste com pilhas de três batatas, uma das demonstrações deixou as três intactas. A média de batatas quebradas por queda foi de 0,8 com controle e 3 sem ele.",
+      "cuidado": "O ajuste elétrico leva de 0,1 a 0,2 ms. A aterrissagem inteira leva mais. Para a força de pico, a figura 6E reúne sete quedas com a tensão desligada e nove com o controle ativo. No teste com chips, seção 2.6.2, são 3 e 5 tentativas, respectivamente. Não misturar as amostras. Usar esquema da bancada ou obter autorização do vídeo.",
+      "motivo": "A pergunta sobre as três batatas é a melhor abertura porque admite uma aposta e deixa o resultado em aberto. A segunda entrega a sobrevivência cedo. Ela funciona se a miniatura já mostrar a pilha intacta.",
+      "outroFormato": {
+        "segundos": 505,
+        "gancho": "Why would a robot stiffen its leg to land more softly?",
+        "recorte": "Separar rigidez, amortecimento e força máxima. Comparar as três estratégias da figura 6, refazer as contas em newtons e milijoules e encerrar com a dispersão do teste das batatas."
+      },
+      "fontes": [
+        {
+          "nome": "Advanced Science · seções 2.6.1 e 2.6.2, figura 6 e filme S5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875176/?report=classic"
+        },
+        {
+          "nome": "Toshihiko Fukushima · autores e data",
+          "url": "https://tsfk.me/publication/advs_2026_fukushima/"
+        },
+        {
+          "nome": "Max Planck · demonstração publicada em 18/12",
+          "url": "https://www.youtube.com/watch?v=d6tSfGUVgvY"
+        },
+        {
+          "nome": "Heise · repercussão de 21/12",
+          "url": "https://www.heise.de/news/Max-Planck-Institut-Roboterbein-reagiert-in-0-1-bis-0-2-Millisekunden-11567570.html"
+        },
+        {
+          "nome": "Phys.org · sinal indexado de 18/12",
+          "url": "https://x.com/physorg_com/status/2133986818144059526",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "energia-usb",
+      "nome": "Por que o mesmo carregador portátil informa 10.000 e 5.500 mAh?",
+      "nomeBreve": "10.000 ou 5.500 mAh?",
+      "area": "Eletrônica",
+      "formato": "Short",
+      "segundos": 73,
+      "porQueFormato": "A virada da embalagem leva a uma conta verificável em três etapas. Mostrar a unidade em cada uma.",
+      "prazo": "23 a 26/12",
+      "notas": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "gancho": "Why does this 10,000 mAh power bank also say 5,500?",
+      "alternativa": "Did this battery lose half its charge before I even plugged it in?",
+      "sinal": "O REDMI Note 18 Pro Max foi anunciado na China em 22/12 com 10.080 mAh. A pergunta vem do telefone. O exemplo numérico usa as duas especificações da mesma bateria externa Xiaomi, anterior ao lançamento.",
+      "abertura": "Vire a embalagem e alinhe as duas capacidades. Coloque um ponto de interrogação no espaço entre elas. Revele as tensões por último.",
+      "explicacao": "No Xiaomi 22.5W Lite P16ZM, a energia típica das células é 37 Wh para 10 Ah. A 5 V, essa energia renderia 7,4 Ah em conversão ideal. Na saída especificada a 5 V e 3 A, a ficha indica 5,5 Ah, ou 27,5 Wh. A razão entre 27,5 e 37 é cerca de 74%, coerente com o índice publicado. Mudar a tensão já muda os mAh disponíveis. A conversão também consome energia.",
+      "cuidado": "Comparação entre energia típica e capacidade nominal de saída em uma condição específica. Não tratar toda a diferença em mAh como perda. A bateria do celular REDMI é outro produto. Não estimar cargas completas nem autonomia só pelo número da caixa.",
+      "motivo": "A primeira fala identifica um conflito real na ficha do produto. A segunda pede cuidado para a capa não sugerir defeito. Escolher a primeira e manter o número do modelo visível.",
+      "outroFormato": {
+        "segundos": 525,
+        "gancho": "How many full charges can you actually get from a power bank?",
+        "recorte": "Comparar a previsão em Wh com uma medição na porta USB em duas condições de uso do telefone. Fechar o balanço entre energia que sai da porta e mudança de carga no aparelho. Requer bancada e aparelhos compatíveis."
+      },
+      "fontes": [
+        {
+          "nome": "Xiaomi · P16ZM, saídas e taxa publicada",
+          "url": "https://www.mi.com/global/product/xiaomi-power-bank-10000mah-22w-lite/specs/"
+        },
+        {
+          "nome": "Xiaomi · capacidade na saída e energia da bateria",
+          "url": "https://www.mi.com/ph/support/faq/details/KA-544161/"
+        },
+        {
+          "nome": "REDMI · prévia oficial de 18/12 no Weibo",
+          "url": "https://m.weibo.cn/2/detail/5377400294082114"
+        },
+        {
+          "nome": "IT之家 · anúncio na China de 22/12",
+          "url": "https://www.ithome.com/1/045/913.htm"
+        },
+        {
+          "nome": "FoneArena · sinal de 22/12",
+          "url": "https://x.com/FoneArena/status/2135366826368647622",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "micado",
+      "nome": "Por que esta câmera de telescópio precisa esfriar a −190 °C?",
+      "nomeBreve": "A câmera a −190 °C",
+      "area": "Astronomia",
+      "formato": "Short",
+      "segundos": 72,
+      "porQueFormato": "O recuo do ponto luminoso até o criostato explica por que se começa no laboratório. A temperatura pode aparecer também em Fahrenheit.",
+      "prazo": "23 a 26/12",
+      "notas": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why cool a camera to minus 190 Celsius just to take a test shot?",
+      "alternativa": "What if the brightest thing in your picture was the camera itself?",
+      "sinal": "O Max Planck divulgou o resultado em 22/12. A Heise também destacou a diferença entre ligar a câmera e observar uma estrela.",
+      "abertura": "Aparece um ponto no escuro. Afaste a câmera para descobrir que o ponto vem de uma fonte no laboratório, bem antes de a câmera chegar ao telescópio.",
+      "explicacao": "A MICADO foi feita para registrar o infravermelho próximo. Peças quentes do próprio instrumento também emitem radiação. Mostre dois caminhos até o detector, o da fonte de teste e o da emissão térmica interna. Esfriar a óptica reduz esse fundo. No ensaio em Garching, a luz atravessou o conjunto no criostato e chegou ao detector nas condições de operação.",
+      "cuidado": "O teste foi em 14/12, anunciado dia 22. A primeira luz foi em laboratório. Não anunciar observação do céu pelo ELT. Usar fundo térmico ilustrativo identificado, sem atribuir intensidades ou uma imagem estelar ao ensaio.",
+      "motivo": "A temperatura cria um desafio concreto. Use a alternativa apenas como hipótese visual. A equipe não divulgou uma foto em que a câmera fosse o objeto mais brilhante.",
+      "outroFormato": {
+        "segundos": 510,
+        "gancho": "How do you test a telescope camera before the telescope is ready?",
+        "recorte": "Seguir a fonte de teste, a integração de subsistemas e a leitura no detector. Separar o que a bancada comprova do que só poderá ser verificado com óptica adaptativa e estrelas reais."
+      },
+      "fontes": [
+        {
+          "nome": "MPE · condições do teste e objetivo do resfriamento",
+          "url": "https://www.mpe.mpg.de/8267753/news20261222"
+        },
+        {
+          "nome": "MPE · câmera de infravermelho próximo",
+          "url": "https://www.mpe.mpg.de/ir/micado"
+        },
+        {
+          "nome": "Heise · notícia de 22/12",
+          "url": "https://www.heise.de/news/Max-Planck-Institut-testet-Kamera-fuer-Riesenteleskop-11569883.html"
+        }
+      ]
+    },
+    {
+      "id": "pebble-luz",
+      "nome": "Como o relógio continua legível com a luz da tela apagada?",
+      "nomeBreve": "O relógio no sol",
+      "area": "Telas",
+      "formato": "Short",
+      "segundos": 60,
+      "porQueFormato": "Uma sombra e dois trajetos de luz bastam para demonstrar a diferença sem depender de uma medição de autonomia.",
+      "prazo": "Até 27/12",
+      "notas": [
+        4,
+        5,
+        5,
+        5,
+        4
+      ],
+      "gancho": "Why is this watch easier to read in the sun?",
+      "alternativa": "I turned the backlight off. Why can I still see the time?",
+      "sinal": "Resenha da WIRED em 22/12. O guia da Pebble, atualizado em junho, distingue a exibição contínua do acionamento da luz.",
+      "abertura": "Mantenha o mesmo horário. Desligue a iluminação traseira e passe a sombra da mão pelo mostrador. Depois leve o relógio para o escuro.",
+      "explicacao": "O Pebble Time 2 usa LCD transflectivo com memória. Sob luz ambiente, parte da luz entra pela frente e volta ao observador. No escuro, a luz de fundo atravessa a tela por trás. Repita a sombra com essa segunda fonte ligada para revelar os dois caminhos.",
+      "cuidado": "Evitar equiparar o LCD a tinta eletrônica. A memória dos pixels e a fonte de iluminação respondem a perguntas diferentes. Não dizer que o relógio funciona sem energia. A WIRED relatou acionamento de pulso inconsistente na unidade testada.",
+      "motivo": "O gancho da luz desligada tem uma condição fácil de verificar no primeiro quadro. Se a tomada for no sol, use a pergunta curta e trave a exposição da câmera.",
+      "fontes": [
+        {
+          "nome": "Pebble · tela, luz traseira e gestos",
+          "url": "https://help.repebble.com/en/articles/15277496-backlight"
+        },
+        {
+          "nome": "Newhaven Display · modos de LCD",
+          "url": "https://support.newhavendisplay.com/hc/en-us/articles/4415451319063-LCD-Types-and-Modes"
+        },
+        {
+          "nome": "WIRED · experiência com o Time 2 em 22/12",
+          "url": "https://www.wired.com/review/pebble-time-2/"
+        }
+      ]
+    },
+    {
+      "id": "lote-rayson",
+      "nome": "Como 12.566 pedidos por um lote de ações viraram só 36 contemplados?",
+      "nomeBreve": "Quem recebeu o lote?",
+      "area": "Empresas",
+      "formato": "Short",
+      "segundos": 75,
+      "porQueFormato": "A troca de denominador fica visível quando cada pedido de dois lotes ganha dois blocos. A conta termina no próprio documento.",
+      "prazo": "Até 28/12",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Out of 12,566 orders for one lot, how many got filled?",
+      "alternativa": "Why did these two rows both say 0.29% when the odds were different?",
+      "sinal": "Oferta anunciada em 10/12, resultado em 17/12, estreia prevista para 18/12. A reportagem de 18/12 serviu como pista. Os números vêm da tabela do emissor disponível na HKEX.",
+      "abertura": "Acenda 36 pontos em uma grade de 12.566 pedidos. Amplie as duas primeiras linhas da tabela e cubra a coluna dos percentuais.",
+      "explicacao": "Na oferta da RaySon em Hong Kong, um lote tinha 50 ações. Entre 12.566 pedidos de um lote, 36 receberam 50 ações. Entre 3.421 pedidos de dois lotes, 20 receberam um lote cada. Isso dá cerca de 0,29% e 0,58% dos pedidos contemplados. A coluna publicada divide ações distribuídas por ações pedidas. Como o segundo grupo pediu o dobro por inscrição, as duas linhas arredondam para 0,29%.",
+      "cuidado": "Documento de 17/12, página impressa 15, grupo A. No conjunto da oferta pública local foram 8.077 pedidos contemplados de 46.398 válidos. Não generalizar os 36 para o IPO inteiro, confundir demanda com preço, nem projetar chances futuras. Vídeo explicativo sem recomendação.",
+      "motivo": "A segunda abertura é a melhor se os dois percentuais puderem ser lidos no celular. O primeiro gancho preserva o mistério do número de contemplados quando a tabela estiver pequena.",
+      "outroFormato": {
+        "segundos": 485,
+        "gancho": "Why doesn’t 714 times subscribed tell you your odds?",
+        "recorte": "Reconstruir os dois grupos, relacionar ações pedidas com ações ofertadas e comparar com a fração de inscrições contempladas. Fechar nos limites de cada denominador."
+      },
+      "fontes": [
+        {
+          "nome": "RaySon na HKEX · resultados, páginas impressas 2, 3 e 15",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701553.pdf"
+        },
+        {
+          "nome": "RaySon na HKEX · termos iniciais de 10/12",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000007.pdf"
+        }
+      ]
+    },
+    {
+      "id": "lente-mole",
+      "nome": "Como uma câmera muda o foco esticando a própria lente?",
+      "nomeBreve": "Uma lente que estica",
+      "area": "Óptica",
+      "formato": "Short",
+      "segundos": 69,
+      "porQueFormato": "Um perfil lateral da lente com dois estados dá a resposta antes de voltar ao ponto de vista do sensor.",
+      "prazo": "Até 27/12",
+      "notas": [
+        4,
+        5,
+        5,
+        4,
+        4
+      ],
+      "gancho": "Can you focus a camera by stretching the lens?",
+      "alternativa": "Watch the edges of this lens when the background comes into focus.",
+      "sinal": "O autor publicou em 18/12. Hackaday descreveu a montagem em 20/12. A publicação da Adafruit em 21/12 é outra circulação da mesma demonstração.",
+      "abertura": "Uma palavra distante entra em foco. Vire a câmera de lado e revele as abas que puxam a borda de um disco transparente.",
+      "explicacao": "No protótipo do Snappiness, um mecanismo de íris puxa abas de silicone. Sob tração, a lente fica mais plana. Ao aliviar a tração, volta a ficar mais curva. A mudança de curvatura altera a distância focal. Use dois feixes esquemáticos e volte às letras próximas e distantes.",
+      "cuidado": "Não atribuir desempenho de lente comercial ao protótipo. Há névoa nas imagens descritas. A semelhança com o olho está na mudança de forma. Usar desenho próprio e conferir o sentido do movimento no original antes de modelar.",
+      "fontes": [
+        {
+          "nome": "Snappiness · demonstração original, 18/12",
+          "url": "https://www.youtube.com/watch?v=C0heNYbhG3s"
+        },
+        {
+          "nome": "Hackaday · abas, silicone e limitações",
+          "url": "https://hackaday.com/2026/12/20/camera-lens-changes-shape-to-adjust-focus/"
+        },
+        {
+          "nome": "OpenStax · formação de imagem em lentes",
+          "url": "https://openstax.org/books/physics/pages/16-3-lenses"
+        }
+      ]
+    },
+    {
+      "id": "peteca",
+      "nome": "Por que um robô de badminton mira onde a peteca ainda não chegou?",
+      "nomeBreve": "A peteca e o robô",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 78,
+      "porQueFormato": "Um congelamento do lance e duas saídas possíveis distinguem localizar um objeto de interceptá-lo.",
+      "prazo": "23 a 26/12",
+      "notas": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "Why is this robot moving toward an empty spot on the court?",
+      "alternativa": "Can you call the next hit before the shuttle gets there?",
+      "sinal": "A universidade anfitriã divulgou a partida em 20/12. O placar parcial e a descrição do rastreamento constam da cobertura do Global Times, retomada na imprensa alemã em 22/12.",
+      "abertura": "Marque a posição atual da peteca e congele a base já se deslocando para um espaço vazio. Revele a região de interceptação antes de completar a jogada.",
+      "explicacao": "O robô Yulong No. 1 acompanha o voo, estima a trajetória e precisa posicionar a base e a raquete a tempo. Numa reconstrução com duas devoluções, mantenha a posição inicial da peteca e varie sua direção. O ponto de encontro muda. Na exibição de 19/12 em Nanjing, o robô ganhou o primeiro game por 21 a 4 e perdeu a partida por 2 a 1.",
+      "cuidado": "Usar quadra e raquete genéricas. As trajetórias são didáticas, sem representar a telemetria da partida ou atribuir uma causa à derrota. Não reproduzir atleta real em animação nem tratar os tempos promocionais como medidas independentes.",
+      "fontes": [
+        {
+          "nome": "Southeast University · encontro e resultado em chinês",
+          "url": "https://news.seu.edu.cn/2026/1220/c5485a594817/page.htm"
+        },
+        {
+          "nome": "Global Times · parciais e previsão da trajetória",
+          "url": "https://www.globaltimes.cn/page/202612/1376572.shtml"
+        },
+        {
+          "nome": "SCKD · descrição do fabricante",
+          "url": "https://www.zjsckd.com/product/"
+        },
+        {
+          "nome": "Heise · repercussão de 22/12",
+          "url": "https://www.heise.de/news/Badminton-Roboter-muss-sich-Ex-Weltmeister-nur-knapp-geschlagen-geben-11568996.html"
+        }
+      ]
+    },
+    {
+      "id": "hidrofolio",
+      "nome": "O que ainda encosta na água quando essa balsa levanta voo?",
+      "nomeBreve": "As asas da balsa",
+      "area": "Transporte",
+      "formato": "Short",
+      "segundos": 73,
+      "porQueFormato": "O corte acima e abaixo da água revela o apoio que o enquadramento normal esconde.",
+      "prazo": "Até 29/12",
+      "notas": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "If this ferry is flying, what’s still in the water?",
+      "alternativa": "Watch the hull rise. Now look below the surface.",
+      "sinal": "A Candela anunciou €25 milhões em financiamento em 17/12. A circulação de 21/12 ajuda a datar o interesse pela embarcação. O sistema de asas já existia.",
+      "abertura": "Passe a câmera pela linha d’água enquanto o casco sobe. Deixe visíveis as asas submersas e as colunas que sustentam a balsa.",
+      "explicacao": "No P-12 da Candela, a água passa pelos hidrofólios e produz sustentação. Com velocidade suficiente, o casco sobe e enfrenta menos resistência na superfície. Sensores informam ao controlador como ajustar as asas. Desacelere e mostre o casco voltando a sustentar o peso por flutuação.",
+      "cuidado": "A balsa continua ligada à água. Evitar promessa de economia para qualquer rota, condição de mar ou carga. A captação anunciada não comprova desempenho ou frota entregue.",
+      "fontes": [
+        {
+          "nome": "Candela · sustentação e controle",
+          "url": "https://candela.com/technology/foiling-system/"
+        },
+        {
+          "nome": "Candela · P-12 Shuttle",
+          "url": "https://candela.com/pro-series/p-12-shuttle/"
+        },
+        {
+          "nome": "Candela · anúncio de 17/12",
+          "url": "https://candela.com/newsroom/candela-secures-e25-million-to-tackle-urban-congestion-with-electric-flying-ferries/"
+        },
+        {
+          "nome": "Electrek · contexto empresarial",
+          "url": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/"
+        },
+        {
+          "nome": "National Geographic TV · sinal de 21/12",
+          "url": "https://x.com/NatGeoTV/status/2135065263292698668",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "vento-mar",
+      "nome": "Como um satélite mede o vento olhando para a água?",
+      "nomeBreve": "O vento no radar",
+      "area": "Espaço",
+      "formato": "Short",
+      "segundos": 76,
+      "porQueFormato": "Um pulso em duas texturas permite explicar a medida sem depender da decolagem.",
+      "prazo": "Rever a janela antes de gravar",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "How can a satellite measure wind by looking at water?",
+      "alternativa": "Which patch of ocean sends more radar energy back to space?",
+      "sinal": "O aviso de 21/12 citava vento em altitude e previa tentativa em 22/12 às 21h36 de Brasília. O novo comunicado da Arianespace e a página da ESA substituem essa previsão. A causa em solo é distinta do vento marinho que o instrumento estudará.",
+      "abertura": "Divida o oceano em duas áreas com o mesmo nível e rugosidades diferentes. Envie o pulso obliquamente. O reflexo mais organizado passa longe do receptor.",
+      "explicacao": "O vento produz pequenas ondulações. A quantidade de sinal que retorna varia com a rugosidade e a geometria de observação. Comparando retornos em diferentes direções com um modelo, estima-se o vento próximo à superfície. Revele o mapa de setas do dispersômetro previsto para o MetOp-SG-B1.",
+      "cuidado": "Usar uma ilustração do princípio. O sinal não é uma foto do ar nem uma leitura única e inequívoca. A atualização de 22/12 informa adiamento por evento técnico no suporte em solo, sem nova data no corte. Não atribuir imagens em operação ao B1.",
+      "motivo": "Priorizar a pergunta sobre o oceano assim que a operadora confirmar uma janela. A alternativa funciona com o pulso já em movimento. O mecanismo continua válido durante o adiamento.",
+      "fontes": [
+        {
+          "nome": "Arianespace · atualização de 22/12, sem nova data",
+          "url": "https://newsroom.arianespace.com/launch-va272-launch-update/"
+        },
+        {
+          "nome": "ESA · estado da missão",
+          "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6"
+        },
+        {
+          "nome": "ESA · instrumento SCA e vento oceânico",
+          "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/metop-sg-satellites"
+        },
+        {
+          "nome": "NASA · por que o radar vê a rugosidade",
+          "url": "https://science.nasa.gov/science-research/earth-science/climate-science/watching-the-winds-where-sea-meets-sky/"
+        },
+        {
+          "nome": "Arianespace · aviso de 21/12 superado",
+          "url": "https://newsroom.arianespace.com/flight-va272-launch-rescheduled-543329/"
+        },
+        {
+          "nome": "ESA · pista de 21/12, previsão superada",
+          "url": "https://x.com/esa/status/2135108492734190026",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "teia-tato",
+      "nome": "Por que uma teia irregular ajuda um dedo robótico a localizar um toque?",
+      "nomeBreve": "A teia no dedo",
+      "area": "Robótica",
+      "formato": "Short",
+      "segundos": 71,
+      "porQueFormato": "Dois toques e três padrões geométricos mostram por que as pistas elétricas podem ser mais fáceis de distinguir.",
+      "prazo": "Até 30/12",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why give a robot fingertip a crooked spiderweb?",
+      "alternativa": "Which sensor can tell these two taps apart?",
+      "sinal": "Bristol divulgou o estudo em 04/12 e a Queen Mary em 09/12. A notícia de 20/12 publicada em 21/12 pela Xinhua retomou o experimento. Essas matérias cobrem o mesmo trabalho.",
+      "abertura": "Pressione dois pontos espelhados numa grade. Repita sobre uma teia assimétrica. Abaixo de cada desenho, revele o padrão de sinais que chega às bordas.",
+      "explicacao": "O toque deforma vários caminhos ao mesmo tempo. Na teia inspirada nas aranhas, a assimetria ajuda a dar assinaturas diferentes a pontos diferentes. Uma rede neural aprende a ligar cada padrão a uma localização. No ensaio divulgado, os acertos foram de 70% na grade, 82% no desenho radial e 92% na teia.",
+      "cuidado": "Comparação daqueles desenhos e condições. Não inferir precisão em milímetros, desempenho em qualquer objeto nem comportamento de uma aranha real. Se os traços forem inventados para explicar a ideia, indicar que são esquemáticos.",
+      "fontes": [
+        {
+          "nome": "Advanced Science · estudo e reconstrução do estímulo",
+          "url": "https://doi.org/10.1002/advs.78928"
+        },
+        {
+          "nome": "Queen Mary · comparação das três geometrias",
+          "url": "https://www.qmul.ac.uk/news/latest-news/2026/science-and-engineering/se/my-spider-sense-is-tingling-spider-webs-improve-how-robots-feel-touch.html"
+        },
+        {
+          "nome": "Bristol · experimento e danos à rede",
+          "url": "https://www.bristol.ac.uk/news/2026/december/spider-webs-spun-into-smarter-sensors.html"
+        },
+        {
+          "nome": "Xinhua · retomada em chinês de 21/12",
+          "url": "https://www3.xinhuanet.com/20261221/8493facdc04d4ddfa3768593e278f3fd/c.html"
+        }
+      ]
+    },
+    {
+      "id": "folga",
+      "nome": "Por que o motor muda de direção antes do dedo do robô?",
+      "nomeBreve": "O dedo que demora",
+      "area": "Mecânica",
+      "formato": "Short",
+      "segundos": 67,
+      "porQueFormato": "O close da inversão explica um atraso sem cronômetro ou acesso a um protótipo.",
+      "prazo": "Sem prazo fixo",
+      "notas": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Why did the motor reverse before the finger moved?",
+      "alternativa": "Watch the gap between these two teeth when I turn back.",
+      "sinal": "Perfil da Phase Robotics localizado no catálogo Winter 2027 da YC, com data de 18/12 no índice comunitário. A empresa mostra o Lunar Drive em laboratório e o Phalanx em desenvolvimento. A turma não data uma venda ou uma captação.",
+      "abertura": "Dê um pequeno comando de ida e volta à pinça. Marque o eixo de entrada e a ponta. O eixo inverte o movimento antes de a marca da ponta sair do lugar.",
+      "explicacao": "Amplie o espaço entre os dentes. Ao inverter o sentido, o dente cruza a folga até encostar no outro flanco. Em um exemplo de braço rígido de 50 mm, um décimo de grau na saída corresponde a um arco de cerca de 0,087 mm na ponta. Volte ao dedo e compare com a marca parada.",
+      "cuidado": "Usar o raio de 50 mm como hipótese. A Phase Robotics indica menos de 0,1 grau como meta. A conta não mede seu produto. Folga, elasticidade sob carga e atraso eletrônico são fenômenos diferentes.",
+      "outroFormato": {
+        "segundos": 480,
+        "gancho": "Can a motor know exactly where a robot finger is?",
+        "recorte": "Comparar leitura na entrada e na saída de um redutor didático. Variar a carga para separar deformação de folga e terminar no erro que um sensor colocado antes do redutor não viu."
+      },
+      "fontes": [
+        {
+          "nome": "Y Combinator · Phase Robotics e turma",
+          "url": "https://www.ycombinator.com/companies/phase-robotics"
+        },
+        {
+          "nome": "Phase Robotics · estado dos protótipos e meta",
+          "url": "https://phaserobotics.cc/"
+        },
+        {
+          "nome": "Faulhaber · folga na saída de redutores",
+          "url": "https://www.faulhaber.com/en/support/gearheads/"
+        },
+        {
+          "nome": "Oriental Motor · folga e deformação sob carga",
+          "url": "https://blog.orientalmotor.com/gear-basics-backlash-vs-lost-motion"
+        }
+      ]
+    },
+    {
+      "id": "musculo-cobre",
+      "nome": "Como o mesmo fio aquece um músculo artificial e avisa quando parar?",
+      "nomeBreve": "O fio que sente",
+      "area": "Materiais",
+      "formato": "Short",
+      "segundos": 67,
+      "porQueFormato": "Seguir um único fio colorido evita perder o público entre o aquecedor e a leitura de retorno.",
+      "prazo": "Sem prazo fixo",
+      "notas": [
+        3,
+        5,
+        4,
+        4,
+        4
+      ],
+      "gancho": "How can one wire act as both a heater and a sensor?",
+      "alternativa": "What keeps this artificial finger halfway down?",
+      "sinal": "A Universidade da Pensilvânia explicou o projeto em 12/11. A New Atlas voltou ao tema em 18/12. A atualidade vem da matéria, não de uma nova versão do dispositivo.",
+      "abertura": "Uma tecla de piano começa a baixar. Congele o movimento no meio e siga um único fio de cobre em espiral dentro da fibra.",
+      "explicacao": "Na fibra CoilLCE, a bobina aquece o material, que se contrai. O controlador mede a resistência elétrica da própria bobina e ajusta a potência para manter o alvo. Volte ao dedo na posição intermediária e trace a volta do sinal até o controle.",
+      "cuidado": "A resistência é uma indicação indireta do estado do atuador. Não representa uma leitura direta de força ou um termômetro universal. A parada na tecla é ilustrativa. O protótipo foi demonstrado em laboratório.",
+      "fontes": [
+        {
+          "nome": "Penn Engineering · bobina, resistência e demonstrações",
+          "url": "https://www.engineering.upenn.edu/stories/artificial-muscles-give-robots-precise-control/"
+        },
+        {
+          "nome": "Advanced Functional Materials · pesquisa da equipe",
+          "url": "https://doi.org/10.1002/adfm.78054"
+        },
+        {
+          "nome": "New Atlas · retomada de 18/12",
+          "url": "https://newatlas.com/robotics/self-sensing-artificial-muscles-robots/"
+        }
+      ]
+    },
+    {
+      "id": "magnetico",
+      "nome": "Como uma direção extra ajuda um avião a reconhecer onde está?",
+      "nomeBreve": "Duas setas no mapa",
+      "area": "Aviônica",
+      "formato": "Short",
+      "segundos": 74,
+      "porQueFormato": "Um mapa em motion 2D permite ocultar e revelar a direção sem explicar toda a física do sensor.",
+      "prazo": "Sem prazo fixo",
+      "notas": [
+        3,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "These two places have the same magnetic reading. Which one are we over?",
+      "alternativa": "Can a plane recognize a place by the direction of its magnetic field?",
+      "sinal": "Comunicado original do laboratório em 09/11 e texto do MIT News em 18/12. O relato cobre testes de 2022, 2025 e 2026. Os dois textos são institucionais.",
+      "abertura": "Dois trechos do mapa marcam o mesmo valor. Substitua os números por setas de igual comprimento que apontam em direções diferentes.",
+      "explicacao": "Um sensor escalar compara a intensidade do campo com o mapa. O sensor vetorial estudado no Lincoln Laboratory também registra a direção. Na mesma referência espacial, uma sequência de setas pode separar dois trechos que pareciam iguais só pelo comprimento. Mostre um terceiro trecho ambíguo para explicar por que uma amostra não fixa a posição.",
+      "cuidado": "Mapa didático. Os testes de voo descritos pelo MIT não estabelecem homologação para aviação civil nem precisão em qualquer lugar. Evitar chamar o protótipo de substituto universal do GPS.",
+      "fontes": [
+        {
+          "nome": "Lincoln Laboratory · trabalho e transição industrial",
+          "url": "https://www.ll.mit.edu/news/quantum-magnetic-navigation-sensor-transitions-industry"
+        },
+        {
+          "nome": "MIT News · cronologia dos voos",
+          "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218"
+        },
+        {
+          "nome": "NOAA · componentes, intensidade e inclinação",
+          "url": "https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions"
+        }
+      ]
+    },
+    {
+      "id": "speaker-linux",
+      "nome": "Por que o Linux pode deixar os alto-falantes do Mac quase mudos?",
+      "nomeBreve": "Por que o Mac está baixo?",
+      "area": "Linux e Rust",
+      "formato": "Short",
+      "segundos": 78,
+      "porQueFormato": "Basta seguir a onda até o ponto em que o ganho é reduzido. O gráfico será ilustrativo, sem emitir som alto.",
+      "prazo": "Rever a versão antes da gravação",
+      "notas": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gancho": "Why would Linux keep these Mac speakers quiet on purpose?",
+      "alternativa": "The music is playing. Why is the laptop barely making a sound?",
+      "sinal": "Beta pública anunciada em 22/12. A discussão do Aurora no Hacker News tinha 559 pontos e 445 comentários no corte. A explicação térmica também aparece na documentação anterior do Asahi Linux.",
+      "abertura": "Mostre a faixa de áudio avançando normalmente. Siga o sinal até um limitador logo antes do alto-falante e amplie a pequena bobina.",
+      "explicacao": "A potência aquece a bobina. O projeto Aurora usa o speakerguardd, escrito em Rust, para estimar o estado do alto-falante e controlar o ganho conforme o modelo. Se a verificação silenciosa do ajuste não passar, o limite do kernel mantém o volume muito baixo. Compare dois caminhos do mesmo sinal no esquema.",
+      "cuidado": "Explicação do projeto na beta 3, sob licença MIT para o serviço. Confirmar modelo e suporte na matriz atual. Não sugerir desativar proteções, fazer testes de volume ou concluir que todo áudio baixo tem essa causa.",
+      "fontes": [
+        {
+          "nome": "Aurora Silicon · anúncio da beta",
+          "url": "https://aurorasilicon.org/blog/aurora-beta"
+        },
+        {
+          "nome": "speakerguardd · estado, calibração e proteção",
+          "url": "https://github.com/aurora-silicon/speakerguardd"
+        },
+        {
+          "nome": "Aurora · matriz por aparelho e função",
+          "url": "https://github.com/aurora-silicon/hardware-validation"
+        },
+        {
+          "nome": "Asahi Linux · temperatura e proteção de alto-falantes",
+          "url": "https://asahilinux.org/2024/01/fedora-asahi-new/"
+        },
+        {
+          "nome": "Hacker News · discussão de 22/12",
+          "url": "https://news.ycombinator.com/item?id=51006486"
+        },
+        {
+          "nome": "Aurora · lançamento indexado em 22/12",
+          "url": "https://x.com/buildwithdjdev/status/2135286743582523642",
+          "origem": "Grok / X"
+        }
+      ]
+    },
+    {
+      "id": "cookie-rota",
+      "nome": "Por que um site com três servidores insiste em mandar você para o mesmo?",
+      "nomeBreve": "O cookie e a rota",
+      "area": "Software em Go",
+      "formato": "Short",
+      "segundos": 58,
+      "porQueFormato": "Um navegador, três letras e duas setas resolvem a mudança de rota sem mostrar código.",
+      "prazo": "Sem prazo fixo",
+      "notas": [
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "gancho": "Why does this site keep sending you to the same server?",
+      "alternativa": "This cookie picks a server. What happens if that server goes offline?",
+      "sinal": "Na lista semanal de Go do GitHub em 22/12, o Traefik aparecia com 141 estrelas no período. A versão 3.8.3 saiu em 17/12. A afinidade já existia.",
+      "abertura": "Três servidores recebem pedidos. Um navegador sempre retorna ao B. O indicador de disponibilidade de B se apaga.",
+      "explicacao": "Um balanceador como o Traefik pode registrar a escolha de destino em um cookie de afinidade. O navegador devolve o cookie na próxima solicitação. Quando o destino é considerado indisponível pela checagem, o balanceador escolhe outro e atualiza a referência. Volte ao navegador e mostre o novo caminho.",
+      "cuidado": "A afinidade precisa estar ativada. Trocar o servidor não copia automaticamente os dados da sessão. Exibir letras fictícias. Projeto em Go, licença MIT, documentação 3.8 e versão 3.8.3. Sem implantação própria.",
+      "fontes": [
+        {
+          "nome": "Traefik 3.8 · afinidade e integridade do destino",
+          "url": "https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/load-balancing/service/"
+        },
+        {
+          "nome": "Traefik · projeto, licença e execução em contêiner",
+          "url": "https://github.com/traefik/traefik"
+        },
+        {
+          "nome": "Versão 3.8.3 · 17/12",
+          "url": "https://github.com/traefik/traefik/releases/tag/v3.8.3"
+        },
+        {
+          "nome": "GitHub · lista semanal de Go, variável",
+          "url": "https://github.com/trending/go?since=weekly"
+        }
+      ]
+    },
+    {
+      "id": "contador-global",
+      "nome": "Como três cidades contam o uso de uma única assinatura?",
+      "nomeBreve": "Um limite em três cidades",
+      "area": "Infraestrutura",
+      "formato": "Short",
+      "segundos": 64,
+      "porQueFormato": "Uma adição e um atraso visível explicam por que duas leituras podem discordar por um instante.",
+      "prazo": "Rever a disponibilidade em 28/12",
+      "notas": [
+        4,
+        4,
+        3,
+        5,
+        5
+      ],
+      "gancho": "Who keeps score when one account is active in three cities?",
+      "alternativa": "Can three servers agree on one total without waiting for each other?",
+      "sinal": "A Cloudflare publicou em 21/12 a descrição da contagem global. A documentação geral ajuda a separar janela, contador e ação.",
+      "abertura": "Um painel de uso de uma empresa recebe quatro, três e cinco registros de três escritórios. Peça o total antes de revelar o contador central.",
+      "explicacao": "A soma dá doze. Na proposta da Cloudflare, pontos de presença contam localmente e trocam informações de forma assíncrona para estimar o uso agregado. Congele um contador antes da última atualização e revele o que o escritório já registrou e o total ainda não recebeu.",
+      "cuidado": "O exemplo é didático. O recurso foi anunciado em acesso antecipado para regras elegíveis e exclui contagem global baseada em IP. É proteção de tráfego com atraso de propagação, inadequada para ilustrar faturamento exato por evento.",
+      "fontes": [
+        {
+          "nome": "Cloudflare · anúncio, desenho e limitações",
+          "url": "https://blog.cloudflare.com/global-rate-limiting/"
+        },
+        {
+          "nome": "Cloudflare · documentação de regras de limite",
+          "url": "https://developers.cloudflare.com/waf/rate-limiting-rules/"
+        }
+      ]
+    },
+    {
+      "id": "som-rotativo",
+      "nome": "Como um alto-falante faz o som girar sem rodar a caixa?",
+      "nomeBreve": "Som que dá voltas",
+      "area": "Som",
+      "formato": "Short",
+      "segundos": 65,
+      "porQueFormato": "A posição muda enquanto a estrutura fica imóvel. O indicador de posição mantém a explicação legível em mono.",
+      "prazo": "Sem prazo fixo",
+      "notas": [
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gancho": "How do you spin a sound without spinning the speaker?",
+      "alternativa": "The cabinet stays still. What’s moving around this ring?",
+      "sinal": "Artigo da Audio Engineering Society de setembro, retomado pela ScienceDaily com material da universidade em 18/12.",
+      "abertura": "Um ponto se desloca pelo aro de alto-falantes enquanto uma marca de fita permanece parada. Mude para uma vista superior.",
+      "explicacao": "Uma caixa rotativa tradicional move componentes físicos. No protótipo da Universidade de Nottingham, o sinal se desloca eletronicamente entre alto-falantes em círculo. A distribuição das fontes no espaço varia com o tempo. Mostre o ponto dando a volta sem motor de rotação.",
+      "cuidado": "As membranas continuam vibrando. O protótipo não prova equivalência para toda a sala nem superioridade estética. Um efeito estéreo ilustrativo em fones não é uma gravação do arranjo.",
+      "fontes": [
+        {
+          "nome": "JAES · artigo original e DOI",
+          "url": "https://doi.org/10.17743/jaes.2026.0285"
+        },
+        {
+          "nome": "Audio Engineering Society · resumo do experimento",
+          "url": "https://aes.org/publications/elibrary-page/?id=23430"
+        },
+        {
+          "nome": "ScienceDaily · material da universidade em 18/12",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261217005658.htm"
+        }
+      ]
+    },
+    {
+      "id": "fim-dos-fios",
+      "nome": "Como um trem elétrico continua andando quando acabam os fios?",
+      "nomeBreve": "Quando acabam os fios",
+      "area": "Transporte",
+      "formato": "YouTube",
+      "segundos": 522,
+      "porQueFormato": "A mesma cena no fim da fiação permite testar duas previsões e voltar ao mapa. Os capítulos isolam a diferença entre tecnologia em operação e encomenda futura.",
+      "prazo": "Reserva longa de 24 a 29/12",
+      "notas": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "gancho": "The power lines end right here. What keeps this train moving?",
+      "alternativa": "Two trains, no overhead wires. Which one needs a battery?",
+      "sinal": "Notícia da Electrek em 19/12 no Pacífico, 20/12 UTC. Conferida com o fabricante e a locadora. A Alstom publicou em 14/12 a referência alemã, usada como contraponto.",
+      "abertura": "A câmera acompanha um trem até o último poste. Prolongue os trilhos pela tela e deixe a alimentação elétrica em suspenso.",
+      "explicacao": "Em linhas eletrificadas as duas arquiteturas podem captar energia da rede aérea. A EURODUAL contratada para os noturnos franceses prevê operação diesel-elétrica onde os fios acabam. Na linha RB 86 da Alemanha, o Coradia Continental pode usar bateria e voltar a receber energia da infraestrutura. As rodas continuam sob tração elétrica, mas a fonte muda.",
+      "cuidado": "A Alpha Trains anunciou contrato em 16/12 e prevê serviço a partir de 2030. A RB 86 entrou em serviço em 13/12. Não mostrar a futura frota francesa como operação atual. Os 120 km são alcance máximo anunciado e não uma distância comprovada para qualquer carga. Não deduzir trechos exatos a partir dos totais.",
+      "motivo": "A pergunta sobre o último poste dá ao público o mesmo mistério dos passageiros. Funciona antes de aparecerem nomes de empresas. É a reserva mais viável porque as duas arquiteturas já estão documentadas.",
+      "planoLongo": {
+        "titulo": "How Electric Trains Keep Going When the Wires End",
+        "capa": "NO WIRES. STILL MOVING.",
+        "capitulos": [
+          {
+            "segundos": 36,
+            "acao": "Acompanhar o último poste pela janela. Parar a imagem e perguntar o que vai alimentar os motores."
+          },
+          {
+            "segundos": 74,
+            "acao": "Identificar o pantógrafo e desenhar o caminho da energia até a roda em trecho eletrificado."
+          },
+          {
+            "segundos": 93,
+            "acao": "Apresentar a encomenda francesa de 27 EURODUAL. Abrir a locomotiva em corte e seguir a alimentação a diesel com geração elétrica."
+          },
+          {
+            "segundos": 93,
+            "acao": "Trocar a vista para a RB 86 alemã. Mostrar a bateria sob a mesma demanda de tração e localizar a infraestrutura de recarga."
+          },
+          {
+            "segundos": 112,
+            "acao": "Sobrepor duas rotas esquemáticas. O que importa para a bateria é a extensão e o consumo entre oportunidades de recarga. Separar a linha de 137 km do alcance declarado de até 120 km."
+          },
+          {
+            "segundos": 76,
+            "acao": "Comparar três decisões operacionais com o mesmo desenho de trilhos. Trocar de locomotiva, transportar combustível ou programar recarga."
+          },
+          {
+            "segundos": 38,
+            "acao": "Rever o último poste. Revelar a fonte de cada trem e os anos de entrada em serviço."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 62,
+        "gancho": "Is a diesel-electric train still powered by electric motors?",
+        "recorte": "Manter as rodas fixas no enquadramento e trocar apenas o caminho de alimentação. Terminar no gerador que permite dispensar a linha aérea."
+      },
+      "fontes": [
+        {
+          "nome": "Alpha Trains · contrato, alimentação e cronograma",
+          "url": "https://www.alphatrains.eu/en/press/news/index.php?id=992&typ"
+        },
+        {
+          "nome": "Stadler · encomenda da EURODUAL",
+          "url": "https://www.stadlerrail.com/en/media/media-releases/eurodual-for-french-night-trains"
+        },
+        {
+          "nome": "Alstom · linha alemã, recarga e alcance declarado",
+          "url": "https://www.alstom.com/press-releases-news/2026/12/alstoms-battery-powered-trains-are-entering-service-new-rb-86-line-germany"
+        },
+        {
+          "nome": "Electrek · repercussão em 19/12 no Pacífico",
+          "url": "https://electrek.co/2026/12/19/frances-new-100-mph-electric-sleeper-trains-dont-quit-when-the-cables-end/"
+        }
+      ]
+    },
+    {
+      "id": "haumea-luas",
+      "nome": "Como duas luas revelaram o interior de um planeta anão?",
+      "nomeBreve": "As luas de Haumea",
+      "area": "Astronomia",
+      "formato": "YouTube",
+      "segundos": 510,
+      "porQueFormato": "É preciso separar o que o telescópio registrou, o que uma sombra mede e qual hipótese sobre o interior corresponde ao conjunto. Cada instrumento resolve uma etapa.",
+      "prazo": "Até 30/12",
+      "notas": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "How can two moons tell us what’s inside a dwarf planet?",
+      "alternativa": "Which of these two interiors would make the moons move like that?",
+      "sinal": "Artigo científico e divulgação da NASA em 21/12. O Hubble acompanhou as luas. A reconstrução do interior é resultado de modelagem.",
+      "abertura": "Dois modelos idênticos por fora giram em sincronia. Em um, concentre a massa no centro. Afaste a câmera até caberem as duas luas.",
+      "explicacao": "O grupo de Ben Proudfoot ajustou um modelo ao movimento das duas luas de Haumea em duas décadas de observações do Hubble. As órbitas restringem o achatamento do campo gravitacional. Em conjunto com a forma obtida por ocultações, isso favorece um núcleo rochoso denso sob um manto rico em gelo.",
+      "cuidado": "Identificar trajetórias esquemáticas e distinguir forma do corpo e campo gravitacional. Os dados ainda não definem toda a estrutura, a densidade exata das camadas ou a existência atual de um oceano. Evitar mostrar uma simulação como imagem do Hubble.",
+      "planoLongo": {
+        "titulo": "How Two Moons Revealed What’s Inside Haumea",
+        "capa": "TWO MOONS. ONE HIDDEN CORE.",
+        "capitulos": [
+          {
+            "segundos": 40,
+            "acao": "Mostrar dois interiores diferentes dentro da mesma silhueta. Perguntar como escolher sem pousar."
+          },
+          {
+            "segundos": 73,
+            "acao": "Girar Haumea em escala de tempo acelerada. Distinguir o período de 3,9 horas do movimento das luas."
+          },
+          {
+            "segundos": 79,
+            "acao": "Explicar uma ocultação estelar. O intervalo em que uma estrela fica escondida ajuda a limitar a forma do corpo."
+          },
+          {
+            "segundos": 104,
+            "acao": "Transformar duas décadas de posições registradas pelo Hubble em pontos nas órbitas. Mostrar como a distribuição de massa afeta a gravidade externa."
+          },
+          {
+            "segundos": 110,
+            "acao": "Comparar modelos de distribuição de massa com a mesma forma externa. Indicar o que a evolução orbital acrescenta à silhueta."
+          },
+          {
+            "segundos": 68,
+            "acao": "Revelar o núcleo rico em rocha e o manto rico em gelo favorecidos pelos dados. Sobrepor uma terceira camada hipotética para mostrar a incerteza restante."
+          },
+          {
+            "segundos": 36,
+            "acao": "Voltar às duas luas. Separar o interior inferido de uma fotografia direta ou de uma detecção de água líquida."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 65,
+        "gancho": "Why is Haumea shaped more like an egg than a ball?",
+        "recorte": "Acelerar o relógio até uma volta em cerca de 3,9 horas. Comparar o raio equatorial com o polar e explicar como a rotação contribui para o achatamento."
+      },
+      "fontes": [
+        {
+          "nome": "Proudfoot e colegas · Astrophysical Journal Letters, 21/12",
+          "url": "https://doi.org/10.3847/2041-8213/aeace2"
+        },
+        {
+          "nome": "NASA · inferência, ocultações e incertezas",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/"
+        },
+        {
+          "nome": "NASA · rotação e características de Haumea",
+          "url": "https://science.nasa.gov/dwarf-planets/haumea/"
+        }
+      ]
+    },
+    {
+      "id": "eclipse-web",
+      "nome": "Dá para seguir um eclipse só pelo tráfego da internet?",
+      "nomeBreve": "O eclipse no tráfego",
+      "area": "Dados",
+      "formato": "YouTube",
+      "segundos": 490,
+      "porQueFormato": "O público tenta explicar um gráfico sem saber o evento. Depois é preciso revelar a linha de base e testar a hipótese em regiões com sinais diferentes.",
+      "prazo": "Especial de retrospectiva até 31/12",
+      "notas": [
+        3,
+        4,
+        4,
+        5,
+        4
+      ],
+      "gancho": "Can you trace an eclipse without looking at the sky?",
+      "alternativa": "What made these three countries go quiet online, one after another?",
+      "sinal": "A retrospectiva da Cloudflare recuperou o evento em 16/12. O texto de agosto descreve o método e os contraexemplos. Ambas as publicações usam dados do mesmo operador.",
+      "abertura": "Três faixas de tempo acompanham um mapa apagado. Uma queda no volume de solicitações passa de uma faixa à outra. O público tenta localizar a sombra.",
+      "explicacao": "A Cloudflare comparou solicitações HTTP em janelas de cinco minutos com a mediana do mesmo horário das três quartas anteriores. No resumo anual, as quedas chegaram a 47% na Islândia, 36% na Espanha e 29% em Portugal. Os horários próximos à maior ocultação ajudam a interpretar a mudança, sem identificar o que cada pessoa fez.",
+      "cuidado": "O eclipse foi em 12/08/2026. A análise original saiu em 13/08 e a retrospectiva em 16/12. Não confundir queda de volume com redução da velocidade, indisponibilidade ou porcentagem da população. Usar pontos publicados ou curvas rotuladas como exemplos, sem inventar séries.",
+      "planoLongo": {
+        "titulo": "Can You Track an Eclipse Using Internet Traffic?",
+        "capa": "FIND THE SHADOW",
+        "capitulos": [
+          {
+            "segundos": 41,
+            "acao": "Ocultar o mapa e mostrar três curvas com quedas em horários diferentes. Pedir uma previsão sobre o que aconteceu."
+          },
+          {
+            "segundos": 69,
+            "acao": "Explicar o que é uma solicitação HTTP e por que uma pessoa pode fazer muitas ou nenhuma."
+          },
+          {
+            "segundos": 84,
+            "acao": "Construir a linha de comparação com três quartas-feiras anteriores. Usar valores fictícios de 90, 100 e 150 para mostrar por que a mediana é 100."
+          },
+          {
+            "segundos": 92,
+            "acao": "Revelar o dia 12/08, os intervalos de cinco minutos e o momento de maior cobertura solar em cada região."
+          },
+          {
+            "segundos": 98,
+            "acao": "Comparar os máximos das quedas com a média de 15 minutos. Tratar a série da Islândia e a da Península Ibérica separadamente."
+          },
+          {
+            "segundos": 69,
+            "acao": "Testar a explicação com Noruega e Suécia, onde o tráfego chegou a subir. Discutir outras causas possíveis e cobertura da rede."
+          },
+          {
+            "segundos": 37,
+            "acao": "Sobrepor o caminho da sombra. Encerrar mostrando o que os dados permitem inferir sobre um grupo e o que não dizem sobre indivíduos."
+          }
+        ]
+      },
+      "outroFormato": {
+        "segundos": 59,
+        "gancho": "Does a 47% traffic drop mean the internet got slower?",
+        "recorte": "Mostrar dez pedidos no mesmo intervalo e depois cinco com o mesmo tempo de resposta. Voltar à Islândia e separar volume, latência e pessoas."
+      },
+      "fontes": [
+        {
+          "nome": "Cloudflare · análise de agosto e método",
+          "url": "https://blog.cloudflare.com/total-eclipse-internet-traffic-iceland-spain-portugal/"
+        },
+        {
+          "nome": "Cloudflare Radar · resumo anual de 16/12",
+          "url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+        },
+        {
+          "nome": "Cloudflare Radar · sinal indexado de 16/12",
+          "url": "https://x.com/CloudflareRadar/status/2133206285378035746",
+          "origem": "Grok / X"
+        }
+      ]
+    }
+  ]
+}

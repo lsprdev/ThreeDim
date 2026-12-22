@@ -31,7 +31,10 @@
 <main class="corpo">
  <div class="titulo">
   <h1>Tier list</h1>
-  <div class="resumo"><strong id="total"></strong><span id="divisao"></span></div>
+  <div class="resumo">
+   <div><strong id="total"></strong><button id="novas" aria-pressed="false" aria-controls="lista" hidden></button></div>
+   <span id="divisao"></span>
+  </div>
   <span id="ritmo"></span>
   <button id="agenda" class="principal" aria-haspopup="dialog"><svg><use href="#ordem"/></svg><span>Plano semanal</span></button>
  </div>
@@ -66,6 +69,61 @@
  <div class="topo"><h2 id="assunto"></h2><button data-fechar aria-label="Fechar"><svg><use href="#fechar"/></svg></button></div>
  <div id="texto"></div>
 </dialog>
+<template id="perna-chips">
+ <figure class="medidas">
+  <div class="fundos" role="group" aria-label="Ensaio da perna robótica">
+   <button type="button">Batatas quebradas</button><button type="button">Força de pico</button>
+  </div>
+  <div class="barras" role="status"></div>
+  <figcaption></figcaption>
+ </figure>
+</template>
+<template id="energia-usb">
+ <figure class="medidas">
+  <div class="fundos" role="group" aria-label="Unidade da ficha do P16ZM">
+   <button type="button">Carga · mAh</button><button type="button">Energia · Wh</button>
+  </div>
+  <div class="barras" role="status"></div>
+  <figcaption></figcaption>
+ </figure>
+</template>
+<template id="lote-rayson">
+ <figure class="medidas">
+  <div class="fundos" role="group" aria-label="O que entra na divisão">
+   <button type="button">Pedidos</button><button type="button">Ações</button>
+  </div>
+  <div class="barras" role="status"></div>
+  <figcaption></figcaption>
+ </figure>
+</template>
+<template id="escape">
+ <figure class="medidas">
+  <div class="batidas" aria-hidden="true"></div>
+  <label for="batida">Batidas em 1 s <output id="contagem" for="batida"></output></label>
+  <input type="range" id="batida" min="0" max="6" value="6">
+  <figcaption><strong id="ciclos"></strong> No Seiko 7009A, cada batida ocupa cinco quadros a 30 fps. As setas indicam o sentido do balanço.</figcaption>
+ </figure>
+</template>
+<template id="rede50">
+ <figure class="medidas">
+  <div class="extremos" aria-hidden="true"></div>
+  <label for="hora-rede"><span id="hora-gmt"></span> <output id="faixa-hz" for="hora-rede"></output></label>
+  <input type="range" id="hora-rede" min="0" max="23" value="15" aria-label="Hora em GMT">
+  <figcaption>Grã-Bretanha, 25/12/2025. Cada barra vai da mínima à máxima da hora. A linha marca 50 Hz. <span lang="en">Supported by National Energy SO Open Data.</span></figcaption>
+ </figure>
+</template>
+<template id="kimi-video">
+ <figure class="medidas">
+  <div class="fundos" role="group" aria-label="Duração do sinal vermelho em quadros">
+   <button type="button" value="0">Sem sinal</button><button type="button" value="1">1 quadro</button>
+   <button type="button" value="3">3 quadros</button><button type="button" value="15">15 quadros</button>
+  </div>
+  <div class="amostras" aria-hidden="true"></div>
+  <label for="fase-video">Primeiro índice <output id="escolhidos" for="fase-video"></output></label>
+  <input type="range" id="fase-video" min="0" max="9" value="6">
+  <figcaption><strong id="achado" role="status"></strong> Os triângulos marcam um quadro a cada dez. Ensaio local de 30 quadros, sem consulta à IA.</figcaption>
+ </figure>
+</template>
 <template id="fliptrack">
  <figure class="varredura">
   <svg viewBox="-5 -14 510 118" role="img" aria-label="Painel de 50 colunas e nove linhas. O carro escreve HIGH TECH da esquerda para a direita.">
